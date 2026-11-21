@@ -211,7 +211,8 @@ This is student data. Do not send it anywhere outside the existing database.
 
 - **Setup, 2026-11-21.** The live folder `~/dev/mathfulmindsapplication-main` had no git. With the owner's OK it was connected to the GitHub repository's history without changing any file. Branches (local only, nothing pushed): `main` = what is on GitHub and mathfulminds.com; `expression-over-number` = the unshipped `(x + 3)/2 = 5` work and spacing fixes; `solver-redesign` = this redesign, branched from `expression-over-number`.
 - **Phase 1: done, 2026-11-21.** Vitest 4 added (Vitest 5 needs a newer `@types/node` than the project uses). `npm test` runs 211 checks in `tests/`: generator checks (every `generate…` export, 300 seeded runs each), snapshots (`tests/snapshots/`, three seeded problems per skill), typed-problem routing (75 typed problems). All pass on the code as it was; no skill was changed and `tests/knownProblems.ts` is empty. Refresh snapshots after an approved change with `npm run test:update`.
-- **Phase 2: not started.** Waiting for the owner.
+- **Phase 2: drafted 2026-11-21, waiting for the owner's corrections and approval.** Four documents in `docs/review/`: `2a-step-types.md` (140 step types: 66 choice, 74 calculation, 25 of them marked "please check"), `2b-actions-and-reasons.md`, `2c-red-explanations.md` (118 mistake labels), `2d-long-questions.md` (36 patterns). Nothing has been built from them. Open questions for the owner are at the top of 2b and 2c. Counts differ from the plan's estimates (about 120 step types, about 104 labels) because of the fraction, inequality and mixed-number work added since.
+- **Phase 3: not started.** Do not start until the owner has approved all four Phase 2 documents.
 
 ### Things noticed in Phase 1 for the owner to decide (nothing changed)
 
