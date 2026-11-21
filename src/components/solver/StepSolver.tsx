@@ -1103,7 +1103,11 @@ function renderMarkedTimes(content: string): ReactNode {
 
 // Clearing fractions: one side of the line the LCD is written on. The LCD
 // and its parentheses hold their room from the start (unseen until the LCD
-// is found), so the line is the same size before and after and nothing moves.
+// is found) - except the ones that would sit between the side and the "=":
+// held open, those leave a gap in the problem as first shown ("... + 1   =
+// 6"), so they take no room until the LCD is found. The problem starts out
+// spaced like any other line; when the LCD is written the side makes room
+// for its parenthesis by sliding away from the "=", which stays put.
 //   several terms: the side is wrapped, "6(x/3 + 1/2)", and as each product
 //     is found an arrow is drawn from the 6 to that term, in the headroom
 //     kept above the line (the distributive property);
@@ -1116,12 +1120,15 @@ function renderMarkedTimes(content: string): ReactNode {
 // written yet }] }.
 const LCDWRAP_PREFIX = "LCDWRAP:";
 function LcdWrap({ payload, color }: { payload: string; color: string }) {
-  const { lcd, side, single, on, arrows, tall, terms } = JSON.parse(payload) as {
+  const { lcd, side, single, on, arrows, crossed, tall, terms } = JSON.parse(payload) as {
     lcd: string;
     side: "L" | "R";
     single: boolean;
     on: boolean;
     arrows: number;
+    // (a one-term side) the LCD and the same number under the fraction are
+    // crossed out: they cancel
+    crossed?: boolean;
     tall: boolean;
     terms: { s: string; b: string; v: boolean }[];
   };
@@ -1152,6 +1159,8 @@ function LcdWrap({ payload, color }: { payload: string; color: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [payload]);
   const hide = on ? undefined : ({ visibility: "hidden" } as const);
+  // (a piece next to the "=": no room until the LCD is found)
+  const inner = on ? undefined : ({ display: "none" } as const);
   const termPieces = terms.map((t, i) => (
     <span key={i} style={{ display: "inline-flex", alignItems: "baseline", visibility: t.v ? undefined : "hidden" }}>
       {t.s && <InlineMath math={i === 0 ? t.s : `{}${t.s}{}`} />}
@@ -1163,14 +1172,19 @@ function LcdWrap({ payload, color }: { payload: string; color: string }) {
   if (single) {
     // "(6)" beside the one term, at the outer end of its side. A negative
     // term on the left gets parentheses of its own: "(6)(-x/3)".
-    const beside = (
-      <span style={hide}>
-        <InlineMath math={`(${lcd})`} />
+    // (crossed out, the pieces are drawn exactly the same with an X laid
+    // over the two numbers - so nothing moves)
+    const beside = <span style={hide}>{crossed ? <CrossedMath math={`(${lcd})`} cross={["outside"]} /> : <InlineMath math={`(${lcd})`} />}</span>;
+    const only = terms[0];
+    const onlyTerm = only && (
+      <span style={{ display: "inline-flex", alignItems: "baseline", visibility: only.v ? undefined : "hidden" }}>
+        {only.s && <InlineMath math={only.s} />}
+        {crossed ? <CrossedMath math={only.b} cross={["bottom"]} /> : <InlineMath math={only.b} />}
       </span>
     );
     const wrapTerm = side === "L" && terms[0]?.s === "-";
     const paren = (tex: string) => (
-      <span style={hide}>
+      <span style={tex === ")" ? inner : hide}>
         <InlineMath math={tall ? `\\bigg${tex}` : tex} />
       </span>
     );
@@ -1178,7 +1192,7 @@ function LcdWrap({ payload, color }: { payload: string; color: string }) {
       <span style={{ display: "inline-flex", alignItems: "baseline", color }}>
         {side === "L" && beside}
         {wrapTerm && paren("(")}
-        {termPieces}
+        {onlyTerm}
         {wrapTerm && paren(")")}
         {side === "R" && beside}
       </span>
@@ -1204,14 +1218,14 @@ function LcdWrap({ payload, color }: { payload: string; color: string }) {
           })}
         </svg>
       )}
-      <span ref={lcdRef} style={hide}>
+      <span ref={lcdRef} style={side === "R" ? inner : hide}>
         <InlineMath math={lcd} />
       </span>
-      <span style={hide}>
+      <span style={side === "R" ? inner : hide}>
         <InlineMath math={tall ? "\\bigg(" : "("} />
       </span>
       {termPieces}
-      <span style={hide}>
+      <span style={side === "L" ? inner : hide}>
         <InlineMath math={tall ? "\\bigg)" : ")"} />
       </span>
     </span>
@@ -3110,6 +3124,7 @@ function AnchoredEquation({
     };
     // a cell that also takes up the next column (see GridRow.spanNext)
     const spans = (r: GridRow, c: number) => !!r.spanNext?.includes(c) && cols[cols.indexOf(c) + 1] === c + 1;
+    const wideInSecond = (r: GridRow, c: number) => side === "right" && !alignColumns && spans(r, c) && !r.noWidthCols?.includes(c);
     const color = row ? colorFor(row.highlight) : "var(--ink)";
     const annotations = row && slotId ? distributeAnnotations.filter((a) => a.targetSlotId === slotId) : [];
     const reserve = !!slotId && arcReserveSlots.has(slotId);
@@ -3136,7 +3151,16 @@ function AnchoredEquation({
         }}
       >
         {versions.flatMap((v, vi) =>
-          cols.map((c, i) => (i > 0 && spans(v, cols[i - 1]) ? null : v.noWidthCols?.includes(c) ? (
+          cols.map((c, i) => (i > 0 && spans(v, cols[i - 1]) ? (
+            // (after the "=", a side written in one piece gives its width to
+            // the second of its two columns instead, so that on the lines
+            // below, "2x" and the "- 2" after it stay right together)
+            wideInSecond(v, cols[i - 1]) ? (
+              <div key={`p-${vi}-${c}`} aria-hidden="true" style={{ gridRow: 1, gridColumn: i + 1, height: 0, overflow: "hidden", visibility: "hidden", whiteSpace: "nowrap" }}>
+                <Cell math={startsTerm(v.cells, cols[i - 1], cols) ? naturalSign(texSpacing(v.cells[cols[i - 1]] ?? "")) : spaceJoiningSign(texSpacing(v.cells[cols[i - 1]] ?? ""))} color="var(--ink)" align={align} />
+              </div>
+            ) : null
+          ) : wideInSecond(v, c) ? null : v.noWidthCols?.includes(c) ? (
             // drawn without widening its column: a zero-width copy, placed
             // the way the real one will be - so the room it reaches past the
             // left edge is held from the first step

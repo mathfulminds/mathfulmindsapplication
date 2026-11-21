@@ -65,6 +65,10 @@ export interface ParenTerm {
   m: Fraction;
   mStyle: NumStyle;
   inner: (ConstTerm | VarTerm)[];
+  // Set when the whole group was written over a number - "(x + 3)/2" or
+  // "\frac{x+3}{2}" - rather than with a number in front: the number under
+  // it (always positive; m is then 1/over or -1/over, mStyle "fraction").
+  over?: number;
 }
 
 export type SurfaceTerm = ConstTerm | VarTerm | ParenTerm;
@@ -709,8 +713,8 @@ function classifyTerm(sign: 1 | -1, node: Node, allowParen: boolean): SurfaceTer
         if (numer.t === "neg") {
           numSign = (numSign === 1 ? -1 : 1) as 1 | -1;
           numer = unwrapInvisible(numer.x);
-        } else if (numer.t === "group" && asVar(numer.x)) {
-          numer = unwrapInvisible(numer.x); // "(x)/4"
+        } else if (numer.t === "group" && unwrapInvisible(numer.x).t !== "add") {
+          numer = unwrapInvisible(numer.x); // "(x)/4", "(3x)/2": one term in parentheses
         } else break;
       }
       // x/4, x/-4, -x/4, \frac{x}{4}
@@ -736,9 +740,18 @@ function classifyTerm(sign: 1 | -1, node: Node, allowParen: boolean): SurfaceTer
           return { kind: "var", name: vname, coef, form: "fraction", coefStyle: "fraction" };
         }
       }
-      // (x + 3)/2 and similar
+      // (x + 3)/2, \frac{2x - 1}{3}: a whole expression over a number
       if (numer.t === "group" || numer.t === "add") {
-        throw new UnsupportedShape("Dividing a whole expression (like (x + 3)/2) isn't supported yet.");
+        if (!allowParen) throw new UnsupportedShape("A fraction with an expression on top isn't supported inside parentheses yet.");
+        const inner = classifySide(numer.t === "group" ? numer.x : numer, false) as (ConstTerm | VarTerm)[];
+        const plain = inner.every((t) => (t.kind === "const" ? t.style === "int" : t.form === "multiply" && t.coefStyle === "int"));
+        if (inner.length < 2 || !plain) {
+          throw new UnsupportedShape("A fraction with an expression on top is supported when the top is made of whole-number terms, like (2x - 1)/3.");
+        }
+        const over = Math.abs(den.value.num);
+        if (over < 2) throw new UnsupportedShape("Dividing a whole expression by 1 doesn't change it - leave the division out and try again.");
+        const total = sign * numSign * (den.value.num < 0 ? -1 : 1);
+        return { kind: "paren", m: makeFraction(total, over), mStyle: "fraction", inner, over };
       }
     }
   }

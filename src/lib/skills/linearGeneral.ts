@@ -166,7 +166,8 @@ function readSide(side: SurfaceTerm[]): Item[] | null {
       if (s.form !== "multiply" || s.coefStyle === "fraction" || s.coefStyle === "mixed") return null;
       out.push({ t: { coef: s.coef, v: true } });
     } else {
-      if (eqF(s.m, fromInt(1)) || s.inner.length !== 2 || s.mStyle === "mixed") return null;
+      // (a group written over a number, "(x + 3)/2", is a fraction problem)
+      if (eqF(s.m, fromInt(1)) || s.inner.length !== 2 || s.mStyle === "mixed" || s.over) return null;
       const inner: Term[] = [];
       for (const t of s.inner) {
         if (t.kind === "const") {
@@ -205,7 +206,10 @@ interface FTerm {
   coef: Fraction; // the whole signed value: -x/4 is -1/4
   v: boolean;
   // whole: "5", "2x"   over: "x/3" (the variable on top)   coef: "1/2", "2/3 x"
-  shape: "whole" | "over" | "coef";
+  // group: "(x + 3)/2" - a whole expression on top (its terms in `inner`;
+  // coef is then 1/2 or -1/2)
+  shape: "whole" | "over" | "coef" | "group";
+  inner?: Term[];
   // written as a mixed number ("2 1/2", "2 1/2 x"): rewritten as an
   // improper fraction first (shape "coef" from then on)
   mixed?: MixedNumber;
@@ -214,7 +218,21 @@ interface FTerm {
 function readFractionSide(side: SurfaceTerm[]): FTerm[] | null {
   const out: FTerm[] = [];
   for (const s of side) {
-    if (s.kind === "paren") return null;
+    if (s.kind === "paren") {
+      if (!s.over || Math.abs(s.m.num) !== 1 || s.m.den !== s.over) return null;
+      const inner: Term[] = [];
+      for (const t of s.inner) {
+        if (t.kind === "const") {
+          if (t.style !== "int" || t.value.den !== 1 || isZ(t.value)) return null;
+          inner.push({ coef: t.value, v: false });
+        } else {
+          if (t.form !== "multiply" || t.coefStyle !== "int" || t.coef.den !== 1 || isZ(t.coef)) return null;
+          inner.push({ coef: t.coef, v: true });
+        }
+      }
+      out.push({ coef: s.m, v: inner.some((t) => t.v), shape: "group", inner });
+      continue;
+    }
     if (s.kind === "const") {
       if (s.style === "decimal") return null;
       if (s.style === "mixed") {
@@ -253,6 +271,7 @@ const lcmInt = (a: number, b: number) => Math.abs(a * b) / gcdInt(a, b);
 
 // a term's size, as written: "\dfrac{x}{3}", "\dfrac{2}{3}x", "5", "2x"
 function fBody(t: FTerm, x: string): string {
+  if (t.shape === "group") return `\\dfrac{${(t.inner ?? []).map((u, i) => (i === 0 ? leadTex(u, x) : nextTex(u, x))).join("")}}{${t.coef.den}}`;
   if (t.shape === "whole") return bodyTex(t, x);
   if (t.shape === "over") return `\\dfrac{${x}}{${t.coef.den}}`;
   return `\\dfrac{${Math.abs(t.coef.num)}}{${t.coef.den}}${t.v ? x : ""}`;
@@ -280,6 +299,9 @@ function fSideWritten(ts: FTerm[], x: string, shown?: (i: number) => boolean): s
 // "(6) x/3" on the left, "5(6)" on the right - and it gets no arrow.
 // `on` shows the LCD and its parentheses (they hold their room, unseen,
 // until then); `shown` says which terms are written yet.
+// On a one-term side whose fraction has the LCD itself underneath
+// ("(2) (x+3)/2"), the two numbers cancel completely: once that product is
+// found (`done`), both are crossed out.
 function lcdWrapCell(ts: FTerm[], lcd: number, x: string, side: "L" | "R", on: boolean, arrows: number, shown: (i: number) => boolean = () => true): string {
   const terms = ts.map((t, i) => ({
     s: i === 0 ? (t.coef.num < 0 ? "-" : "") : t.coef.num < 0 ? "-" : "+",
@@ -287,7 +309,8 @@ function lcdWrapCell(ts: FTerm[], lcd: number, x: string, side: "L" | "R", on: b
     v: shown(i),
   }));
   const single = ts.length === 1;
-  return `LCDWRAP:${JSON.stringify({ lcd: `${lcd}`, side, single, on, arrows: single ? 0 : arrows, tall: ts.some((t) => t.shape !== "whole"), terms })}`;
+  const crossed = single && arrows > 0 && ts[0].shape !== "whole" && ts[0].coef.den === lcd;
+  return `LCDWRAP:${JSON.stringify({ lcd: `${lcd}`, side, single, on, arrows: single ? 0 : arrows, crossed, tall: ts.some((t) => t.shape !== "whole"), terms })}`;
 }
 
 interface ClearedFractions {
@@ -364,6 +387,8 @@ function keepFractions(leftIn: SurfaceTerm[], rightIn: SurfaceTerm[], x: string)
   if (!Lf || !Rf) return null;
   const every = [...Lf, ...Rf];
   if (!every.some((t) => t.shape !== "whole")) return null;
+  // (a whole expression over a number is always cleared by multiplying)
+  if (every.some((t) => t.shape === "group")) return null;
   MIXED = every.some((t) => t.mixed) && !every.some((t) => !t.mixed && t.shape !== "whole" && Math.abs(t.coef.num) > t.coef.den);
   const steps = MIXED ? [] : mixedNumberSteps(Lf, Rf, x);
   const items = (ts: FTerm[]): Item[] => ts.map((t) => ({ t: { coef: t.coef, v: t.v } }));
@@ -388,7 +413,7 @@ function keepFractions(leftIn: SurfaceTerm[], rightIn: SurfaceTerm[], x: string)
 function combiningClearsFractions(leftIn: SurfaceTerm[], rightIn: SurfaceTerm[]): boolean {
   const Lf = readFractionSide(leftIn);
   const Rf = readFractionSide(rightIn);
-  if (!Lf || !Rf) return false;
+  if (!Lf || !Rf || [...Lf, ...Rf].some((t) => t.shape === "group")) return false;
   const whole = (ts: FTerm[], v: boolean) => ts.filter((t) => t.v === v).reduce((sum, t) => addFraction(sum, t.coef), fromInt(0)).den === 1;
   return [Lf, Rf].every((ts) => whole(ts, true) && whole(ts, false));
 }
@@ -404,9 +429,26 @@ function clearFractions(leftIn: SurfaceTerm[], rightIn: SurfaceTerm[], x: string
   if (lcd > 144) return null;
 
   const freeLine = (l: string, r: string, sign = REL): GridRow => ({ cells: [l, BLANK, sign, r, BLANK], spanNext: [0, 3] });
-  const scaled = (ts: FTerm[]): Item[] => ts.map((t) => ({ t: { coef: mulFraction(fromInt(lcd), t.coef), v: t.v } }));
-  const left = scaled(Lf);
-  const right = scaled(Rf);
+  // What each term leaves once it's multiplied by the LCD: a whole-number
+  // term - or, for an expression over a number, what's left of the LCD times
+  // the expression: its terms as they are when nothing is left ("x + 3"),
+  // or a group still to distribute ("3(x + 3)").
+  const productOf = (t: FTerm): Item[] => {
+    if (t.shape !== "group") return [{ t: { coef: mulFraction(fromInt(lcd), t.coef), v: t.v } }];
+    const q = mulFraction(fromInt(lcd), t.coef); // a whole number: 1, 3, -1...
+    return eqF(q, fromInt(1)) ? (t.inner ?? []).map((u) => ({ t: u })) : [{ g: { m: q, inner: t.inner ?? [] } }];
+  };
+  const leftParts = Lf.map(productOf);
+  const rightParts = Rf.map(productOf);
+  const left = leftParts.flat();
+  const right = rightParts.flat();
+  // (which term each of those items came from)
+  const ownersOf = (parts: Item[][]) => parts.flatMap((items, i) => items.map(() => i));
+  const leftOwner = ownersOf(leftParts);
+  const rightOwner = ownersOf(rightParts);
+  // (a group left to distribute has to be the two-term kind the distribute
+  // step draws its arrows for)
+  if ([...left, ...right].some((it) => "g" in it && it.g.inner.length !== 2)) return null;
   // The line the LCD is written around: the problem itself, or - when it has
   // mixed numbers - the line where they've been rewritten as fractions.
   // `arrows`: how many terms (left side first) have their arrow yet.
@@ -422,8 +464,12 @@ function clearFractions(leftIn: SurfaceTerm[], rightIn: SurfaceTerm[], x: string
   // When each side is already "ax + b" (nothing to combine), every product
   // is written in its own column from the start - the same columns the
   // finished line uses - so each number sits right next to its x term.
-  const inColumns = (ts: FTerm[]) => ts.length <= 2 && ts.filter((t) => t.v).length <= 1 && ts.filter((t) => !t.v).length <= 1 && (ts.length < 2 || ts[0].v);
-  const columns = inColumns(Lf) && inColumns(Rf);
+  const inColumns = (items: Item[]) => {
+    if (items.some((it) => "g" in it)) return false;
+    const ts = items.map((it) => (it as { t: Term }).t);
+    return ts.length <= 2 && ts.filter((t) => t.v).length <= 1 && ts.filter((t) => !t.v).length <= 1 && (ts.length < 2 || ts[0].v);
+  };
+  const columns = inColumns(left) && inColumns(right);
   const sideCells = (items: Item[], shown: (i: number) => boolean): string[] => {
     const ts = items.map((it) => (it as { t: Term }).t);
     const vi = ts.findIndex((t) => t.v);
@@ -434,10 +480,11 @@ function clearFractions(leftIn: SurfaceTerm[], rightIn: SurfaceTerm[], x: string
       k && shown(ci) ? (vi !== -1 ? `${k.num < 0 ? "-" : "+"}\\hspace{0.5em}${magTex(k)}` : numTex(k)) : BLANK,
     ];
   };
+  // (an item is written once the term it came from has been multiplied)
   const clearedRow = (n: number): GridRow =>
     columns
-      ? { cells: [...sideCells(left, (i) => i < n), REL, ...sideCells(right, (i) => Lf.length + i < n)] }
-      : freeLine(sideTexShown(left, (i) => i < n, x), sideTexShown(right, (i) => Lf.length + i < n, x));
+      ? { cells: [...sideCells(left, (i) => leftOwner[i] < n), REL, ...sideCells(right, (i) => Lf.length + rightOwner[i] < n)] }
+      : freeLine(sideTexShown(left, (i) => leftOwner[i] < n, x), sideTexShown(right, (i) => Lf.length + rightOwner[i] < n, x));
 
   const steps: SolverStep[] = [];
 
@@ -497,7 +544,26 @@ function clearFractions(leftIn: SurfaceTerm[], rightIn: SurfaceTerm[], x: string
     const last = j === all.length - 1;
     let wrong: { text: string; tag: string }[];
     let why: string;
-    if (t.shape === "whole") {
+    let correct = $(opt(p));
+    if (t.shape === "group") {
+      // LCD x (x + 3)/2: what's left of the LCD, times the expression
+      const inner = t.inner ?? [];
+      const top = inner.map((u, i) => (i === 0 ? leadTex(u, x) : nextTex(u, x))).join("");
+      const written = (m: Fraction) => {
+        const tex = eqF(m, fromInt(1)) ? top : itemLead({ g: { m, inner } }, x);
+        return `${pos > 0 && !tex.startsWith("-") ? "+" : ""}${tex}`;
+      };
+      const q = mulFraction(fromInt(lcd), t.coef);
+      correct = $(written(q));
+      wrong = [
+        { text: $(written(fromInt(t.coef.num < 0 ? -lcd : lcd))), tag: "multiplied_without_dividing_by_denominator" },
+        { text: $(`${pos > 0 ? "+" : ""}${t.coef.num < 0 ? "-" : ""}\\dfrac{${top}}{${lcd * t.coef.den}}`), tag: "multiplied_the_denominator" },
+        { text: $(written(neg(q))), tag: "sign_error" },
+        { text: $(written(addFraction(q, fromInt(q.num < 0 ? -1 : 1)))), tag: "arithmetic_slip" },
+      ];
+      const left1 = lcd / t.coef.den;
+      why = `${$(`${lcd} \\div ${t.coef.den} = ${left1}`)}, and ${$(`${left1} \\times ${t.coef.num < 0 ? `\\left(-(${top})\\right)` : `(${top})`} = ${written(q).replace(/^\+/, "")}`)}.`;
+    } else if (t.shape === "whole") {
       wrong = [
         { text: $(opt({ coef: t.coef, v: t.v })), tag: "forgot_to_multiply_whole_number_term" },
         { text: $(opt({ ...p, coef: neg(p.coef) })), tag: "sign_error" },
@@ -525,7 +591,7 @@ function clearFractions(leftIn: SurfaceTerm[], rightIn: SurfaceTerm[], x: string
       ],
       // (a side with one term is just multiplied; nothing is distributed)
       prompt: `${(onLeft ? Lf : Rf).length > 1 ? `Distribute the ${L} to each term.` : `Multiply by ${L}.`} What is ${$(ask)}?`,
-      choices: withCorrect($(opt(p)), wrong),
+      choices: withCorrect(correct, wrong),
       explanationOnCorrect: why + (last ? " The fractions are cleared." : ""),
     });
   });
@@ -614,6 +680,9 @@ export function planLinearEquation(
   let L = L0;
   let R = R0;
   let curSlot = cleared ? cleared.slot : "__initial__";
+  // the step that finishes the line the work carries on from, when that line
+  // was written a term at a time
+  const lineDoneStepId = cleared && steps.length ? steps[steps.length - 1].stepId : undefined;
   const initialRow = cleared ? cleared.initialRow : freeLine(sideTex(L, x), sideTex(R, x));
   // Every set of parentheses is distributed in one line: the arrows sit on
   // the problem as written, one pair per set, and the line underneath
@@ -694,6 +763,9 @@ export function planLinearEquation(
         term1: leadTex(g0.inner[0], x),
         term2: signedAlone(g0.inner[1], x),
         targetSlotId: curSlot,
+        // (on a line that was just filled in term by term - the fractions
+        // being cleared - the arrows wait until that line is complete)
+        ...(lineDoneStepId ? { chooseStepId: lineDoneStepId } : {}),
         termCols: sd === "left" ? [0, 1] : [3, 4],
         firstTermStepId: ids(0)[0],
         secondTermStepId: ids(0)[1],
