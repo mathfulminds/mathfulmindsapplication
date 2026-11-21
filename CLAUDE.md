@@ -12,9 +12,10 @@ npm run dev          # Next.js dev server on http://localhost:3000
 npm run build        # production build (also the main type-check)
 npm run lint         # eslint (flat config: next core-web-vitals + typescript)
 npx tsc --noEmit     # type-check only
+npm test             # vitest: generator checks, snapshots, typed-problem routing
 ```
 
-There is no test runner configured. `validateInstance.ts` mentions stress tests, but they are not in this repo.
+Tests use Vitest and live in `tests/` (`npm test`; `npm run test:update` refreshes the snapshots in `tests/snapshots/` after an approved change). The solver redesign plan and its progress log are in `docs/solver-redesign-prompt.md`.
 
 Stack: Next.js 16 (App Router, `src/app`), React 19, Tailwind v4, KaTeX (`react-katex`) for rendering math, MathLive (`MathInput.tsx`) for typing math, and Supabase for auth. Import alias: `@/*` → `src/*`.
 

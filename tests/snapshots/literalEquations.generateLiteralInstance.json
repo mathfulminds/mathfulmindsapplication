@@ -1,0 +1,851 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "2x",
+          "+\\hspace{0.5em}3y",
+          "=",
+          "12"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "identify_term",
+          "rowUpdates": [],
+          "prompt": "We're solving for $x$. Which term has the $x$ in it?",
+          "choices": [
+            {
+              "text": "$2x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$12$",
+              "isCorrect": false,
+              "misconceptionTag": "picks_wrong_term"
+            },
+            {
+              "text": "$3y$",
+              "isCorrect": false,
+              "misconceptionTag": "picks_wrong_term"
+            }
+          ],
+          "explanationOnCorrect": "$2x$ has the $x$. We'll move everything else away from it, then undo what multiplies $x$."
+        },
+        {
+          "stepId": "goal_move_term",
+          "rowUpdates": [
+            {
+              "slotId": "move_annotation_1",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-3y",
+                  "",
+                  "-3y"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes $+3y$?",
+          "choices": [
+            {
+              "text": "Adding $3y$ to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Subtracting $3y$ from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Dividing both sides by $3y$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting $3y$ from both sides."
+        },
+        {
+          "stepId": "cancel_term",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "2x",
+                  "MARKEDTERM:+\\hspace{0.5em}3y",
+                  "=",
+                  "12"
+                ]
+              }
+            },
+            {
+              "slotId": "move_annotation_1",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-3y",
+                  "",
+                  "-3y"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $3y - 3y$?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$3y$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "$6y$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The $3y$ terms are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_side",
+          "rowUpdates": [
+            {
+              "slotId": "moved_1",
+              "row": {
+                "cells": [
+                  "2x",
+                  "\\phantom{0}",
+                  "=",
+                  "12 - 3y"
+                ]
+              }
+            }
+          ],
+          "prompt": "What does the right side become?",
+          "choices": [
+            {
+              "text": "$12 - 3y$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$12$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "$12 + 3y$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "$12$ and $3y$ aren't like terms, so they can't be combined. The right side is $12 - 3y$. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "moved_1",
+              "row": {
+                "cells": [
+                  "\\dfrac{2x}{2}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{12 - 3y}{2}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying $x$ by $2$?",
+          "choices": [
+            {
+              "text": "Dividing only the $x$ side by $2$",
+              "isCorrect": false,
+              "misconceptionTag": "one_side_only"
+            },
+            {
+              "text": "Dividing both sides by $2$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by $2$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_inverse_operation"
+            }
+          ],
+          "explanationOnCorrect": "$2$ cancels when we divide both sides by $2$. The whole right side, $12 - 3y$, gets divided - not just one term."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "moved_1",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:2\u0006x\u00052",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{12 - 3y}{2}"
+                ]
+              }
+            },
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $2 \\div 2$?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "$2$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Anything divided by itself is 1, so $x$ is by itself."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{12 - 3y}{2}"
+                ],
+                "highlight": "success",
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "So what does $x$ equal?",
+          "choices": [
+            {
+              "text": "$\\dfrac{12}{2} - 3y$",
+              "isCorrect": false,
+              "misconceptionTag": "divides_only_one_term"
+            },
+            {
+              "text": "$\\dfrac{2}{12 - 3y}$",
+              "isCorrect": false,
+              "misconceptionTag": "flips_the_division"
+            },
+            {
+              "text": "$\\dfrac{12 - 3y}{2}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$x$ is equal to the whole right side divided by $2$: $\\dfrac{12 - 3y}{2}$."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 4,
+      "termAlign": "right",
+      "problemText": "Solve for $x$."
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "6x",
+          "+\\hspace{0.5em}3y",
+          "=",
+          "9"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "identify_term",
+          "rowUpdates": [],
+          "prompt": "We're solving for $x$. Which term has the $x$ in it?",
+          "choices": [
+            {
+              "text": "$9$",
+              "isCorrect": false,
+              "misconceptionTag": "picks_wrong_term"
+            },
+            {
+              "text": "$3y$",
+              "isCorrect": false,
+              "misconceptionTag": "picks_wrong_term"
+            },
+            {
+              "text": "$6x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$6x$ has the $x$. We'll move everything else away from it, then undo what multiplies $x$."
+        },
+        {
+          "stepId": "goal_move_term",
+          "rowUpdates": [
+            {
+              "slotId": "move_annotation_1",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-3y",
+                  "",
+                  "-3y"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes $+3y$?",
+          "choices": [
+            {
+              "text": "Subtracting $3y$ from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding $3y$ to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Dividing both sides by $3y$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting $3y$ from both sides."
+        },
+        {
+          "stepId": "cancel_term",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "6x",
+                  "MARKEDTERM:+\\hspace{0.5em}3y",
+                  "=",
+                  "9"
+                ]
+              }
+            },
+            {
+              "slotId": "move_annotation_1",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-3y",
+                  "",
+                  "-3y"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $3y - 3y$?",
+          "choices": [
+            {
+              "text": "$3y$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$6y$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The $3y$ terms are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_side",
+          "rowUpdates": [
+            {
+              "slotId": "moved_1",
+              "row": {
+                "cells": [
+                  "6x",
+                  "\\phantom{0}",
+                  "=",
+                  "9 - 3y"
+                ]
+              }
+            }
+          ],
+          "prompt": "What does the right side become?",
+          "choices": [
+            {
+              "text": "$9 + 3y$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$9 - 3y$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$9$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "$9$ and $3y$ aren't like terms, so they can't be combined. The right side is $9 - 3y$. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "moved_1",
+              "row": {
+                "cells": [
+                  "\\dfrac{6x}{6}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{9 - 3y}{6}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying $x$ by $6$?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by $6$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_inverse_operation"
+            },
+            {
+              "text": "Dividing both sides by $6$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Dividing only the $x$ side by $6$",
+              "isCorrect": false,
+              "misconceptionTag": "one_side_only"
+            }
+          ],
+          "explanationOnCorrect": "$6$ cancels when we divide both sides by $6$. The whole right side, $9 - 3y$, gets divided - not just one term."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "moved_1",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:6\u0006x\u00056",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{9 - 3y}{6}"
+                ]
+              }
+            },
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $6 \\div 6$?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$6$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "Anything divided by itself is 1, so $x$ is by itself."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{9 - 3y}{6}"
+                ],
+                "highlight": "success",
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "So what does $x$ equal?",
+          "choices": [
+            {
+              "text": "$\\dfrac{6}{9 - 3y}$",
+              "isCorrect": false,
+              "misconceptionTag": "flips_the_division"
+            },
+            {
+              "text": "$\\dfrac{9 - 3y}{6}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$\\dfrac{9}{6} - 3y$",
+              "isCorrect": false,
+              "misconceptionTag": "divides_only_one_term"
+            }
+          ],
+          "explanationOnCorrect": "$x$ is equal to the whole right side divided by $6$: $\\dfrac{9 - 3y}{6}$."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 4,
+      "termAlign": "right",
+      "problemText": "Solve for $x$."
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "4x",
+          "-\\hspace{0.5em}2y",
+          "=",
+          "8"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "identify_term",
+          "rowUpdates": [],
+          "prompt": "We're solving for $x$. Which term has the $x$ in it?",
+          "choices": [
+            {
+              "text": "$8$",
+              "isCorrect": false,
+              "misconceptionTag": "picks_wrong_term"
+            },
+            {
+              "text": "$4x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-2y$",
+              "isCorrect": false,
+              "misconceptionTag": "picks_wrong_term"
+            }
+          ],
+          "explanationOnCorrect": "$4x$ has the $x$. We'll move everything else away from it, then undo what multiplies $x$."
+        },
+        {
+          "stepId": "goal_move_term",
+          "rowUpdates": [
+            {
+              "slotId": "move_annotation_1",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+2y",
+                  "",
+                  "+2y"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes $-2y$?",
+          "choices": [
+            {
+              "text": "Subtracting $2y$ from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Adding $2y$ to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by $2y$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo subtraction by adding $2y$ to both sides."
+        },
+        {
+          "stepId": "cancel_term",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "4x",
+                  "MARKEDTERM:-\\hspace{0.5em}2y",
+                  "=",
+                  "8"
+                ]
+              }
+            },
+            {
+              "slotId": "move_annotation_1",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+2y",
+                  "",
+                  "+2y"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-2y + 2y$?",
+          "choices": [
+            {
+              "text": "$2y$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$4y$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The $2y$ terms are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_side",
+          "rowUpdates": [
+            {
+              "slotId": "moved_1",
+              "row": {
+                "cells": [
+                  "4x",
+                  "\\phantom{0}",
+                  "=",
+                  "8 + 2y"
+                ]
+              }
+            }
+          ],
+          "prompt": "What does the right side become?",
+          "choices": [
+            {
+              "text": "$8$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "$8 - 2y$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$8 + 2y$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$8$ and $2y$ aren't like terms, so they can't be combined. The right side is $8 + 2y$. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "moved_1",
+              "row": {
+                "cells": [
+                  "\\dfrac{4x}{4}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{8 + 2y}{4}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying $x$ by $4$?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by $4$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_inverse_operation"
+            },
+            {
+              "text": "Dividing only the $x$ side by $4$",
+              "isCorrect": false,
+              "misconceptionTag": "one_side_only"
+            },
+            {
+              "text": "Dividing both sides by $4$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$4$ cancels when we divide both sides by $4$. The whole right side, $8 + 2y$, gets divided - not just one term."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "moved_1",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:4\u0006x\u00054",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{8 + 2y}{4}"
+                ]
+              }
+            },
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $4 \\div 4$?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$4$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "Anything divided by itself is 1, so $x$ is by itself."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{8 + 2y}{4}"
+                ],
+                "highlight": "success",
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "So what does $x$ equal?",
+          "choices": [
+            {
+              "text": "$\\dfrac{8 + 2y}{4}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$\\dfrac{8}{4} + 2y$",
+              "isCorrect": false,
+              "misconceptionTag": "divides_only_one_term"
+            },
+            {
+              "text": "$\\dfrac{4}{8 + 2y}$",
+              "isCorrect": false,
+              "misconceptionTag": "flips_the_division"
+            }
+          ],
+          "explanationOnCorrect": "$x$ is equal to the whole right side divided by $4$: $\\dfrac{8 + 2y}{4}$."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 4,
+      "termAlign": "right",
+      "problemText": "Solve for $x$."
+    }
+  }
+]

@@ -1,0 +1,443 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "7x",
+          "+\\hspace{0.5em}1",
+          "=",
+          "7x",
+          "+\\hspace{0.5em}16"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "goal_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "-7x",
+                  "\\phantom{0}",
+                  "",
+                  "-7x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Start with the variable. What undoes +7x?",
+          "choices": [
+            {
+              "text": "Subtracting 7x from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 16 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            },
+            {
+              "text": "Adding 7x to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the variable term on the left side, we have to undo the right side."
+        },
+        {
+          "stepId": "cancel_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "MARKEDTERM:7x",
+                  "+\\hspace{0.5em}1",
+                  "=",
+                  "MARKEDTERM:7x",
+                  "+\\hspace{0.5em}16"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "MARKEDTERM:-7x",
+                  "\\phantom{0}",
+                  "",
+                  "MARKEDTERM:-7x",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "reduced_equation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "1",
+                  "=",
+                  "\\phantom{0}",
+                  "16"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 7x - 7x?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "7x",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "14x",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The 7x terms are opposites resulting in 0 on both sides, so the variable disappears completely."
+        },
+        {
+          "stepId": "interpret_result",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [],
+                "caption": "No Solution",
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "The equation simplifies to 1 = 16. What does this tell us about the solution?",
+          "choices": [
+            {
+              "text": "One solution",
+              "isCorrect": false,
+              "misconceptionTag": "assumes_unique_solution_exists"
+            },
+            {
+              "text": "No solution",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Infinite solutions",
+              "isCorrect": false,
+              "misconceptionTag": "flips_identity_and_contradiction"
+            }
+          ],
+          "explanationOnCorrect": "Since 1 = 16 is never true, no value of x makes the original equation true."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 5,
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "7x",
+          "-\\hspace{0.5em}9",
+          "=",
+          "7x",
+          "-\\hspace{0.5em}23"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "goal_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "-7x",
+                  "\\phantom{0}",
+                  "",
+                  "-7x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Start with the variable. What undoes +7x?",
+          "choices": [
+            {
+              "text": "Adding 23 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            },
+            {
+              "text": "Subtracting 7x from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 7x to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the variable term on the left side, we have to undo the right side."
+        },
+        {
+          "stepId": "cancel_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "MARKEDTERM:7x",
+                  "-\\hspace{0.5em}9",
+                  "=",
+                  "MARKEDTERM:7x",
+                  "-\\hspace{0.5em}23"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "MARKEDTERM:-7x",
+                  "\\phantom{0}",
+                  "",
+                  "MARKEDTERM:-7x",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "reduced_equation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-9",
+                  "=",
+                  "\\phantom{0}",
+                  "-23"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 7x - 7x?",
+          "choices": [
+            {
+              "text": "14x",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "7x",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The 7x terms are opposites resulting in 0 on both sides, so the variable disappears completely."
+        },
+        {
+          "stepId": "interpret_result",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [],
+                "caption": "No Solution",
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "The equation simplifies to -9 = -23. What does this tell us about the solution?",
+          "choices": [
+            {
+              "text": "Infinite solutions",
+              "isCorrect": false,
+              "misconceptionTag": "flips_identity_and_contradiction"
+            },
+            {
+              "text": "No solution",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "One solution",
+              "isCorrect": false,
+              "misconceptionTag": "assumes_unique_solution_exists"
+            }
+          ],
+          "explanationOnCorrect": "Since -9 = -23 is never true, no value of x makes the original equation true."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 5,
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "7x",
+          "-\\hspace{0.5em}2",
+          "=",
+          "7x",
+          "-\\hspace{0.5em}2"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "goal_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "-7x",
+                  "\\phantom{0}",
+                  "",
+                  "-7x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Start with the variable. What undoes +7x?",
+          "choices": [
+            {
+              "text": "Adding 7x to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Subtracting 7x from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 2 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the variable term on the left side, we have to undo the right side."
+        },
+        {
+          "stepId": "cancel_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "MARKEDTERM:7x",
+                  "-\\hspace{0.5em}2",
+                  "=",
+                  "MARKEDTERM:7x",
+                  "-\\hspace{0.5em}2"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "MARKEDTERM:-7x",
+                  "\\phantom{0}",
+                  "",
+                  "MARKEDTERM:-7x",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "reduced_equation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-2",
+                  "=",
+                  "\\phantom{0}",
+                  "-2"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 7x - 7x?",
+          "choices": [
+            {
+              "text": "7x",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "14x",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The 7x terms are opposites resulting in 0 on both sides, so the variable disappears completely."
+        },
+        {
+          "stepId": "interpret_result",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [],
+                "caption": "Infinite Solutions",
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "The equation simplifies to -2 = -2. What does this tell us about the solution?",
+          "choices": [
+            {
+              "text": "One solution",
+              "isCorrect": false,
+              "misconceptionTag": "assumes_unique_solution_exists"
+            },
+            {
+              "text": "No solution",
+              "isCorrect": false,
+              "misconceptionTag": "flips_identity_and_contradiction"
+            },
+            {
+              "text": "Infinite solutions",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Since -2 = -2 is always true, every value of x makes the original equation true."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 5,
+      "termAlign": "right"
+    }
+  }
+]

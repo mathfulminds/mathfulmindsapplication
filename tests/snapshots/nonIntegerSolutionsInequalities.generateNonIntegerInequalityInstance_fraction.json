@@ -1,0 +1,1861 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "LCDWRAP:{\"lcd\":\"2\",\"side\":\"L\",\"single\":true,\"on\":false,\"arrows\":0,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"-\",\"b\":\"\\\\dfrac{23}{2}\",\"v\":true}]}",
+          "\\phantom{0}",
+          ">",
+          "LCDWRAP:{\"lcd\":\"2\",\"side\":\"R\",\"single\":false,\"on\":false,\"arrows\":0,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"-\",\"b\":\"12x\",\"v\":true},{\"s\":\"-\",\"b\":\"13\",\"v\":true}]}",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "find_lcd",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"2\",\"side\":\"L\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"-\",\"b\":\"\\\\dfrac{23}{2}\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  ">",
+                  "LCDWRAP:{\"lcd\":\"2\",\"side\":\"R\",\"single\":false,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"-\",\"b\":\"12x\",\"v\":true},{\"s\":\"-\",\"b\":\"13\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's clear the fraction first. Which number can every term be multiplied by so that the denominator $2$ cancels?",
+          "choices": [
+            {
+              "text": "$3$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "$2$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$\\dfrac{1}{2}$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplies_by_reciprocal_of_denominator"
+            }
+          ],
+          "explanationOnCorrect": "Multiplying by $2$ cancels the denominator. Multiply every term on both sides of the inequality by $2$."
+        },
+        {
+          "stepId": "sign_flip_check_lcd",
+          "rowUpdates": [
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (multiplying both sides by 2)",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$2$ is positive, so multiplying both sides by it does not flip the inequality sign."
+        },
+        {
+          "stepId": "clear_left_0",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"2\",\"side\":\"L\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":true,\"tall\":true,\"terms\":[{\"s\":\"-\",\"b\":\"\\\\dfrac{23}{2}\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  ">",
+                  "LCDWRAP:{\"lcd\":\"2\",\"side\":\"R\",\"single\":false,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"-\",\"b\":\"12x\",\"v\":true},{\"s\":\"-\",\"b\":\"13\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-23",
+                  ">",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Multiply by $2$. What is $2 \\times \\left(-\\dfrac{23}{2}\\right)$?",
+          "choices": [
+            {
+              "text": "$-46$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_without_dividing_by_denominator"
+            },
+            {
+              "text": "$23$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-23$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$2 \\div 2 = 1$, and $1 \\times (-23) = -23$."
+        },
+        {
+          "stepId": "clear_right_0",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"2\",\"side\":\"L\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":true,\"tall\":true,\"terms\":[{\"s\":\"-\",\"b\":\"\\\\dfrac{23}{2}\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  ">",
+                  "LCDWRAP:{\"lcd\":\"2\",\"side\":\"R\",\"single\":false,\"on\":true,\"arrows\":1,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"-\",\"b\":\"12x\",\"v\":true},{\"s\":\"-\",\"b\":\"13\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-23",
+                  ">",
+                  "-24x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Distribute the $2$ to each term. What is $2 \\times \\left(-12x\\right)$?",
+          "choices": [
+            {
+              "text": "$24x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-24x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-12x$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_whole_number_term"
+            }
+          ],
+          "explanationOnCorrect": "$2 \\times \\left(-12x\\right) = -24x$. Every term gets multiplied, not just the fractions."
+        },
+        {
+          "stepId": "clear_right_1",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"2\",\"side\":\"L\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":true,\"tall\":true,\"terms\":[{\"s\":\"-\",\"b\":\"\\\\dfrac{23}{2}\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  ">",
+                  "LCDWRAP:{\"lcd\":\"2\",\"side\":\"R\",\"single\":false,\"on\":true,\"arrows\":2,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"-\",\"b\":\"12x\",\"v\":true},{\"s\":\"-\",\"b\":\"13\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-23",
+                  ">",
+                  "-24x",
+                  "-\\hspace{0.5em}26"
+                ]
+              }
+            }
+          ],
+          "prompt": "Distribute the $2$ to each term. What is $2 \\times \\left(-13\\right)$?",
+          "choices": [
+            {
+              "text": "$-26$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$+26$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-13$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_whole_number_term"
+            }
+          ],
+          "explanationOnCorrect": "$2 \\times \\left(-13\\right) = -26$. Every term gets multiplied, not just the fractions. The fractions are cleared."
+        },
+        {
+          "stepId": "goal_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+26",
+                  "",
+                  "\\phantom{0}",
+                  "+26"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the constant to the left side. What undoes $-26$?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by 26",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 26 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Adding 26 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "In order to get the constant on the left side, we have to undo it on the right side."
+        },
+        {
+          "stepId": "sign_flip_check_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here?",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Adding or subtracting the same thing on both sides never flips an inequality."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-23",
+                  ">",
+                  "-24x",
+                  "MARKEDTERM:-\\hspace{0.5em}26"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+26",
+                  "",
+                  "\\phantom{0}",
+                  "MARKEDTERM:+26"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-26 + 26$?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$26$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "$52$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "3",
+                  ">",
+                  "-24x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-23 + 26$?",
+          "choices": [
+            {
+              "text": "$-49$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$3$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-3$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $3$. The rest of the inequality gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\dfrac{3}{-24}",
+                  ">",
+                  "\\dfrac{-24x}{-24}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by $-24$?",
+          "choices": [
+            {
+              "text": "Adding 24 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Multiplying both sides by -24",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by -24",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $-24$ cancels when you divide both sides by $-24$."
+        },
+        {
+          "stepId": "sign_flip_check_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (dividing both sides by -24)",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_flip_sign"
+            }
+          ],
+          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number ($-24$) flips the inequality sign."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\dfrac{3}{-24}",
+                  ">",
+                  "MARKEDFRACTION:-24\u0006x\u0005-24",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "<",
+                  "x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-24 \\div (-24)$?",
+          "choices": [
+            {
+              "text": "$-24$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $-24$ divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-\\dfrac{1}{8}",
+                  "<",
+                  "x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "$3 \\div (-24)$ = ? What number completes the inequality?",
+          "choices": [
+            {
+              "text": "$\\dfrac{1}{8}$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-\\dfrac{1}{8}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-72$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_instead"
+            }
+          ],
+          "explanationOnCorrect": "$3 \\div (-24) = -\\dfrac{1}{8}$. Different signs give a negative result."
+        },
+        {
+          "stepId": "canonicalize_orientation",
+          "rowUpdates": [
+            {
+              "slotId": "canonicalized",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "-\\dfrac{1}{8}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "The goal is to get the variable on the left. Do we flip the sign when we swap sides?",
+          "choices": [
+            {
+              "text": "Yes, the sign flips when the sides swap",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_symbol_flips_on_side_swap"
+            }
+          ],
+          "explanationOnCorrect": "Swapping the sides flips the sign: $-\\dfrac{1}{8} < x$ becomes $x > -\\dfrac{1}{8}$."
+        },
+        {
+          "stepId": "graph_solution",
+          "rowUpdates": [],
+          "prompt": "Which number line shows $x > -\\dfrac{1}{8}$?",
+          "choices": [
+            {
+              "text": "GRAPH:FRACLABEL:-1/8|left|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_direction"
+            },
+            {
+              "text": "GRAPH:FRACLABEL:-1/8|right|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_boundary"
+            },
+            {
+              "text": "GRAPH:FRACLABEL:-1/8|right|0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "GRAPH:FRACLABEL:-1/8|left|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_graph"
+            }
+          ],
+          "explanationOnCorrect": "An open circle, shaded to the right, matches $x > -\\dfrac{1}{8}$."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 5,
+      "panelRatio": "3fr 2fr",
+      "termAlign": "right",
+      "exampleLatex": "-\\frac{23}{2} > -12x - 13"
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "LCDWRAP:{\"lcd\":\"11\",\"side\":\"L\",\"single\":false,\"on\":false,\"arrows\":0,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"\",\"b\":\"16\",\"v\":true},{\"s\":\"+\",\"b\":\"8x\",\"v\":true}]}",
+          "\\phantom{0}",
+          ">",
+          "LCDWRAP:{\"lcd\":\"11\",\"side\":\"R\",\"single\":true,\"on\":false,\"arrows\":0,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{32}{11}\",\"v\":true}]}",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "find_lcd",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"11\",\"side\":\"L\",\"single\":false,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"\",\"b\":\"16\",\"v\":true},{\"s\":\"+\",\"b\":\"8x\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  ">",
+                  "LCDWRAP:{\"lcd\":\"11\",\"side\":\"R\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{32}{11}\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's clear the fraction first. Which number can every term be multiplied by so that the denominator $11$ cancels?",
+          "choices": [
+            {
+              "text": "$11$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$\\dfrac{1}{11}$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplies_by_reciprocal_of_denominator"
+            },
+            {
+              "text": "$12$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            }
+          ],
+          "explanationOnCorrect": "Multiplying by $11$ cancels the denominator. Multiply every term on both sides of the inequality by $11$."
+        },
+        {
+          "stepId": "sign_flip_check_lcd",
+          "rowUpdates": [
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (multiplying both sides by 11)",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$11$ is positive, so multiplying both sides by it does not flip the inequality sign."
+        },
+        {
+          "stepId": "clear_left_0",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"11\",\"side\":\"L\",\"single\":false,\"on\":true,\"arrows\":1,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"\",\"b\":\"16\",\"v\":true},{\"s\":\"+\",\"b\":\"8x\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  ">",
+                  "LCDWRAP:{\"lcd\":\"11\",\"side\":\"R\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{32}{11}\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "176\\textcolor{transparent}{{} + 88x}",
+                  "\\phantom{0}",
+                  ">",
+                  "\\textcolor{transparent}{32}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Distribute the $11$ to each term. What is $11 \\times 16$?",
+          "choices": [
+            {
+              "text": "$16$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_whole_number_term"
+            },
+            {
+              "text": "$176$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-176$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$11 \\times 16 = 176$. Every term gets multiplied, not just the fractions."
+        },
+        {
+          "stepId": "clear_left_1",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"11\",\"side\":\"L\",\"single\":false,\"on\":true,\"arrows\":2,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"\",\"b\":\"16\",\"v\":true},{\"s\":\"+\",\"b\":\"8x\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  ">",
+                  "LCDWRAP:{\"lcd\":\"11\",\"side\":\"R\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{32}{11}\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "176{} + 88x",
+                  "\\phantom{0}",
+                  ">",
+                  "\\textcolor{transparent}{32}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Distribute the $11$ to each term. What is $11 \\times 8x$?",
+          "choices": [
+            {
+              "text": "$+8x$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_whole_number_term"
+            },
+            {
+              "text": "$+88x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-88x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$11 \\times 8x = 88x$. Every term gets multiplied, not just the fractions."
+        },
+        {
+          "stepId": "clear_right_0",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"11\",\"side\":\"L\",\"single\":false,\"on\":true,\"arrows\":2,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"\",\"b\":\"16\",\"v\":true},{\"s\":\"+\",\"b\":\"8x\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  ">",
+                  "LCDWRAP:{\"lcd\":\"11\",\"side\":\"R\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":true,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{32}{11}\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "176{} + 88x",
+                  "\\phantom{0}",
+                  ">",
+                  "32",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Multiply by $11$. What is $11 \\times \\dfrac{32}{11}$?",
+          "choices": [
+            {
+              "text": "$352$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_without_dividing_by_denominator"
+            },
+            {
+              "text": "$32$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-32$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$11 \\div 11 = 1$, and $1 \\times 32 = 32$. The fractions are cleared."
+        },
+        {
+          "stepId": "write_x_first",
+          "rowUpdates": [
+            {
+              "slotId": "combined",
+              "row": {
+                "cells": [
+                  "88x",
+                  "+\\hspace{0.5em}176",
+                  ">",
+                  "\\phantom{0}",
+                  "32"
+                ]
+              }
+            }
+          ],
+          "prompt": "Nothing combines, but let's write each side with the x term first. What does the inequality become?",
+          "choices": [
+            {
+              "text": "$-88x + 176 > 32$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$88x - 176 > 32$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$88x + 176 > 32$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Each term keeps its own sign when it moves."
+        },
+        {
+          "stepId": "goal_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-176",
+                  "",
+                  "\\phantom{0}",
+                  "-176"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the constant to the right side. What undoes $+176$?",
+          "choices": [
+            {
+              "text": "Adding 176 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Dividing both sides by 176",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 176 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+        },
+        {
+          "stepId": "sign_flip_check_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here?",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Adding or subtracting the same thing on both sides never flips an inequality."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "combined",
+              "row": {
+                "cells": [
+                  "88x",
+                  "MARKEDTERM:+\\hspace{0.5em}176",
+                  ">",
+                  "\\phantom{0}",
+                  "32"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-176",
+                  "",
+                  "\\phantom{0}",
+                  "-176"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $176 - 176$?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$176$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "$352$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "88x",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "-144"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $32 - 176$?",
+          "choices": [
+            {
+              "text": "$208$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$144$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-144$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $-144$. The rest of the inequality gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\dfrac{88x}{88}",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "\\dfrac{-144}{88}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by $88$?",
+          "choices": [
+            {
+              "text": "Subtracting 88 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 88",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 88",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $88$ cancels when you divide both sides by $88$."
+        },
+        {
+          "stepId": "sign_flip_check_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (dividing both sides by 88)",
+          "choices": [
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            }
+          ],
+          "explanationOnCorrect": "$88$ is positive, so dividing both sides by it does not flip the inequality sign."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:88\u0006x\u000588",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "\\dfrac{-144}{88}"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $88 \\div 88$?",
+          "choices": [
+            {
+              "text": "$88$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $88$ divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "-\\dfrac{18}{11}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "$-144 \\div 88$ = ? What number completes the inequality?",
+          "choices": [
+            {
+              "text": "$-\\dfrac{18}{11}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$\\dfrac{18}{11}$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-12672$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_instead"
+            }
+          ],
+          "explanationOnCorrect": "$-144 \\div 88 = -\\dfrac{18}{11}$. It doesn't divide evenly, so the answer stays a fraction. Different signs give a negative result."
+        },
+        {
+          "stepId": "graph_solution",
+          "rowUpdates": [],
+          "prompt": "Which number line shows $x > -\\dfrac{18}{11}$?",
+          "choices": [
+            {
+              "text": "GRAPH:FRACLABEL:-18/11|right|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_boundary"
+            },
+            {
+              "text": "GRAPH:FRACLABEL:-18/11|left|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_graph"
+            },
+            {
+              "text": "GRAPH:FRACLABEL:-18/11|left|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_direction"
+            },
+            {
+              "text": "GRAPH:FRACLABEL:-18/11|right|0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "An open circle, shaded to the right, matches $x > -\\dfrac{18}{11}$."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 5,
+      "panelRatio": "3fr 2fr",
+      "termAlign": "right",
+      "exampleLatex": "16 + 8x > \\frac{32}{11}"
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "LCDWRAP:{\"lcd\":\"9\",\"side\":\"L\",\"single\":true,\"on\":false,\"arrows\":0,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{86}{9}\",\"v\":true}]}",
+          "\\phantom{0}",
+          "<",
+          "LCDWRAP:{\"lcd\":\"9\",\"side\":\"R\",\"single\":false,\"on\":false,\"arrows\":0,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"-\",\"b\":\"2x\",\"v\":true},{\"s\":\"+\",\"b\":\"10\",\"v\":true}]}",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "find_lcd",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"9\",\"side\":\"L\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{86}{9}\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "<",
+                  "LCDWRAP:{\"lcd\":\"9\",\"side\":\"R\",\"single\":false,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"-\",\"b\":\"2x\",\"v\":true},{\"s\":\"+\",\"b\":\"10\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's clear the fraction first. Which number can every term be multiplied by so that the denominator $9$ cancels?",
+          "choices": [
+            {
+              "text": "$10$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "$\\dfrac{1}{9}$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplies_by_reciprocal_of_denominator"
+            },
+            {
+              "text": "$9$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Multiplying by $9$ cancels the denominator. Multiply every term on both sides of the inequality by $9$."
+        },
+        {
+          "stepId": "sign_flip_check_lcd",
+          "rowUpdates": [
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (multiplying both sides by 9)",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$9$ is positive, so multiplying both sides by it does not flip the inequality sign."
+        },
+        {
+          "stepId": "clear_left_0",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"9\",\"side\":\"L\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":true,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{86}{9}\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "<",
+                  "LCDWRAP:{\"lcd\":\"9\",\"side\":\"R\",\"single\":false,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"-\",\"b\":\"2x\",\"v\":true},{\"s\":\"+\",\"b\":\"10\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "86",
+                  "<",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Multiply by $9$. What is $9 \\times \\dfrac{86}{9}$?",
+          "choices": [
+            {
+              "text": "$86$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$774$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_without_dividing_by_denominator"
+            },
+            {
+              "text": "$-86$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$9 \\div 9 = 1$, and $1 \\times 86 = 86$."
+        },
+        {
+          "stepId": "clear_right_0",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"9\",\"side\":\"L\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":true,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{86}{9}\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "<",
+                  "LCDWRAP:{\"lcd\":\"9\",\"side\":\"R\",\"single\":false,\"on\":true,\"arrows\":1,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"-\",\"b\":\"2x\",\"v\":true},{\"s\":\"+\",\"b\":\"10\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "86",
+                  "<",
+                  "-18x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Distribute the $9$ to each term. What is $9 \\times \\left(-2x\\right)$?",
+          "choices": [
+            {
+              "text": "$18x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-2x$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_whole_number_term"
+            },
+            {
+              "text": "$-18x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$9 \\times \\left(-2x\\right) = -18x$. Every term gets multiplied, not just the fractions."
+        },
+        {
+          "stepId": "clear_right_1",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"9\",\"side\":\"L\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":true,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{86}{9}\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "<",
+                  "LCDWRAP:{\"lcd\":\"9\",\"side\":\"R\",\"single\":false,\"on\":true,\"arrows\":2,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"-\",\"b\":\"2x\",\"v\":true},{\"s\":\"+\",\"b\":\"10\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "86",
+                  "<",
+                  "-18x",
+                  "+\\hspace{0.5em}90"
+                ]
+              }
+            }
+          ],
+          "prompt": "Distribute the $9$ to each term. What is $9 \\times 10$?",
+          "choices": [
+            {
+              "text": "$-90$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$+10$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_whole_number_term"
+            },
+            {
+              "text": "$+90$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$9 \\times 10 = 90$. Every term gets multiplied, not just the fractions. The fractions are cleared."
+        },
+        {
+          "stepId": "goal_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-90",
+                  "",
+                  "\\phantom{0}",
+                  "-90"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the constant to the left side. What undoes $+90$?",
+          "choices": [
+            {
+              "text": "Subtracting 90 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 90 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Dividing both sides by 90",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the constant on the left side, we have to undo it on the right side."
+        },
+        {
+          "stepId": "sign_flip_check_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here?",
+          "choices": [
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            }
+          ],
+          "explanationOnCorrect": "Adding or subtracting the same thing on both sides never flips an inequality."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "86",
+                  "<",
+                  "-18x",
+                  "MARKEDTERM:+\\hspace{0.5em}90"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-90",
+                  "",
+                  "\\phantom{0}",
+                  "MARKEDTERM:-90"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $90 - 90$?",
+          "choices": [
+            {
+              "text": "$90$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "$180$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-4",
+                  "<",
+                  "-18x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $86 - 90$?",
+          "choices": [
+            {
+              "text": "$4$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$176$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$-4$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $-4$. The rest of the inequality gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\dfrac{-4}{-18}",
+                  "<",
+                  "\\dfrac{-18x}{-18}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by $-18$?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by -18",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by -18",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 18 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $-18$ cancels when you divide both sides by $-18$."
+        },
+        {
+          "stepId": "sign_flip_check_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (dividing both sides by -18)",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_flip_sign"
+            }
+          ],
+          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number ($-18$) flips the inequality sign."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\dfrac{-4}{-18}",
+                  "<",
+                  "MARKEDFRACTION:-18\u0006x\u0005-18",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  ">",
+                  "x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-18 \\div (-18)$?",
+          "choices": [
+            {
+              "text": "$-18$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $-18$ divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\dfrac{2}{9}",
+                  ">",
+                  "x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "$-4 \\div (-18)$ = ? What number completes the inequality?",
+          "choices": [
+            {
+              "text": "$-\\dfrac{2}{9}$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$\\dfrac{2}{9}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$72$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_instead"
+            }
+          ],
+          "explanationOnCorrect": "$-4 \\div (-18) = \\dfrac{2}{9}$. It doesn't divide evenly, so the answer stays a fraction. Same signs give a positive result."
+        },
+        {
+          "stepId": "canonicalize_orientation",
+          "rowUpdates": [
+            {
+              "slotId": "canonicalized",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}",
+                  "\\dfrac{2}{9}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "The goal is to get the variable on the left. Do we flip the sign when we swap sides?",
+          "choices": [
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_symbol_flips_on_side_swap"
+            },
+            {
+              "text": "Yes, the sign flips when the sides swap",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Swapping the sides flips the sign: $\\dfrac{2}{9} > x$ becomes $x < \\dfrac{2}{9}$."
+        },
+        {
+          "stepId": "graph_solution",
+          "rowUpdates": [],
+          "prompt": "Which number line shows $x < \\dfrac{2}{9}$?",
+          "choices": [
+            {
+              "text": "GRAPH:FRACLABEL:2/9|left|0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "GRAPH:FRACLABEL:2/9|right|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_graph"
+            },
+            {
+              "text": "GRAPH:FRACLABEL:2/9|right|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_direction"
+            },
+            {
+              "text": "GRAPH:FRACLABEL:2/9|left|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_boundary"
+            }
+          ],
+          "explanationOnCorrect": "An open circle, shaded to the left, matches $x < \\dfrac{2}{9}$."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 5,
+      "panelRatio": "3fr 2fr",
+      "termAlign": "right",
+      "exampleLatex": "\\frac{86}{9} < -2x + 10"
+    }
+  }
+]

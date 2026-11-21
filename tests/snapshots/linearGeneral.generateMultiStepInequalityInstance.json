@@ -1,0 +1,1815 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "5(x + 3) - 22",
+          "\\phantom{0}",
+          "<",
+          "3(x - 1)",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "distribute_left_0_first",
+          "rowUpdates": [
+            {
+              "slotId": "distributed_1",
+              "row": {
+                "cells": [
+                  "5x\\textcolor{transparent}{{} + 15}\\textcolor{transparent}{{} - 22}",
+                  "\\phantom{0}",
+                  "\\phantom{<}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Distribute on the left side. What is $5 \\times x$?",
+          "choices": [
+            {
+              "text": "$-5x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$5x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$x$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_outside_coefficient"
+            }
+          ],
+          "explanationOnCorrect": "$5 \\times x = 5x$.",
+          "distributeVisual": {
+            "coefficient": "5",
+            "term1": "x",
+            "term2": "+\\:3",
+            "targetSlotId": "__initial__",
+            "termCols": [
+              0,
+              1
+            ],
+            "firstTermStepId": "distribute_left_0_first",
+            "secondTermStepId": "distribute_left_0_second",
+            "suffix": "{} - 22"
+          }
+        },
+        {
+          "stepId": "distribute_left_0_second",
+          "rowUpdates": [
+            {
+              "slotId": "distributed_1",
+              "row": {
+                "cells": [
+                  "5x{} + 15{} - 22",
+                  "\\phantom{0}",
+                  "\\phantom{<}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Distribute on the left side. What is $5 \\times 3$?",
+          "choices": [
+            {
+              "text": "$+3$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_distribute_second_term"
+            },
+            {
+              "text": "$+15$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-15$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$5 \\times 3 = 15$. The rest of the left side gets brought down unchanged.",
+          "distributeVisual": {
+            "coefficient": "5",
+            "term1": "x",
+            "term2": "+\\:3",
+            "targetSlotId": "__initial__",
+            "termCols": [
+              0,
+              1
+            ],
+            "firstTermStepId": "distribute_left_0_first",
+            "secondTermStepId": "distribute_left_0_second",
+            "suffix": "{} - 22"
+          }
+        },
+        {
+          "stepId": "distribute_right_0_first",
+          "rowUpdates": [
+            {
+              "slotId": "distributed_1",
+              "row": {
+                "cells": [
+                  "5x + 15 - 22",
+                  "\\phantom{0}",
+                  "\\phantom{<}",
+                  "3x\\textcolor{transparent}{{} - 3}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Distribute on the right side. What is $3 \\times x$?",
+          "choices": [
+            {
+              "text": "$x$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_outside_coefficient"
+            },
+            {
+              "text": "$3x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-3x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$3 \\times x = 3x$.",
+          "distributeVisual": {
+            "coefficient": "3",
+            "term1": "x",
+            "term2": "-\\:1",
+            "targetSlotId": "__initial__",
+            "termCols": [
+              3,
+              4
+            ],
+            "firstTermStepId": "distribute_right_0_first",
+            "secondTermStepId": "distribute_right_0_second"
+          }
+        },
+        {
+          "stepId": "distribute_right_0_second",
+          "rowUpdates": [
+            {
+              "slotId": "distributed_1",
+              "row": {
+                "cells": [
+                  "5x + 15 - 22",
+                  "\\phantom{0}",
+                  "\\phantom{<}",
+                  "3x{} - 3",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Distribute on the right side. What is $3 \\times (-1)$?",
+          "choices": [
+            {
+              "text": "$+3$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-1$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_distribute_second_term"
+            },
+            {
+              "text": "$-3$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$3 \\times (-1) = -3$.",
+          "distributeVisual": {
+            "coefficient": "3",
+            "term1": "x",
+            "term2": "-\\:1",
+            "targetSlotId": "__initial__",
+            "termCols": [
+              3,
+              4
+            ],
+            "firstTermStepId": "distribute_right_0_first",
+            "secondTermStepId": "distribute_right_0_second"
+          }
+        },
+        {
+          "stepId": "sign_flip_check_distribute",
+          "rowUpdates": [
+            {
+              "slotId": "distributed_1",
+              "row": {
+                "cells": [
+                  "5x + 15 - 22",
+                  "\\phantom{0}",
+                  "<",
+                  "3x - 3",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (distributing)",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Distributing only rewrites one side - nothing was done to both sides, so the sign stays the same. The rest of the inequality gets brought down unchanged."
+        },
+        {
+          "stepId": "combine_left_number",
+          "rowUpdates": [
+            {
+              "slotId": "combined",
+              "row": {
+                "cells": [
+                  "5x",
+                  "-\\hspace{0.5em}7",
+                  "\\phantom{<}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Combine the like terms on the left side. What is $15 - 22$?",
+          "choices": [
+            {
+              "text": "$-7$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$7$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$37$",
+              "isCorrect": false,
+              "misconceptionTag": "ignored_negative_signs"
+            }
+          ],
+          "explanationOnCorrect": "$15 - 22 = -7$."
+        },
+        {
+          "stepId": "sign_flip_check_combine",
+          "rowUpdates": [
+            {
+              "slotId": "combined",
+              "row": {
+                "cells": [
+                  "5x",
+                  "-\\hspace{0.5em}7",
+                  "<",
+                  "3x",
+                  "-\\hspace{0.5em}3"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (combining like terms)",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Combining like terms only rewrites one side - nothing was done to both sides, so the sign stays the same. The rest of the inequality gets brought down unchanged."
+        },
+        {
+          "stepId": "goal_variable_left",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "-3x",
+                  "\\phantom{0}",
+                  "",
+                  "-3x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the variable to the left side. What undoes $+3x$?",
+          "choices": [
+            {
+              "text": "Adding 3x to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Adding 3 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            },
+            {
+              "text": "Subtracting 3x from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "In order to get the variable term on the left side, we have to undo it on the right side."
+        },
+        {
+          "stepId": "sign_flip_check_variable",
+          "rowUpdates": [
+            {
+              "slotId": "after_var_elim",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here?",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Adding or subtracting the same thing on both sides never flips an inequality."
+        },
+        {
+          "stepId": "cancel_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "combined",
+              "row": {
+                "cells": [
+                  "5x",
+                  "-\\hspace{0.5em}7",
+                  "<",
+                  "MARKEDTERM:3x",
+                  "-\\hspace{0.5em}3"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "-3x",
+                  "\\phantom{0}",
+                  "",
+                  "MARKEDTERM:-3x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $3x - 3x$?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$3x$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "$6x$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The x terms are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "after_var_elim",
+              "row": {
+                "cells": [
+                  "2x",
+                  "-\\hspace{0.5em}7",
+                  "<",
+                  "\\phantom{0}",
+                  "-3"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $5x - 3x$?",
+          "choices": [
+            {
+              "text": "$8x$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$-2x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$2x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $2x$. The rest of the inequality gets brought down unchanged."
+        },
+        {
+          "stepId": "goal_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+7",
+                  "",
+                  "\\phantom{0}",
+                  "+7"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the constant to the right side. What undoes $-7$?",
+          "choices": [
+            {
+              "text": "Adding 7 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 7 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Multiplying both sides by 7",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+        },
+        {
+          "stepId": "sign_flip_check_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here?",
+          "choices": [
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            }
+          ],
+          "explanationOnCorrect": "Adding or subtracting the same thing on both sides never flips an inequality."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_var_elim",
+              "row": {
+                "cells": [
+                  "2x",
+                  "MARKEDTERM:-\\hspace{0.5em}7",
+                  "<",
+                  "\\phantom{0}",
+                  "-3"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+7",
+                  "",
+                  "\\phantom{0}",
+                  "+7"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-7 + 7$?",
+          "choices": [
+            {
+              "text": "$7$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "$14$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "2x",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}",
+                  "4"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-3 + 7$?",
+          "choices": [
+            {
+              "text": "$4$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-4$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-10$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $4$. The rest of the inequality gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\dfrac{2x}{2}",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}",
+                  "\\dfrac{4}{2}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by $2$?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by 2",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 2",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 2 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $2$ cancels when you divide both sides by $2$."
+        },
+        {
+          "stepId": "sign_flip_check_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (dividing both sides by 2)",
+          "choices": [
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            }
+          ],
+          "explanationOnCorrect": "$2$ is positive, so dividing both sides by it does not flip the inequality sign."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:2\u0006x\u00052",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}",
+                  "\\dfrac{4}{2}"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $2 \\div 2$?",
+          "choices": [
+            {
+              "text": "$2$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}",
+                  "2"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "$4 \\div 2$ = ? What number completes the inequality?",
+          "choices": [
+            {
+              "text": "$8$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_instead"
+            },
+            {
+              "text": "$2$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-2$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$4 \\div 2 = 2$. Same signs give a positive result."
+        },
+        {
+          "stepId": "graph_solution",
+          "rowUpdates": [],
+          "prompt": "Which number line shows $x < 2$?",
+          "choices": [
+            {
+              "text": "GRAPH:2|right|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_graph"
+            },
+            {
+              "text": "GRAPH:2|left|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_boundary"
+            },
+            {
+              "text": "GRAPH:2|right|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_direction"
+            },
+            {
+              "text": "GRAPH:2|left|0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "An open circle, shaded to the left, matches $x < 2$."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 5,
+      "panelRatio": "3fr 2fr",
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "5x + 7 + 2x",
+          "\\phantom{0}",
+          ">",
+          "-2x + 43",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "combine_left_x",
+          "rowUpdates": [
+            {
+              "slotId": "combined",
+              "row": {
+                "cells": [
+                  "7x",
+                  "+\\hspace{0.5em}7",
+                  "\\phantom{>}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Combine the like terms on the left side. What is $5x + 2x$?",
+          "choices": [
+            {
+              "text": "$8x$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "$-7x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$7x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$5x + 2x = 7x$."
+        },
+        {
+          "stepId": "sign_flip_check_combine",
+          "rowUpdates": [
+            {
+              "slotId": "combined",
+              "row": {
+                "cells": [
+                  "7x",
+                  "+\\hspace{0.5em}7",
+                  ">",
+                  "-2x",
+                  "+\\hspace{0.5em}43"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (combining like terms)",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Combining like terms only rewrites one side - nothing was done to both sides, so the sign stays the same. The rest of the inequality gets brought down unchanged."
+        },
+        {
+          "stepId": "goal_variable_left",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "+2x",
+                  "\\phantom{0}",
+                  "",
+                  "+2x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the variable to the left side. What undoes $-2x$?",
+          "choices": [
+            {
+              "text": "Adding 2x to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 43 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            },
+            {
+              "text": "Subtracting 2x from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the variable term on the left side, we have to undo it on the right side."
+        },
+        {
+          "stepId": "sign_flip_check_variable",
+          "rowUpdates": [
+            {
+              "slotId": "after_var_elim",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here?",
+          "choices": [
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            }
+          ],
+          "explanationOnCorrect": "Adding or subtracting the same thing on both sides never flips an inequality."
+        },
+        {
+          "stepId": "cancel_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "combined",
+              "row": {
+                "cells": [
+                  "7x",
+                  "+\\hspace{0.5em}7",
+                  ">",
+                  "MARKEDTERM:-2x",
+                  "+\\hspace{0.5em}43"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "+2x",
+                  "\\phantom{0}",
+                  "",
+                  "MARKEDTERM:+2x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-2x + 2x$?",
+          "choices": [
+            {
+              "text": "$2x$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "$4x$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The x terms are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "after_var_elim",
+              "row": {
+                "cells": [
+                  "9x",
+                  "+\\hspace{0.5em}7",
+                  ">",
+                  "\\phantom{0}",
+                  "43"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $7x + 2x$?",
+          "choices": [
+            {
+              "text": "$9x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-9x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$5x$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $9x$. The rest of the inequality gets brought down unchanged."
+        },
+        {
+          "stepId": "goal_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-7",
+                  "",
+                  "\\phantom{0}",
+                  "-7"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the constant to the right side. What undoes $+7$?",
+          "choices": [
+            {
+              "text": "Adding 7 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Dividing both sides by 7",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 7 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+        },
+        {
+          "stepId": "sign_flip_check_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here?",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Adding or subtracting the same thing on both sides never flips an inequality."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_var_elim",
+              "row": {
+                "cells": [
+                  "9x",
+                  "MARKEDTERM:+\\hspace{0.5em}7",
+                  ">",
+                  "\\phantom{0}",
+                  "43"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-7",
+                  "",
+                  "\\phantom{0}",
+                  "-7"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $7 - 7$?",
+          "choices": [
+            {
+              "text": "$14$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$7$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "9x",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "36"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $43 - 7$?",
+          "choices": [
+            {
+              "text": "$-36$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$50$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$36$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $36$. The rest of the inequality gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\dfrac{9x}{9}",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "\\dfrac{36}{9}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by $9$?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 9",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 9 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Multiplying both sides by 9",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $9$ cancels when you divide both sides by $9$."
+        },
+        {
+          "stepId": "sign_flip_check_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (dividing both sides by 9)",
+          "choices": [
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            }
+          ],
+          "explanationOnCorrect": "$9$ is positive, so dividing both sides by it does not flip the inequality sign."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:9\u0006x\u00059",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "\\dfrac{36}{9}"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $9 \\div 9$?",
+          "choices": [
+            {
+              "text": "$9$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $9$ divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}",
+                  "4"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "$36 \\div 9$ = ? What number completes the inequality?",
+          "choices": [
+            {
+              "text": "$324$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_instead"
+            },
+            {
+              "text": "$4$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-4$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$36 \\div 9 = 4$. Same signs give a positive result."
+        },
+        {
+          "stepId": "graph_solution",
+          "rowUpdates": [],
+          "prompt": "Which number line shows $x > 4$?",
+          "choices": [
+            {
+              "text": "GRAPH:4|right|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_boundary"
+            },
+            {
+              "text": "GRAPH:4|left|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_graph"
+            },
+            {
+              "text": "GRAPH:4|right|0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "GRAPH:4|left|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_direction"
+            }
+          ],
+          "explanationOnCorrect": "An open circle, shaded to the right, matches $x > 4$."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 5,
+      "panelRatio": "3fr 2fr",
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "-6x - 6 + 3x",
+          "\\phantom{0}",
+          "<",
+          "-4x - 2",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "combine_left_x",
+          "rowUpdates": [
+            {
+              "slotId": "combined",
+              "row": {
+                "cells": [
+                  "-3x",
+                  "-\\hspace{0.5em}6",
+                  "\\phantom{<}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Combine the like terms on the left side. What is $-6x + 3x$?",
+          "choices": [
+            {
+              "text": "$3x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-3x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$9x$",
+              "isCorrect": false,
+              "misconceptionTag": "ignored_negative_signs"
+            }
+          ],
+          "explanationOnCorrect": "$-6x + 3x = -3x$."
+        },
+        {
+          "stepId": "sign_flip_check_combine",
+          "rowUpdates": [
+            {
+              "slotId": "combined",
+              "row": {
+                "cells": [
+                  "-3x",
+                  "-\\hspace{0.5em}6",
+                  "<",
+                  "-4x",
+                  "-\\hspace{0.5em}2"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (combining like terms)",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Combining like terms only rewrites one side - nothing was done to both sides, so the sign stays the same. The rest of the inequality gets brought down unchanged."
+        },
+        {
+          "stepId": "goal_variable_left",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "+4x",
+                  "\\phantom{0}",
+                  "",
+                  "+4x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the variable to the left side. What undoes $-4x$?",
+          "choices": [
+            {
+              "text": "Subtracting 4x from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Adding 4x to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 2 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the variable term on the left side, we have to undo it on the right side."
+        },
+        {
+          "stepId": "sign_flip_check_variable",
+          "rowUpdates": [
+            {
+              "slotId": "after_var_elim",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here?",
+          "choices": [
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            }
+          ],
+          "explanationOnCorrect": "Adding or subtracting the same thing on both sides never flips an inequality."
+        },
+        {
+          "stepId": "cancel_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "combined",
+              "row": {
+                "cells": [
+                  "-3x",
+                  "-\\hspace{0.5em}6",
+                  "<",
+                  "MARKEDTERM:-4x",
+                  "-\\hspace{0.5em}2"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "+4x",
+                  "\\phantom{0}",
+                  "",
+                  "MARKEDTERM:+4x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-4x + 4x$?",
+          "choices": [
+            {
+              "text": "$8x$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$4x$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The x terms are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "after_var_elim",
+              "row": {
+                "cells": [
+                  "x",
+                  "-\\hspace{0.5em}6",
+                  "<",
+                  "\\phantom{0}",
+                  "-2"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-3x + 4x$?",
+          "choices": [
+            {
+              "text": "$-7x$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $x$. The rest of the inequality gets brought down unchanged."
+        },
+        {
+          "stepId": "goal_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+6",
+                  "",
+                  "\\phantom{0}",
+                  "+6"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the constant to the right side. What undoes $-6$?",
+          "choices": [
+            {
+              "text": "Adding 6 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 6",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 6 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+        },
+        {
+          "stepId": "sign_flip_check_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here?",
+          "choices": [
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            }
+          ],
+          "explanationOnCorrect": "Adding or subtracting the same thing on both sides never flips an inequality."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_var_elim",
+              "row": {
+                "cells": [
+                  "x",
+                  "MARKEDTERM:-\\hspace{0.5em}6",
+                  "<",
+                  "\\phantom{0}",
+                  "-2"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+6",
+                  "",
+                  "\\phantom{0}",
+                  "+6"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-6 + 6$?",
+          "choices": [
+            {
+              "text": "$6$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$12$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}",
+                  "4"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What is $-2 + 6$?",
+          "choices": [
+            {
+              "text": "$-8$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$4$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-4$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $4$. Since the coefficient of x is already 1, this is the final answer."
+        },
+        {
+          "stepId": "graph_solution",
+          "rowUpdates": [],
+          "prompt": "Which number line shows $x < 4$?",
+          "choices": [
+            {
+              "text": "GRAPH:4|left|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_boundary"
+            },
+            {
+              "text": "GRAPH:4|left|0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "GRAPH:4|right|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_direction"
+            },
+            {
+              "text": "GRAPH:4|right|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_graph"
+            }
+          ],
+          "explanationOnCorrect": "An open circle, shaded to the left, matches $x < 4$."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 5,
+      "panelRatio": "3fr 2fr",
+      "termAlign": "right"
+    }
+  }
+]

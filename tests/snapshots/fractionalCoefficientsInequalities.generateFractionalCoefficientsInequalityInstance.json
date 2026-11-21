@@ -1,0 +1,1046 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "-16",
+          "\\leq",
+          "-\\dfrac{1}{5}x",
+          "-\\hspace{0.5em}20"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "+20",
+                  "",
+                  "\\phantom{0}",
+                  "+20"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes the -20 on the side with the variable?",
+          "choices": [
+            {
+              "text": "Multiply both sides by 20",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 20 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 20 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "Undo subtraction by adding 20 to both sides."
+        },
+        {
+          "stepId": "sign_flip_check_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\leq",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here?",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Adding or subtracting the same value from both sides never flips an inequality."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "-16",
+                  "\\leq",
+                  "-\\dfrac{1}{5}x",
+                  "MARKEDTERM:-\\hspace{0.5em}20"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "+20",
+                  "",
+                  "\\phantom{0}",
+                  "MARKEDTERM:+20"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -20 + 20?",
+          "choices": [
+            {
+              "text": "40",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "20",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "4",
+                  "\\leq",
+                  "-\\dfrac{1}{5}x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -16 + 20?",
+          "choices": [
+            {
+              "text": "-36",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "-4",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "4",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to 4. The rest of the inequality gets brought down unchanged."
+        },
+        {
+          "stepId": "multiply_by_reciprocal",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "(-\\dfrac{5}{1})(4)",
+                  "\\leq",
+                  "MARKEDRECIP:R\u0006-5\u00061\u0006-1\u00065\u0006x\u0006plain",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What operation isolates x when its coefficient is $-\\dfrac{1}{5}$?",
+          "choices": [
+            {
+              "text": "Dividing both sides by $-\\dfrac{5}{1}$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Multiplying both sides by $-\\dfrac{5}{1}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by $-\\dfrac{1}{5}$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_flip_reciprocal"
+            }
+          ],
+          "explanationOnCorrect": "Multiplying both sides by the reciprocal, $-\\dfrac{5}{1}$, since a fraction times its reciprocal equals 1."
+        },
+        {
+          "stepId": "sign_flip_check_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\geq",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (multiplying both sides by $-\\dfrac{5}{1}$)",
+          "choices": [
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_flip_sign"
+            },
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The reciprocal, $-\\dfrac{5}{1}$, is negative, so multiplying both sides by it flips the inequality sign."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "(-\\dfrac{5}{1})(4)",
+                  "\\leq",
+                  "MARKEDRECIP:R\u0006-5\u00061\u0006-1\u00065\u0006x",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\geq",
+                  "x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-\\dfrac{1}{5}$ × $-\\dfrac{5}{1}$?",
+          "choices": [
+            {
+              "text": "$-\\dfrac{1}{5}$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "$-\\dfrac{1}{5}$ and $-\\dfrac{5}{1}$ are reciprocals, so $-\\dfrac{1}{5}$ × $-\\dfrac{5}{1}$ equals 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "-20",
+                  "\\geq",
+                  "x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "4 × $-\\dfrac{5}{1}$ = ? What number completes the inequality?",
+          "choices": [
+            {
+              "text": "20",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "4",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            },
+            {
+              "text": "-20",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "4 × $-\\dfrac{5}{1}$ = -20."
+        },
+        {
+          "stepId": "canonicalize_orientation",
+          "rowUpdates": [
+            {
+              "slotId": "canonicalized",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\leq",
+                  "-20",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "The goal is to get variable on the left. Do we flip the sign when we swap sides?",
+          "choices": [
+            {
+              "text": "No - the symbol stays the same",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_symbol_flips_on_side_swap"
+            },
+            {
+              "text": "Yes - the symbol flips when you swap sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "We flip the inequality signs when we swap the sides of the inequality."
+        },
+        {
+          "stepId": "graph_solution",
+          "rowUpdates": [],
+          "prompt": "Which number line shows x ≤ -20?",
+          "choices": [
+            {
+              "text": "GRAPH:-20|left|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_boundary"
+            },
+            {
+              "text": "GRAPH:-20|left|1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "GRAPH:-20|right|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_graph"
+            },
+            {
+              "text": "GRAPH:-20|right|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_direction"
+            }
+          ],
+          "explanationOnCorrect": "A closed circle at -20, shaded to the left, matches x ≤ -20."
+        }
+      ],
+      "eqColumnIndex": 1,
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "-11",
+          "+\\hspace{0.5em}\\dfrac{2}{5}x",
+          ">",
+          "-7"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "+11",
+                  "\\phantom{0}",
+                  "",
+                  "+11"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes the -11 on the side with the variable?",
+          "choices": [
+            {
+              "text": "Subtracting 11 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Multiply both sides by 11",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 11 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo subtraction by adding 11 to both sides."
+        },
+        {
+          "stepId": "sign_flip_check_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here?",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Adding or subtracting the same value from both sides never flips an inequality."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "MARKEDTERM:-11",
+                  "+\\hspace{0.5em}\\dfrac{2}{5}x",
+                  ">",
+                  "-7"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "MARKEDTERM:+11",
+                  "\\phantom{0}",
+                  "",
+                  "+11"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -11 + 11?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "11",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "22",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\dfrac{2}{5}x",
+                  ">",
+                  "4"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -7 + 11?",
+          "choices": [
+            {
+              "text": "-4",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "4",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-18",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to 4. The rest of the inequality gets brought down unchanged."
+        },
+        {
+          "stepId": "multiply_by_reciprocal",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDRECIP:L\u00065\u00062\u00062\u00065\u0006x\u0006plain",
+                  ">",
+                  "(4)(\\dfrac{5}{2})"
+                ]
+              }
+            }
+          ],
+          "prompt": "What operation isolates x when its coefficient is $\\dfrac{2}{5}$?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by $\\dfrac{2}{5}$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_flip_reciprocal"
+            },
+            {
+              "text": "Multiplying both sides by $\\dfrac{5}{2}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Dividing both sides by $\\dfrac{5}{2}$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Multiplying both sides by the reciprocal, $\\dfrac{5}{2}$, since a fraction times its reciprocal equals 1."
+        },
+        {
+          "stepId": "sign_flip_check_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (multiplying both sides by $\\dfrac{5}{2}$)",
+          "choices": [
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            }
+          ],
+          "explanationOnCorrect": "The reciprocal, $\\dfrac{5}{2}$, is positive, so multiplying both sides by it does not flip the inequality sign."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDRECIP:L\u00065\u00062\u00062\u00065\u0006x",
+                  ">",
+                  "(4)(\\dfrac{5}{2})"
+                ]
+              }
+            },
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "x",
+                  ">",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $\\dfrac{2}{5}$ × $\\dfrac{5}{2}$?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "$\\dfrac{2}{5}$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$\\dfrac{2}{5}$ and $\\dfrac{5}{2}$ are reciprocals, so $\\dfrac{2}{5}$ × $\\dfrac{5}{2}$ equals 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "x",
+                  ">",
+                  "10"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "4 × $\\dfrac{5}{2}$ = ? What number completes the inequality?",
+          "choices": [
+            {
+              "text": "-10",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "4",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            },
+            {
+              "text": "10",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "4 × $\\dfrac{5}{2}$ = 10."
+        },
+        {
+          "stepId": "graph_solution",
+          "rowUpdates": [],
+          "prompt": "Which number line shows x > 10?",
+          "choices": [
+            {
+              "text": "GRAPH:10|left|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_direction"
+            },
+            {
+              "text": "GRAPH:10|right|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_boundary"
+            },
+            {
+              "text": "GRAPH:10|left|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_graph"
+            },
+            {
+              "text": "GRAPH:10|right|0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "An open circle at 10, shaded to the right, matches x > 10."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "\\dfrac{1}{5}x",
+          "-\\hspace{0.5em}2",
+          "\\leq",
+          "-8"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+2",
+                  "",
+                  "+2"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes the -2 on the side with the variable?",
+          "choices": [
+            {
+              "text": "Subtracting 2 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Multiply both sides by 2",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 2 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo subtraction by adding 2 to both sides."
+        },
+        {
+          "stepId": "sign_flip_check_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\leq",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here?",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Adding or subtracting the same value from both sides never flips an inequality."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\dfrac{1}{5}x",
+                  "MARKEDTERM:-\\hspace{0.5em}2",
+                  "\\leq",
+                  "-8"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+2",
+                  "",
+                  "+2"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -2 + 2?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "4",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\dfrac{1}{5}x",
+                  "\\phantom{0}",
+                  "\\leq",
+                  "-6"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -8 + 2?",
+          "choices": [
+            {
+              "text": "6",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-10",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "-6",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -6. The rest of the inequality gets brought down unchanged."
+        },
+        {
+          "stepId": "multiply_by_reciprocal",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "MARKEDRECIP:L\u00065\u00061\u00061\u00065\u0006x\u0006plain",
+                  "\\phantom{0}",
+                  "\\leq",
+                  "(-6)(\\dfrac{5}{1})"
+                ]
+              }
+            }
+          ],
+          "prompt": "What operation isolates x when its coefficient is $\\dfrac{1}{5}$?",
+          "choices": [
+            {
+              "text": "Dividing both sides by $\\dfrac{5}{1}$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Multiplying both sides by $\\dfrac{1}{5}$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_flip_reciprocal"
+            },
+            {
+              "text": "Multiplying both sides by $\\dfrac{5}{1}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Multiplying both sides by the reciprocal, $\\dfrac{5}{1}$, since a fraction times its reciprocal equals 1."
+        },
+        {
+          "stepId": "sign_flip_check_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\leq",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (multiplying both sides by $\\dfrac{5}{1}$)",
+          "choices": [
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            }
+          ],
+          "explanationOnCorrect": "The reciprocal, $\\dfrac{5}{1}$, is positive, so multiplying both sides by it does not flip the inequality sign."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "MARKEDRECIP:L\u00065\u00061\u00061\u00065\u0006x",
+                  "\\phantom{0}",
+                  "\\leq",
+                  "(-6)(\\dfrac{5}{1})"
+                ]
+              }
+            },
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\leq",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $\\dfrac{1}{5}$ × $\\dfrac{5}{1}$?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$\\dfrac{1}{5}$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "$\\dfrac{1}{5}$ and $\\dfrac{5}{1}$ are reciprocals, so $\\dfrac{1}{5}$ × $\\dfrac{5}{1}$ equals 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\leq",
+                  "-30"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "-6 × $\\dfrac{5}{1}$ = ? What number completes the inequality?",
+          "choices": [
+            {
+              "text": "-6",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            },
+            {
+              "text": "30",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-30",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "-6 × $\\dfrac{5}{1}$ = -30."
+        },
+        {
+          "stepId": "graph_solution",
+          "rowUpdates": [],
+          "prompt": "Which number line shows x ≤ -30?",
+          "choices": [
+            {
+              "text": "GRAPH:-30|left|1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "GRAPH:-30|right|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_graph"
+            },
+            {
+              "text": "GRAPH:-30|right|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_direction"
+            },
+            {
+              "text": "GRAPH:-30|left|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_boundary"
+            }
+          ],
+          "explanationOnCorrect": "A closed circle at -30, shaded to the left, matches x ≤ -30."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right"
+    }
+  }
+]

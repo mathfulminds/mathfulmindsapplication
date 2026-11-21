@@ -204,3 +204,19 @@ This is student data. Do not send it anywhere outside the existing database.
 
 - Update `CLAUDE.md` to describe the new layout, the action and reason fields, and how to run the tests.
 - Give the owner a short list of anything that turned out different from this document, and why.
+
+---
+
+## Progress log (kept by Claude Code; everything above the owner's answers is the owner's original text)
+
+- **Setup, 2026-11-21.** The live folder `~/dev/mathfulmindsapplication-main` had no git. With the owner's OK it was connected to the GitHub repository's history without changing any file. Branches (local only, nothing pushed): `main` = what is on GitHub and mathfulminds.com; `expression-over-number` = the unshipped `(x + 3)/2 = 5` work and spacing fixes; `solver-redesign` = this redesign, branched from `expression-over-number`.
+- **Phase 1: done, 2026-11-21.** Vitest 4 added (Vitest 5 needs a newer `@types/node` than the project uses). `npm test` runs 211 checks in `tests/`: generator checks (every `generate…` export, 300 seeded runs each), snapshots (`tests/snapshots/`, three seeded problems per skill), typed-problem routing (75 typed problems). All pass on the code as it was; no skill was changed and `tests/knownProblems.ts` is empty. Refresh snapshots after an approved change with `npm run test:update`.
+- **Phase 2: not started.** Waiting for the owner.
+
+### Things noticed in Phase 1 for the owner to decide (nothing changed)
+
+- Typed systems are only accepted as `ax + by = c`, and only elimination is offered. `y = 2x + 1, 3x + y = 11` gets "not supported", so substitution cannot be reached by typing.
+- `x^2 - 9 = 0` and `2x^2 = 50` go to "Square & cube roots", not "Quadratics by square roots".
+- `2/3x < 8` goes to the skill named "Equations with fractions" although it is an inequality.
+- `3x + 2 = x + 10` goes to "Multi-step equations" while `5x - 3 = 2x + 9` goes to "Variables on both sides".
+- Typing a word such as `hello` gives "There's only one term here, so there's nothing to combine."

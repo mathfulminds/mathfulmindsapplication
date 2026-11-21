@@ -1,0 +1,578 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "\\dfrac{x}{9}",
+          "\\phantom{0}",
+          "\\leq",
+          "2"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "(9)\\dfrac{x}{9}",
+                  "\\phantom{0}",
+                  "\\leq",
+                  "(2)(9)"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes dividing x by 9?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 9",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Multiplying both sides by 9",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 9 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo division by multiplying both sides by 9."
+        },
+        {
+          "stepId": "sign_flip_check",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\leq",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (multiplying both sides by 9)",
+          "choices": [
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            }
+          ],
+          "explanationOnCorrect": "9 is positive, so multiplying both sides by it does not flip the inequality sign."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "MARKEDPARENFRACTION:L\u00069\u0006x\u00059",
+                  "\\phantom{0}",
+                  "\\leq",
+                  "(2)(9)"
+                ]
+              }
+            },
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\leq",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 9 multiplied by $\\dfrac{1}{9}$?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "9",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "9 and $\\dfrac{1}{9}$ are reciprocals, so 9 × $\\dfrac{1}{9}$ equals 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\leq",
+                  "18"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "2 × 9 = ? What number completes the inequality?",
+          "choices": [
+            {
+              "text": "-18",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            },
+            {
+              "text": "18",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "2 × 9 = 18. Same signs give a positive result."
+        },
+        {
+          "stepId": "graph_solution",
+          "rowUpdates": [],
+          "prompt": "Which number line shows x ≤ 18?",
+          "choices": [
+            {
+              "text": "GRAPH:18|left|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_boundary"
+            },
+            {
+              "text": "GRAPH:18|right|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_direction"
+            },
+            {
+              "text": "GRAPH:18|right|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_graph"
+            },
+            {
+              "text": "GRAPH:18|left|1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "A closed circle at 18, shaded to the left, matches x ≤ 18."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "\\dfrac{x}{-9}",
+          "\\phantom{0}",
+          ">",
+          "-3"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "(-9)\\dfrac{x}{-9}",
+                  "\\phantom{0}",
+                  ">",
+                  "(-3)(-9)"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes dividing x by -9?",
+          "choices": [
+            {
+              "text": "Dividing both sides by -9",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Multiplying both sides by -9",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding -9 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo division by multiplying both sides by -9."
+        },
+        {
+          "stepId": "sign_flip_check",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (multiplying both sides by -9)",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_flip_sign"
+            }
+          ],
+          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number (-9) flips the inequality sign."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "MARKEDPARENFRACTION:L\u0006-9\u0006x\u0005-9",
+                  "\\phantom{0}",
+                  ">",
+                  "(-3)(-9)"
+                ]
+              }
+            },
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -9 multiplied by $\\dfrac{1}{-9}$?",
+          "choices": [
+            {
+              "text": "-9",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "-9 and $\\dfrac{1}{-9}$ are reciprocals, so -9 × $\\dfrac{1}{-9}$ equals 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "<",
+                  "27"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "-3 × -9 = ? What number completes the inequality?",
+          "choices": [
+            {
+              "text": "27",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-27",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-3",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            }
+          ],
+          "explanationOnCorrect": "-3 × -9 = 27. Same signs give a positive result."
+        },
+        {
+          "stepId": "graph_solution",
+          "rowUpdates": [],
+          "prompt": "Which number line shows x < 27?",
+          "choices": [
+            {
+              "text": "GRAPH:27|left|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_boundary"
+            },
+            {
+              "text": "GRAPH:27|right|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_graph"
+            },
+            {
+              "text": "GRAPH:27|right|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_direction"
+            },
+            {
+              "text": "GRAPH:27|left|0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "An open circle at 27, shaded to the left, matches x < 27."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "8x",
+          "\\phantom{0}",
+          ">",
+          "-64"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\dfrac{8x}{8}",
+                  "\\phantom{0}",
+                  ">",
+                  "\\dfrac{-64}{8}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 8?",
+          "choices": [
+            {
+              "text": "Adding 8 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Multiplying both sides by 8",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 8",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by 8."
+        },
+        {
+          "stepId": "sign_flip_check",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (dividing both sides by 8)",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "8 is positive, so dividing both sides by it does not flip the inequality sign."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:8\u0006x\u00058",
+                  "\\phantom{0}",
+                  ">",
+                  "\\dfrac{-64}{8}"
+                ]
+              }
+            },
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  ">",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 8 ÷ 8?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "8",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 8 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  ">",
+                  "-8"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "-64 ÷ 8 = ? What number completes the inequality?",
+          "choices": [
+            {
+              "text": "-8",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-64",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            },
+            {
+              "text": "8",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "-64 ÷ 8 = -8. Different signs give a negative result."
+        },
+        {
+          "stepId": "graph_solution",
+          "rowUpdates": [],
+          "prompt": "Which number line shows x > -8?",
+          "choices": [
+            {
+              "text": "GRAPH:-8|left|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_direction"
+            },
+            {
+              "text": "GRAPH:-8|right|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_boundary"
+            },
+            {
+              "text": "GRAPH:-8|right|0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "GRAPH:-8|left|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_graph"
+            }
+          ],
+          "explanationOnCorrect": "An open circle at -8, shaded to the right, matches x > -8."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right"
+    }
+  }
+]

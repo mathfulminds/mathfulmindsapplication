@@ -1,0 +1,1266 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{-9x^{3}}\",\"\\\\textcolor{#1c2a44}{{-}\\\\:2x^{3}}\",\"\\\\textcolor{#1c2a43}{{-}\\\\:9x}\",\"\\\\textcolor{#1c2a42}{{-}\\\\:2x^{2}}\",\"\\\\textcolor{#1c2a41}{{+}\\\\:6x^{2}}\",\"\\\\textcolor{#1c2a40}{{-}\\\\:x^{3}}\"],\"s\":[\"circle\",\"circle\",\"box\",\"triangle\",\"triangle\",\"circle\"]}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}"
+        ],
+        "marks": {
+          "mode": "shapes",
+          "kinds": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            0
+          ],
+          "shown": [],
+          "colors": [
+            "#2e6fa3",
+            "#d1503f",
+            "#3d9a5c"
+          ],
+          "degrees": [
+            3,
+            1,
+            2
+          ]
+        }
+      },
+      "steps": [
+        {
+          "stepId": "mark_like_terms",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{-9x^{3}}\",\"\\\\textcolor{#1c2a44}{{-}\\\\:2x^{3}}\",\"\\\\textcolor{#1c2a43}{{-}\\\\:9x}\",\"\\\\textcolor{#1c2a42}{{-}\\\\:2x^{2}}\",\"\\\\textcolor{#1c2a41}{{+}\\\\:6x^{2}}\",\"\\\\textcolor{#1c2a40}{{-}\\\\:x^{3}}\"],\"s\":[\"circle\",\"circle\",\"box\",\"triangle\",\"triangle\",\"circle\"]}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "marks": {
+                  "mode": "shapes",
+                  "kinds": [
+                    0,
+                    0,
+                    1,
+                    2,
+                    2,
+                    0
+                  ],
+                  "shown": [
+                    0
+                  ],
+                  "colors": [
+                    "#2e6fa3",
+                    "#d1503f",
+                    "#3d9a5c"
+                  ],
+                  "degrees": [
+                    3,
+                    1,
+                    2
+                  ]
+                }
+              }
+            }
+          ],
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{-9x^{3}}\",\"\\\\textcolor{#1c2a44}{{-}\\\\:2x^{3}}\",\"\\\\textcolor{#1c2a43}{{-}\\\\:9x}\",\"\\\\textcolor{#1c2a42}{{-}\\\\:2x^{2}}\",\"\\\\textcolor{#1c2a41}{{+}\\\\:6x^{2}}\",\"\\\\textcolor{#1c2a40}{{-}\\\\:x^{3}}\"],\"s\":[\"circle\",\"circle\",\"box\",\"triangle\",\"triangle\",\"circle\"]}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "marks": {
+                  "mode": "shapes",
+                  "kinds": [
+                    0,
+                    0,
+                    1,
+                    2,
+                    2,
+                    0
+                  ],
+                  "shown": [
+                    0,
+                    1,
+                    5
+                  ],
+                  "colors": [
+                    "#2e6fa3",
+                    "#d1503f",
+                    "#3d9a5c"
+                  ],
+                  "degrees": [
+                    3,
+                    1,
+                    2
+                  ]
+                }
+              }
+            }
+          ],
+          "prompt": "Let's start with $-9x^{3}$. Are there any other terms that need to be circled?",
+          "choices": [
+            {
+              "text": "Yes: $-2x^{3}$",
+              "isCorrect": false,
+              "misconceptionTag": "missed_a_like_term"
+            },
+            {
+              "text": "No, it's the only one",
+              "isCorrect": false,
+              "misconceptionTag": "missed_the_like_terms"
+            },
+            {
+              "text": "Yes: $-2x^{3}$ and $-x^{3}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "They all have exactly $x^{3}$ - the same letter with the same power - so they're like terms."
+        },
+        {
+          "stepId": "mark_like_terms_2",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{-9x^{3}}\",\"\\\\textcolor{#1c2a44}{{-}\\\\:2x^{3}}\",\"\\\\textcolor{#1c2a43}{{-}\\\\:9x}\",\"\\\\textcolor{#1c2a42}{{-}\\\\:2x^{2}}\",\"\\\\textcolor{#1c2a41}{{+}\\\\:6x^{2}}\",\"\\\\textcolor{#1c2a40}{{-}\\\\:x^{3}}\"],\"s\":[\"circle\",\"circle\",\"box\",\"triangle\",\"triangle\",\"circle\"]}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "marks": {
+                  "mode": "shapes",
+                  "kinds": [
+                    0,
+                    0,
+                    1,
+                    2,
+                    2,
+                    0
+                  ],
+                  "shown": [
+                    0,
+                    1,
+                    5,
+                    2
+                  ],
+                  "colors": [
+                    "#2e6fa3",
+                    "#d1503f",
+                    "#3d9a5c"
+                  ],
+                  "degrees": [
+                    3,
+                    1,
+                    2
+                  ]
+                }
+              }
+            }
+          ],
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{-9x^{3}}\",\"\\\\textcolor{#1c2a44}{{-}\\\\:2x^{3}}\",\"\\\\textcolor{#1c2a43}{{-}\\\\:9x}\",\"\\\\textcolor{#1c2a42}{{-}\\\\:2x^{2}}\",\"\\\\textcolor{#1c2a41}{{+}\\\\:6x^{2}}\",\"\\\\textcolor{#1c2a40}{{-}\\\\:x^{3}}\"],\"s\":[\"circle\",\"circle\",\"box\",\"triangle\",\"triangle\",\"circle\"]}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "marks": {
+                  "mode": "shapes",
+                  "kinds": [
+                    0,
+                    0,
+                    1,
+                    2,
+                    2,
+                    0
+                  ],
+                  "shown": [
+                    0,
+                    1,
+                    5,
+                    2
+                  ],
+                  "colors": [
+                    "#2e6fa3",
+                    "#d1503f",
+                    "#3d9a5c"
+                  ],
+                  "degrees": [
+                    3,
+                    1,
+                    2
+                  ]
+                }
+              }
+            }
+          ],
+          "prompt": "Next, let's box in $-9x$. Are there any other terms that need to be boxed in?",
+          "choices": [
+            {
+              "text": "No, it's the only one",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Yes: $+6x^{2}$",
+              "isCorrect": false,
+              "misconceptionTag": "unlike_term_chosen"
+            },
+            {
+              "text": "Yes: $-2x^{2}$",
+              "isCorrect": false,
+              "misconceptionTag": "unlike_term_included"
+            }
+          ],
+          "explanationOnCorrect": "No other term has exactly $x$ (the same letter with the same power), so it's on its own."
+        },
+        {
+          "stepId": "mark_like_terms_3",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{-9x^{3}}\",\"\\\\textcolor{#1c2a44}{{-}\\\\:2x^{3}}\",\"\\\\textcolor{#1c2a43}{{-}\\\\:9x}\",\"\\\\textcolor{#1c2a42}{{-}\\\\:2x^{2}}\",\"\\\\textcolor{#1c2a41}{{+}\\\\:6x^{2}}\",\"\\\\textcolor{#1c2a40}{{-}\\\\:x^{3}}\"],\"s\":[\"circle\",\"circle\",\"box\",\"triangle\",\"triangle\",\"circle\"]}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "marks": {
+                  "mode": "shapes",
+                  "kinds": [
+                    0,
+                    0,
+                    1,
+                    2,
+                    2,
+                    0
+                  ],
+                  "shown": [
+                    0,
+                    1,
+                    5,
+                    2,
+                    3
+                  ],
+                  "colors": [
+                    "#2e6fa3",
+                    "#d1503f",
+                    "#3d9a5c"
+                  ],
+                  "degrees": [
+                    3,
+                    1,
+                    2
+                  ]
+                }
+              }
+            }
+          ],
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{-9x^{3}}\",\"\\\\textcolor{#1c2a44}{{-}\\\\:2x^{3}}\",\"\\\\textcolor{#1c2a43}{{-}\\\\:9x}\",\"\\\\textcolor{#1c2a42}{{-}\\\\:2x^{2}}\",\"\\\\textcolor{#1c2a41}{{+}\\\\:6x^{2}}\",\"\\\\textcolor{#1c2a40}{{-}\\\\:x^{3}}\"],\"s\":[\"circle\",\"circle\",\"box\",\"triangle\",\"triangle\",\"circle\"]}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "marks": {
+                  "mode": "shapes",
+                  "kinds": [
+                    0,
+                    0,
+                    1,
+                    2,
+                    2,
+                    0
+                  ],
+                  "shown": [
+                    0,
+                    1,
+                    5,
+                    2,
+                    3,
+                    4
+                  ],
+                  "colors": [
+                    "#2e6fa3",
+                    "#d1503f",
+                    "#3d9a5c"
+                  ],
+                  "degrees": [
+                    3,
+                    1,
+                    2
+                  ]
+                }
+              }
+            }
+          ],
+          "prompt": "Next, let's put a triangle around $-2x^{2}$. Are there any other terms that need a triangle?",
+          "choices": [
+            {
+              "text": "No, it's the only one",
+              "isCorrect": false,
+              "misconceptionTag": "missed_the_like_terms"
+            },
+            {
+              "text": "Yes: $+6x^{2}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Yes: $+6x^{2}$ and $-x^{3}$",
+              "isCorrect": false,
+              "misconceptionTag": "unlike_term_included"
+            }
+          ],
+          "explanationOnCorrect": "Both have exactly $x^{2}$ - the same letter with the same power - so they're like terms."
+        },
+        {
+          "stepId": "combine_like_terms",
+          "rowUpdates": [
+            {
+              "slotId": "result",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\textcolor{#2e6fa3}{-12x^{3}}\\textcolor{transparent}{{} + 4x^{2}}\\textcolor{#d1503f}{{} - 9x}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Now combine each set of like terms. Combine the circled terms: what is $-9x^{3} - 2x^{3} - x^{3}$?",
+          "choices": [
+            {
+              "text": "$-12x^{6}$",
+              "isCorrect": false,
+              "misconceptionTag": "added_the_exponents"
+            },
+            {
+              "text": "$12x^{3}$",
+              "isCorrect": false,
+              "misconceptionTag": "ignored_negative_signs"
+            },
+            {
+              "text": "$-12x^{3}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$-9x^{3} - 2x^{3} - x^{3} = -12x^{3}$. Only the numbers in front combine - the $x^{3}$ stays the same."
+        },
+        {
+          "stepId": "combine_like_terms_2",
+          "rowUpdates": [
+            {
+              "slotId": "result",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\textcolor{#2e6fa3}{-12x^{3}}\\textcolor{#3d9a5c}{{} + 4x^{2}}\\textcolor{#d1503f}{{} - 9x}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success",
+                "boxCols": [
+                  [
+                    5
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "Combine the terms in triangles: what is $-2x^{2} + 6x^{2}$?",
+          "choices": [
+            {
+              "text": "$+4x^{2}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$+4x^{4}$",
+              "isCorrect": false,
+              "misconceptionTag": "added_the_exponents"
+            },
+            {
+              "text": "$+8x^{2}$",
+              "isCorrect": false,
+              "misconceptionTag": "ignored_negative_signs"
+            }
+          ],
+          "explanationOnCorrect": "$-2x^{2} + 6x^{2} = 4x^{2}$. Only the numbers in front combine - the $x^{2}$ stays the same. So the expression simplifies to $-12x^{3} + 4x^{2} - 9x$."
+        }
+      ],
+      "eqColumnIndex": 4,
+      "columnCount": 9,
+      "panelRatio": "minmax(0, 7fr) minmax(0, 3fr)",
+      "exampleLatex": "-9x^{3} - 2x^{3} - 9x - 2x^{2} + 6x^{2} - x^{3}"
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{7x^{3}}\",\"\\\\textcolor{#1c2a44}{{+}\\\\:7x^{2}}\",\"\\\\textcolor{#1c2a43}{{-}\\\\:4x^{3}}\"],\"s\":[\"circle\",\"box\",\"circle\"]}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}"
+        ],
+        "marks": {
+          "mode": "shapes",
+          "kinds": [
+            0,
+            1,
+            0
+          ],
+          "shown": [],
+          "colors": [
+            "#2e6fa3",
+            "#d1503f"
+          ],
+          "degrees": [
+            3,
+            2
+          ]
+        }
+      },
+      "steps": [
+        {
+          "stepId": "mark_like_terms",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{7x^{3}}\",\"\\\\textcolor{#1c2a44}{{+}\\\\:7x^{2}}\",\"\\\\textcolor{#1c2a43}{{-}\\\\:4x^{3}}\"],\"s\":[\"circle\",\"box\",\"circle\"]}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "marks": {
+                  "mode": "shapes",
+                  "kinds": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "shown": [
+                    0
+                  ],
+                  "colors": [
+                    "#2e6fa3",
+                    "#d1503f"
+                  ],
+                  "degrees": [
+                    3,
+                    2
+                  ]
+                }
+              }
+            }
+          ],
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{7x^{3}}\",\"\\\\textcolor{#1c2a44}{{+}\\\\:7x^{2}}\",\"\\\\textcolor{#1c2a43}{{-}\\\\:4x^{3}}\"],\"s\":[\"circle\",\"box\",\"circle\"]}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "marks": {
+                  "mode": "shapes",
+                  "kinds": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "shown": [
+                    0,
+                    2
+                  ],
+                  "colors": [
+                    "#2e6fa3",
+                    "#d1503f"
+                  ],
+                  "degrees": [
+                    3,
+                    2
+                  ]
+                }
+              }
+            }
+          ],
+          "prompt": "Let's start with $7x^{3}$. Are there any other terms that need to be circled?",
+          "choices": [
+            {
+              "text": "Yes: $-4x^{3}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "No, it's the only one",
+              "isCorrect": false,
+              "misconceptionTag": "missed_the_like_terms"
+            },
+            {
+              "text": "Yes: $+7x^{2}$ and $-4x^{3}$",
+              "isCorrect": false,
+              "misconceptionTag": "unlike_term_included"
+            }
+          ],
+          "explanationOnCorrect": "Both have exactly $x^{3}$ - the same letter with the same power - so they're like terms."
+        },
+        {
+          "stepId": "mark_like_terms_2",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{7x^{3}}\",\"\\\\textcolor{#1c2a44}{{+}\\\\:7x^{2}}\",\"\\\\textcolor{#1c2a43}{{-}\\\\:4x^{3}}\"],\"s\":[\"circle\",\"box\",\"circle\"]}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "marks": {
+                  "mode": "shapes",
+                  "kinds": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "shown": [
+                    0,
+                    2,
+                    1
+                  ],
+                  "colors": [
+                    "#2e6fa3",
+                    "#d1503f"
+                  ],
+                  "degrees": [
+                    3,
+                    2
+                  ]
+                }
+              }
+            }
+          ],
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{7x^{3}}\",\"\\\\textcolor{#1c2a44}{{+}\\\\:7x^{2}}\",\"\\\\textcolor{#1c2a43}{{-}\\\\:4x^{3}}\"],\"s\":[\"circle\",\"box\",\"circle\"]}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "marks": {
+                  "mode": "shapes",
+                  "kinds": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "shown": [
+                    0,
+                    2,
+                    1
+                  ],
+                  "colors": [
+                    "#2e6fa3",
+                    "#d1503f"
+                  ],
+                  "degrees": [
+                    3,
+                    2
+                  ]
+                }
+              }
+            }
+          ],
+          "prompt": "Next, let's box in $7x^{2}$. Are there any other terms that need to be boxed in?",
+          "choices": [
+            {
+              "text": "Yes: $+7x^{3}$",
+              "isCorrect": false,
+              "misconceptionTag": "unlike_term_chosen"
+            },
+            {
+              "text": "Yes: $-4x^{3}$",
+              "isCorrect": false,
+              "misconceptionTag": "unlike_term_included"
+            },
+            {
+              "text": "No, it's the only one",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "No other term has exactly $x^{2}$ (the same letter with the same power), so it's on its own."
+        },
+        {
+          "stepId": "combine_like_terms",
+          "rowUpdates": [
+            {
+              "slotId": "result",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\textcolor{#2e6fa3}{3x^{3}}\\textcolor{#d1503f}{{} + 7x^{2}}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success",
+                "boxCols": [
+                  [
+                    5
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "Now combine each set of like terms. Combine the circled terms: what is $7x^{3} - 4x^{3}$?",
+          "choices": [
+            {
+              "text": "$3x^{3}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$3x^{6}$",
+              "isCorrect": false,
+              "misconceptionTag": "added_the_exponents"
+            },
+            {
+              "text": "$11x^{3}$",
+              "isCorrect": false,
+              "misconceptionTag": "ignored_negative_signs"
+            }
+          ],
+          "explanationOnCorrect": "$7x^{3} - 4x^{3} = 3x^{3}$. Only the numbers in front combine - the $x^{3}$ stays the same. So the expression simplifies to $3x^{3} + 7x^{2}$."
+        }
+      ],
+      "eqColumnIndex": 4,
+      "columnCount": 9,
+      "panelRatio": "minmax(0, 7fr) minmax(0, 3fr)",
+      "exampleLatex": "7x^{3} + 7x^{2} - 4x^{3}"
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{-8x^{2}}\",\"\\\\textcolor{#1c2a44}{{-}\\\\:10}\",\"\\\\textcolor{#1c2a43}{{+}\\\\:7x}\",\"\\\\textcolor{#1c2a42}{{+}\\\\:9x}\",\"\\\\textcolor{#1c2a41}{{-}\\\\:6x^{2}}\",\"\\\\textcolor{#1c2a40}{{-}\\\\:x}\",\"\\\\textcolor{#1c2a3f}{{-}\\\\:8}\"],\"s\":[\"circle\",\"box\",\"triangle\",\"triangle\",\"circle\",\"triangle\",\"box\"]}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}"
+        ],
+        "marks": {
+          "mode": "shapes",
+          "kinds": [
+            0,
+            1,
+            2,
+            2,
+            0,
+            2,
+            1
+          ],
+          "shown": [],
+          "colors": [
+            "#2e6fa3",
+            "#d1503f",
+            "#3d9a5c"
+          ],
+          "degrees": [
+            2,
+            0,
+            1
+          ]
+        }
+      },
+      "steps": [
+        {
+          "stepId": "mark_like_terms",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{-8x^{2}}\",\"\\\\textcolor{#1c2a44}{{-}\\\\:10}\",\"\\\\textcolor{#1c2a43}{{+}\\\\:7x}\",\"\\\\textcolor{#1c2a42}{{+}\\\\:9x}\",\"\\\\textcolor{#1c2a41}{{-}\\\\:6x^{2}}\",\"\\\\textcolor{#1c2a40}{{-}\\\\:x}\",\"\\\\textcolor{#1c2a3f}{{-}\\\\:8}\"],\"s\":[\"circle\",\"box\",\"triangle\",\"triangle\",\"circle\",\"triangle\",\"box\"]}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "marks": {
+                  "mode": "shapes",
+                  "kinds": [
+                    0,
+                    1,
+                    2,
+                    2,
+                    0,
+                    2,
+                    1
+                  ],
+                  "shown": [
+                    0
+                  ],
+                  "colors": [
+                    "#2e6fa3",
+                    "#d1503f",
+                    "#3d9a5c"
+                  ],
+                  "degrees": [
+                    2,
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          ],
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{-8x^{2}}\",\"\\\\textcolor{#1c2a44}{{-}\\\\:10}\",\"\\\\textcolor{#1c2a43}{{+}\\\\:7x}\",\"\\\\textcolor{#1c2a42}{{+}\\\\:9x}\",\"\\\\textcolor{#1c2a41}{{-}\\\\:6x^{2}}\",\"\\\\textcolor{#1c2a40}{{-}\\\\:x}\",\"\\\\textcolor{#1c2a3f}{{-}\\\\:8}\"],\"s\":[\"circle\",\"box\",\"triangle\",\"triangle\",\"circle\",\"triangle\",\"box\"]}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "marks": {
+                  "mode": "shapes",
+                  "kinds": [
+                    0,
+                    1,
+                    2,
+                    2,
+                    0,
+                    2,
+                    1
+                  ],
+                  "shown": [
+                    0,
+                    4
+                  ],
+                  "colors": [
+                    "#2e6fa3",
+                    "#d1503f",
+                    "#3d9a5c"
+                  ],
+                  "degrees": [
+                    2,
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          ],
+          "prompt": "Let's start with $-8x^{2}$. Are there any other terms that need to be circled?",
+          "choices": [
+            {
+              "text": "Yes: $+7x$ and $-6x^{2}$",
+              "isCorrect": false,
+              "misconceptionTag": "unlike_term_included"
+            },
+            {
+              "text": "Yes: $-6x^{2}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "No, it's the only one",
+              "isCorrect": false,
+              "misconceptionTag": "missed_the_like_terms"
+            }
+          ],
+          "explanationOnCorrect": "Both have exactly $x^{2}$ - the same letter with the same power - so they're like terms."
+        },
+        {
+          "stepId": "mark_like_terms_2",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{-8x^{2}}\",\"\\\\textcolor{#1c2a44}{{-}\\\\:10}\",\"\\\\textcolor{#1c2a43}{{+}\\\\:7x}\",\"\\\\textcolor{#1c2a42}{{+}\\\\:9x}\",\"\\\\textcolor{#1c2a41}{{-}\\\\:6x^{2}}\",\"\\\\textcolor{#1c2a40}{{-}\\\\:x}\",\"\\\\textcolor{#1c2a3f}{{-}\\\\:8}\"],\"s\":[\"circle\",\"box\",\"triangle\",\"triangle\",\"circle\",\"triangle\",\"box\"]}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "marks": {
+                  "mode": "shapes",
+                  "kinds": [
+                    0,
+                    1,
+                    2,
+                    2,
+                    0,
+                    2,
+                    1
+                  ],
+                  "shown": [
+                    0,
+                    4,
+                    1
+                  ],
+                  "colors": [
+                    "#2e6fa3",
+                    "#d1503f",
+                    "#3d9a5c"
+                  ],
+                  "degrees": [
+                    2,
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          ],
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{-8x^{2}}\",\"\\\\textcolor{#1c2a44}{{-}\\\\:10}\",\"\\\\textcolor{#1c2a43}{{+}\\\\:7x}\",\"\\\\textcolor{#1c2a42}{{+}\\\\:9x}\",\"\\\\textcolor{#1c2a41}{{-}\\\\:6x^{2}}\",\"\\\\textcolor{#1c2a40}{{-}\\\\:x}\",\"\\\\textcolor{#1c2a3f}{{-}\\\\:8}\"],\"s\":[\"circle\",\"box\",\"triangle\",\"triangle\",\"circle\",\"triangle\",\"box\"]}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "marks": {
+                  "mode": "shapes",
+                  "kinds": [
+                    0,
+                    1,
+                    2,
+                    2,
+                    0,
+                    2,
+                    1
+                  ],
+                  "shown": [
+                    0,
+                    4,
+                    1,
+                    6
+                  ],
+                  "colors": [
+                    "#2e6fa3",
+                    "#d1503f",
+                    "#3d9a5c"
+                  ],
+                  "degrees": [
+                    2,
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          ],
+          "prompt": "Next, let's box in $-10$. Are there any other terms that need to be boxed in?",
+          "choices": [
+            {
+              "text": "No, it's the only one",
+              "isCorrect": false,
+              "misconceptionTag": "missed_the_like_terms"
+            },
+            {
+              "text": "Yes: $-8$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Yes: $+7x$ and $-8$",
+              "isCorrect": false,
+              "misconceptionTag": "unlike_term_included"
+            }
+          ],
+          "explanationOnCorrect": "$-10$ and $-8$ are both numbers with no variable, so they're like terms."
+        },
+        {
+          "stepId": "mark_like_terms_3",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{-8x^{2}}\",\"\\\\textcolor{#1c2a44}{{-}\\\\:10}\",\"\\\\textcolor{#1c2a43}{{+}\\\\:7x}\",\"\\\\textcolor{#1c2a42}{{+}\\\\:9x}\",\"\\\\textcolor{#1c2a41}{{-}\\\\:6x^{2}}\",\"\\\\textcolor{#1c2a40}{{-}\\\\:x}\",\"\\\\textcolor{#1c2a3f}{{-}\\\\:8}\"],\"s\":[\"circle\",\"box\",\"triangle\",\"triangle\",\"circle\",\"triangle\",\"box\"]}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "marks": {
+                  "mode": "shapes",
+                  "kinds": [
+                    0,
+                    1,
+                    2,
+                    2,
+                    0,
+                    2,
+                    1
+                  ],
+                  "shown": [
+                    0,
+                    4,
+                    1,
+                    6,
+                    2
+                  ],
+                  "colors": [
+                    "#2e6fa3",
+                    "#d1503f",
+                    "#3d9a5c"
+                  ],
+                  "degrees": [
+                    2,
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          ],
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "TERMRUN:{\"t\":[\"\\\\textcolor{#1c2a45}{-8x^{2}}\",\"\\\\textcolor{#1c2a44}{{-}\\\\:10}\",\"\\\\textcolor{#1c2a43}{{+}\\\\:7x}\",\"\\\\textcolor{#1c2a42}{{+}\\\\:9x}\",\"\\\\textcolor{#1c2a41}{{-}\\\\:6x^{2}}\",\"\\\\textcolor{#1c2a40}{{-}\\\\:x}\",\"\\\\textcolor{#1c2a3f}{{-}\\\\:8}\"],\"s\":[\"circle\",\"box\",\"triangle\",\"triangle\",\"circle\",\"triangle\",\"box\"]}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "marks": {
+                  "mode": "shapes",
+                  "kinds": [
+                    0,
+                    1,
+                    2,
+                    2,
+                    0,
+                    2,
+                    1
+                  ],
+                  "shown": [
+                    0,
+                    4,
+                    1,
+                    6,
+                    2,
+                    3,
+                    5
+                  ],
+                  "colors": [
+                    "#2e6fa3",
+                    "#d1503f",
+                    "#3d9a5c"
+                  ],
+                  "degrees": [
+                    2,
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          ],
+          "prompt": "Next, let's put a triangle around $7x$. Are there any other terms that need a triangle?",
+          "choices": [
+            {
+              "text": "Yes: $+9x$ and $-x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Yes: $+9x$",
+              "isCorrect": false,
+              "misconceptionTag": "missed_a_like_term"
+            },
+            {
+              "text": "No, it's the only one",
+              "isCorrect": false,
+              "misconceptionTag": "missed_the_like_terms"
+            }
+          ],
+          "explanationOnCorrect": "They all have exactly $x$ - the same letter with the same power - so they're like terms."
+        },
+        {
+          "stepId": "combine_like_terms",
+          "rowUpdates": [
+            {
+              "slotId": "result",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\textcolor{#2e6fa3}{-14x^{2}}\\textcolor{transparent}{{} + 15x}\\textcolor{transparent}{{} - 18}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Now combine each set of like terms. Combine the circled terms: what is $-8x^{2} - 6x^{2}$?",
+          "choices": [
+            {
+              "text": "$-14x^{2}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-14x^{4}$",
+              "isCorrect": false,
+              "misconceptionTag": "added_the_exponents"
+            },
+            {
+              "text": "$14x^{2}$",
+              "isCorrect": false,
+              "misconceptionTag": "ignored_negative_signs"
+            }
+          ],
+          "explanationOnCorrect": "$-8x^{2} - 6x^{2} = -14x^{2}$. Only the numbers in front combine - the $x^{2}$ stays the same."
+        },
+        {
+          "stepId": "combine_like_terms_2",
+          "rowUpdates": [
+            {
+              "slotId": "result",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\textcolor{#2e6fa3}{-14x^{2}}\\textcolor{transparent}{{} + 15x}\\textcolor{#d1503f}{{} - 18}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Combine the boxed terms: what is $-10 - 8$?",
+          "choices": [
+            {
+              "text": "$+18$",
+              "isCorrect": false,
+              "misconceptionTag": "ignored_negative_signs"
+            },
+            {
+              "text": "$-17$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "$-18$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$-10 - 8 = -18$."
+        },
+        {
+          "stepId": "combine_like_terms_3",
+          "rowUpdates": [
+            {
+              "slotId": "result",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\textcolor{#2e6fa3}{-14x^{2}}\\textcolor{#3d9a5c}{{} + 15x}\\textcolor{#d1503f}{{} - 18}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success",
+                "boxCols": [
+                  [
+                    5
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "Combine the terms in triangles: what is $7x + 9x - x$?",
+          "choices": [
+            {
+              "text": "$+17x$",
+              "isCorrect": false,
+              "misconceptionTag": "ignored_negative_signs"
+            },
+            {
+              "text": "$+15x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$+15x^{2}$",
+              "isCorrect": false,
+              "misconceptionTag": "added_the_exponents"
+            }
+          ],
+          "explanationOnCorrect": "$7x + 9x - x = 15x$. Only the numbers in front combine - the $x$ stays the same. So the expression simplifies to $-14x^{2} + 15x - 18$."
+        }
+      ],
+      "eqColumnIndex": 4,
+      "columnCount": 9,
+      "panelRatio": "minmax(0, 7fr) minmax(0, 3fr)",
+      "exampleLatex": "-8x^{2} - 10 + 7x + 9x - 6x^{2} - x - 8"
+    }
+  }
+]

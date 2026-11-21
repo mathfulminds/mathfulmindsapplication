@@ -1,0 +1,1046 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "7x",
+          "PLAINTEXT:\u0003+\\hspace{0.5em}9\u0004",
+          "<",
+          "PLAINTEXT:\u0003-1.5\u0004"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "PLAINTEXT:\u0003-9\u0004",
+                  "",
+                  "PLAINTEXT:\u0003-9\u0004"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes the +\u00039\u0004 on the side with the variable?",
+          "choices": [
+            {
+              "text": "Subtracting \u00039\u0004 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding \u00039\u0004 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Dividing both sides by \u00039\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting \u00039\u0004 from both sides."
+        },
+        {
+          "stepId": "sign_flip_check_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here?",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Adding or subtracting the same value from both sides never flips an inequality - only multiplying or dividing by a negative number does."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "7x",
+                  "MARKEDTERM:PLAINTEXT:\u0003+\\hspace{0.5em}9\u0004",
+                  "<",
+                  "PLAINTEXT:\u0003-1.5\u0004"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:PLAINTEXT:\u0003-9\u0004",
+                  "",
+                  "PLAINTEXT:\u0003-9\u0004"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is \u00039\u0004 - \u00039\u0004?",
+          "choices": [
+            {
+              "text": "$2$ × \u00039\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "\u00039\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "$0$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "7x",
+                  "\\phantom{0}",
+                  "<",
+                  "PLAINTEXT:\u0003-10.5\u0004"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is \u0003-1.5\u0004 - \u00039\u0004?",
+          "choices": [
+            {
+              "text": "\u0003-10.5\u0004",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "\u0003-1.5\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "\u000310.5\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to \u0003-10.5\u0004. The rest of the inequality gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\dfrac{7x}{7}",
+                  "\\phantom{0}",
+                  "<",
+                  "STACKEDFRACTION:\u0003-10.5\u0004\u00057"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 7?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by $7$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by $7$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Dividing both sides by \u0003-10.5\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by 7."
+        },
+        {
+          "stepId": "sign_flip_check_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (dividing both sides by 7)",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "7 is positive, so dividing both sides by it does not flip the inequality sign."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:7\u0006x\u00057",
+                  "\\phantom{0}",
+                  "<",
+                  "STACKEDFRACTION:\u0003-10.5\u0004\u00057"
+                ]
+              }
+            },
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 7 ÷ 7?",
+          "choices": [
+            {
+              "text": "$1$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$0$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "$7$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 7 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "<",
+                  "PLAINTEXT:\u0003-1.5\u0004"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What number completes the inequality? Use bar notation if it repeats.",
+          "choices": [
+            {
+              "text": "\u00031.5\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "\u0003-1.5\u0004",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-1.6$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            }
+          ],
+          "explanationOnCorrect": "The value is \u0003-1.5\u0004."
+        },
+        {
+          "stepId": "graph_solution",
+          "rowUpdates": [],
+          "prompt": "Which number line shows x < \u0003-1.5\u0004?",
+          "choices": [
+            {
+              "text": "GRAPH:-1.5|left|0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "GRAPH:-1.5|right|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_graph"
+            },
+            {
+              "text": "GRAPH:-1.5|left|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_boundary"
+            },
+            {
+              "text": "GRAPH:-1.5|right|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_direction"
+            }
+          ],
+          "explanationOnCorrect": "An open circle, shaded to the left, matches x < \u0003-1.5\u0004."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "PLAINTEXT:\u0003-17.1\u0004",
+          "\\leq",
+          "7x",
+          "PLAINTEXT:\u0003+\\hspace{0.5em}2.5\u0004"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "PLAINTEXT:\u0003-2.5\u0004",
+                  "",
+                  "\\phantom{0}",
+                  "PLAINTEXT:\u0003-2.5\u0004"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes the +\u00032.5\u0004 on the side with the variable?",
+          "choices": [
+            {
+              "text": "Adding \u00032.5\u0004 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Dividing both sides by \u00032.5\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting \u00032.5\u0004 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting \u00032.5\u0004 from both sides."
+        },
+        {
+          "stepId": "sign_flip_check_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\leq",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here?",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Adding or subtracting the same value from both sides never flips an inequality - only multiplying or dividing by a negative number does."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "PLAINTEXT:\u0003-17.1\u0004",
+                  "\\leq",
+                  "7x",
+                  "MARKEDTERM:PLAINTEXT:\u0003+\\hspace{0.5em}2.5\u0004"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "PLAINTEXT:\u0003-2.5\u0004",
+                  "",
+                  "\\phantom{0}",
+                  "MARKEDTERM:PLAINTEXT:\u0003-2.5\u0004"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is \u00032.5\u0004 - \u00032.5\u0004?",
+          "choices": [
+            {
+              "text": "$2$ × \u00032.5\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$0$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "\u00032.5\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "PLAINTEXT:\u0003-19.6\u0004",
+                  "\\leq",
+                  "7x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is \u0003-17.1\u0004 - \u00032.5\u0004?",
+          "choices": [
+            {
+              "text": "\u000319.6\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "\u0003-19.6\u0004",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "\u0003-17.1\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to \u0003-19.6\u0004. The rest of the inequality gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "STACKEDFRACTION:\u0003-19.6\u0004\u00057",
+                  "\\leq",
+                  "\\dfrac{7x}{7}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 7?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by $7$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by \u0003-19.6\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            },
+            {
+              "text": "Dividing both sides by $7$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by 7."
+        },
+        {
+          "stepId": "sign_flip_check_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\leq",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (dividing both sides by 7)",
+          "choices": [
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "7 is positive, so dividing both sides by it does not flip the inequality sign."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "STACKEDFRACTION:\u0003-19.6\u0004\u00057",
+                  "\\leq",
+                  "MARKEDFRACTION:7\u0006x\u00057",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\leq",
+                  "x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 7 ÷ 7?",
+          "choices": [
+            {
+              "text": "$7$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "$1$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$0$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 7 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "PLAINTEXT:\u0003-2.8\u0004",
+                  "\\leq",
+                  "x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What number completes the inequality? Use bar notation if it repeats.",
+          "choices": [
+            {
+              "text": "\u0003-2.8\u0004",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-2.9$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "\u00032.8\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "The value is \u0003-2.8\u0004."
+        },
+        {
+          "stepId": "canonicalize_orientation",
+          "rowUpdates": [
+            {
+              "slotId": "canonicalized",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\geq",
+                  "PLAINTEXT:\u0003-2.8\u0004",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "We want x written first. Does the inequality symbol flip when you swap which side x is on?",
+          "choices": [
+            {
+              "text": "No - the symbol stays the same",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_symbol_flips_on_side_swap"
+            },
+            {
+              "text": "Yes - the symbol flips when you swap sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Swapping which side each quantity sits on flips the symbol: \u0003-2.8\u0004 ≤ x becomes x ≥ \u0003-2.8\u0004."
+        },
+        {
+          "stepId": "graph_solution",
+          "rowUpdates": [],
+          "prompt": "Which number line shows x ≥ \u0003-2.8\u0004?",
+          "choices": [
+            {
+              "text": "GRAPH:-2.8|left|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_direction"
+            },
+            {
+              "text": "GRAPH:-2.8|right|1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "GRAPH:-2.8|left|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_graph"
+            },
+            {
+              "text": "GRAPH:-2.8|right|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_boundary"
+            }
+          ],
+          "explanationOnCorrect": "A closed circle, shaded to the right, matches x ≥ \u0003-2.8\u0004."
+        }
+      ],
+      "eqColumnIndex": 1,
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "PLAINTEXT:\u00034\u0004",
+          "+\\hspace{0.5em}10x",
+          "<",
+          "PLAINTEXT:\u000319\u0004"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "PLAINTEXT:\u0003-4\u0004",
+                  "\\phantom{0}",
+                  "",
+                  "PLAINTEXT:\u0003-4\u0004"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes the +\u00034\u0004 on the side with the variable?",
+          "choices": [
+            {
+              "text": "Dividing both sides by \u00034\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting \u00034\u0004 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding \u00034\u0004 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting \u00034\u0004 from both sides."
+        },
+        {
+          "stepId": "sign_flip_check_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here?",
+          "choices": [
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            }
+          ],
+          "explanationOnCorrect": "Adding or subtracting the same value from both sides never flips an inequality - only multiplying or dividing by a negative number does."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "MARKEDTERM:PLAINTEXT:\u00034\u0004",
+                  "+\\hspace{0.5em}10x",
+                  "<",
+                  "PLAINTEXT:\u000319\u0004"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "MARKEDTERM:PLAINTEXT:\u0003-4\u0004",
+                  "\\phantom{0}",
+                  "",
+                  "PLAINTEXT:\u0003-4\u0004"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is \u00034\u0004 - \u00034\u0004?",
+          "choices": [
+            {
+              "text": "$2$ × \u00034\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$0$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "\u00034\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "10x",
+                  "<",
+                  "PLAINTEXT:\u000315\u0004"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is \u000319\u0004 - \u00034\u0004?",
+          "choices": [
+            {
+              "text": "\u0003-15\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "\u000315\u0004",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "\u000319\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to \u000315\u0004. The rest of the inequality gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\dfrac{10x}{10}",
+                  "<",
+                  "STACKEDFRACTION:\u000315\u0004\u000510"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 10?",
+          "choices": [
+            {
+              "text": "Dividing both sides by $10$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by $10$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by \u000315\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by 10."
+        },
+        {
+          "stepId": "sign_flip_check_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "<",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Does the inequality sign flip here? (dividing both sides by 10)",
+          "choices": [
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
+            }
+          ],
+          "explanationOnCorrect": "10 is positive, so dividing both sides by it does not flip the inequality sign."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDFRACTION:10\u0006x\u000510",
+                  "<",
+                  "STACKEDFRACTION:\u000315\u0004\u000510"
+                ]
+              }
+            },
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "x",
+                  "<",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 10 ÷ 10?",
+          "choices": [
+            {
+              "text": "$0$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "$1$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$10$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 10 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "x",
+                  "<",
+                  "PLAINTEXT:\u00031.5\u0004"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What number completes the inequality? Use bar notation if it repeats.",
+          "choices": [
+            {
+              "text": "\u0003-1.5\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "\u00031.5\u0004",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$1.6$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            }
+          ],
+          "explanationOnCorrect": "The value is \u00031.5\u0004."
+        },
+        {
+          "stepId": "graph_solution",
+          "rowUpdates": [],
+          "prompt": "Which number line shows x < \u00031.5\u0004?",
+          "choices": [
+            {
+              "text": "GRAPH:1.5|left|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_boundary"
+            },
+            {
+              "text": "GRAPH:1.5|left|0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "GRAPH:1.5|right|0",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_direction"
+            },
+            {
+              "text": "GRAPH:1.5|right|1",
+              "isCorrect": false,
+              "misconceptionTag": "misreads_inequality_graph"
+            }
+          ],
+          "explanationOnCorrect": "An open circle, shaded to the left, matches x < \u00031.5\u0004."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right"
+    }
+  }
+]

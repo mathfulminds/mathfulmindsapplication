@@ -1,0 +1,2708 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "4(x - 1)^2",
+          "+\\hspace{0.5em}5",
+          "\\mkern1mu=\\mkern1mu",
+          "329",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}"
+        ],
+        "noWidthCols": [
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "sq_goal_constant",
+          "rowUpdates": [
+            {
+              "slotId": "sq_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-5",
+                  "\\phantom{0}",
+                  "-5",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "First, get the square by itself. What undoes the +5?",
+          "choices": [
+            {
+              "text": "Adding 5 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Subtracting 5 from the side with the square only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 5 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting 5 from both sides."
+        },
+        {
+          "stepId": "sq_cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "4(x - 1)^2",
+                  "MARKEDTERM:+\\hspace{0.5em}5",
+                  "\\mkern1mu=\\mkern1mu",
+                  "329",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "noWidthCols": [
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "sq_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-5",
+                  "\\phantom{0}",
+                  "-5",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 5 - 5?",
+          "choices": [
+            {
+              "text": "10",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "5",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "sq_combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "sq_simplified",
+              "row": {
+                "cells": [
+                  "4(x - 1)^2",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "324",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 329 - 5?",
+          "choices": [
+            {
+              "text": "-324",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "324",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "334",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to 324. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "sq_eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "sq_simplified",
+              "row": {
+                "cells": [
+                  "\\dfrac{4(x - 1)^2}{4}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{324}{4}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying (x - 1)² by 4?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 4",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Dividing both sides by 5",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            },
+            {
+              "text": "Multiplying both sides by 4",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "The 4 cancels when we divide both sides by 4."
+        },
+        {
+          "stepId": "sq_confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "sq_simplified",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:4\u0006(x - 1)^2\u00054",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{324}{4}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "sq_isolated",
+              "row": {
+                "cells": [
+                  "\\mathllap{\\textcolor{transparent}{\\sqrt{(x - 1)^2\\rule[-0.1em]{0pt}{1.15em}}}}(x - 1)^2",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "What is 4 ÷ 4?",
+          "choices": [
+            {
+              "text": "4",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The 4 divided by itself is 1, so the square is by itself."
+        },
+        {
+          "stepId": "sq_compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "sq_isolated",
+              "row": {
+                "cells": [
+                  "\\mathllap{\\textcolor{transparent}{\\sqrt{(x - 1)^2\\rule[-0.1em]{0pt}{1.15em}}}}(x - 1)^2",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "81",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "324 ÷ 4 = ? What is (x - 1)² equal to?",
+          "choices": [
+            {
+              "text": "-81",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "324",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            },
+            {
+              "text": "81",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "324 ÷ 4 = 81. Same signs give a positive result."
+        },
+        {
+          "stepId": "sq_goal_root",
+          "rowUpdates": [
+            {
+              "slotId": "sq_isolated",
+              "row": {
+                "cells": [
+                  "\\sqrt{(x - 1)^2\\rule[-0.1em]{0pt}{1.15em}}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\sqrt{81\\rule[-0.1em]{0pt}{1.15em}}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "What undoes squaring (x - 1)?",
+          "choices": [
+            {
+              "text": "Taking the square root of both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Taking the cube root of both sides",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_root"
+            },
+            {
+              "text": "Dividing both sides by 2",
+              "isCorrect": false,
+              "misconceptionTag": "thinks_square_means_times_two"
+            }
+          ],
+          "explanationOnCorrect": "A square root undoes a square: the square root of (x - 1)² is just x - 1."
+        },
+        {
+          "stepId": "sq_count_roots",
+          "rowUpdates": [
+            {
+              "slotId": "sq_isolated",
+              "row": {
+                "cells": [
+                  "\\sqrt{(x - 1)^2\\rule[-0.1em]{0pt}{1.15em}}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\pm\\sqrt{81\\rule[-0.1em]{0pt}{1.15em}}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "How many numbers can you square to get 81?",
+          "choices": [
+            {
+              "text": "One: 9",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_negative_root"
+            },
+            {
+              "text": "None",
+              "isCorrect": false,
+              "misconceptionTag": "no_roots"
+            },
+            {
+              "text": "Two: 9 and -9",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "9² = 81 and (-9)² = 81, so both work. That's why we write ± (plus or minus)."
+        },
+        {
+          "stepId": "sq_split",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "x",
+                  "-\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "9",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "-\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-9"
+                ]
+              }
+            }
+          ],
+          "prompt": "So x - 1 = ±√81. Which two equations does that make?",
+          "choices": [
+            {
+              "text": "x - 1 = 9 or x - 1 = -9",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x - 1 = 81 or x - 1 = -81",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_square_root"
+            },
+            {
+              "text": "x - 1 = 9 only",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_negative_root"
+            }
+          ],
+          "explanationOnCorrect": "√81 = 9, so x - 1 can be 9 or -9 (both square to 81). It splits into two equations, one for each."
+        },
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+1",
+                  "\\phantom{0}",
+                  "+1",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Start with the first equation, x - 1 = 9. What undoes the -1?",
+          "choices": [
+            {
+              "text": "Subtracting 1 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Adding 1 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 1 to the side with x only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo subtraction by adding 1 to both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "x",
+                  "MARKEDTERM:-\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "9",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "-\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-9"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+1",
+                  "\\phantom{0}",
+                  "+1",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -1 + 1?",
+          "choices": [
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "1",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "10",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 9 + 1?",
+          "choices": [
+            {
+              "text": "10",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "8",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "-10",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to 10. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "goal_eliminate_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+1",
+                  "\\phantom{0}",
+                  "+1",
+                  "",
+                  "\\phantom{0}",
+                  "+1",
+                  "\\phantom{0}",
+                  "+1"
+                ]
+              }
+            }
+          ],
+          "prompt": "Now the second equation, x - 1 = -9. What undoes the -1?",
+          "choices": [
+            {
+              "text": "Adding 1 to the side with x only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 1 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Adding 1 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo subtraction by adding 1 to both sides."
+        },
+        {
+          "stepId": "cancel_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "x",
+                  "MARKEDTERM:-\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "9",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "MARKEDTERM:-\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-9"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+1",
+                  "\\phantom{0}",
+                  "+1",
+                  "",
+                  "\\phantom{0}",
+                  "MARKEDTERM:+1",
+                  "\\phantom{0}",
+                  "+1"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -1 + 1?",
+          "choices": [
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "10",
+                  "\\phantom{0}",
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-8"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    5,
+                    6,
+                    7,
+                    8
+                  ]
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What is -9 + 1?",
+          "choices": [
+            {
+              "text": "8",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-8",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-10",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -8. The rest of the equation gets brought down unchanged."
+        }
+      ],
+      "eqColumnIndex": 4,
+      "columnCount": 9,
+      "termAlign": "right",
+      "alignColumns": true
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "2(2x - 5)^2",
+          "\\phantom{0}",
+          "\\mkern1mu=\\mkern1mu",
+          "50",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0
+        ],
+        "noWidthCols": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "sq_eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\dfrac{2(2x - 5)^2}{2}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{50}{2}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "First, get the square by itself. What undoes multiplying (2x - 5)² by 2?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 2",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 2 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Multiplying both sides by 2",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "The 2 cancels when we divide both sides by 2."
+        },
+        {
+          "stepId": "sq_confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:2\u0006(2x - 5)^2\u00052",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{50}{2}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "sq_isolated",
+              "row": {
+                "cells": [
+                  "\\mathllap{\\textcolor{transparent}{\\sqrt{(2x - 5)^2\\rule[-0.1em]{0pt}{1.15em}}}}(2x - 5)^2",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "What is 2 ÷ 2?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The 2 divided by itself is 1, so the square is by itself."
+        },
+        {
+          "stepId": "sq_compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "sq_isolated",
+              "row": {
+                "cells": [
+                  "\\mathllap{\\textcolor{transparent}{\\sqrt{(2x - 5)^2\\rule[-0.1em]{0pt}{1.15em}}}}(2x - 5)^2",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "25",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "50 ÷ 2 = ? What is (2x - 5)² equal to?",
+          "choices": [
+            {
+              "text": "-25",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "25",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "50",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            }
+          ],
+          "explanationOnCorrect": "50 ÷ 2 = 25. Same signs give a positive result."
+        },
+        {
+          "stepId": "sq_goal_root",
+          "rowUpdates": [
+            {
+              "slotId": "sq_isolated",
+              "row": {
+                "cells": [
+                  "\\sqrt{(2x - 5)^2\\rule[-0.1em]{0pt}{1.15em}}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\sqrt{25\\rule[-0.1em]{0pt}{1.15em}}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "What undoes squaring (2x - 5)?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 2",
+              "isCorrect": false,
+              "misconceptionTag": "thinks_square_means_times_two"
+            },
+            {
+              "text": "Taking the square root of both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Taking the cube root of both sides",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_root"
+            }
+          ],
+          "explanationOnCorrect": "A square root undoes a square: the square root of (2x - 5)² is just 2x - 5."
+        },
+        {
+          "stepId": "sq_count_roots",
+          "rowUpdates": [
+            {
+              "slotId": "sq_isolated",
+              "row": {
+                "cells": [
+                  "\\sqrt{(2x - 5)^2\\rule[-0.1em]{0pt}{1.15em}}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\pm\\sqrt{25\\rule[-0.1em]{0pt}{1.15em}}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "How many numbers can you square to get 25?",
+          "choices": [
+            {
+              "text": "One: 5",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_negative_root"
+            },
+            {
+              "text": "Two: 5 and -5",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "None",
+              "isCorrect": false,
+              "misconceptionTag": "no_roots"
+            }
+          ],
+          "explanationOnCorrect": "5² = 25 and (-5)² = 25, so both work. That's why we write ± (plus or minus)."
+        },
+        {
+          "stepId": "sq_split",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "2x",
+                  "-\\hspace{0.5em}5",
+                  "\\mkern1mu=\\mkern1mu",
+                  "5",
+                  "\\;\\text{or}\\;",
+                  "2x",
+                  "-\\hspace{0.5em}5",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-5"
+                ]
+              }
+            }
+          ],
+          "prompt": "So 2x - 5 = ±√25. Which two equations does that make?",
+          "choices": [
+            {
+              "text": "2x - 5 = 5 only",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_negative_root"
+            },
+            {
+              "text": "2x - 5 = 25 or 2x - 5 = -25",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_square_root"
+            },
+            {
+              "text": "2x - 5 = 5 or 2x - 5 = -5",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "√25 = 5, so 2x - 5 can be 5 or -5 (both square to 25). It splits into two equations, one for each."
+        },
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+5",
+                  "\\phantom{0}",
+                  "+5",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Start with the first equation, 2x - 5 = 5. What undoes the -5?",
+          "choices": [
+            {
+              "text": "Adding 5 to the side with x only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 5 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Adding 5 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo subtraction by adding 5 to both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "2x",
+                  "MARKEDTERM:-\\hspace{0.5em}5",
+                  "\\mkern1mu=\\mkern1mu",
+                  "5",
+                  "\\;\\text{or}\\;",
+                  "2x",
+                  "-\\hspace{0.5em}5",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-5"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+5",
+                  "\\phantom{0}",
+                  "+5",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -5 + 5?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "5",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "10",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "2x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "10",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 5 + 5?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "10",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-10",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to 10. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\dfrac{2x}{2}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{10}{2}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 2?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 5",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            },
+            {
+              "text": "Dividing both sides by 2",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 2",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 2 cancels when we divide both sides by 2."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:2\u0006x\u00052",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{10}{2}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            },
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 2 ÷ 2?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "5",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "10 ÷ 2 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "-5",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "10",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            },
+            {
+              "text": "5",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "10 ÷ 2 = 5. Same signs give a positive result."
+        },
+        {
+          "stepId": "goal_eliminate_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+5",
+                  "\\phantom{0}",
+                  "+5",
+                  "",
+                  "\\phantom{0}",
+                  "+5",
+                  "\\phantom{0}",
+                  "+5"
+                ]
+              }
+            }
+          ],
+          "prompt": "Now the second equation, 2x - 5 = -5. What undoes the -5?",
+          "choices": [
+            {
+              "text": "Adding 5 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 5 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Adding 5 to the side with x only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo subtraction by adding 5 to both sides."
+        },
+        {
+          "stepId": "cancel_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "2x",
+                  "MARKEDTERM:-\\hspace{0.5em}5",
+                  "\\mkern1mu=\\mkern1mu",
+                  "5",
+                  "\\;\\text{or}\\;",
+                  "2x",
+                  "MARKEDTERM:-\\hspace{0.5em}5",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-5"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+5",
+                  "\\phantom{0}",
+                  "+5",
+                  "",
+                  "\\phantom{0}",
+                  "MARKEDTERM:+5",
+                  "\\phantom{0}",
+                  "+5"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -5 + 5?",
+          "choices": [
+            {
+              "text": "5",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "10",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:2\u0006x\u00052",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{10}{2}",
+                  "\\phantom{0}",
+                  "2x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -5 + 5?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "-10",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to 0. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient_2",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:2\u0006x\u00052",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{10}{2}",
+                  "\\phantom{0}",
+                  "\\dfrac{2x}{2}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{0}{2}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 2?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 5",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            },
+            {
+              "text": "Dividing both sides by 2",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 2",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 2 cancels when we divide both sides by 2."
+        },
+        {
+          "stepId": "confirm_coefficient_one_2",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:2\u0006x\u00052",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{10}{2}",
+                  "\\phantom{0}",
+                  "MARKEDFRACTION:2\u0006x\u00052",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{0}{2}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            },
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "5",
+                  "\\phantom{0}",
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 2 ÷ 2?",
+          "choices": [
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value_2",
+          "rowUpdates": [
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "5",
+                  "\\phantom{0}",
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    5,
+                    6,
+                    7,
+                    8
+                  ]
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "0 ÷ 2 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "1",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            }
+          ],
+          "explanationOnCorrect": "0 ÷ 2 = 0."
+        }
+      ],
+      "eqColumnIndex": 4,
+      "columnCount": 9,
+      "termAlign": "right",
+      "alignColumns": true
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "(2x - 1)^2",
+          "+\\hspace{0.5em}2",
+          "\\mkern1mu=\\mkern1mu",
+          "27",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}"
+        ],
+        "noWidthCols": [
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "sq_goal_constant",
+          "rowUpdates": [
+            {
+              "slotId": "sq_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-2",
+                  "\\phantom{0}",
+                  "-2",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "First, get the square by itself. What undoes the +2?",
+          "choices": [
+            {
+              "text": "Adding 2 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Subtracting 2 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 2 from the side with the square only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting 2 from both sides."
+        },
+        {
+          "stepId": "sq_cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "(2x - 1)^2",
+                  "MARKEDTERM:+\\hspace{0.5em}2",
+                  "\\mkern1mu=\\mkern1mu",
+                  "27",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "noWidthCols": [
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "sq_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-2",
+                  "\\phantom{0}",
+                  "-2",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 2 - 2?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "4",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "sq_combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "sq_simplified",
+              "row": {
+                "cells": [
+                  "\\mathllap{\\textcolor{transparent}{\\sqrt{(2x - 1)^2\\rule[-0.1em]{0pt}{1.15em}}}}(2x - 1)^2",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "25",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "What is 27 - 2?",
+          "choices": [
+            {
+              "text": "-25",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "29",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "25",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to 25. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "sq_goal_root",
+          "rowUpdates": [
+            {
+              "slotId": "sq_simplified",
+              "row": {
+                "cells": [
+                  "\\sqrt{(2x - 1)^2\\rule[-0.1em]{0pt}{1.15em}}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\sqrt{25\\rule[-0.1em]{0pt}{1.15em}}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "What undoes squaring (2x - 1)?",
+          "choices": [
+            {
+              "text": "Taking the cube root of both sides",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_root"
+            },
+            {
+              "text": "Dividing both sides by 2",
+              "isCorrect": false,
+              "misconceptionTag": "thinks_square_means_times_two"
+            },
+            {
+              "text": "Taking the square root of both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "A square root undoes a square: the square root of (2x - 1)² is just 2x - 1."
+        },
+        {
+          "stepId": "sq_count_roots",
+          "rowUpdates": [
+            {
+              "slotId": "sq_simplified",
+              "row": {
+                "cells": [
+                  "\\sqrt{(2x - 1)^2\\rule[-0.1em]{0pt}{1.15em}}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\pm\\sqrt{25\\rule[-0.1em]{0pt}{1.15em}}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "How many numbers can you square to get 25?",
+          "choices": [
+            {
+              "text": "Two: 5 and -5",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "None",
+              "isCorrect": false,
+              "misconceptionTag": "no_roots"
+            },
+            {
+              "text": "One: 5",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_negative_root"
+            }
+          ],
+          "explanationOnCorrect": "5² = 25 and (-5)² = 25, so both work. That's why we write ± (plus or minus)."
+        },
+        {
+          "stepId": "sq_split",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "2x",
+                  "-\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "5",
+                  "\\;\\text{or}\\;",
+                  "2x",
+                  "-\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-5"
+                ]
+              }
+            }
+          ],
+          "prompt": "So 2x - 1 = ±√25. Which two equations does that make?",
+          "choices": [
+            {
+              "text": "2x - 1 = 25 or 2x - 1 = -25",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_square_root"
+            },
+            {
+              "text": "2x - 1 = 5 or 2x - 1 = -5",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "2x - 1 = 5 only",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_negative_root"
+            }
+          ],
+          "explanationOnCorrect": "√25 = 5, so 2x - 1 can be 5 or -5 (both square to 25). It splits into two equations, one for each."
+        },
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+1",
+                  "\\phantom{0}",
+                  "+1",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Start with the first equation, 2x - 1 = 5. What undoes the -1?",
+          "choices": [
+            {
+              "text": "Subtracting 1 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Adding 1 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 1 to the side with x only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo subtraction by adding 1 to both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "2x",
+                  "MARKEDTERM:-\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "5",
+                  "\\;\\text{or}\\;",
+                  "2x",
+                  "-\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-5"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+1",
+                  "\\phantom{0}",
+                  "+1",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -1 + 1?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "2x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "6",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 5 + 1?",
+          "choices": [
+            {
+              "text": "6",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-6",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "4",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to 6. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\dfrac{2x}{2}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{6}{2}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 2?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by 2",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 2 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 2",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 2 cancels when we divide both sides by 2."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:2\u0006x\u00052",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{6}{2}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            },
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 2 ÷ 2?",
+          "choices": [
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "3",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "6 ÷ 2 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "-3",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "6",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            },
+            {
+              "text": "3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "6 ÷ 2 = 3. Same signs give a positive result."
+        },
+        {
+          "stepId": "goal_eliminate_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+1",
+                  "\\phantom{0}",
+                  "+1",
+                  "",
+                  "\\phantom{0}",
+                  "+1",
+                  "\\phantom{0}",
+                  "+1"
+                ]
+              }
+            }
+          ],
+          "prompt": "Now the second equation, 2x - 1 = -5. What undoes the -1?",
+          "choices": [
+            {
+              "text": "Adding 1 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 1 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Adding 1 to the side with x only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo subtraction by adding 1 to both sides."
+        },
+        {
+          "stepId": "cancel_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "2x",
+                  "MARKEDTERM:-\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "5",
+                  "\\;\\text{or}\\;",
+                  "2x",
+                  "MARKEDTERM:-\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-5"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+1",
+                  "\\phantom{0}",
+                  "+1",
+                  "",
+                  "\\phantom{0}",
+                  "MARKEDTERM:+1",
+                  "\\phantom{0}",
+                  "+1"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -1 + 1?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:2\u0006x\u00052",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{6}{2}",
+                  "\\phantom{0}",
+                  "2x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-4"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -5 + 1?",
+          "choices": [
+            {
+              "text": "-4",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "4",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-6",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -4. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient_2",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:2\u0006x\u00052",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{6}{2}",
+                  "\\phantom{0}",
+                  "\\dfrac{2x}{2}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{-4}{2}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 2?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by 2",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 2 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 2",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 2 cancels when we divide both sides by 2."
+        },
+        {
+          "stepId": "confirm_coefficient_one_2",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:2\u0006x\u00052",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{6}{2}",
+                  "\\phantom{0}",
+                  "MARKEDFRACTION:2\u0006x\u00052",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{-4}{2}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            },
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "3",
+                  "\\phantom{0}",
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 2 ÷ 2?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value_2",
+          "rowUpdates": [
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "3",
+                  "\\phantom{0}",
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-2"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    5,
+                    6,
+                    7,
+                    8
+                  ]
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "-4 ÷ 2 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "-4",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            },
+            {
+              "text": "-2",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "-4 ÷ 2 = -2. Different signs give a negative result."
+        }
+      ],
+      "eqColumnIndex": 4,
+      "columnCount": 9,
+      "termAlign": "right",
+      "alignColumns": true
+    }
+  }
+]

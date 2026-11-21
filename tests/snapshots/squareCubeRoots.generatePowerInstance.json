@@ -1,0 +1,727 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "2x^3",
+          "-\\hspace{0.5em}10",
+          "=",
+          "-64"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+10",
+                  "",
+                  "+10"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes -10 on the side with the variable?",
+          "choices": [
+            {
+              "text": "Subtracting 10 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Adding 10 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 10",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo subtraction by adding 10 to both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "2x^3",
+                  "MARKEDTERM:-\\hspace{0.5em}10",
+                  "=",
+                  "-64"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+10",
+                  "",
+                  "+10"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -10 + 10?",
+          "choices": [
+            {
+              "text": "20",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "10",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "2x^3",
+                  "\\phantom{0}",
+                  "=",
+                  "-54"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -64 + 10?",
+          "choices": [
+            {
+              "text": "-74",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "54",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-54",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -54. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\dfrac{2x^3}{2}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{-54}{2}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x³ by 2?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 10",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            },
+            {
+              "text": "Dividing both sides by 2",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 2",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by 2."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:2\u0006x^3\u00052",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{-54}{2}"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x^3",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 2 ÷ 2?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x^3",
+                  "\\phantom{0}",
+                  "=",
+                  "-27"
+                ]
+              }
+            }
+          ],
+          "prompt": "-54 ÷ 2 = ? What is the value of x³?",
+          "choices": [
+            {
+              "text": "x³ = -27",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x³ = -54",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            },
+            {
+              "text": "x³ = 27",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "-54 ÷ 2 = -27. Different signs give a negative result. Now $x^3$ is by itself."
+        },
+        {
+          "stepId": "goal_root",
+          "rowUpdates": [
+            {
+              "slotId": "root",
+              "row": {
+                "cells": [
+                  "\\sqrt[3]{x^3\\rule[-0.1em]{0pt}{1.15em}}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\sqrt[3]{-27\\rule[-0.1em]{0pt}{1.15em}}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes cubing $x$?",
+          "choices": [
+            {
+              "text": "Taking the square root of both sides",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_root"
+            },
+            {
+              "text": "Dividing both sides by 3",
+              "isCorrect": false,
+              "misconceptionTag": "thinks_cube_means_times_three"
+            },
+            {
+              "text": "Taking the cube root of both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "A cube root undoes a cube: $\\sqrt[3]{x^3\\rule[-0.1em]{0pt}{1.15em}}$ is just $x$."
+        },
+        {
+          "stepId": "compute_root",
+          "rowUpdates": [
+            {
+              "slotId": "root_answer",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "-3"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What is $\\sqrt[3]{-27\\rule[-0.1em]{0pt}{1.15em}}$?",
+          "choices": [
+            {
+              "text": "$\\pm 3$",
+              "isCorrect": false,
+              "misconceptionTag": "thinks_cube_root_has_two_answers"
+            },
+            {
+              "text": "$3$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-3$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$(-3)^3 = -27$. A cube root has just one answer, and it keeps the sign - a negative number cubed is negative."
+        }
+      ],
+      "eqColumnIndex": 2
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "x^3",
+          "+\\hspace{0.5em}13",
+          "=",
+          "5"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-13",
+                  "",
+                  "-13"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes the +13 on the side with the variable?",
+          "choices": [
+            {
+              "text": "Divide both sides by 13",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 13 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 13 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting 13 from both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "x^3",
+                  "MARKEDTERM:+\\hspace{0.5em}13",
+                  "=",
+                  "5"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-13",
+                  "",
+                  "-13"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 13 - 13?",
+          "choices": [
+            {
+              "text": "26",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "13",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "x^3",
+                  "\\phantom{0}",
+                  "=",
+                  "-8"
+                ]
+              }
+            }
+          ],
+          "prompt": "5 − 13 = ? What is the value of x³?",
+          "choices": [
+            {
+              "text": "x³ = -8",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x³ = 18",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "x³ = 8",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "5 − 13 = -8. Now $x^3$ is by itself."
+        },
+        {
+          "stepId": "goal_root",
+          "rowUpdates": [
+            {
+              "slotId": "root",
+              "row": {
+                "cells": [
+                  "\\sqrt[3]{x^3\\rule[-0.1em]{0pt}{1.15em}}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\sqrt[3]{-8\\rule[-0.1em]{0pt}{1.15em}}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes cubing $x$?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 3",
+              "isCorrect": false,
+              "misconceptionTag": "thinks_cube_means_times_three"
+            },
+            {
+              "text": "Taking the cube root of both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Taking the square root of both sides",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_root"
+            }
+          ],
+          "explanationOnCorrect": "A cube root undoes a cube: $\\sqrt[3]{x^3\\rule[-0.1em]{0pt}{1.15em}}$ is just $x$."
+        },
+        {
+          "stepId": "compute_root",
+          "rowUpdates": [
+            {
+              "slotId": "root_answer",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "-2"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What is $\\sqrt[3]{-8\\rule[-0.1em]{0pt}{1.15em}}$?",
+          "choices": [
+            {
+              "text": "$\\pm 2$",
+              "isCorrect": false,
+              "misconceptionTag": "thinks_cube_root_has_two_answers"
+            },
+            {
+              "text": "$-2$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$2$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$(-2)^3 = -8$. A cube root has just one answer, and it keeps the sign - a negative number cubed is negative."
+        }
+      ],
+      "eqColumnIndex": 2
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "10",
+          "+\\hspace{0.5em}x^3",
+          "=",
+          "37"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "-10",
+                  "\\phantom{0}",
+                  "",
+                  "-10"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes the +10 on the side with the variable?",
+          "choices": [
+            {
+              "text": "Adding 10 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Divide both sides by 10",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 10 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting 10 from both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "MARKEDTERM:10",
+                  "+\\hspace{0.5em}x^3",
+                  "=",
+                  "37"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "MARKEDTERM:-10",
+                  "\\phantom{0}",
+                  "",
+                  "-10"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 10 - 10?",
+          "choices": [
+            {
+              "text": "20",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "10",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "final",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "x^3",
+                  "=",
+                  "27"
+                ]
+              }
+            }
+          ],
+          "prompt": "37 − 10 = ? What is the value of x³?",
+          "choices": [
+            {
+              "text": "x³ = -27",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "x³ = 27",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x³ = 47",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "37 − 10 = 27. Now $x^3$ is by itself."
+        },
+        {
+          "stepId": "goal_root",
+          "rowUpdates": [
+            {
+              "slotId": "root",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\sqrt[3]{x^3\\rule[-0.1em]{0pt}{1.15em}}",
+                  "=",
+                  "\\sqrt[3]{27\\rule[-0.1em]{0pt}{1.15em}}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes cubing $x$?",
+          "choices": [
+            {
+              "text": "Taking the cube root of both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Taking the square root of both sides",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_root"
+            },
+            {
+              "text": "Dividing both sides by 3",
+              "isCorrect": false,
+              "misconceptionTag": "thinks_cube_means_times_three"
+            }
+          ],
+          "explanationOnCorrect": "A cube root undoes a cube: $\\sqrt[3]{x^3\\rule[-0.1em]{0pt}{1.15em}}$ is just $x$."
+        },
+        {
+          "stepId": "compute_root",
+          "rowUpdates": [
+            {
+              "slotId": "root_answer",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "x",
+                  "=",
+                  "3"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What is $\\sqrt[3]{27\\rule[-0.1em]{0pt}{1.15em}}$?",
+          "choices": [
+            {
+              "text": "$-3$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$\\pm 3$",
+              "isCorrect": false,
+              "misconceptionTag": "thinks_cube_root_has_two_answers"
+            },
+            {
+              "text": "$3$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$3^3 = 27$. A cube root has just one answer (a negative number cubed would be negative)."
+        }
+      ],
+      "eqColumnIndex": 2
+    }
+  }
+]

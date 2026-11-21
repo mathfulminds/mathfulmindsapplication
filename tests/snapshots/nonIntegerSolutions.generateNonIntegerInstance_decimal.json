@@ -1,0 +1,752 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "PLAINTEXT:\u0003-11.5\u0004",
+          "=",
+          "-12x",
+          "PLAINTEXT:\u0003-\\hspace{0.5em}13\u0004"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "PLAINTEXT:\u0003+13\u0004",
+                  "",
+                  "\\phantom{0}",
+                  "PLAINTEXT:\u0003+13\u0004"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes the -\u000313\u0004 on the side with the variable?",
+          "choices": [
+            {
+              "text": "Subtracting \u000313\u0004 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Adding \u000313\u0004 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by \u000313\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo subtraction by adding \u000313\u0004 to both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "PLAINTEXT:\u0003-11.5\u0004",
+                  "=",
+                  "-12x",
+                  "MARKEDTERM:PLAINTEXT:\u0003-\\hspace{0.5em}13\u0004"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "PLAINTEXT:\u0003+13\u0004",
+                  "",
+                  "\\phantom{0}",
+                  "MARKEDTERM:PLAINTEXT:\u0003+13\u0004"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -\u000313\u0004 + \u000313\u0004?",
+          "choices": [
+            {
+              "text": "$-2$ × \u000313\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "\u000313\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "$0$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "PLAINTEXT:\u00031.5\u0004",
+                  "=",
+                  "-12x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is \u0003-11.5\u0004 + \u000313\u0004?",
+          "choices": [
+            {
+              "text": "\u0003-1.5\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "\u0003-11.5\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "\u00031.5\u0004",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to \u00031.5\u0004. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "STACKEDFRACTION:\u00031.5\u0004\u0005-12",
+                  "=",
+                  "\\dfrac{-12x}{-12}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by -12?",
+          "choices": [
+            {
+              "text": "Dividing both sides by \u00031.5\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            },
+            {
+              "text": "Dividing both sides by $-12$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by $-12$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by -12."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "STACKEDFRACTION:\u00031.5\u0004\u0005-12",
+                  "=",
+                  "MARKEDFRACTION:-12\u0006x\u0005-12",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "=",
+                  "x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -12 ÷ -12?",
+          "choices": [
+            {
+              "text": "$1$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$0$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "$-12$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient -12 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "PLAINTEXT:\u0003-0.125\u0004",
+                  "=",
+                  "x",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What is the value of x? Use bar notation if it repeats.",
+          "choices": [
+            {
+              "text": "x = \u00030.125\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "x = $-0.126$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "x = \u0003-0.125\u0004",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "x = \u0003-0.125\u0004."
+        }
+      ],
+      "eqColumnIndex": 1,
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "PLAINTEXT:\u000316\u0004",
+          "+\\hspace{0.5em}8x",
+          "=",
+          "PLAINTEXT:\u00032.\u000190\u0002\u0004"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "PLAINTEXT:\u0003-16\u0004",
+                  "\\phantom{0}",
+                  "",
+                  "PLAINTEXT:\u0003-16\u0004"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes the +\u000316\u0004 on the side with the variable?",
+          "choices": [
+            {
+              "text": "Subtracting \u000316\u0004 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding \u000316\u0004 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Dividing both sides by \u000316\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting \u000316\u0004 from both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "MARKEDTERM:PLAINTEXT:\u000316\u0004",
+                  "+\\hspace{0.5em}8x",
+                  "=",
+                  "PLAINTEXT:\u00032.\u000190\u0002\u0004"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "MARKEDTERM:PLAINTEXT:\u0003-16\u0004",
+                  "\\phantom{0}",
+                  "",
+                  "PLAINTEXT:\u0003-16\u0004"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is \u000316\u0004 - \u000316\u0004?",
+          "choices": [
+            {
+              "text": "\u000316\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "$0$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$2$ × \u000316\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "8x",
+                  "=",
+                  "PLAINTEXT:\u0003-13.\u000109\u0002\u0004"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is \u00032.\u000190\u0002\u0004 - \u000316\u0004?",
+          "choices": [
+            {
+              "text": "\u000313.\u000109\u0002\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "\u0003-13.\u000109\u0002\u0004",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "\u00032.\u000190\u0002\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to \u0003-13.\u000109\u0002\u0004. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\dfrac{8x}{8}",
+                  "=",
+                  "STACKEDFRACTION:\u0003-13.\u000109\u0002\u0004\u00058"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 8?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by $8$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by $8$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Dividing both sides by \u0003-13.\u000109\u0002\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by 8."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDFRACTION:8\u0006x\u00058",
+                  "=",
+                  "STACKEDFRACTION:\u0003-13.\u000109\u0002\u0004\u00058"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "x",
+                  "=",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 8 ÷ 8?",
+          "choices": [
+            {
+              "text": "$8$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "$1$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$0$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 8 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "x",
+                  "=",
+                  "PLAINTEXT:\u0003-1.\u000163\u0002\u0004"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What is the value of x? Use bar notation if it repeats.",
+          "choices": [
+            {
+              "text": "x = \u00031.\u000163\u0002\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "x = $-1.63$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_repeating_decimal_notation"
+            },
+            {
+              "text": "x = \u0003-1.\u000163\u0002\u0004",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "x = \u0003-1.\u000163\u0002\u0004."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "PLAINTEXT:\u00039.\u00015\u0002\u0004",
+          "=",
+          "-2x",
+          "PLAINTEXT:\u0003+\\hspace{0.5em}10\u0004"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "PLAINTEXT:\u0003-10\u0004",
+                  "",
+                  "\\phantom{0}",
+                  "PLAINTEXT:\u0003-10\u0004"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes the +\u000310\u0004 on the side with the variable?",
+          "choices": [
+            {
+              "text": "Dividing both sides by \u000310\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding \u000310\u0004 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Subtracting \u000310\u0004 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting \u000310\u0004 from both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "PLAINTEXT:\u00039.\u00015\u0002\u0004",
+                  "=",
+                  "-2x",
+                  "MARKEDTERM:PLAINTEXT:\u0003+\\hspace{0.5em}10\u0004"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "PLAINTEXT:\u0003-10\u0004",
+                  "",
+                  "\\phantom{0}",
+                  "MARKEDTERM:PLAINTEXT:\u0003-10\u0004"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is \u000310\u0004 - \u000310\u0004?",
+          "choices": [
+            {
+              "text": "$2$ × \u000310\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$0$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "\u000310\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "PLAINTEXT:\u0003-0.\u00014\u0002\u0004",
+                  "=",
+                  "-2x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is \u00039.\u00015\u0002\u0004 - \u000310\u0004?",
+          "choices": [
+            {
+              "text": "\u0003-0.\u00014\u0002\u0004",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "\u00030.\u00014\u0002\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "\u00039.\u00015\u0002\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to \u0003-0.\u00014\u0002\u0004. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "STACKEDFRACTION:\u0003-0.\u00014\u0002\u0004\u0005-2",
+                  "=",
+                  "\\dfrac{-2x}{-2}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by -2?",
+          "choices": [
+            {
+              "text": "Dividing both sides by \u0003-0.\u00014\u0002\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            },
+            {
+              "text": "Multiplying both sides by $-2$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by $-2$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by -2."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "STACKEDFRACTION:\u0003-0.\u00014\u0002\u0004\u0005-2",
+                  "=",
+                  "MARKEDFRACTION:-2\u0006x\u0005-2",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "=",
+                  "x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -2 ÷ -2?",
+          "choices": [
+            {
+              "text": "$0$",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "$-2$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "$1$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The coefficient -2 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "PLAINTEXT:\u00030.\u00012\u0002\u0004",
+                  "=",
+                  "x",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What is the value of x? Use bar notation if it repeats.",
+          "choices": [
+            {
+              "text": "x = \u00030.\u00012\u0002\u0004",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x = $0.22$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_repeating_decimal_notation"
+            },
+            {
+              "text": "x = \u0003-0.\u00012\u0002\u0004",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "x = \u00030.\u00012\u0002\u0004."
+        }
+      ],
+      "eqColumnIndex": 1,
+      "termAlign": "right"
+    }
+  }
+]

@@ -1,0 +1,1640 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "1\\dfrac{3}{5}x{} + 4",
+          "\\phantom{0}",
+          "=",
+          "20",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "improper_0",
+          "rowUpdates": [
+            {
+              "slotId": "improper",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"L\",\"single\":false,\"on\":false,\"arrows\":0,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{8}{5}x\",\"v\":true},{\"s\":\"+\",\"b\":\"4\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "=",
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"R\",\"single\":true,\"on\":false,\"arrows\":0,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"\",\"b\":\"20\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's rewrite the mixed number as an improper fraction first. What is $1\\dfrac{3}{5}$ as an improper fraction?",
+          "choices": [
+            {
+              "text": "$\\dfrac{13}{5}$",
+              "isCorrect": false,
+              "misconceptionTag": "wrote_whole_number_beside_numerator"
+            },
+            {
+              "text": "$\\dfrac{8}{5}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$\\dfrac{4}{5}$",
+              "isCorrect": false,
+              "misconceptionTag": "added_whole_number_to_numerator"
+            }
+          ],
+          "explanationOnCorrect": "Multiply the whole number by the denominator, then add the numerator: $1 \\times 5 + 3 = 8$. So $1\\dfrac{3}{5} = \\dfrac{8}{5}$. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "find_lcd",
+          "rowUpdates": [
+            {
+              "slotId": "improper",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"L\",\"single\":false,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{8}{5}x\",\"v\":true},{\"s\":\"+\",\"b\":\"4\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "=",
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"R\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"\",\"b\":\"20\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's clear the fraction first. Which number can every term be multiplied by so that the denominator $5$ cancels?",
+          "choices": [
+            {
+              "text": "$\\dfrac{1}{5}$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplies_by_reciprocal_of_denominator"
+            },
+            {
+              "text": "$6$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "$5$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Multiplying by $5$ cancels the denominator. Multiply every term on both sides of the equation by $5$."
+        },
+        {
+          "stepId": "clear_left_0",
+          "rowUpdates": [
+            {
+              "slotId": "improper",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"L\",\"single\":false,\"on\":true,\"arrows\":1,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{8}{5}x\",\"v\":true},{\"s\":\"+\",\"b\":\"4\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "=",
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"R\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"\",\"b\":\"20\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "8x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Distribute the $5$ to each term. What is $5 \\times \\dfrac{8}{5}x$?",
+          "choices": [
+            {
+              "text": "$8x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-8x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$40x$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_without_dividing_by_denominator"
+            }
+          ],
+          "explanationOnCorrect": "$5 \\div 5 = 1$, and $1 \\times 8x = 8x$."
+        },
+        {
+          "stepId": "clear_left_1",
+          "rowUpdates": [
+            {
+              "slotId": "improper",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"L\",\"single\":false,\"on\":true,\"arrows\":2,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{8}{5}x\",\"v\":true},{\"s\":\"+\",\"b\":\"4\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "=",
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"R\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"\",\"b\":\"20\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "8x",
+                  "+\\hspace{0.5em}20",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Distribute the $5$ to each term. What is $5 \\times 4$?",
+          "choices": [
+            {
+              "text": "$-20$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$+4$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_whole_number_term"
+            },
+            {
+              "text": "$+20$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$5 \\times 4 = 20$. Every term gets multiplied, not just the fractions."
+        },
+        {
+          "stepId": "clear_right_0",
+          "rowUpdates": [
+            {
+              "slotId": "improper",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"L\",\"single\":false,\"on\":true,\"arrows\":2,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{8}{5}x\",\"v\":true},{\"s\":\"+\",\"b\":\"4\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "=",
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"R\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"\",\"b\":\"20\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "8x",
+                  "+\\hspace{0.5em}20",
+                  "=",
+                  "\\phantom{0}",
+                  "100"
+                ]
+              }
+            }
+          ],
+          "prompt": "Multiply by $5$. What is $5 \\times 20$?",
+          "choices": [
+            {
+              "text": "$20$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_whole_number_term"
+            },
+            {
+              "text": "$100$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-100$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$5 \\times 20 = 100$. Every term gets multiplied, not just the fractions. The fractions are cleared."
+        },
+        {
+          "stepId": "goal_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-20",
+                  "",
+                  "\\phantom{0}",
+                  "-20"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the constant to the right side. What undoes $+20$?",
+          "choices": [
+            {
+              "text": "Adding 20 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Dividing both sides by 20",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 20 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "8x",
+                  "MARKEDTERM:+\\hspace{0.5em}20",
+                  "=",
+                  "\\phantom{0}",
+                  "100"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-20",
+                  "",
+                  "\\phantom{0}",
+                  "-20"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $20 - 20$?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$40$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$20$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "8x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "80"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $100 - 20$?",
+          "choices": [
+            {
+              "text": "$80$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$120$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$-80$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $80$. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\dfrac{8x}{8}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\dfrac{80}{8}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by $8$?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 8",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 8",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 8 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $8$ cancels when you divide both sides by $8$."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:8\u0006x\u00058",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\dfrac{80}{8}"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $8 \\div 8$?",
+          "choices": [
+            {
+              "text": "$8$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $8$ divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "10"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "$80 \\div 8$ = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "$x = -10$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$x = 10$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$x = 640$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_instead"
+            }
+          ],
+          "explanationOnCorrect": "$80 \\div 8 = 10$. Same signs give a positive result."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 5,
+      "panelRatio": "3fr 2fr",
+      "termAlign": "right",
+      "exampleLatex": "1\\frac{3}{5}x + 4 = 20"
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "2\\dfrac{2}{5}x{} - 8",
+          "\\phantom{0}",
+          "=",
+          "4",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "improper_0",
+          "rowUpdates": [
+            {
+              "slotId": "improper",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"L\",\"single\":false,\"on\":false,\"arrows\":0,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{12}{5}x\",\"v\":true},{\"s\":\"-\",\"b\":\"8\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "=",
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"R\",\"single\":true,\"on\":false,\"arrows\":0,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"\",\"b\":\"4\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's rewrite the mixed number as an improper fraction first. What is $2\\dfrac{2}{5}$ as an improper fraction?",
+          "choices": [
+            {
+              "text": "$\\dfrac{4}{5}$",
+              "isCorrect": false,
+              "misconceptionTag": "added_whole_number_to_numerator"
+            },
+            {
+              "text": "$\\dfrac{12}{5}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$\\dfrac{9}{5}$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_whole_number_by_numerator"
+            }
+          ],
+          "explanationOnCorrect": "Multiply the whole number by the denominator, then add the numerator: $2 \\times 5 + 2 = 12$. So $2\\dfrac{2}{5} = \\dfrac{12}{5}$. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "find_lcd",
+          "rowUpdates": [
+            {
+              "slotId": "improper",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"L\",\"single\":false,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{12}{5}x\",\"v\":true},{\"s\":\"-\",\"b\":\"8\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "=",
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"R\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"\",\"b\":\"4\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's clear the fraction first. Which number can every term be multiplied by so that the denominator $5$ cancels?",
+          "choices": [
+            {
+              "text": "$5$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$\\dfrac{1}{5}$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplies_by_reciprocal_of_denominator"
+            },
+            {
+              "text": "$6$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            }
+          ],
+          "explanationOnCorrect": "Multiplying by $5$ cancels the denominator. Multiply every term on both sides of the equation by $5$."
+        },
+        {
+          "stepId": "clear_left_0",
+          "rowUpdates": [
+            {
+              "slotId": "improper",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"L\",\"single\":false,\"on\":true,\"arrows\":1,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{12}{5}x\",\"v\":true},{\"s\":\"-\",\"b\":\"8\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "=",
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"R\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"\",\"b\":\"4\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "12x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Distribute the $5$ to each term. What is $5 \\times \\dfrac{12}{5}x$?",
+          "choices": [
+            {
+              "text": "$60x$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_without_dividing_by_denominator"
+            },
+            {
+              "text": "$12x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-12x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$5 \\div 5 = 1$, and $1 \\times 12x = 12x$."
+        },
+        {
+          "stepId": "clear_left_1",
+          "rowUpdates": [
+            {
+              "slotId": "improper",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"L\",\"single\":false,\"on\":true,\"arrows\":2,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{12}{5}x\",\"v\":true},{\"s\":\"-\",\"b\":\"8\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "=",
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"R\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"\",\"b\":\"4\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "12x",
+                  "-\\hspace{0.5em}40",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Distribute the $5$ to each term. What is $5 \\times \\left(-8\\right)$?",
+          "choices": [
+            {
+              "text": "$-8$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_whole_number_term"
+            },
+            {
+              "text": "$-40$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$+40$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$5 \\times \\left(-8\\right) = -40$. Every term gets multiplied, not just the fractions."
+        },
+        {
+          "stepId": "clear_right_0",
+          "rowUpdates": [
+            {
+              "slotId": "improper",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"L\",\"single\":false,\"on\":true,\"arrows\":2,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{12}{5}x\",\"v\":true},{\"s\":\"-\",\"b\":\"8\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "=",
+                  "LCDWRAP:{\"lcd\":\"5\",\"side\":\"R\",\"single\":true,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":false,\"terms\":[{\"s\":\"\",\"b\":\"4\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "12x",
+                  "-\\hspace{0.5em}40",
+                  "=",
+                  "\\phantom{0}",
+                  "20"
+                ]
+              }
+            }
+          ],
+          "prompt": "Multiply by $5$. What is $5 \\times 4$?",
+          "choices": [
+            {
+              "text": "$20$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$4$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_whole_number_term"
+            },
+            {
+              "text": "$-20$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$5 \\times 4 = 20$. Every term gets multiplied, not just the fractions. The fractions are cleared."
+        },
+        {
+          "stepId": "goal_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+40",
+                  "",
+                  "\\phantom{0}",
+                  "+40"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the constant to the right side. What undoes $-40$?",
+          "choices": [
+            {
+              "text": "Adding 40 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 40",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 40 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "12x",
+                  "MARKEDTERM:-\\hspace{0.5em}40",
+                  "=",
+                  "\\phantom{0}",
+                  "20"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+40",
+                  "",
+                  "\\phantom{0}",
+                  "+40"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-40 + 40$?",
+          "choices": [
+            {
+              "text": "$40$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$80$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "12x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "60"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $20 + 40$?",
+          "choices": [
+            {
+              "text": "$60$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-20$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$-60$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $60$. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\dfrac{12x}{12}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\dfrac{60}{12}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by $12$?",
+          "choices": [
+            {
+              "text": "Subtracting 12 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 12",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 12",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $12$ cancels when you divide both sides by $12$."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:12\u0006x\u000512",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\dfrac{60}{12}"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $12 \\div 12$?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$12$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $12$ divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "5"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "$60 \\div 12$ = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "$x = 720$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_instead"
+            },
+            {
+              "text": "$x = 5$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$x = -5$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$60 \\div 12 = 5$. Same signs give a positive result."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 5,
+      "panelRatio": "3fr 2fr",
+      "termAlign": "right",
+      "exampleLatex": "2\\frac{2}{5}x - 8 = 4"
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "LCDWRAP:{\"lcd\":\"10\",\"side\":\"L\",\"single\":false,\"on\":false,\"arrows\":0,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{2}{5}x\",\"v\":true},{\"s\":\"-\",\"b\":\"5\",\"v\":true}]}",
+          "\\phantom{0}",
+          "=",
+          "LCDWRAP:{\"lcd\":\"10\",\"side\":\"R\",\"single\":false,\"on\":false,\"arrows\":0,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{x}{2}\",\"v\":true},{\"s\":\"-\",\"b\":\"4\",\"v\":true}]}",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "find_lcd",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"10\",\"side\":\"L\",\"single\":false,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{2}{5}x\",\"v\":true},{\"s\":\"-\",\"b\":\"5\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "=",
+                  "LCDWRAP:{\"lcd\":\"10\",\"side\":\"R\",\"single\":false,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{x}{2}\",\"v\":true},{\"s\":\"-\",\"b\":\"4\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's clear the fractions first. What is the least common denominator (LCD) of $5$ and $2$?",
+          "choices": [
+            {
+              "text": "$10$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$7$",
+              "isCorrect": false,
+              "misconceptionTag": "added_the_denominators"
+            },
+            {
+              "text": "$5$",
+              "isCorrect": false,
+              "misconceptionTag": "used_largest_denominator"
+            }
+          ],
+          "explanationOnCorrect": "$10$ is the smallest number that $5$ and $2$ both divide into evenly. Multiply every term on both sides of the equation by $10$."
+        },
+        {
+          "stepId": "clear_left_0",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"10\",\"side\":\"L\",\"single\":false,\"on\":true,\"arrows\":1,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{2}{5}x\",\"v\":true},{\"s\":\"-\",\"b\":\"5\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "=",
+                  "LCDWRAP:{\"lcd\":\"10\",\"side\":\"R\",\"single\":false,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{x}{2}\",\"v\":true},{\"s\":\"-\",\"b\":\"4\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "4x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Distribute the $10$ to each term. What is $10 \\times \\dfrac{2}{5}x$?",
+          "choices": [
+            {
+              "text": "$4x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-4x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$20x$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_without_dividing_by_denominator"
+            }
+          ],
+          "explanationOnCorrect": "$10 \\div 5 = 2$, and $2 \\times 2x = 4x$."
+        },
+        {
+          "stepId": "clear_left_1",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"10\",\"side\":\"L\",\"single\":false,\"on\":true,\"arrows\":2,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{2}{5}x\",\"v\":true},{\"s\":\"-\",\"b\":\"5\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "=",
+                  "LCDWRAP:{\"lcd\":\"10\",\"side\":\"R\",\"single\":false,\"on\":true,\"arrows\":0,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{x}{2}\",\"v\":true},{\"s\":\"-\",\"b\":\"4\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "4x",
+                  "-\\hspace{0.5em}50",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Distribute the $10$ to each term. What is $10 \\times \\left(-5\\right)$?",
+          "choices": [
+            {
+              "text": "$-50$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-5$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_whole_number_term"
+            },
+            {
+              "text": "$+50$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$10 \\times \\left(-5\\right) = -50$. Every term gets multiplied, not just the fractions."
+        },
+        {
+          "stepId": "clear_right_0",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"10\",\"side\":\"L\",\"single\":false,\"on\":true,\"arrows\":2,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{2}{5}x\",\"v\":true},{\"s\":\"-\",\"b\":\"5\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "=",
+                  "LCDWRAP:{\"lcd\":\"10\",\"side\":\"R\",\"single\":false,\"on\":true,\"arrows\":1,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{x}{2}\",\"v\":true},{\"s\":\"-\",\"b\":\"4\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "4x",
+                  "-\\hspace{0.5em}50",
+                  "=",
+                  "5x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Distribute the $10$ to each term. What is $10 \\times \\dfrac{x}{2}$?",
+          "choices": [
+            {
+              "text": "$5x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$10x$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_without_dividing_by_denominator"
+            },
+            {
+              "text": "$-5x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$10 \\div 2 = 5$, and $5 \\times x = 5x$."
+        },
+        {
+          "stepId": "clear_right_1",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "LCDWRAP:{\"lcd\":\"10\",\"side\":\"L\",\"single\":false,\"on\":true,\"arrows\":2,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{2}{5}x\",\"v\":true},{\"s\":\"-\",\"b\":\"5\",\"v\":true}]}",
+                  "\\phantom{0}",
+                  "=",
+                  "LCDWRAP:{\"lcd\":\"10\",\"side\":\"R\",\"single\":false,\"on\":true,\"arrows\":2,\"crossed\":false,\"tall\":true,\"terms\":[{\"s\":\"\",\"b\":\"\\\\dfrac{x}{2}\",\"v\":true},{\"s\":\"-\",\"b\":\"4\",\"v\":true}]}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "4x",
+                  "-\\hspace{0.5em}50",
+                  "=",
+                  "5x",
+                  "-\\hspace{0.5em}40"
+                ]
+              }
+            }
+          ],
+          "prompt": "Distribute the $10$ to each term. What is $10 \\times \\left(-4\\right)$?",
+          "choices": [
+            {
+              "text": "$-4$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_whole_number_term"
+            },
+            {
+              "text": "$-40$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$+40$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$10 \\times \\left(-4\\right) = -40$. Every term gets multiplied, not just the fractions. The fractions are cleared."
+        },
+        {
+          "stepId": "goal_variable_left",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "-5x",
+                  "\\phantom{0}",
+                  "",
+                  "-5x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the variable to the left side. What undoes $+5x$?",
+          "choices": [
+            {
+              "text": "Adding 40 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            },
+            {
+              "text": "Adding 5x to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Subtracting 5x from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "In order to get the variable term on the left side, we have to undo it on the right side."
+        },
+        {
+          "stepId": "cancel_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "cleared",
+              "row": {
+                "cells": [
+                  "4x",
+                  "-\\hspace{0.5em}50",
+                  "=",
+                  "MARKEDTERM:5x",
+                  "-\\hspace{0.5em}40"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "-5x",
+                  "\\phantom{0}",
+                  "",
+                  "MARKEDTERM:-5x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $5x - 5x$?",
+          "choices": [
+            {
+              "text": "$10x$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$5x$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The x terms are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "after_var_elim",
+              "row": {
+                "cells": [
+                  "-x",
+                  "-\\hspace{0.5em}50",
+                  "=",
+                  "\\phantom{0}",
+                  "-40"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $4x - 5x$?",
+          "choices": [
+            {
+              "text": "$x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$9x$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $-x$. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "goal_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+50",
+                  "",
+                  "\\phantom{0}",
+                  "+50"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the constant to the right side. What undoes $-50$?",
+          "choices": [
+            {
+              "text": "Adding 50 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 50 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Multiplying both sides by 50",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_var_elim",
+              "row": {
+                "cells": [
+                  "-x",
+                  "MARKEDTERM:-\\hspace{0.5em}50",
+                  "=",
+                  "\\phantom{0}",
+                  "-40"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+50",
+                  "",
+                  "\\phantom{0}",
+                  "+50"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-50 + 50$?",
+          "choices": [
+            {
+              "text": "$50$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$100$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "-x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "10"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-40 + 50$?",
+          "choices": [
+            {
+              "text": "$-90$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$10$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-10$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $10$. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\dfrac{-1x}{-1}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\dfrac{10}{-1}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by $-1$?",
+          "choices": [
+            {
+              "text": "Dividing both sides by -1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by -1",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 1 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $-1$ cancels when you divide both sides by $-1$."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:-1\u0006x\u0005-1",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\dfrac{10}{-1}"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-1 \\div (-1)$?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-1$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $-1$ divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "-10"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "$10 \\div (-1)$ = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "$x = 10$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$x = -\\dfrac{1}{10}$",
+              "isCorrect": false,
+              "misconceptionTag": "divided_the_wrong_way"
+            },
+            {
+              "text": "$x = -10$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$10 \\div (-1) = -10$. Different signs give a negative result."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 5,
+      "panelRatio": "3fr 2fr",
+      "termAlign": "right",
+      "exampleLatex": "\\frac{2}{5}x - 5 = \\frac{x}{2} - 4"
+    }
+  }
+]

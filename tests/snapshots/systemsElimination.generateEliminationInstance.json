@@ -1,0 +1,2960 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "eq1": [
+          "-18x",
+          "-\\hspace{0.5em}6y",
+          "=",
+          "66"
+        ],
+        "eq2": [
+          "6x",
+          "-\\hspace{0.5em}4y",
+          "=",
+          "26"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "choose_variable",
+          "rowUpdates": [],
+          "prompt": "Which variable is easier to eliminate here?",
+          "choices": [
+            {
+              "text": "$y$",
+              "isCorrect": false,
+              "misconceptionTag": "chose_harder_variable_to_eliminate"
+            },
+            {
+              "text": "$x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Eliminating x takes the least work here."
+        },
+        {
+          "stepId": "multiply_eq1_choose",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "eq1": [
+                  "(1)(-18x",
+                  "-\\hspace{0.5em}6y)",
+                  "=",
+                  "66(\\textcolor{#3f6fa8}{1})"
+                ],
+                "eq2": [
+                  "6x",
+                  "-\\hspace{0.5em}4y",
+                  "=",
+                  "26"
+                ]
+              }
+            }
+          ],
+          "prompt": "What should you multiply Equation 1 by to eliminate x?",
+          "choices": [
+            {
+              "text": "3",
+              "isCorrect": false,
+              "misconceptionTag": "used_wrong_multiplier"
+            },
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The Equation 1 already has a matching x coefficient, so no scaling is needed, but multiplying both sides by 1 keeps the equation balanced.",
+          "distributeVisual": {
+            "coefficient": "(\\textcolor{#3f6fa8}{1})",
+            "term1": "-18x",
+            "term2": "-\\hspace{0.5em}6y",
+            "equation": "eq1",
+            "chooseStepId": "multiply_eq1_choose",
+            "firstTermStepId": "multiply_eq1_xterm",
+            "secondTermStepId": "multiply_eq1_yterm"
+          }
+        },
+        {
+          "stepId": "multiply_eq1_xterm",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "cells": [
+                  "-18x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $1 \\times -18x$?",
+          "choices": [
+            {
+              "text": "$-17x$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "$-18x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$18x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$1 \\times -18x = -18x$."
+        },
+        {
+          "stepId": "multiply_eq1_yterm",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "cells": [
+                  "-18x",
+                  "-\\hspace{0.5em}6y",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $1 \\times -6y$?",
+          "choices": [
+            {
+              "text": "$-6y$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-5y$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "$6y$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$1 \\times -6y = -6y$."
+        },
+        {
+          "stepId": "multiply_eq1_rhs",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "cells": [
+                  "-18x",
+                  "-\\hspace{0.5em}6y",
+                  "=",
+                  "66"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $1 \\times 66$?",
+          "choices": [
+            {
+              "text": "-66",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "67",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "66",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$1 \\times 66 = 66$."
+        },
+        {
+          "stepId": "multiply_eq2_choose",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "eq1": [
+                  "(1)(-18x",
+                  "-\\hspace{0.5em}6y)",
+                  "=",
+                  "66(\\textcolor{#3f6fa8}{1})"
+                ],
+                "eq2": [
+                  "(3)(6x",
+                  "-\\hspace{0.5em}4y)",
+                  "=",
+                  "26(\\textcolor{#3f6fa8}{3})"
+                ]
+              }
+            }
+          ],
+          "prompt": "What should you multiply Equation 2 by to eliminate x?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": false,
+              "misconceptionTag": "used_wrong_multiplier"
+            },
+            {
+              "text": "4",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Multiplying both sides of Equation 2 by 3 will make its x coefficient match the other equation's.",
+          "distributeVisual": {
+            "coefficient": "(\\textcolor{#3f6fa8}{3})",
+            "term1": "6x",
+            "term2": "-\\hspace{0.5em}4y",
+            "equation": "eq2",
+            "chooseStepId": "multiply_eq2_choose",
+            "firstTermStepId": "multiply_eq2_xterm",
+            "secondTermStepId": "multiply_eq2_yterm"
+          }
+        },
+        {
+          "stepId": "multiply_eq2_xterm",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "-18x",
+                  "-\\hspace{0.5em}6y",
+                  "=",
+                  "66"
+                ],
+                "eq2": [
+                  "18x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "eq1Highlight": "phase-blue",
+                "eq2Highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $3 \\times 6x$?",
+          "choices": [
+            {
+              "text": "$18x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$6x$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_term"
+            },
+            {
+              "text": "$-18x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$3 \\times 6x = 18x$."
+        },
+        {
+          "stepId": "multiply_eq2_yterm",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "-18x",
+                  "-\\hspace{0.5em}6y",
+                  "=",
+                  "66"
+                ],
+                "eq2": [
+                  "18x",
+                  "-\\hspace{0.5em}12y",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "eq1Highlight": "phase-blue",
+                "eq2Highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $3 \\times -4y$?",
+          "choices": [
+            {
+              "text": "$12y$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-4y$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_term"
+            },
+            {
+              "text": "$-12y$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$3 \\times -4y = -12y$."
+        },
+        {
+          "stepId": "multiply_eq2_rhs",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "-18x",
+                  "-\\hspace{0.5em}6y",
+                  "=",
+                  "66"
+                ],
+                "eq2": [
+                  "18x",
+                  "-\\hspace{0.5em}12y",
+                  "=",
+                  "78"
+                ],
+                "eq1Highlight": "phase-blue",
+                "eq2Highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $3 \\times 26$?",
+          "choices": [
+            {
+              "text": "78",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "26",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_term"
+            },
+            {
+              "text": "-78",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$3 \\times 26 = 78$."
+        },
+        {
+          "stepId": "add_or_subtract",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "-18x",
+                  "-\\hspace{0.5em}6y",
+                  "=",
+                  "66"
+                ],
+                "eq2": [
+                  "18x",
+                  "-\\hspace{0.5em}12y",
+                  "=",
+                  "78"
+                ],
+                "eq1Highlight": "phase-blue",
+                "eq2Highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "Should we add or subtract the two equations to eliminate x?",
+          "choices": [
+            {
+              "text": "Add the equations",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtract the equations",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_add_subtract_choice"
+            }
+          ],
+          "explanationOnCorrect": "The x terms have opposite signs, so adding cancels them."
+        },
+        {
+          "stepId": "combine_xterms",
+          "rowUpdates": [
+            {
+              "slotId": "combine",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $-18x + 18x$?",
+          "choices": [
+            {
+              "text": "$x$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "$-36x$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_operation_choice"
+            },
+            {
+              "text": "$0$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$-18x + 18x$ = $0$."
+        },
+        {
+          "stepId": "combine_yterms",
+          "rowUpdates": [
+            {
+              "slotId": "combine",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-18y",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $-6y + (-12y)$?",
+          "choices": [
+            {
+              "text": "$-18y$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$6y$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_operation_choice"
+            },
+            {
+              "text": "$18y$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$-6y + (-12y)$ = $-18y$."
+        },
+        {
+          "stepId": "combine_rhs",
+          "rowUpdates": [
+            {
+              "slotId": "combine",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-18y",
+                  "=",
+                  "144"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $66 + 78$?",
+          "choices": [
+            {
+              "text": "-144",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-12",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_operation_choice"
+            },
+            {
+              "text": "144",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$66 + 78 = 144$. That leaves $-18y = 144$."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "remaining___initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\dfrac{-18y}{-18}",
+                  "=",
+                  "\\dfrac{144}{-18}"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying y by -18?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by -18",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by -18",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding -18 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by -18."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "remaining___initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDFRACTION:-18\u0006y\u0005-18",
+                  "=",
+                  "\\dfrac{144}{-18}"
+                ],
+                "highlight": "phase-blue"
+              }
+            },
+            {
+              "slotId": "remaining_coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "y",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is -18 ÷ -18?",
+          "choices": [
+            {
+              "text": "-18",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient -18 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "remaining_coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "y",
+                  "=",
+                  "-8"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "144 ÷ -18 = ? What is the value of y?",
+          "choices": [
+            {
+              "text": "y = 8",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "y = 144",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            },
+            {
+              "text": "y = -8",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "144 ÷ -18 = -8. Different signs give a negative result."
+        },
+        {
+          "stepId": "choose_substitute_equation",
+          "rowUpdates": [
+            {
+              "slotId": "chosen_equation",
+              "row": {
+                "cells": [
+                  "6x",
+                  "-\\hspace{0.5em}4y",
+                  "=",
+                  "26"
+                ],
+                "highlight": "phase-green"
+              }
+            },
+            {
+              "slotId": "substituted",
+              "row": {
+                "cells": [
+                  "6x",
+                  "-\\hspace{0.5em}4(\\textcolor{#3f6fa8}{-8})",
+                  "=",
+                  "26"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "We know $y = -8$. Which equation is simpler to substitute it into?",
+          "choices": [
+            {
+              "text": "Equation 1: $-18x -\\hspace{0.5em}6y = 66$",
+              "isCorrect": false,
+              "misconceptionTag": "chose_harder_equation_to_substitute_into"
+            },
+            {
+              "text": "Equation 2: $6x -\\hspace{0.5em}4y = 26$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The Equation 2 has the simpler coefficient to work with."
+        },
+        {
+          "stepId": "substitute",
+          "rowUpdates": [
+            {
+              "slotId": "substituted_simplified",
+              "row": {
+                "cells": [
+                  "6x",
+                  "+\\hspace{0.5em}32",
+                  "=",
+                  "26"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "Substitute $y = -8$ into Equation 2. What is $-4 \\times -8$?",
+          "choices": [
+            {
+              "text": "32",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-32",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-12",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            }
+          ],
+          "explanationOnCorrect": "$-4 \\times -8 = 32$."
+        },
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "unknown_cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-32",
+                  "",
+                  "-32"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "What undoes +32 on the side with the variable?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 32",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 32 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Subtracting 32 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting 32 from both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "unknown___initial__",
+              "row": {
+                "cells": [
+                  "6x",
+                  "MARKEDTERM:+\\hspace{0.5em}32",
+                  "=",
+                  "26"
+                ],
+                "highlight": "phase-green"
+              }
+            },
+            {
+              "slotId": "unknown_cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-32",
+                  "",
+                  "-32"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "What is 32 - 32?",
+          "choices": [
+            {
+              "text": "32",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "64",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "unknown_simplified",
+              "row": {
+                "cells": [
+                  "6x",
+                  "\\phantom{0}",
+                  "=",
+                  "-6"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "What is 26 - 32?",
+          "choices": [
+            {
+              "text": "58",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "-6",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "6",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -6. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "unknown_simplified",
+              "row": {
+                "cells": [
+                  "\\dfrac{6x}{6}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{-6}{6}"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 6?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 6",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 6",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 32",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by 6."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "unknown_simplified",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:6\u0006x\u00056",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{-6}{6}"
+                ],
+                "highlight": "phase-green"
+              }
+            },
+            {
+              "slotId": "unknown_coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "What is 6 ÷ 6?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "6",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 6 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "unknown_coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "-1"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "-6 ÷ 6 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "x = -6",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            },
+            {
+              "text": "x = -1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x = 1",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "-6 ÷ 6 = -1. Different signs give a negative result."
+        },
+        {
+          "stepId": "final_answer",
+          "rowUpdates": [],
+          "prompt": "What is the solution to the system?",
+          "choices": [
+            {
+              "text": "$(-1, -8)$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$(-8, -1)$",
+              "isCorrect": false,
+              "misconceptionTag": "swapped_x_and_y"
+            },
+            {
+              "text": "$(1, 8)$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "The solution is $x = -1$, $y = -8$."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "eq1": [
+          "-6x",
+          "+\\hspace{0.5em}5y",
+          "=",
+          "-66"
+        ],
+        "eq2": [
+          "-15x",
+          "+\\hspace{0.5em}8y",
+          "=",
+          "-138"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "choose_variable",
+          "rowUpdates": [],
+          "prompt": "Which variable is easier to eliminate here?",
+          "choices": [
+            {
+              "text": "$y$",
+              "isCorrect": false,
+              "misconceptionTag": "chose_harder_variable_to_eliminate"
+            },
+            {
+              "text": "$x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Eliminating x takes the least work here."
+        },
+        {
+          "stepId": "multiply_eq1_choose",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "eq1": [
+                  "(5)(-6x",
+                  "+\\hspace{0.5em}5y)",
+                  "=",
+                  "-66(\\textcolor{#3f6fa8}{5})"
+                ],
+                "eq2": [
+                  "-15x",
+                  "+\\hspace{0.5em}8y",
+                  "=",
+                  "-138"
+                ]
+              }
+            }
+          ],
+          "prompt": "What should you multiply Equation 1 by to eliminate x?",
+          "choices": [
+            {
+              "text": "5",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "1",
+              "isCorrect": false,
+              "misconceptionTag": "used_wrong_multiplier"
+            },
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "used_wrong_multiplier"
+            }
+          ],
+          "explanationOnCorrect": "Multiplying both sides of Equation 1 by 5 will make its x coefficient match the other equation's.",
+          "distributeVisual": {
+            "coefficient": "(\\textcolor{#3f6fa8}{5})",
+            "term1": "-6x",
+            "term2": "+\\hspace{0.5em}5y",
+            "equation": "eq1",
+            "chooseStepId": "multiply_eq1_choose",
+            "firstTermStepId": "multiply_eq1_xterm",
+            "secondTermStepId": "multiply_eq1_yterm"
+          }
+        },
+        {
+          "stepId": "multiply_eq1_xterm",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "cells": [
+                  "-30x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $5 \\times -6x$?",
+          "choices": [
+            {
+              "text": "$-6x$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_term"
+            },
+            {
+              "text": "$30x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-30x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$5 \\times -6x = -30x$."
+        },
+        {
+          "stepId": "multiply_eq1_yterm",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "cells": [
+                  "-30x",
+                  "+\\hspace{0.5em}25y",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $5 \\times 5y$?",
+          "choices": [
+            {
+              "text": "$25y$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$5y$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_term"
+            },
+            {
+              "text": "$-25y$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$5 \\times 5y = 25y$."
+        },
+        {
+          "stepId": "multiply_eq1_rhs",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "cells": [
+                  "-30x",
+                  "+\\hspace{0.5em}25y",
+                  "=",
+                  "-330"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $5 \\times -66$?",
+          "choices": [
+            {
+              "text": "-66",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_term"
+            },
+            {
+              "text": "330",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-330",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$5 \\times -66 = -330$."
+        },
+        {
+          "stepId": "multiply_eq2_choose",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "eq1": [
+                  "(5)(-6x",
+                  "+\\hspace{0.5em}5y)",
+                  "=",
+                  "-66(\\textcolor{#3f6fa8}{5})"
+                ],
+                "eq2": [
+                  "(2)(-15x",
+                  "+\\hspace{0.5em}8y)",
+                  "=",
+                  "-138(\\textcolor{#3f6fa8}{2})"
+                ]
+              }
+            }
+          ],
+          "prompt": "What should you multiply Equation 2 by to eliminate x?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": false,
+              "misconceptionTag": "used_wrong_multiplier"
+            },
+            {
+              "text": "5",
+              "isCorrect": false,
+              "misconceptionTag": "used_wrong_multiplier"
+            },
+            {
+              "text": "2",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Multiplying both sides of Equation 2 by 2 will make its x coefficient match the other equation's.",
+          "distributeVisual": {
+            "coefficient": "(\\textcolor{#3f6fa8}{2})",
+            "term1": "-15x",
+            "term2": "+\\hspace{0.5em}8y",
+            "equation": "eq2",
+            "chooseStepId": "multiply_eq2_choose",
+            "firstTermStepId": "multiply_eq2_xterm",
+            "secondTermStepId": "multiply_eq2_yterm"
+          }
+        },
+        {
+          "stepId": "multiply_eq2_xterm",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "-30x",
+                  "+\\hspace{0.5em}25y",
+                  "=",
+                  "-330"
+                ],
+                "eq2": [
+                  "-30x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "eq1Highlight": "phase-blue",
+                "eq2Highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $2 \\times -15x$?",
+          "choices": [
+            {
+              "text": "$30x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-15x$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_term"
+            },
+            {
+              "text": "$-30x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$2 \\times -15x = -30x$."
+        },
+        {
+          "stepId": "multiply_eq2_yterm",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "-30x",
+                  "+\\hspace{0.5em}25y",
+                  "=",
+                  "-330"
+                ],
+                "eq2": [
+                  "-30x",
+                  "+\\hspace{0.5em}16y",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "eq1Highlight": "phase-blue",
+                "eq2Highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $2 \\times 8y$?",
+          "choices": [
+            {
+              "text": "$-16y$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$16y$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$8y$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_term"
+            }
+          ],
+          "explanationOnCorrect": "$2 \\times 8y = 16y$."
+        },
+        {
+          "stepId": "multiply_eq2_rhs",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "-30x",
+                  "+\\hspace{0.5em}25y",
+                  "=",
+                  "-330"
+                ],
+                "eq2": [
+                  "-30x",
+                  "+\\hspace{0.5em}16y",
+                  "=",
+                  "-276"
+                ],
+                "eq1Highlight": "phase-blue",
+                "eq2Highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $2 \\times -138$?",
+          "choices": [
+            {
+              "text": "-276",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-138",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_term"
+            },
+            {
+              "text": "276",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$2 \\times -138 = -276$."
+        },
+        {
+          "stepId": "add_or_subtract",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "-30x",
+                  "+\\hspace{0.5em}25y",
+                  "=",
+                  "-330"
+                ],
+                "eq2": [
+                  "-30x",
+                  "+\\hspace{0.5em}16y",
+                  "=",
+                  "-276"
+                ],
+                "eq1Highlight": "phase-blue",
+                "eq2Highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "Should we add or subtract the two equations to eliminate x?",
+          "choices": [
+            {
+              "text": "Subtract the equations",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Add the equations",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_add_subtract_choice"
+            }
+          ],
+          "explanationOnCorrect": "The x terms have the same sign, so subtracting cancels them."
+        },
+        {
+          "stepId": "combine_xterms",
+          "rowUpdates": [
+            {
+              "slotId": "combine",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $-30x - (-30x)$?",
+          "choices": [
+            {
+              "text": "$x$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "$0$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-60x$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_operation_choice"
+            }
+          ],
+          "explanationOnCorrect": "$-30x - (-30x)$ = $0$."
+        },
+        {
+          "stepId": "combine_yterms",
+          "rowUpdates": [
+            {
+              "slotId": "combine",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "9y",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $25y - 16y$?",
+          "choices": [
+            {
+              "text": "$41y$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_operation_choice"
+            },
+            {
+              "text": "$-9y$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$9y$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$25y - 16y$ = $9y$."
+        },
+        {
+          "stepId": "combine_rhs",
+          "rowUpdates": [
+            {
+              "slotId": "combine",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "9y",
+                  "=",
+                  "-54"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $-330 - (-276)$?",
+          "choices": [
+            {
+              "text": "-606",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_operation_choice"
+            },
+            {
+              "text": "54",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-54",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$-330 - (-276) = -54$. That leaves $9y = -54$."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "remaining___initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\dfrac{9y}{9}",
+                  "=",
+                  "\\dfrac{-54}{9}"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying y by 9?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by 9",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 9 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 9",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by 9."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "remaining___initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDFRACTION:9\u0006y\u00059",
+                  "=",
+                  "\\dfrac{-54}{9}"
+                ],
+                "highlight": "phase-blue"
+              }
+            },
+            {
+              "slotId": "remaining_coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "y",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is 9 ÷ 9?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "9",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 9 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "remaining_coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "y",
+                  "=",
+                  "-6"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "-54 ÷ 9 = ? What is the value of y?",
+          "choices": [
+            {
+              "text": "y = -54",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            },
+            {
+              "text": "y = 6",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "y = -6",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "-54 ÷ 9 = -6. Different signs give a negative result."
+        },
+        {
+          "stepId": "choose_substitute_equation",
+          "rowUpdates": [
+            {
+              "slotId": "chosen_equation",
+              "row": {
+                "cells": [
+                  "-6x",
+                  "+\\hspace{0.5em}5y",
+                  "=",
+                  "-66"
+                ],
+                "highlight": "phase-green"
+              }
+            },
+            {
+              "slotId": "substituted",
+              "row": {
+                "cells": [
+                  "-6x",
+                  "+\\hspace{0.5em}5(\\textcolor{#3f6fa8}{-6})",
+                  "=",
+                  "-66"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "We know $y = -6$. Which equation is simpler to substitute it into?",
+          "choices": [
+            {
+              "text": "Equation 1: $-6x +\\hspace{0.5em}5y = -66$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Equation 2: $-15x +\\hspace{0.5em}8y = -138$",
+              "isCorrect": false,
+              "misconceptionTag": "chose_harder_equation_to_substitute_into"
+            }
+          ],
+          "explanationOnCorrect": "The Equation 1 has the simpler coefficient to work with."
+        },
+        {
+          "stepId": "substitute",
+          "rowUpdates": [
+            {
+              "slotId": "substituted_simplified",
+              "row": {
+                "cells": [
+                  "-6x",
+                  "-\\hspace{0.5em}30",
+                  "=",
+                  "-66"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "Substitute $y = -6$ into Equation 1. What is $5 \\times -6$?",
+          "choices": [
+            {
+              "text": "-30",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "30",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-1",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            }
+          ],
+          "explanationOnCorrect": "$5 \\times -6 = -30$."
+        },
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "unknown_cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+30",
+                  "",
+                  "+30"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "What undoes -30 on the side with the variable?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by 30",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 30 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 30 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "Undo subtraction by adding 30 to both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "unknown___initial__",
+              "row": {
+                "cells": [
+                  "-6x",
+                  "MARKEDTERM:-\\hspace{0.5em}30",
+                  "=",
+                  "-66"
+                ],
+                "highlight": "phase-green"
+              }
+            },
+            {
+              "slotId": "unknown_cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+30",
+                  "",
+                  "+30"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "What is -30 + 30?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "60",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "30",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "unknown_simplified",
+              "row": {
+                "cells": [
+                  "-6x",
+                  "\\phantom{0}",
+                  "=",
+                  "-36"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "What is -66 + 30?",
+          "choices": [
+            {
+              "text": "-96",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "-36",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "36",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -36. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "unknown_simplified",
+              "row": {
+                "cells": [
+                  "\\dfrac{-6x}{-6}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{-36}{-6}"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by -6?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by -6",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by -6",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Dividing both sides by 30",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by -6."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "unknown_simplified",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:-6\u0006x\u0005-6",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{-36}{-6}"
+                ],
+                "highlight": "phase-green"
+              }
+            },
+            {
+              "slotId": "unknown_coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "What is -6 ÷ -6?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-6",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient -6 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "unknown_coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "6"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "-36 ÷ -6 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "x = 6",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x = -6",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "x = -36",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            }
+          ],
+          "explanationOnCorrect": "-36 ÷ -6 = 6. Same signs give a positive result."
+        },
+        {
+          "stepId": "final_answer",
+          "rowUpdates": [],
+          "prompt": "What is the solution to the system?",
+          "choices": [
+            {
+              "text": "$(7, -6)$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "$(6, -6)$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$(-6, 6)$",
+              "isCorrect": false,
+              "misconceptionTag": "swapped_x_and_y"
+            }
+          ],
+          "explanationOnCorrect": "The solution is $x = 6$, $y = -6$."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "eq1": [
+          "-6x",
+          "+\\hspace{0.5em}5y",
+          "=",
+          "-9"
+        ],
+        "eq2": [
+          "8x",
+          "-\\hspace{0.5em}3y",
+          "=",
+          "-21"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "choose_variable",
+          "rowUpdates": [],
+          "prompt": "Which variable is easier to eliminate here?",
+          "choices": [
+            {
+              "text": "$x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$y$",
+              "isCorrect": false,
+              "misconceptionTag": "chose_harder_variable_to_eliminate"
+            }
+          ],
+          "explanationOnCorrect": "Eliminating x takes the least work here."
+        },
+        {
+          "stepId": "multiply_eq1_choose",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "eq1": [
+                  "(4)(-6x",
+                  "+\\hspace{0.5em}5y)",
+                  "=",
+                  "-9(\\textcolor{#3f6fa8}{4})"
+                ],
+                "eq2": [
+                  "8x",
+                  "-\\hspace{0.5em}3y",
+                  "=",
+                  "-21"
+                ]
+              }
+            }
+          ],
+          "prompt": "What should you multiply Equation 1 by to eliminate x?",
+          "choices": [
+            {
+              "text": "4",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "3",
+              "isCorrect": false,
+              "misconceptionTag": "used_wrong_multiplier"
+            },
+            {
+              "text": "1",
+              "isCorrect": false,
+              "misconceptionTag": "used_wrong_multiplier"
+            }
+          ],
+          "explanationOnCorrect": "Multiplying both sides of Equation 1 by 4 will make its x coefficient match the other equation's.",
+          "distributeVisual": {
+            "coefficient": "(\\textcolor{#3f6fa8}{4})",
+            "term1": "-6x",
+            "term2": "+\\hspace{0.5em}5y",
+            "equation": "eq1",
+            "chooseStepId": "multiply_eq1_choose",
+            "firstTermStepId": "multiply_eq1_xterm",
+            "secondTermStepId": "multiply_eq1_yterm"
+          }
+        },
+        {
+          "stepId": "multiply_eq1_xterm",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "cells": [
+                  "-24x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $4 \\times -6x$?",
+          "choices": [
+            {
+              "text": "$24x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-24x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-6x$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_term"
+            }
+          ],
+          "explanationOnCorrect": "$4 \\times -6x = -24x$."
+        },
+        {
+          "stepId": "multiply_eq1_yterm",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "cells": [
+                  "-24x",
+                  "+\\hspace{0.5em}20y",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $4 \\times 5y$?",
+          "choices": [
+            {
+              "text": "$-20y$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$20y$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$5y$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_term"
+            }
+          ],
+          "explanationOnCorrect": "$4 \\times 5y = 20y$."
+        },
+        {
+          "stepId": "multiply_eq1_rhs",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "cells": [
+                  "-24x",
+                  "+\\hspace{0.5em}20y",
+                  "=",
+                  "-36"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $4 \\times -9$?",
+          "choices": [
+            {
+              "text": "-36",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "36",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-9",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_term"
+            }
+          ],
+          "explanationOnCorrect": "$4 \\times -9 = -36$."
+        },
+        {
+          "stepId": "multiply_eq2_choose",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "eq1": [
+                  "(4)(-6x",
+                  "+\\hspace{0.5em}5y)",
+                  "=",
+                  "-9(\\textcolor{#3f6fa8}{4})"
+                ],
+                "eq2": [
+                  "(3)(8x",
+                  "-\\hspace{0.5em}3y)",
+                  "=",
+                  "-21(\\textcolor{#3f6fa8}{3})"
+                ]
+              }
+            }
+          ],
+          "prompt": "What should you multiply Equation 2 by to eliminate x?",
+          "choices": [
+            {
+              "text": "3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "1",
+              "isCorrect": false,
+              "misconceptionTag": "used_wrong_multiplier"
+            },
+            {
+              "text": "4",
+              "isCorrect": false,
+              "misconceptionTag": "used_wrong_multiplier"
+            }
+          ],
+          "explanationOnCorrect": "Multiplying both sides of Equation 2 by 3 will make its x coefficient match the other equation's.",
+          "distributeVisual": {
+            "coefficient": "(\\textcolor{#3f6fa8}{3})",
+            "term1": "8x",
+            "term2": "-\\hspace{0.5em}3y",
+            "equation": "eq2",
+            "chooseStepId": "multiply_eq2_choose",
+            "firstTermStepId": "multiply_eq2_xterm",
+            "secondTermStepId": "multiply_eq2_yterm"
+          }
+        },
+        {
+          "stepId": "multiply_eq2_xterm",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "-24x",
+                  "+\\hspace{0.5em}20y",
+                  "=",
+                  "-36"
+                ],
+                "eq2": [
+                  "24x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "eq1Highlight": "phase-blue",
+                "eq2Highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $3 \\times 8x$?",
+          "choices": [
+            {
+              "text": "$8x$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_term"
+            },
+            {
+              "text": "$-24x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$24x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$3 \\times 8x = 24x$."
+        },
+        {
+          "stepId": "multiply_eq2_yterm",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "-24x",
+                  "+\\hspace{0.5em}20y",
+                  "=",
+                  "-36"
+                ],
+                "eq2": [
+                  "24x",
+                  "-\\hspace{0.5em}9y",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "eq1Highlight": "phase-blue",
+                "eq2Highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $3 \\times -3y$?",
+          "choices": [
+            {
+              "text": "$-3y$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_term"
+            },
+            {
+              "text": "$9y$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-9y$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$3 \\times -3y = -9y$."
+        },
+        {
+          "stepId": "multiply_eq2_rhs",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "-24x",
+                  "+\\hspace{0.5em}20y",
+                  "=",
+                  "-36"
+                ],
+                "eq2": [
+                  "24x",
+                  "-\\hspace{0.5em}9y",
+                  "=",
+                  "-63"
+                ],
+                "eq1Highlight": "phase-blue",
+                "eq2Highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $3 \\times -21$?",
+          "choices": [
+            {
+              "text": "63",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-63",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-21",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_multiply_term"
+            }
+          ],
+          "explanationOnCorrect": "$3 \\times -21 = -63$."
+        },
+        {
+          "stepId": "add_or_subtract",
+          "rowUpdates": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "-24x",
+                  "+\\hspace{0.5em}20y",
+                  "=",
+                  "-36"
+                ],
+                "eq2": [
+                  "24x",
+                  "-\\hspace{0.5em}9y",
+                  "=",
+                  "-63"
+                ],
+                "eq1Highlight": "phase-blue",
+                "eq2Highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "Should we add or subtract the two equations to eliminate x?",
+          "choices": [
+            {
+              "text": "Add the equations",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtract the equations",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_add_subtract_choice"
+            }
+          ],
+          "explanationOnCorrect": "The x terms have opposite signs, so adding cancels them."
+        },
+        {
+          "stepId": "combine_xterms",
+          "rowUpdates": [
+            {
+              "slotId": "combine",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $-24x + 24x$?",
+          "choices": [
+            {
+              "text": "$-48x$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_operation_choice"
+            },
+            {
+              "text": "$x$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "$0$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$-24x + 24x$ = $0$."
+        },
+        {
+          "stepId": "combine_yterms",
+          "rowUpdates": [
+            {
+              "slotId": "combine",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "11y",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $20y + (-9y)$?",
+          "choices": [
+            {
+              "text": "$-11y$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$11y$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$29y$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_operation_choice"
+            }
+          ],
+          "explanationOnCorrect": "$20y + (-9y)$ = $11y$."
+        },
+        {
+          "stepId": "combine_rhs",
+          "rowUpdates": [
+            {
+              "slotId": "combine",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "11y",
+                  "=",
+                  "-99"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is $-36 + (-63)$?",
+          "choices": [
+            {
+              "text": "-99",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "27",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_operation_choice"
+            },
+            {
+              "text": "99",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$-36 + (-63) = -99$. That leaves $11y = -99$."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "remaining___initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\dfrac{11y}{11}",
+                  "=",
+                  "\\dfrac{-99}{11}"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying y by 11?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by 11",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 11 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 11",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by 11."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "remaining___initial__",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDFRACTION:11\u0006y\u000511",
+                  "=",
+                  "\\dfrac{-99}{11}"
+                ],
+                "highlight": "phase-blue"
+              }
+            },
+            {
+              "slotId": "remaining_coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "y",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "What is 11 ÷ 11?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "11",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 11 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "remaining_coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "y",
+                  "=",
+                  "-9"
+                ],
+                "highlight": "phase-blue"
+              }
+            }
+          ],
+          "prompt": "-99 ÷ 11 = ? What is the value of y?",
+          "choices": [
+            {
+              "text": "y = -9",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "y = 9",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "y = -99",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            }
+          ],
+          "explanationOnCorrect": "-99 ÷ 11 = -9. Different signs give a negative result."
+        },
+        {
+          "stepId": "choose_substitute_equation",
+          "rowUpdates": [
+            {
+              "slotId": "chosen_equation",
+              "row": {
+                "cells": [
+                  "8x",
+                  "-\\hspace{0.5em}3y",
+                  "=",
+                  "-21"
+                ],
+                "highlight": "phase-green"
+              }
+            },
+            {
+              "slotId": "substituted",
+              "row": {
+                "cells": [
+                  "8x",
+                  "-\\hspace{0.5em}3(\\textcolor{#3f6fa8}{-9})",
+                  "=",
+                  "-21"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "We know $y = -9$. Which equation is simpler to substitute it into?",
+          "choices": [
+            {
+              "text": "Equation 1: $-6x +\\hspace{0.5em}5y = -9$",
+              "isCorrect": false,
+              "misconceptionTag": "chose_harder_equation_to_substitute_into"
+            },
+            {
+              "text": "Equation 2: $8x -\\hspace{0.5em}3y = -21$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The Equation 2 has the simpler coefficient to work with."
+        },
+        {
+          "stepId": "substitute",
+          "rowUpdates": [
+            {
+              "slotId": "substituted_simplified",
+              "row": {
+                "cells": [
+                  "8x",
+                  "+\\hspace{0.5em}27",
+                  "=",
+                  "-21"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "Substitute $y = -9$ into Equation 2. What is $-3 \\times -9$?",
+          "choices": [
+            {
+              "text": "27",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-27",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-12",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            }
+          ],
+          "explanationOnCorrect": "$-3 \\times -9 = 27$."
+        },
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "unknown_cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-27",
+                  "",
+                  "-27"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "What undoes +27 on the side with the variable?",
+          "choices": [
+            {
+              "text": "Subtracting 27 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 27 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Dividing both sides by 27",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting 27 from both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "unknown___initial__",
+              "row": {
+                "cells": [
+                  "8x",
+                  "MARKEDTERM:+\\hspace{0.5em}27",
+                  "=",
+                  "-21"
+                ],
+                "highlight": "phase-green"
+              }
+            },
+            {
+              "slotId": "unknown_cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-27",
+                  "",
+                  "-27"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "What is 27 - 27?",
+          "choices": [
+            {
+              "text": "27",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "54",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "unknown_simplified",
+              "row": {
+                "cells": [
+                  "8x",
+                  "\\phantom{0}",
+                  "=",
+                  "-48"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "What is -21 - 27?",
+          "choices": [
+            {
+              "text": "-48",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "48",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "6",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -48. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "unknown_simplified",
+              "row": {
+                "cells": [
+                  "\\dfrac{8x}{8}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{-48}{8}"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 8?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 8",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 8",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 27",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by 8."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "unknown_simplified",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:8\u0006x\u00058",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{-48}{8}"
+                ],
+                "highlight": "phase-green"
+              }
+            },
+            {
+              "slotId": "unknown_coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ],
+                "highlight": "phase-green"
+              }
+            }
+          ],
+          "prompt": "What is 8 ÷ 8?",
+          "choices": [
+            {
+              "text": "8",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 8 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "unknown_coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "-6"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "-48 ÷ 8 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "x = -48",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            },
+            {
+              "text": "x = -6",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x = 6",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "-48 ÷ 8 = -6. Different signs give a negative result."
+        },
+        {
+          "stepId": "final_answer",
+          "rowUpdates": [],
+          "prompt": "What is the solution to the system?",
+          "choices": [
+            {
+              "text": "$(-6, -9)$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$(6, 9)$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$(-9, -6)$",
+              "isCorrect": false,
+              "misconceptionTag": "swapped_x_and_y"
+            }
+          ],
+          "explanationOnCorrect": "The solution is $x = -6$, $y = -9$."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right"
+    }
+  }
+]

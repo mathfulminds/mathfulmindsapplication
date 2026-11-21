@@ -1,0 +1,404 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "0.6",
+          "=",
+          "0.05x",
+          "\\phantom{0}"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\dfrac{0.6}{0.05}",
+                  "=",
+                  "\\dfrac{0.05x}{0.05}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 0.05?",
+          "choices": [
+            {
+              "text": "Subtracting 0.05 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Multiplying both sides by 0.05",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 0.05",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by 0.05."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\dfrac{0.6}{0.05}",
+                  "=",
+                  "MARKEDFRACTION:0.05\u0006x\u00050.05",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "=",
+                  "x",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 0.05 ÷ 0.05?",
+          "choices": [
+            {
+              "text": "0.05",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "0.05 divided by itself is 1, so x is alone."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "12",
+                  "=",
+                  "x",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "0.6 ÷ 0.05 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "x = 0.03",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_instead_of_divided"
+            },
+            {
+              "text": "x = 12",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x = 1.2",
+              "isCorrect": false,
+              "misconceptionTag": "misplaced_decimal_point"
+            }
+          ],
+          "explanationOnCorrect": "0.6 ÷ 0.05 = 12."
+        }
+      ],
+      "eqColumnIndex": 1,
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "18.19",
+          "=",
+          "x",
+          "+\\hspace{0.5em}4.99"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "-4.99",
+                  "",
+                  "\\phantom{0}",
+                  "-4.99"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes the +4.99 on the side with the variable?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 4.99",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 4.99 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 4.99 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting 4.99 from both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "18.19",
+                  "=",
+                  "x",
+                  "MARKEDTERM:+\\hspace{0.5em}4.99"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "-4.99",
+                  "",
+                  "\\phantom{0}",
+                  "MARKEDTERM:-4.99"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 4.99 - 4.99?",
+          "choices": [
+            {
+              "text": "9.98",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "4.99",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The two numbers are opposites, so they make 0."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "answer",
+              "row": {
+                "cells": [
+                  "13.2",
+                  "=",
+                  "x",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "18.19 − 4.99 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "x = 13.2",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x = -13.2",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "x = 23.18",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "18.19 − 4.99 = 13.2."
+        }
+      ],
+      "eqColumnIndex": 1,
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "16.4",
+          "=",
+          "x",
+          "+\\hspace{0.5em}4.9"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "-4.9",
+                  "",
+                  "\\phantom{0}",
+                  "-4.9"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes the +4.9 on the side with the variable?",
+          "choices": [
+            {
+              "text": "Adding 4.9 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Dividing both sides by 4.9",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 4.9 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting 4.9 from both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "16.4",
+                  "=",
+                  "x",
+                  "MARKEDTERM:+\\hspace{0.5em}4.9"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "-4.9",
+                  "",
+                  "\\phantom{0}",
+                  "MARKEDTERM:-4.9"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 4.9 - 4.9?",
+          "choices": [
+            {
+              "text": "9.8",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "4.9",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The two numbers are opposites, so they make 0."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "answer",
+              "row": {
+                "cells": [
+                  "11.5",
+                  "=",
+                  "x",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "16.4 − 4.9 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "x = 21.3",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "x = 11.5",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x = -11.5",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "16.4 − 4.9 = 11.5."
+        }
+      ],
+      "eqColumnIndex": 1,
+      "termAlign": "right"
+    }
+  }
+]

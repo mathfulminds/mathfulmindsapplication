@@ -1,0 +1,731 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "\\dfrac{30}{10}",
+          "\\phantom{0}",
+          "=",
+          "\\dfrac{6}{x}"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "cross_multiply",
+          "rowUpdates": [
+            {
+              "slotId": "cross_products",
+              "row": {
+                "cells": [
+                  "30 \\cdot x",
+                  "\\phantom{0}",
+                  "=",
+                  "10 \\cdot 6"
+                ]
+              }
+            }
+          ],
+          "prompt": "How do you start solving this proportion?",
+          "choices": [
+            {
+              "text": "Add across: 30 + x = 10 + 6",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            },
+            {
+              "text": "Multiply straight across: 30 · 6 = 10 · x",
+              "isCorrect": false,
+              "misconceptionTag": "multiplies_across_instead_of_cross"
+            },
+            {
+              "text": "Cross multiply: 30 · x = 10 · 6",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "In a proportion, the cross products are equal: 30 · x = 10 · 6."
+        },
+        {
+          "stepId": "multiply_left",
+          "rowUpdates": [
+            {
+              "slotId": "solve",
+              "row": {
+                "cells": [
+                  "30x",
+                  "\\phantom{0}",
+                  "",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 30 · x?",
+          "choices": [
+            {
+              "text": "$30 + x$",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            },
+            {
+              "text": "$30x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$30$",
+              "isCorrect": false,
+              "misconceptionTag": "dropped_the_variable"
+            }
+          ],
+          "explanationOnCorrect": "30 · x is written 30x, with the number in front of the variable."
+        },
+        {
+          "stepId": "multiply_right",
+          "rowUpdates": [
+            {
+              "slotId": "solve",
+              "row": {
+                "cells": [
+                  "30x",
+                  "\\phantom{0}",
+                  "=",
+                  "60"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 10 · 6?",
+          "choices": [
+            {
+              "text": "16",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            },
+            {
+              "text": "60",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "54",
+              "isCorrect": false,
+              "misconceptionTag": "multiplication_slip"
+            }
+          ],
+          "explanationOnCorrect": "10 · 6 = 60."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "solve",
+              "row": {
+                "cells": [
+                  "\\dfrac{30x}{30}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{60}{30}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 30?",
+          "choices": [
+            {
+              "text": "Subtracting 30 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 30",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 30",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by 30."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "solve",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:30\u0006x\u000530",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{60}{30}"
+                ]
+              }
+            },
+            {
+              "slotId": "answer",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 30 ÷ 30?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "30",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "30 divided by itself is 1, so x is alone."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "answer",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "2"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "60 ÷ 30 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "x = 1800",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_instead_of_divided"
+            },
+            {
+              "text": "x = $\\dfrac{1}{2}$",
+              "isCorrect": false,
+              "misconceptionTag": "divided_in_wrong_order"
+            },
+            {
+              "text": "x = 2",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "60 ÷ 30 = 2."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right",
+      "crossLoops": {
+        "slotId": "__initial__",
+        "afterStepId": "cross_multiply"
+      }
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "\\dfrac{21}{12}",
+          "\\phantom{0}",
+          "=",
+          "\\dfrac{7}{x}"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "cross_multiply",
+          "rowUpdates": [
+            {
+              "slotId": "cross_products",
+              "row": {
+                "cells": [
+                  "21 \\cdot x",
+                  "\\phantom{0}",
+                  "=",
+                  "12 \\cdot 7"
+                ]
+              }
+            }
+          ],
+          "prompt": "How do you start solving this proportion?",
+          "choices": [
+            {
+              "text": "Add across: 21 + x = 12 + 7",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            },
+            {
+              "text": "Cross multiply: 21 · x = 12 · 7",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiply straight across: 21 · 7 = 12 · x",
+              "isCorrect": false,
+              "misconceptionTag": "multiplies_across_instead_of_cross"
+            }
+          ],
+          "explanationOnCorrect": "In a proportion, the cross products are equal: 21 · x = 12 · 7."
+        },
+        {
+          "stepId": "multiply_left",
+          "rowUpdates": [
+            {
+              "slotId": "solve",
+              "row": {
+                "cells": [
+                  "21x",
+                  "\\phantom{0}",
+                  "",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 21 · x?",
+          "choices": [
+            {
+              "text": "$21x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$21$",
+              "isCorrect": false,
+              "misconceptionTag": "dropped_the_variable"
+            },
+            {
+              "text": "$21 + x$",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            }
+          ],
+          "explanationOnCorrect": "21 · x is written 21x, with the number in front of the variable."
+        },
+        {
+          "stepId": "multiply_right",
+          "rowUpdates": [
+            {
+              "slotId": "solve",
+              "row": {
+                "cells": [
+                  "21x",
+                  "\\phantom{0}",
+                  "=",
+                  "84"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 12 · 7?",
+          "choices": [
+            {
+              "text": "77",
+              "isCorrect": false,
+              "misconceptionTag": "multiplication_slip"
+            },
+            {
+              "text": "19",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            },
+            {
+              "text": "84",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "12 · 7 = 84."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "solve",
+              "row": {
+                "cells": [
+                  "\\dfrac{21x}{21}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{84}{21}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 21?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by 21",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 21 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 21",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by 21."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "solve",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:21\u0006x\u000521",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{84}{21}"
+                ]
+              }
+            },
+            {
+              "slotId": "answer",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 21 ÷ 21?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "21",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "21 divided by itself is 1, so x is alone."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "answer",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "4"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "84 ÷ 21 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "x = $\\dfrac{1}{4}$",
+              "isCorrect": false,
+              "misconceptionTag": "divided_in_wrong_order"
+            },
+            {
+              "text": "x = 1764",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_instead_of_divided"
+            },
+            {
+              "text": "x = 4",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "84 ÷ 21 = 4."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right",
+      "crossLoops": {
+        "slotId": "__initial__",
+        "afterStepId": "cross_multiply"
+      }
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "\\dfrac{7}{2}",
+          "\\phantom{0}",
+          "=",
+          "\\dfrac{35}{x}"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "cross_multiply",
+          "rowUpdates": [
+            {
+              "slotId": "cross_products",
+              "row": {
+                "cells": [
+                  "7 \\cdot x",
+                  "\\phantom{0}",
+                  "=",
+                  "2 \\cdot 35"
+                ]
+              }
+            }
+          ],
+          "prompt": "How do you start solving this proportion?",
+          "choices": [
+            {
+              "text": "Add across: 7 + x = 2 + 35",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            },
+            {
+              "text": "Cross multiply: 7 · x = 2 · 35",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiply straight across: 7 · 35 = 2 · x",
+              "isCorrect": false,
+              "misconceptionTag": "multiplies_across_instead_of_cross"
+            }
+          ],
+          "explanationOnCorrect": "In a proportion, the cross products are equal: 7 · x = 2 · 35."
+        },
+        {
+          "stepId": "multiply_left",
+          "rowUpdates": [
+            {
+              "slotId": "solve",
+              "row": {
+                "cells": [
+                  "7x",
+                  "\\phantom{0}",
+                  "",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 7 · x?",
+          "choices": [
+            {
+              "text": "$7 + x$",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            },
+            {
+              "text": "$7$",
+              "isCorrect": false,
+              "misconceptionTag": "dropped_the_variable"
+            },
+            {
+              "text": "$7x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "7 · x is written 7x, with the number in front of the variable."
+        },
+        {
+          "stepId": "multiply_right",
+          "rowUpdates": [
+            {
+              "slotId": "solve",
+              "row": {
+                "cells": [
+                  "7x",
+                  "\\phantom{0}",
+                  "=",
+                  "70"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 2 · 35?",
+          "choices": [
+            {
+              "text": "68",
+              "isCorrect": false,
+              "misconceptionTag": "multiplication_slip"
+            },
+            {
+              "text": "70",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "37",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            }
+          ],
+          "explanationOnCorrect": "2 · 35 = 70."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "solve",
+              "row": {
+                "cells": [
+                  "\\dfrac{7x}{7}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{70}{7}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 7?",
+          "choices": [
+            {
+              "text": "Subtracting 7 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Multiplying both sides by 7",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 7",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by 7."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "solve",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:7\u0006x\u00057",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{70}{7}"
+                ]
+              }
+            },
+            {
+              "slotId": "answer",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 7 ÷ 7?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "7",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "7 divided by itself is 1, so x is alone."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "answer",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "10"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "70 ÷ 7 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "x = 490",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_instead_of_divided"
+            },
+            {
+              "text": "x = 10",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x = $\\dfrac{1}{10}$",
+              "isCorrect": false,
+              "misconceptionTag": "divided_in_wrong_order"
+            }
+          ],
+          "explanationOnCorrect": "70 ÷ 7 = 10."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right",
+      "crossLoops": {
+        "slotId": "__initial__",
+        "afterStepId": "cross_multiply"
+      }
+    }
+  }
+]

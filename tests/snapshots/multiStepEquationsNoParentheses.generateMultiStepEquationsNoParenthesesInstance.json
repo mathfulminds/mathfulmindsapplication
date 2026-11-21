@@ -1,0 +1,1347 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "-9x",
+          "-\\hspace{0.5em}7",
+          "=",
+          "-4x",
+          "-\\hspace{0.5em}2x",
+          "-\\hspace{0.5em}16"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "combine_right",
+          "rowUpdates": [
+            {
+              "slotId": "combined_row",
+              "row": {
+                "cells": [
+                  "-9x",
+                  "-\\hspace{0.5em}7",
+                  "=",
+                  "-6x",
+                  "\\phantom{0}",
+                  "-\\hspace{0.5em}16"
+                ]
+              }
+            }
+          ],
+          "prompt": "Combine the like terms on the right side. What is -4x - 2x?",
+          "choices": [
+            {
+              "text": "6x",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-2x",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "-6x",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -6x. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "goal_variable_left",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "+6x",
+                  "\\phantom{0}",
+                  "",
+                  "+6x",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the variable to the left side. What undoes -6x?",
+          "choices": [
+            {
+              "text": "Subtracting 6x from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Adding 16 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            },
+            {
+              "text": "Adding 6x to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "In order to get the variable term on the left side, we have to undo the right side."
+        },
+        {
+          "stepId": "cancel_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "combined_row",
+              "row": {
+                "cells": [
+                  "-9x",
+                  "-\\hspace{0.5em}7",
+                  "=",
+                  "MARKEDTERM:-6x",
+                  "\\phantom{0}",
+                  "-\\hspace{0.5em}16"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "+6x",
+                  "\\phantom{0}",
+                  "",
+                  "MARKEDTERM:+6x",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 6x + 6x?",
+          "choices": [
+            {
+              "text": "6x",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "12x",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The 6x terms are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "after_var_elim",
+              "row": {
+                "cells": [
+                  "-3x",
+                  "-\\hspace{0.5em}7",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "-\\hspace{0.5em}16"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -9x + 6x?",
+          "choices": [
+            {
+              "text": "3x",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-15x",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "-3x",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -3x. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "goal_constant_right",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+\\hspace{0.5em}7",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "+\\hspace{0.5em}7"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the constant to the right side. What undoes -7?",
+          "choices": [
+            {
+              "text": "Subtracting 7 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Adding 7 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 7",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo the left side."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_var_elim",
+              "row": {
+                "cells": [
+                  "-3x",
+                  "MARKEDTERM:-\\hspace{0.5em}7",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "-\\hspace{0.5em}16"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+\\hspace{0.5em}7",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "+\\hspace{0.5em}7"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 7 + 7?",
+          "choices": [
+            {
+              "text": "14",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "7",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "-3x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "-\\hspace{0.5em}9"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -16 + 7?",
+          "choices": [
+            {
+              "text": "-9",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "9",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-23",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -9. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\dfrac{-3x}{-3}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\dfrac{-9}{-3}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by -3?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 7",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            },
+            {
+              "text": "Multiplying both sides by -3",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by -3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The coefficient -3 cancels when you divide both sides by -3."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:-3\u0006x\u0005-3",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\dfrac{-9}{-3}"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -3 ÷ -3?",
+          "choices": [
+            {
+              "text": "-3",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient -3 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "3"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "-9 ÷ -3 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "x = -9",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            },
+            {
+              "text": "x = -3",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "x = 3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The quotient -9 ÷ -3 = 3. Same signs give a positive result."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 6,
+      "panelRatio": "3fr 2fr",
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "-5x",
+          "-\\hspace{0.5em}8",
+          "+\\hspace{0.5em}12",
+          "=",
+          "-46",
+          "+\\hspace{0.5em}5x"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "combine_left",
+          "rowUpdates": [
+            {
+              "slotId": "combined_row",
+              "row": {
+                "cells": [
+                  "-5x",
+                  "+\\hspace{0.5em}4",
+                  "\\phantom{0}",
+                  "=",
+                  "-46",
+                  "+\\hspace{0.5em}5x"
+                ]
+              }
+            }
+          ],
+          "prompt": "Combine the like terms on the left side. What is -8 + 12?",
+          "choices": [
+            {
+              "text": "-20",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "4",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-4",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "The constants combine to 4. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "goal_variable_left",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "-5x",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "",
+                  "\\phantom{0}",
+                  "-\\hspace{0.5em}5x"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the variable to the left side. What undoes +5x?",
+          "choices": [
+            {
+              "text": "Adding 5x to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Subtracting 5x from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 46 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the variable term on the left side, we have to undo the right side."
+        },
+        {
+          "stepId": "cancel_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "combined_row",
+              "row": {
+                "cells": [
+                  "-5x",
+                  "+\\hspace{0.5em}4",
+                  "\\phantom{0}",
+                  "=",
+                  "-46",
+                  "MARKEDTERM:+\\hspace{0.5em}5x"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "-5x",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "",
+                  "\\phantom{0}",
+                  "MARKEDTERM:-\\hspace{0.5em}5x"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 5x - 5x?",
+          "choices": [
+            {
+              "text": "10x",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "5x",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The 5x terms are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "after_var_elim",
+              "row": {
+                "cells": [
+                  "-10x",
+                  "+\\hspace{0.5em}4",
+                  "\\phantom{0}",
+                  "=",
+                  "-46",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -5x - 5x?",
+          "choices": [
+            {
+              "text": "10x",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "0x",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "-10x",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -10x. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "goal_constant_right",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-\\hspace{0.5em}4",
+                  "\\phantom{0}",
+                  "",
+                  "-4",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the constant to the right side. What undoes +4?",
+          "choices": [
+            {
+              "text": "Subtracting 4 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 4 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Dividing both sides by 4",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo the left side."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_var_elim",
+              "row": {
+                "cells": [
+                  "-10x",
+                  "MARKEDTERM:+\\hspace{0.5em}4",
+                  "\\phantom{0}",
+                  "=",
+                  "-46",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-\\hspace{0.5em}4",
+                  "\\phantom{0}",
+                  "",
+                  "-4",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 4 - 4?",
+          "choices": [
+            {
+              "text": "8",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "4",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "-10x",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "=",
+                  "-50",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -46 - 4?",
+          "choices": [
+            {
+              "text": "50",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-50",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-42",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -50. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\dfrac{-10x}{-10}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{-50}{-10}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by -10?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 4",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            },
+            {
+              "text": "Multiplying both sides by -10",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by -10",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The coefficient -10 cancels when you divide both sides by -10."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:-10\u0006x\u0005-10",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{-50}{-10}",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -10 ÷ -10?",
+          "choices": [
+            {
+              "text": "-10",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The coefficient -10 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "=",
+                  "5",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "-50 ÷ -10 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "x = 5",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x = -5",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "x = -50",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            }
+          ],
+          "explanationOnCorrect": "The quotient -50 ÷ -10 = 5. Same signs give a positive result."
+        }
+      ],
+      "eqColumnIndex": 3,
+      "columnCount": 6,
+      "panelRatio": "3fr 2fr",
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "2x",
+          "-\\hspace{0.5em}3x",
+          "-\\hspace{0.5em}1",
+          "=",
+          "6x",
+          "-\\hspace{0.5em}x",
+          "-\\hspace{0.5em}31"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "combine_left",
+          "rowUpdates": [
+            {
+              "slotId": "combined_row",
+              "row": {
+                "cells": [
+                  "-x",
+                  "\\phantom{0}",
+                  "-\\hspace{0.5em}1",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Combine the like terms on the left side. What is 2x - 3x?",
+          "choices": [
+            {
+              "text": "-x",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "5x",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -x. The rest of the left side of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "combine_right",
+          "rowUpdates": [
+            {
+              "slotId": "combined_row",
+              "row": {
+                "cells": [
+                  "-x",
+                  "\\phantom{0}",
+                  "-\\hspace{0.5em}1",
+                  "=",
+                  "5x",
+                  "\\phantom{0}",
+                  "-\\hspace{0.5em}31"
+                ]
+              }
+            }
+          ],
+          "prompt": "Combine the like terms on the right side. What is 6x - x?",
+          "choices": [
+            {
+              "text": "7x",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "-5x",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "5x",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to 5x. Remember, -x means -1x. The rest of the right side of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "goal_variable_left",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "-5x",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "",
+                  "-5x",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the variable to the left side. What undoes +5x?",
+          "choices": [
+            {
+              "text": "Adding 5x to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Subtracting 5x from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 31 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the variable term on the left side, we have to undo the right side."
+        },
+        {
+          "stepId": "cancel_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "combined_row",
+              "row": {
+                "cells": [
+                  "-x",
+                  "\\phantom{0}",
+                  "-\\hspace{0.5em}1",
+                  "=",
+                  "MARKEDTERM:5x",
+                  "\\phantom{0}",
+                  "-\\hspace{0.5em}31"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_var_annotation",
+              "row": {
+                "cells": [
+                  "-5x",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "",
+                  "MARKEDTERM:-5x",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 5x - 5x?",
+          "choices": [
+            {
+              "text": "10x",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "5x",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The 5x terms are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_variable_term",
+          "rowUpdates": [
+            {
+              "slotId": "after_var_elim",
+              "row": {
+                "cells": [
+                  "-6x",
+                  "\\phantom{0}",
+                  "-\\hspace{0.5em}1",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "-\\hspace{0.5em}31"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -x - 5x?",
+          "choices": [
+            {
+              "text": "-6x",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "4x",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "6x",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -6x. Remember, -x means -1x. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "goal_constant_right",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "+\\hspace{0.5em}1",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "+\\hspace{0.5em}1"
+                ]
+              }
+            }
+          ],
+          "prompt": "Let's move the constant to the right side. What undoes -1?",
+          "choices": [
+            {
+              "text": "Adding 1 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 1",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 1 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo the left side."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_var_elim",
+              "row": {
+                "cells": [
+                  "-6x",
+                  "\\phantom{0}",
+                  "MARKEDTERM:-\\hspace{0.5em}1",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "-\\hspace{0.5em}31"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "MARKEDTERM:+\\hspace{0.5em}1",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "+\\hspace{0.5em}1"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 1 + 1?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "1",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "-6x",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "-\\hspace{0.5em}30"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -31 + 1?",
+          "choices": [
+            {
+              "text": "-32",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "30",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-30",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -30. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "\\dfrac{-6x}{-6}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\dfrac{-30}{-6}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by -6?",
+          "choices": [
+            {
+              "text": "Dividing both sides by -6",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Dividing both sides by 1",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            },
+            {
+              "text": "Multiplying both sides by -6",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient -6 cancels when you divide both sides by -6."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "after_const_elim",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:-6\u0006x\u0005-6",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\dfrac{-30}{-6}"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -6 ÷ -6?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-6",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient -6 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "5"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "-30 ÷ -6 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "x = 5",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x = -30",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            },
+            {
+              "text": "x = -5",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "The quotient -30 ÷ -6 = 5. Same signs give a positive result."
+        }
+      ],
+      "eqColumnIndex": 3,
+      "columnCount": 7,
+      "panelRatio": "3fr 2fr",
+      "termAlign": "right"
+    }
+  }
+]

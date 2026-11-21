@@ -1,0 +1,404 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "\\dfrac{x}{9}",
+          "\\phantom{0}",
+          "=",
+          "9"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "(9)\\dfrac{x}{9}",
+                  "\\phantom{0}",
+                  "=",
+                  "(9)(9)"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes dividing x by 9?",
+          "choices": [
+            {
+              "text": "Adding 9 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 9",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Multiplying both sides by 9",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo division by multiplying both sides by 9."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "MARKEDPARENFRACTION:L\u00069\u0006x\u00059",
+                  "\\phantom{0}",
+                  "=",
+                  "(9)(9)"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 9 multiplied by $\\dfrac{1}{9}$?",
+          "choices": [
+            {
+              "text": "9",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "9 and $\\dfrac{1}{9}$ are reciprocals, so 9 × $\\dfrac{1}{9}$ equals 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "81"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "9 × 9 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "x = -81",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "x = 81",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x = 9",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            }
+          ],
+          "explanationOnCorrect": "9 × 9 = 81. Same signs give a positive result."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "-14x",
+          "\\phantom{0}",
+          "=",
+          "56"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\dfrac{-14x}{-14}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{56}{-14}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by -14?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by -14",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by -14",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding -14 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by -14."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:-14\u0006x\u0005-14",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{56}{-14}"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -14 ÷ -14?",
+          "choices": [
+            {
+              "text": "-14",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient -14 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "-4"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "56 ÷ -14 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "x = -4",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x = 56",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            },
+            {
+              "text": "x = 4",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "56 ÷ -14 = -4. Different signs give a negative result."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right"
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "8.5x",
+          "\\phantom{0}",
+          "=",
+          "-68"
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\dfrac{8.5x}{8.5}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{-68}{8.5}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 8.5?",
+          "choices": [
+            {
+              "text": "Adding 8.5 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Multiplying both sides by 8.5",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 8.5",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo multiplication by dividing both sides by 8.5."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:8.5\u0006x\u00058.5",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{-68}{8.5}"
+                ]
+              }
+            },
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 8.5 ÷ 8.5?",
+          "choices": [
+            {
+              "text": "8.5",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 8.5 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "-8"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "-68 ÷ 8.5 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "x = 8",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "x = -8",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x = -68",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_final_operation"
+            }
+          ],
+          "explanationOnCorrect": "-68 ÷ 8.5 = -8. Different signs give a negative result."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right"
+    }
+  }
+]

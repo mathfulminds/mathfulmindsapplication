@@ -1,0 +1,2714 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "3x^2 + 11x + 6",
+          "\\phantom{0}",
+          "\\mkern1mu=\\mkern1mu",
+          "0",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0
+        ],
+        "noWidthCols": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "slip_multiply",
+          "rowUpdates": [
+            {
+              "slotId": "slipped",
+              "row": {
+                "cells": [
+                  "x^2 + 11x + 18",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "We're going to use the slip and slide method. What is 3 × 6?",
+          "choices": [
+            {
+              "text": "18",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-18",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "9",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            }
+          ],
+          "explanationOnCorrect": "3 × 6 = 18. The 3 slips off the x² and slides onto the last number, so it becomes $x^2 + 11x + 18 = 0$."
+        },
+        {
+          "stepId": "factor_pairs",
+          "rowUpdates": [],
+          "prompt": "What are the factor pairs of 18?",
+          "choices": [
+            {
+              "text": "1 and 17, 2 and 16, 3 and 15",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            },
+            {
+              "text": "1 and 18, 2 and 9, 3 and 6",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "1 and 18, 2 and 9",
+              "isCorrect": false,
+              "misconceptionTag": "missed_a_factor_pair"
+            }
+          ],
+          "explanationOnCorrect": "1 × 18, 2 × 9, 3 × 6 all make 18. They're listed beside the problem.",
+          "sideList": {
+            "title": "Factor pairs of 18",
+            "items": [
+              "1 \\cdot 18",
+              "2 \\cdot 9",
+              "3 \\cdot 6"
+            ]
+          }
+        },
+        {
+          "stepId": "factor_pick_pair",
+          "rowUpdates": [
+            {
+              "slotId": "factored",
+              "row": {
+                "cells": [
+                  "(x\\phantom{{}+ 2})(x\\phantom{{}+ 9})",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "Of these factor pairs, which one multiplies to 18 and adds to give 11? (Each number can be positive or negative.)",
+          "choices": [
+            {
+              "text": "1 and 18",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_factor_pair"
+            },
+            {
+              "text": "3 and 6",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_factor_pair"
+            },
+            {
+              "text": "2 and 9",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "2 + 9 = 11, so with the same sign on both they can add to 11. The two blanks are for these numbers - next, their signs.",
+          "sideList": {
+            "title": "Factor pairs of 18",
+            "items": [
+              "1 \\cdot 18",
+              "2 \\cdot 9",
+              "3 \\cdot 6"
+            ],
+            "marked": 1
+          }
+        },
+        {
+          "stepId": "factor_signs",
+          "rowUpdates": [
+            {
+              "slotId": "factored",
+              "row": {
+                "cells": [
+                  "(x + 2)(x + 9)",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "The two numbers have to multiply to 18 and add to 11. Which signs make that work?",
+          "choices": [
+            {
+              "text": "$(x - 2)(x - 9)$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$(x + 2)(x - 9)$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$(x - 2)(x + 9)$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$(x + 2)(x + 9)$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "2 × 9 = 18 and 2 + 9 = 11, so x² + 11x + 18 factors as $(x + 2)(x + 9)$."
+        },
+        {
+          "stepId": "slide_divide",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\textcolor{#2e6fa3}{\\mathbf{3}}x^2 + 11x + 6",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "rowUpdates": [
+            {
+              "slotId": "factored",
+              "row": {
+                "cells": [
+                  "(x + \\dfrac{2}{\\textcolor{#2e6fa3}{\\mathbf{3}}})(x + \\dfrac{9}{\\textcolor{#2e6fa3}{\\mathbf{3}}})",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "Now slide the 3 back: divide both numbers by 3. Which is right?",
+          "choices": [
+            {
+              "text": "$(x + 6)(x + 27)$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplies_instead_of_divides"
+            },
+            {
+              "text": "$(\\dfrac{x}{3} + 2)(\\dfrac{x}{3} + 9)$",
+              "isCorrect": false,
+              "misconceptionTag": "divides_the_x"
+            },
+            {
+              "text": "$(x + \\dfrac{2}{3})(x + \\dfrac{9}{3})$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "We multiplied by 3 to slip it over, so we divide both numbers by 3 to slide it back: $(x + \\dfrac{2}{3})(x + \\dfrac{9}{3})$."
+        },
+        {
+          "stepId": "slide_reduce",
+          "rowUpdates": [
+            {
+              "slotId": "reduced",
+              "row": {
+                "cells": [
+                  "(x + \\dfrac{2}{3})(x + 3)",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Reduce the fractions. What does it become?",
+          "choices": [
+            {
+              "text": "$(x + \\dfrac{3}{2})(x + \\dfrac{3}{9})$",
+              "isCorrect": false,
+              "misconceptionTag": "flips_the_fraction"
+            },
+            {
+              "text": "$(x + \\dfrac{2}{3})(x + 3)$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$(x + 2)(x + 9)$",
+              "isCorrect": false,
+              "misconceptionTag": "drops_the_denominator"
+            }
+          ],
+          "explanationOnCorrect": "$\\dfrac{9}{3} = 3$."
+        },
+        {
+          "stepId": "bottoms_up",
+          "rowUpdates": [
+            {
+              "slotId": "bottoms_up",
+              "row": {
+                "cells": [
+                  "(3x + 2)(x + 3)",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Bottoms slide: the bottom number of a fraction that's left slides to the front of the x. What does it become?",
+          "choices": [
+            {
+              "text": "$(x + 2)(x + 3)$",
+              "isCorrect": false,
+              "misconceptionTag": "drops_the_denominator"
+            },
+            {
+              "text": "$(x + 6)(x + 3)$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplies_the_number"
+            },
+            {
+              "text": "$(3x + 2)(x + 3)$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The denominator slides in front of the x: $x + \\dfrac{2}{3}$ becomes $3x + 2$. So it factors as $(3x + 2)(x + 3)$."
+        },
+        {
+          "stepId": "factor_zero_product",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "3x",
+                  "+\\hspace{0.5em}2",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "+\\hspace{0.5em}3",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ]
+              }
+            }
+          ],
+          "prompt": "If two factors multiply to 0, one of them has to be 0. Which two equations does $(3x + 2)(x + 3) = 0$ make?",
+          "choices": [
+            {
+              "text": "3x + 2 = 0 or x + 3 = 0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "3x + 2 = 0 only",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_second_factor"
+            },
+            {
+              "text": "x = 2 or x = 9",
+              "isCorrect": false,
+              "misconceptionTag": "takes_numbers_as_answers"
+            }
+          ],
+          "explanationOnCorrect": "The only way a product is 0 is if one of the factors is 0. So 3x + 2 = 0 or x + 3 = 0."
+        },
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-2",
+                  "\\phantom{0}",
+                  "-2",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Start with the first equation, 3x + 2 = 0. What undoes the +2?",
+          "choices": [
+            {
+              "text": "Adding 2 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Subtracting 2 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 2 from the side with x only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting 2 from both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "3x",
+                  "MARKEDTERM:+\\hspace{0.5em}2",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "+\\hspace{0.5em}3",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-2",
+                  "\\phantom{0}",
+                  "-2",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 2 - 2?",
+          "choices": [
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "4",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "3x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-2",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 0 - 2?",
+          "choices": [
+            {
+              "text": "-2",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-1",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -2. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\dfrac{3x}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{-2}{3}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 3?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 2",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            },
+            {
+              "text": "Multiplying both sides by 3",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 3 cancels when we divide both sides by 3."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:3\u0006x\u00053",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{-2}{3}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            },
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 3 ÷ 3?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "3",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 3 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-\\dfrac{2}{3}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "-2 ÷ 3 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "$\\dfrac{2}{3}$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-\\dfrac{2}{3}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-\\dfrac{3}{2}$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_fraction"
+            }
+          ],
+          "explanationOnCorrect": "-2 ÷ 3 doesn't come out to a whole number, so it stays a fraction: $-\\dfrac{2}{3}$. Different signs give a negative result."
+        },
+        {
+          "stepId": "goal_eliminate_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-2",
+                  "\\phantom{0}",
+                  "-2",
+                  "",
+                  "\\phantom{0}",
+                  "-3",
+                  "\\phantom{0}",
+                  "-3"
+                ]
+              }
+            }
+          ],
+          "prompt": "Now the second equation, x + 3 = 0. What undoes the +3?",
+          "choices": [
+            {
+              "text": "Adding 3 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Subtracting 3 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 3 from the side with x only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting 3 from both sides."
+        },
+        {
+          "stepId": "cancel_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "3x",
+                  "MARKEDTERM:+\\hspace{0.5em}2",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "MARKEDTERM:+\\hspace{0.5em}3",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-2",
+                  "\\phantom{0}",
+                  "-2",
+                  "",
+                  "\\phantom{0}",
+                  "MARKEDTERM:-3",
+                  "\\phantom{0}",
+                  "-3"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 3 - 3?",
+          "choices": [
+            {
+              "text": "6",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "3",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:3\u0006x\u00053",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{-2}{3}",
+                  "\\phantom{0}",
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-3"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "boxCols": [
+                  [
+                    5,
+                    6,
+                    7,
+                    8
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 0 - 3?",
+          "choices": [
+            {
+              "text": "3",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "-2",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "-3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -3. The rest of the equation gets brought down unchanged."
+        }
+      ],
+      "eqColumnIndex": 4,
+      "columnCount": 9,
+      "termAlign": "right",
+      "alignColumns": true
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "3x^2 - 8x - 16",
+          "\\phantom{0}",
+          "\\mkern1mu=\\mkern1mu",
+          "0",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0
+        ],
+        "noWidthCols": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "slip_multiply",
+          "rowUpdates": [
+            {
+              "slotId": "slipped",
+              "row": {
+                "cells": [
+                  "x^2 - 8x - 48",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "We're going to use the slip and slide method. What is 3 × (-16)?",
+          "choices": [
+            {
+              "text": "-48",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "48",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-13",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            }
+          ],
+          "explanationOnCorrect": "3 × (-16) = -48. The 3 slips off the x² and slides onto the last number, so it becomes $x^2 - 8x - 48 = 0$."
+        },
+        {
+          "stepId": "factor_pairs",
+          "rowUpdates": [],
+          "prompt": "What are the factor pairs of 48?",
+          "choices": [
+            {
+              "text": "1 and 47, 2 and 46, 3 and 45",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            },
+            {
+              "text": "1 and 48, 2 and 24, 3 and 16, 4 and 12, 6 and 8",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "1 and 48, 2 and 24, 3 and 16, 4 and 12",
+              "isCorrect": false,
+              "misconceptionTag": "missed_a_factor_pair"
+            }
+          ],
+          "explanationOnCorrect": "1 × 48, 2 × 24, 3 × 16, 4 × 12, 6 × 8 all make 48. They're listed beside the problem.",
+          "sideList": {
+            "title": "Factor pairs of 48",
+            "items": [
+              "1 \\cdot 48",
+              "2 \\cdot 24",
+              "3 \\cdot 16",
+              "4 \\cdot 12",
+              "6 \\cdot 8"
+            ]
+          }
+        },
+        {
+          "stepId": "factor_pick_pair",
+          "rowUpdates": [
+            {
+              "slotId": "factored",
+              "row": {
+                "cells": [
+                  "(x\\phantom{{}- 12})(x\\phantom{{}+ 4})",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "Of these factor pairs, which one multiplies to -48 and adds to give -8? (Each number can be positive or negative.)",
+          "choices": [
+            {
+              "text": "4 and 12",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "2 and 24",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_factor_pair"
+            },
+            {
+              "text": "3 and 16",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_factor_pair"
+            },
+            {
+              "text": "6 and 8",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_factor_pair"
+            }
+          ],
+          "explanationOnCorrect": "4 and 12 are 8 apart, so with one of them negative they can add to -8. The two blanks are for these numbers - next, their signs.",
+          "sideList": {
+            "title": "Factor pairs of 48",
+            "items": [
+              "1 \\cdot 48",
+              "2 \\cdot 24",
+              "3 \\cdot 16",
+              "4 \\cdot 12",
+              "6 \\cdot 8"
+            ],
+            "marked": 3
+          }
+        },
+        {
+          "stepId": "factor_signs",
+          "rowUpdates": [
+            {
+              "slotId": "factored",
+              "row": {
+                "cells": [
+                  "(x - 12)(x + 4)",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "The two numbers have to multiply to -48 and add to -8. Which signs make that work?",
+          "choices": [
+            {
+              "text": "$(x + 12)(x - 4)$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$(x - 12)(x - 4)$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$(x + 12)(x + 4)$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$(x - 12)(x + 4)$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "(-12) × 4 = -48 and (-12) + 4 = -8, so x² - 8x - 48 factors as $(x - 12)(x + 4)$."
+        },
+        {
+          "stepId": "slide_divide",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\textcolor{#2e6fa3}{\\mathbf{3}}x^2 - 8x - 16",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "rowUpdates": [
+            {
+              "slotId": "factored",
+              "row": {
+                "cells": [
+                  "(x - \\dfrac{12}{\\textcolor{#2e6fa3}{\\mathbf{3}}})(x + \\dfrac{4}{\\textcolor{#2e6fa3}{\\mathbf{3}}})",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "Now slide the 3 back: divide both numbers by 3. Which is right?",
+          "choices": [
+            {
+              "text": "$(x - 36)(x + 12)$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplies_instead_of_divides"
+            },
+            {
+              "text": "$(\\dfrac{x}{3} - 12)(\\dfrac{x}{3} + 4)$",
+              "isCorrect": false,
+              "misconceptionTag": "divides_the_x"
+            },
+            {
+              "text": "$(x - \\dfrac{12}{3})(x + \\dfrac{4}{3})$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "We multiplied by 3 to slip it over, so we divide both numbers by 3 to slide it back: $(x - \\dfrac{12}{3})(x + \\dfrac{4}{3})$."
+        },
+        {
+          "stepId": "slide_reduce",
+          "rowUpdates": [
+            {
+              "slotId": "reduced",
+              "row": {
+                "cells": [
+                  "(x - 4)(x + \\dfrac{4}{3})",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Reduce the fractions. What does it become?",
+          "choices": [
+            {
+              "text": "$(x - 12)(x + 4)$",
+              "isCorrect": false,
+              "misconceptionTag": "drops_the_denominator"
+            },
+            {
+              "text": "$(x - \\dfrac{3}{12})(x + \\dfrac{3}{4})$",
+              "isCorrect": false,
+              "misconceptionTag": "flips_the_fraction"
+            },
+            {
+              "text": "$(x - 4)(x + \\dfrac{4}{3})$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$\\dfrac{12}{3} = 4$."
+        },
+        {
+          "stepId": "bottoms_up",
+          "rowUpdates": [
+            {
+              "slotId": "bottoms_up",
+              "row": {
+                "cells": [
+                  "(x - 4)(3x + 4)",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Bottoms slide: the bottom number of a fraction that's left slides to the front of the x. What does it become?",
+          "choices": [
+            {
+              "text": "$(x - 4)(3x + 4)$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$(x - 4)(x + 12)$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplies_the_number"
+            },
+            {
+              "text": "$(x - 4)(x + 4)$",
+              "isCorrect": false,
+              "misconceptionTag": "drops_the_denominator"
+            }
+          ],
+          "explanationOnCorrect": "The denominator slides in front of the x: $x + \\dfrac{4}{3}$ becomes $3x + 4$. So it factors as $(x - 4)(3x + 4)$."
+        },
+        {
+          "stepId": "factor_zero_product",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "x",
+                  "-\\hspace{0.5em}4",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\;\\text{or}\\;",
+                  "3x",
+                  "+\\hspace{0.5em}4",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ]
+              }
+            }
+          ],
+          "prompt": "If two factors multiply to 0, one of them has to be 0. Which two equations does $(x - 4)(3x + 4) = 0$ make?",
+          "choices": [
+            {
+              "text": "x = -12 or x = 4",
+              "isCorrect": false,
+              "misconceptionTag": "takes_numbers_as_answers"
+            },
+            {
+              "text": "x - 4 = 0 or 3x + 4 = 0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x - 4 = 0 only",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_second_factor"
+            }
+          ],
+          "explanationOnCorrect": "The only way a product is 0 is if one of the factors is 0. So x - 4 = 0 or 3x + 4 = 0."
+        },
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+4",
+                  "\\phantom{0}",
+                  "+4",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Start with the first equation, x - 4 = 0. What undoes the -4?",
+          "choices": [
+            {
+              "text": "Adding 4 to the side with x only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 4 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 4 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "Undo subtraction by adding 4 to both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "x",
+                  "MARKEDTERM:-\\hspace{0.5em}4",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\;\\text{or}\\;",
+                  "3x",
+                  "+\\hspace{0.5em}4",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+4",
+                  "\\phantom{0}",
+                  "+4",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -4 + 4?",
+          "choices": [
+            {
+              "text": "4",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "8",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "4",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 0 + 4?",
+          "choices": [
+            {
+              "text": "-4",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "5",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "4",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to 4. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "goal_eliminate_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+4",
+                  "\\phantom{0}",
+                  "+4",
+                  "",
+                  "\\phantom{0}",
+                  "-4",
+                  "\\phantom{0}",
+                  "-4"
+                ]
+              }
+            }
+          ],
+          "prompt": "Now the second equation, 3x + 4 = 0. What undoes the +4?",
+          "choices": [
+            {
+              "text": "Subtracting 4 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 4 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Subtracting 4 from the side with x only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting 4 from both sides."
+        },
+        {
+          "stepId": "cancel_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "x",
+                  "MARKEDTERM:-\\hspace{0.5em}4",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\;\\text{or}\\;",
+                  "3x",
+                  "MARKEDTERM:+\\hspace{0.5em}4",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+4",
+                  "\\phantom{0}",
+                  "+4",
+                  "",
+                  "\\phantom{0}",
+                  "MARKEDTERM:-4",
+                  "\\phantom{0}",
+                  "-4"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 4 - 4?",
+          "choices": [
+            {
+              "text": "4",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "8",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "4",
+                  "\\phantom{0}",
+                  "3x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-4"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 0 - 4?",
+          "choices": [
+            {
+              "text": "-3",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "4",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "-4",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -4. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient_2",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "4",
+                  "\\phantom{0}",
+                  "\\dfrac{3x}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{-4}{3}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 3?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 4",
+              "isCorrect": false,
+              "misconceptionTag": "targets_wrong_term_first"
+            },
+            {
+              "text": "Dividing both sides by 3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 3",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 3 cancels when we divide both sides by 3."
+        },
+        {
+          "stepId": "confirm_coefficient_one_2",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "4",
+                  "\\phantom{0}",
+                  "MARKEDFRACTION:3\u0006x\u00053",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{-4}{3}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                ]
+              }
+            },
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 3 ÷ 3?",
+          "choices": [
+            {
+              "text": "3",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 3 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value_2",
+          "rowUpdates": [
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-\\dfrac{4}{3}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "boxCols": [
+                  [
+                    5,
+                    6,
+                    7,
+                    8
+                  ]
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "-4 ÷ 3 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "$-\\dfrac{4}{3}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$\\dfrac{4}{3}$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$-\\dfrac{3}{4}$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_fraction"
+            }
+          ],
+          "explanationOnCorrect": "-4 ÷ 3 doesn't come out to a whole number, so it stays a fraction: $-\\dfrac{4}{3}$. Different signs give a negative result."
+        }
+      ],
+      "eqColumnIndex": 4,
+      "columnCount": 9,
+      "termAlign": "right",
+      "alignColumns": true
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "3x^2 - 19x + 6",
+          "\\phantom{0}",
+          "\\mkern1mu=\\mkern1mu",
+          "0",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0
+        ],
+        "noWidthCols": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "slip_multiply",
+          "rowUpdates": [
+            {
+              "slotId": "slipped",
+              "row": {
+                "cells": [
+                  "x^2 - 19x + 18",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "We're going to use the slip and slide method. What is 3 × 6?",
+          "choices": [
+            {
+              "text": "9",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            },
+            {
+              "text": "18",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-18",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "3 × 6 = 18. The 3 slips off the x² and slides onto the last number, so it becomes $x^2 - 19x + 18 = 0$."
+        },
+        {
+          "stepId": "factor_pairs",
+          "rowUpdates": [],
+          "prompt": "What are the factor pairs of 18?",
+          "choices": [
+            {
+              "text": "1 and 17, 2 and 16, 3 and 15",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            },
+            {
+              "text": "1 and 18, 2 and 9, 3 and 6",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "1 and 18, 2 and 9",
+              "isCorrect": false,
+              "misconceptionTag": "missed_a_factor_pair"
+            }
+          ],
+          "explanationOnCorrect": "1 × 18, 2 × 9, 3 × 6 all make 18. They're listed beside the problem.",
+          "sideList": {
+            "title": "Factor pairs of 18",
+            "items": [
+              "1 \\cdot 18",
+              "2 \\cdot 9",
+              "3 \\cdot 6"
+            ]
+          }
+        },
+        {
+          "stepId": "factor_pick_pair",
+          "rowUpdates": [
+            {
+              "slotId": "factored",
+              "row": {
+                "cells": [
+                  "(x\\phantom{{}- 1})(x\\phantom{{}- 18})",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "Of these factor pairs, which one multiplies to 18 and adds to give -19? (Each number can be positive or negative.)",
+          "choices": [
+            {
+              "text": "3 and 6",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_factor_pair"
+            },
+            {
+              "text": "2 and 9",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_factor_pair"
+            },
+            {
+              "text": "1 and 18",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "1 + 18 = 19, so with the same sign on both they can add to -19. The two blanks are for these numbers - next, their signs.",
+          "sideList": {
+            "title": "Factor pairs of 18",
+            "items": [
+              "1 \\cdot 18",
+              "2 \\cdot 9",
+              "3 \\cdot 6"
+            ],
+            "marked": 0
+          }
+        },
+        {
+          "stepId": "factor_signs",
+          "rowUpdates": [
+            {
+              "slotId": "factored",
+              "row": {
+                "cells": [
+                  "(x - 1)(x - 18)",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "The two numbers have to multiply to 18 and add to -19. Which signs make that work?",
+          "choices": [
+            {
+              "text": "$(x + 1)(x - 18)$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$(x + 1)(x + 18)$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$(x - 1)(x + 18)$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$(x - 1)(x - 18)$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "(-1) × (-18) = 18 and (-1) + (-18) = -19, so x² - 19x + 18 factors as $(x - 1)(x - 18)$."
+        },
+        {
+          "stepId": "slide_divide",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\textcolor{#2e6fa3}{\\mathbf{3}}x^2 - 19x + 6",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "rowUpdates": [
+            {
+              "slotId": "factored",
+              "row": {
+                "cells": [
+                  "(x - \\dfrac{1}{\\textcolor{#2e6fa3}{\\mathbf{3}}})(x - \\dfrac{18}{\\textcolor{#2e6fa3}{\\mathbf{3}}})",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "Now slide the 3 back: divide both numbers by 3. Which is right?",
+          "choices": [
+            {
+              "text": "$(x - \\dfrac{1}{3})(x - \\dfrac{18}{3})$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$(\\dfrac{x}{3} - 1)(\\dfrac{x}{3} - 18)$",
+              "isCorrect": false,
+              "misconceptionTag": "divides_the_x"
+            },
+            {
+              "text": "$(x - 3)(x - 54)$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplies_instead_of_divides"
+            }
+          ],
+          "explanationOnCorrect": "We multiplied by 3 to slip it over, so we divide both numbers by 3 to slide it back: $(x - \\dfrac{1}{3})(x - \\dfrac{18}{3})$."
+        },
+        {
+          "stepId": "slide_reduce",
+          "rowUpdates": [
+            {
+              "slotId": "reduced",
+              "row": {
+                "cells": [
+                  "(x - \\dfrac{1}{3})(x - 6)",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Reduce the fractions. What does it become?",
+          "choices": [
+            {
+              "text": "$(x - \\dfrac{3}{1})(x - \\dfrac{3}{18})$",
+              "isCorrect": false,
+              "misconceptionTag": "flips_the_fraction"
+            },
+            {
+              "text": "$(x - \\dfrac{1}{3})(x - 6)$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$(x - 1)(x - 18)$",
+              "isCorrect": false,
+              "misconceptionTag": "drops_the_denominator"
+            }
+          ],
+          "explanationOnCorrect": "$\\dfrac{18}{3} = 6$."
+        },
+        {
+          "stepId": "bottoms_up",
+          "rowUpdates": [
+            {
+              "slotId": "bottoms_up",
+              "row": {
+                "cells": [
+                  "(3x - 1)(x - 6)",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Bottoms slide: the bottom number of a fraction that's left slides to the front of the x. What does it become?",
+          "choices": [
+            {
+              "text": "$(x - 1)(x - 6)$",
+              "isCorrect": false,
+              "misconceptionTag": "drops_the_denominator"
+            },
+            {
+              "text": "$(3x - 1)(x - 6)$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$(x - 3)(x - 6)$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplies_the_number"
+            }
+          ],
+          "explanationOnCorrect": "The denominator slides in front of the x: $x - \\dfrac{1}{3}$ becomes $3x - 1$. So it factors as $(3x - 1)(x - 6)$."
+        },
+        {
+          "stepId": "factor_zero_product",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "3x",
+                  "-\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "-\\hspace{0.5em}6",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ]
+              }
+            }
+          ],
+          "prompt": "If two factors multiply to 0, one of them has to be 0. Which two equations does $(3x - 1)(x - 6) = 0$ make?",
+          "choices": [
+            {
+              "text": "3x - 1 = 0 or x - 6 = 0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x = -1 or x = -18",
+              "isCorrect": false,
+              "misconceptionTag": "takes_numbers_as_answers"
+            },
+            {
+              "text": "3x - 1 = 0 only",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_second_factor"
+            }
+          ],
+          "explanationOnCorrect": "The only way a product is 0 is if one of the factors is 0. So 3x - 1 = 0 or x - 6 = 0."
+        },
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+1",
+                  "\\phantom{0}",
+                  "+1",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Start with the first equation, 3x - 1 = 0. What undoes the -1?",
+          "choices": [
+            {
+              "text": "Adding 1 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 1 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Adding 1 to the side with x only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo subtraction by adding 1 to both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "3x",
+                  "MARKEDTERM:-\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "-\\hspace{0.5em}6",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+1",
+                  "\\phantom{0}",
+                  "+1",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -1 + 1?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "3x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "1",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 0 + 1?",
+          "choices": [
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "-1",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to 1. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "\\dfrac{3x}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{1}{3}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by 3?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by 3",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 3 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 3 cancels when we divide both sides by 3."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:3\u0006x\u00053",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{1}{3}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            },
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 3 ÷ 3?",
+          "choices": [
+            {
+              "text": "3",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient 3 divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "isolated",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{1}{3}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "1 ÷ 3 = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "$\\dfrac{1}{3}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "3",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_fraction"
+            },
+            {
+              "text": "$-\\dfrac{1}{3}$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "1 ÷ 3 doesn't come out to a whole number, so it stays a fraction: $\\dfrac{1}{3}$. Same signs give a positive result."
+        },
+        {
+          "stepId": "goal_eliminate_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+1",
+                  "\\phantom{0}",
+                  "+1",
+                  "",
+                  "\\phantom{0}",
+                  "+6",
+                  "\\phantom{0}",
+                  "+6"
+                ]
+              }
+            }
+          ],
+          "prompt": "Now the second equation, x - 6 = 0. What undoes the -6?",
+          "choices": [
+            {
+              "text": "Subtracting 6 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Adding 6 to the side with x only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 6 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo subtraction by adding 6 to both sides."
+        },
+        {
+          "stepId": "cancel_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "3x",
+                  "MARKEDTERM:-\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "MARKEDTERM:-\\hspace{0.5em}6",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+1",
+                  "\\phantom{0}",
+                  "+1",
+                  "",
+                  "\\phantom{0}",
+                  "MARKEDTERM:+6",
+                  "\\phantom{0}",
+                  "+6"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -6 + 6?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "6",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "12",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:3\u0006x\u00053",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{1}{3}",
+                  "\\phantom{0}",
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "6"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "boxCols": [
+                  [
+                    5,
+                    6,
+                    7,
+                    8
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 0 + 6?",
+          "choices": [
+            {
+              "text": "6",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "7",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "-6",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to 6. The rest of the equation gets brought down unchanged."
+        }
+      ],
+      "eqColumnIndex": 4,
+      "columnCount": 9,
+      "termAlign": "right",
+      "alignColumns": true
+    }
+  }
+]

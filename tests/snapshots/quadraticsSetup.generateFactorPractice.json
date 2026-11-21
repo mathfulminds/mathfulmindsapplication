@@ -1,0 +1,1880 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "x^2 + 8x - 9",
+          "\\phantom{0}",
+          "\\mkern1mu=\\mkern1mu",
+          "0",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0
+        ],
+        "noWidthCols": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "factor_pairs",
+          "rowUpdates": [],
+          "prompt": "What are the factor pairs of 9?",
+          "choices": [
+            {
+              "text": "1 and 9",
+              "isCorrect": false,
+              "misconceptionTag": "missed_a_factor_pair"
+            },
+            {
+              "text": "1 and 9, 3 and 3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "1 and 8, 2 and 7, 3 and 6",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            }
+          ],
+          "explanationOnCorrect": "1 × 9, 3 × 3 all make 9. They're listed beside the problem.",
+          "sideList": {
+            "title": "Factor pairs of 9",
+            "items": [
+              "1 \\cdot 9",
+              "3 \\cdot 3"
+            ]
+          }
+        },
+        {
+          "stepId": "factor_pick_pair",
+          "rowUpdates": [
+            {
+              "slotId": "factored",
+              "row": {
+                "cells": [
+                  "(x\\phantom{{}+ 9})(x\\phantom{{}- 1})",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Of these factor pairs, which one multiplies to -9 and adds to give 8? (Each number can be positive or negative.)",
+          "choices": [
+            {
+              "text": "1 and 9",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "3 and 3",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_factor_pair"
+            }
+          ],
+          "explanationOnCorrect": "1 and 9 are 8 apart, so with one of them negative they can add to 8. The two blanks are for these numbers - next, their signs.",
+          "sideList": {
+            "title": "Factor pairs of 9",
+            "items": [
+              "1 \\cdot 9",
+              "3 \\cdot 3"
+            ],
+            "marked": 0
+          }
+        },
+        {
+          "stepId": "factor_signs",
+          "rowUpdates": [
+            {
+              "slotId": "factored",
+              "row": {
+                "cells": [
+                  "(x + 9)(x - 1)",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "The two numbers have to multiply to -9 and add to 8. Which signs make that work?",
+          "choices": [
+            {
+              "text": "$(x + 9)(x - 1)$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$(x - 9)(x - 1)$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$(x - 9)(x + 1)$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$(x + 9)(x + 1)$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            }
+          ],
+          "explanationOnCorrect": "9 × (-1) = -9 and 9 + (-1) = 8, so it factors as $(x + 9)(x - 1)$."
+        },
+        {
+          "stepId": "factor_zero_product",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "x",
+                  "+\\hspace{0.5em}9",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "-\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ]
+              }
+            }
+          ],
+          "prompt": "If two factors multiply to 0, one of them has to be 0. Which two equations does $(x + 9)(x - 1) = 0$ make?",
+          "choices": [
+            {
+              "text": "x + 9 = 0 only",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_second_factor"
+            },
+            {
+              "text": "x + 9 = 0 or x - 1 = 0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "x = 9 or x = -1",
+              "isCorrect": false,
+              "misconceptionTag": "takes_numbers_as_answers"
+            }
+          ],
+          "explanationOnCorrect": "The only way a product is 0 is if one of the factors is 0. So x + 9 = 0 or x - 1 = 0."
+        },
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-9",
+                  "\\phantom{0}",
+                  "-9",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Start with the first equation, x + 9 = 0. What undoes the +9?",
+          "choices": [
+            {
+              "text": "Adding 9 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Subtracting 9 from the side with x only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 9 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting 9 from both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "x",
+                  "MARKEDTERM:+\\hspace{0.5em}9",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "-\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-9",
+                  "\\phantom{0}",
+                  "-9",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 9 - 9?",
+          "choices": [
+            {
+              "text": "18",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "9",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-9",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 0 - 9?",
+          "choices": [
+            {
+              "text": "-8",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "-9",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "9",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -9. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "goal_eliminate_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-9",
+                  "\\phantom{0}",
+                  "-9",
+                  "",
+                  "\\phantom{0}",
+                  "+1",
+                  "\\phantom{0}",
+                  "+1"
+                ]
+              }
+            }
+          ],
+          "prompt": "Now the second equation, x - 1 = 0. What undoes the -1?",
+          "choices": [
+            {
+              "text": "Adding 1 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 1 to the side with x only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 1 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "Undo subtraction by adding 1 to both sides."
+        },
+        {
+          "stepId": "cancel_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "x",
+                  "MARKEDTERM:+\\hspace{0.5em}9",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "MARKEDTERM:-\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-9",
+                  "\\phantom{0}",
+                  "-9",
+                  "",
+                  "\\phantom{0}",
+                  "MARKEDTERM:+1",
+                  "\\phantom{0}",
+                  "+1"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is -1 + 1?",
+          "choices": [
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-9",
+                  "\\phantom{0}",
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "1"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    5,
+                    6,
+                    7,
+                    8
+                  ]
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What is 0 + 1?",
+          "choices": [
+            {
+              "text": "-1",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to 1. The rest of the equation gets brought down unchanged."
+        }
+      ],
+      "eqColumnIndex": 4,
+      "columnCount": 9,
+      "termAlign": "right",
+      "alignColumns": true
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "x^2 + 7x + 12",
+          "\\phantom{0}",
+          "\\mkern1mu=\\mkern1mu",
+          "0",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0
+        ],
+        "noWidthCols": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "factor_pairs",
+          "rowUpdates": [],
+          "prompt": "What are the factor pairs of 12?",
+          "choices": [
+            {
+              "text": "1 and 12, 2 and 6, 3 and 4",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "1 and 12, 2 and 6",
+              "isCorrect": false,
+              "misconceptionTag": "missed_a_factor_pair"
+            },
+            {
+              "text": "1 and 11, 2 and 10, 3 and 9",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            }
+          ],
+          "explanationOnCorrect": "1 × 12, 2 × 6, 3 × 4 all make 12. They're listed beside the problem.",
+          "sideList": {
+            "title": "Factor pairs of 12",
+            "items": [
+              "1 \\cdot 12",
+              "2 \\cdot 6",
+              "3 \\cdot 4"
+            ]
+          }
+        },
+        {
+          "stepId": "factor_pick_pair",
+          "rowUpdates": [
+            {
+              "slotId": "factored",
+              "row": {
+                "cells": [
+                  "(x\\phantom{{}+ 3})(x\\phantom{{}+ 4})",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Of these factor pairs, which one multiplies to 12 and adds to give 7? (Each number can be positive or negative.)",
+          "choices": [
+            {
+              "text": "1 and 12",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_factor_pair"
+            },
+            {
+              "text": "3 and 4",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "2 and 6",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_factor_pair"
+            }
+          ],
+          "explanationOnCorrect": "3 + 4 = 7, so with the same sign on both they can add to 7. The two blanks are for these numbers - next, their signs.",
+          "sideList": {
+            "title": "Factor pairs of 12",
+            "items": [
+              "1 \\cdot 12",
+              "2 \\cdot 6",
+              "3 \\cdot 4"
+            ],
+            "marked": 2
+          }
+        },
+        {
+          "stepId": "factor_signs",
+          "rowUpdates": [
+            {
+              "slotId": "factored",
+              "row": {
+                "cells": [
+                  "(x + 3)(x + 4)",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "The two numbers have to multiply to 12 and add to 7. Which signs make that work?",
+          "choices": [
+            {
+              "text": "$(x + 3)(x - 4)$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$(x - 3)(x - 4)$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$(x + 3)(x + 4)$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$(x - 3)(x + 4)$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            }
+          ],
+          "explanationOnCorrect": "3 × 4 = 12 and 3 + 4 = 7, so it factors as $(x + 3)(x + 4)$."
+        },
+        {
+          "stepId": "factor_zero_product",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "x",
+                  "+\\hspace{0.5em}3",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "+\\hspace{0.5em}4",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ]
+              }
+            }
+          ],
+          "prompt": "If two factors multiply to 0, one of them has to be 0. Which two equations does $(x + 3)(x + 4) = 0$ make?",
+          "choices": [
+            {
+              "text": "x = 3 or x = 4",
+              "isCorrect": false,
+              "misconceptionTag": "takes_numbers_as_answers"
+            },
+            {
+              "text": "x + 3 = 0 only",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_second_factor"
+            },
+            {
+              "text": "x + 3 = 0 or x + 4 = 0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The only way a product is 0 is if one of the factors is 0. So x + 3 = 0 or x + 4 = 0."
+        },
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-3",
+                  "\\phantom{0}",
+                  "-3",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Start with the first equation, x + 3 = 0. What undoes the +3?",
+          "choices": [
+            {
+              "text": "Subtracting 3 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 3 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Subtracting 3 from the side with x only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting 3 from both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "x",
+                  "MARKEDTERM:+\\hspace{0.5em}3",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "+\\hspace{0.5em}4",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-3",
+                  "\\phantom{0}",
+                  "-3",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 3 - 3?",
+          "choices": [
+            {
+              "text": "3",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "6",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-3",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 0 - 3?",
+          "choices": [
+            {
+              "text": "-3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-2",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "3",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -3. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "goal_eliminate_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-3",
+                  "\\phantom{0}",
+                  "-3",
+                  "",
+                  "\\phantom{0}",
+                  "-4",
+                  "\\phantom{0}",
+                  "-4"
+                ]
+              }
+            }
+          ],
+          "prompt": "Now the second equation, x + 4 = 0. What undoes the +4?",
+          "choices": [
+            {
+              "text": "Subtracting 4 from the side with x only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 4 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Subtracting 4 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting 4 from both sides."
+        },
+        {
+          "stepId": "cancel_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "x",
+                  "MARKEDTERM:+\\hspace{0.5em}3",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "MARKEDTERM:+\\hspace{0.5em}4",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-3",
+                  "\\phantom{0}",
+                  "-3",
+                  "",
+                  "\\phantom{0}",
+                  "MARKEDTERM:-4",
+                  "\\phantom{0}",
+                  "-4"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 4 - 4?",
+          "choices": [
+            {
+              "text": "8",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "4",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-3",
+                  "\\phantom{0}",
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-4"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    5,
+                    6,
+                    7,
+                    8
+                  ]
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What is 0 - 4?",
+          "choices": [
+            {
+              "text": "4",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "-3",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "-4",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -4. The rest of the equation gets brought down unchanged."
+        }
+      ],
+      "eqColumnIndex": 4,
+      "columnCount": 9,
+      "termAlign": "right",
+      "alignColumns": true
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "3x^2 + 30x + 27",
+          "\\phantom{0}",
+          "\\mkern1mu=\\mkern1mu",
+          "0",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0
+        ],
+        "noWidthCols": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "gcf_number",
+          "rowUpdates": [
+            {
+              "slotId": "setup_gcf",
+              "row": {
+                "cells": [
+                  "3(\\textcolor{transparent}{x^2}\\textcolor{transparent}{{{} + 10x}}\\textcolor{transparent}{{{} + 9}})",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Before factoring, check for a GCF. What is the greatest number that goes into 3, 30, and 27?",
+          "choices": [
+            {
+              "text": "6",
+              "isCorrect": false,
+              "misconceptionTag": "not_a_factor_of_every_term"
+            },
+            {
+              "text": "3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "1",
+              "isCorrect": false,
+              "misconceptionTag": "missed_the_gcf"
+            }
+          ],
+          "explanationOnCorrect": "3 goes into 3, 30, and 27, so it comes out in front. Next, divide each term by 3."
+        },
+        {
+          "stepId": "gcf_divide_term",
+          "rowUpdates": [
+            {
+              "slotId": "setup_gcf",
+              "row": {
+                "cells": [
+                  "3(x^2\\textcolor{transparent}{{{} + 10x}}\\textcolor{transparent}{{{} + 9}})",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $3x^2 \\div 3$?",
+          "choices": [
+            {
+              "text": "$9x^2$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_instead"
+            },
+            {
+              "text": "$-x^2$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$x^2$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$3x^2 \\div 3 = x^2$."
+        },
+        {
+          "stepId": "gcf_divide_term_2",
+          "rowUpdates": [
+            {
+              "slotId": "setup_gcf",
+              "row": {
+                "cells": [
+                  "3(x^2{{} + 10x}\\textcolor{transparent}{{{} + 9}})",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $30x \\div 3$?",
+          "choices": [
+            {
+              "text": "$-10x$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$10x$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$90x$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_instead"
+            }
+          ],
+          "explanationOnCorrect": "$30x \\div 3 = 10x$."
+        },
+        {
+          "stepId": "gcf_divide_term_3",
+          "rowUpdates": [
+            {
+              "slotId": "setup_gcf",
+              "row": {
+                "cells": [
+                  "3(x^2{{} + 10x}{{} + 9})",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $27 \\div 3$?",
+          "choices": [
+            {
+              "text": "$-9$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$81$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_instead"
+            },
+            {
+              "text": "$9$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$27 \\div 3 = 9$. So it factors as $3(x^2 + 10x + 9) = 0$."
+        },
+        {
+          "stepId": "gcf_divide",
+          "rowUpdates": [
+            {
+              "slotId": "setup_gcf",
+              "row": {
+                "cells": [
+                  "\\dfrac{3(x^2 + 10x + 9)}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{0}{3}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying by 3?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Adding 3 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Multiplying both sides by 3",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "Dividing both sides by 3 cancels it (and 0 ÷ 3 is still 0)."
+        },
+        {
+          "stepId": "gcf_cancel",
+          "rowUpdates": [
+            {
+              "slotId": "setup_gcf",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:3\u0006(x^2 + 10x + 9)\u00053",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "\\dfrac{0}{3}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "setup_inner",
+              "row": {
+                "cells": [
+                  "x^2 + 10x + 9",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 3 ÷ 3?",
+          "choices": [
+            {
+              "text": "3",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "3 ÷ 3 = 1 and 0 ÷ 3 = 0, so what's left to factor is $x^2 + 10x + 9 = 0$."
+        },
+        {
+          "stepId": "factor_pairs",
+          "rowUpdates": [],
+          "prompt": "What are the factor pairs of 9?",
+          "choices": [
+            {
+              "text": "1 and 9",
+              "isCorrect": false,
+              "misconceptionTag": "missed_a_factor_pair"
+            },
+            {
+              "text": "1 and 9, 3 and 3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "1 and 8, 2 and 7, 3 and 6",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            }
+          ],
+          "explanationOnCorrect": "1 × 9, 3 × 3 all make 9. They're listed beside the problem.",
+          "sideList": {
+            "title": "Factor pairs of 9",
+            "items": [
+              "1 \\cdot 9",
+              "3 \\cdot 3"
+            ]
+          }
+        },
+        {
+          "stepId": "factor_pick_pair",
+          "rowUpdates": [
+            {
+              "slotId": "factored",
+              "row": {
+                "cells": [
+                  "(x\\phantom{{}+ 1})(x\\phantom{{}+ 9})",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "Of these factor pairs, which one multiplies to 9 and adds to give 10? (Each number can be positive or negative.)",
+          "choices": [
+            {
+              "text": "1 and 9",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "3 and 3",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_factor_pair"
+            }
+          ],
+          "explanationOnCorrect": "1 + 9 = 10, so with the same sign on both they can add to 10. The two blanks are for these numbers - next, their signs.",
+          "sideList": {
+            "title": "Factor pairs of 9",
+            "items": [
+              "1 \\cdot 9",
+              "3 \\cdot 3"
+            ],
+            "marked": 0
+          }
+        },
+        {
+          "stepId": "factor_signs",
+          "rowUpdates": [
+            {
+              "slotId": "factored",
+              "row": {
+                "cells": [
+                  "(x + 1)(x + 9)",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "The two numbers have to multiply to 9 and add to 10. Which signs make that work?",
+          "choices": [
+            {
+              "text": "$(x + 1)(x + 9)$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$(x - 1)(x - 9)$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$(x - 1)(x + 9)$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$(x + 1)(x - 9)$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            }
+          ],
+          "explanationOnCorrect": "1 × 9 = 9 and 1 + 9 = 10, so it factors as $(x + 1)(x + 9)$."
+        },
+        {
+          "stepId": "factor_zero_product",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "x",
+                  "+\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "+\\hspace{0.5em}9",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ]
+              }
+            }
+          ],
+          "prompt": "If two factors multiply to 0, one of them has to be 0. Which two equations does $(x + 1)(x + 9) = 0$ make?",
+          "choices": [
+            {
+              "text": "x + 1 = 0 only",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_second_factor"
+            },
+            {
+              "text": "x = 1 or x = 9",
+              "isCorrect": false,
+              "misconceptionTag": "takes_numbers_as_answers"
+            },
+            {
+              "text": "x + 1 = 0 or x + 9 = 0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The only way a product is 0 is if one of the factors is 0. So x + 1 = 0 or x + 9 = 0."
+        },
+        {
+          "stepId": "goal_eliminate_constant",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-1",
+                  "\\phantom{0}",
+                  "-1",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Start with the first equation, x + 1 = 0. What undoes the +1?",
+          "choices": [
+            {
+              "text": "Subtracting 1 from the side with x only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 1 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Subtracting 1 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting 1 from both sides."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "x",
+                  "MARKEDTERM:+\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "+\\hspace{0.5em}9",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-1",
+                  "\\phantom{0}",
+                  "-1",
+                  "",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 1 - 1?",
+          "choices": [
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "1",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-1",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 0 - 1?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "-1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -1. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "goal_eliminate_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-1",
+                  "\\phantom{0}",
+                  "-1",
+                  "",
+                  "\\phantom{0}",
+                  "-9",
+                  "\\phantom{0}",
+                  "-9"
+                ]
+              }
+            }
+          ],
+          "prompt": "Now the second equation, x + 9 = 0. What undoes the +9?",
+          "choices": [
+            {
+              "text": "Subtracting 9 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 9 from the side with x only",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 9 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "Undo addition by subtracting 9 from both sides."
+        },
+        {
+          "stepId": "cancel_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "split",
+              "row": {
+                "cells": [
+                  "x",
+                  "MARKEDTERM:+\\hspace{0.5em}1",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "MARKEDTERM:+\\hspace{0.5em}9",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0"
+                ]
+              }
+            },
+            {
+              "slotId": "cancel_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-1",
+                  "\\phantom{0}",
+                  "-1",
+                  "",
+                  "\\phantom{0}",
+                  "MARKEDTERM:-9",
+                  "\\phantom{0}",
+                  "-9"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is 9 - 9?",
+          "choices": [
+            {
+              "text": "18",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "9",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "simplified",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-1",
+                  "\\phantom{0}",
+                  "x",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "-9"
+                ],
+                "spanNext": [
+                  0,
+                  5
+                ],
+                "successCols": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "boxCols": [
+                  [
+                    0,
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    5,
+                    6,
+                    7,
+                    8
+                  ]
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What is 0 - 9?",
+          "choices": [
+            {
+              "text": "-9",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-8",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "9",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to -9. The rest of the equation gets brought down unchanged."
+        }
+      ],
+      "eqColumnIndex": 4,
+      "columnCount": 9,
+      "termAlign": "right",
+      "alignColumns": true
+    }
+  }
+]
