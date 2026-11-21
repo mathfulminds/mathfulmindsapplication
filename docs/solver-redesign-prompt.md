@@ -1,0 +1,206 @@
+# Solver redesign: instructions for Claude Code
+
+You are working in the Mathful Minds repository (Next.js, `src/components/solver/StepSolver.tsx`, skills in `src/lib/skills/`). Read `CLAUDE.md`, `AGENTS.md`, and `src/lib/skills/types.ts` before you start.
+
+This document lists decisions the owner has already made. Follow them as written. Where it says "owner approval", stop and wait.
+
+## How to start
+
+1. Save these instructions, unchanged, as `docs/solver-redesign-prompt.md` in the repository, so later sessions can read them.
+2. Ask the owner about the four items under "Assumptions the owner has not explicitly confirmed" and wait for answers. Record the answers in that same file.
+3. Then do Phase 1 only, and stop when it's done.
+
+In a later session, when the owner says "continue", read `docs/solver-redesign-prompt.md`, check which phases are finished, and start the next one.
+
+## Ground rules
+
+- Keep the existing rule-based engine. Do not change how any skill computes its math, and do not add an AI solver.
+- Work on a new branch. Do not touch `main`.
+- Work in the phases below, in order. Stop at the end of each phase, summarize what changed, and wait for the owner before starting the next.
+- The owner is a math teacher, not a programmer. Report in plain language, and show student-facing wording exactly as it will appear.
+- If a decision here conflicts with what you find in the code, or a case isn't covered, ask. Do not guess.
+- Do not reorder or rewrite the problem a student typed. That existing principle stays.
+
+## Assumptions the owner has not explicitly confirmed
+
+Confirm these with the owner at the start. Each is the recommended default.
+
+1. When the next line of work is below the visible screen, the page scrolls to it automatically, slowly and smoothly. It never scrolls otherwise.
+2. The minimum size for shrunken work is 75% of normal. Below that, the work wraps.
+3. In the elimination skill, two answer choices are both marked correct when either is equally good (`choose_variable`, `choose_substitute_equation`). Keep this.
+4. The "reason" wordings marked "derived" in Phase 2 were derived from the owner's phrases and need a final yes.
+
+### Owner's answers (recorded 2026-11-21)
+
+1. Confirmed. Auto-scroll slowly and smoothly to the next line only when it is below the visible screen; never scroll otherwise.
+2. Confirmed. Minimum size is 75% of normal; below that the work wraps.
+3. Confirmed. Keep two choices marked correct in `choose_variable` and `choose_substitute_equation`.
+4. Confirmed. Both derived wordings approved exactly as written: "Subtracting undoes addition." and "Multiplying by the reciprocal undoes the fraction. A reciprocal is a flipped fraction."
+
+---
+
+## Phase 1: Tests
+
+There is no test runner today. Add one (Vitest is fine) and add these before changing anything else.
+
+1. **Generator checks.** For every `generate…Instance` export, run it many times with a seeded random source (stub `Math.random`). Check that it never throws, every step has at least one correct choice, no step has duplicate choice text, and every wrong choice has a `misconceptionTag`.
+2. **Snapshots of current behavior.** Save seeded snapshots of each skill's steps so later phases show exactly what changed.
+3. **Typed-problem routing.** Feed a set of typed equations through `parseEquation` and `routeEquation`, and check each lands on the expected skill.
+
+Later phases add more tests. Each is named in its phase.
+
+## Phase 2: Review documents (owner approval required)
+
+Produce these four documents from the actual code. Build nothing from them until the owner has corrected and approved each one. Put them in a `docs/review/` folder as plain tables.
+
+### 2a. Step types: choice or calculation
+
+List every step type (every distinct `stepId` pattern across all skills, about 120). For each, give one real example question and label it:
+
+- **Choice:** the student decides what to do ("What undoes +5?", "Does the inequality symbol flip?", "Which variable is easier to eliminate?"). Gets an action and a reason.
+- **Calculation:** the student computes something ("What is 5 − 5?", "What is 2 · 3x?"). Gets one short phrase and no reason.
+
+### 2b. Action and reason for every step type
+
+Each existing `explanationOnCorrect` is replaced by two things:
+
+- **Action:** always shown beside the work. For choice steps it is a command ("Divide both sides by 3"). For calculation steps it is one short phrase ("Opposites make 0.").
+- **Reason:** shown only behind the Why? button. Only choice steps have one.
+
+The action never repeats math that is visible in the work. Use the settled wordings below, and draft the rest in the same style.
+
+| Step | Action | Reason (behind Why?) |
+|---|---|---|
+| Undo an added or subtracted term, grade 7 and up | Subtract 5 from both sides | Subtracting 5 undoes +5. |
+| Undo an added or subtracted term, grade 6 | Subtract 5 from both sides | Subtracting undoes addition. (derived) |
+| Opposites | Opposites make 0. | none |
+| Combining | Combine. Bring down the rest of the equation. | none |
+| Undo a coefficient | Divide both sides by 3 | Dividing undoes multiplication. |
+| Coefficient becomes 1 | A number divided by itself is 1, so x is alone. | none |
+| Multiply by a reciprocal | Multiply both sides by the reciprocal, 5/4 | Multiplying by the reciprocal undoes the fraction. A reciprocal is a flipped fraction. (derived) |
+| Reciprocal makes 1 | A fraction times its reciprocal is 1, so x is alone. | none |
+| Final calculation | Divide 15 by 3 | The sign rule below, only when at least one number is negative |
+| No flip when adding or subtracting | Adding or subtracting never flips the symbol. | none |
+| Swapping sides of an inequality | Swapping sides flips the symbol: 5 < x becomes x > 5. | none |
+| Common denominator | 12 is the smallest number 4 and 6 both divide into. | none |
+
+The sign rule has four versions:
+
+- "Dividing numbers with the same sign gives you a positive answer."
+- "Dividing numbers with different signs gives you a negative answer."
+- "Multiplying numbers with the same sign gives you a positive answer."
+- "Multiplying numbers with different signs gives you a negative answer."
+
+When both numbers are positive, or the answer is 0, the step has no reason.
+
+In inequality skills, "equation" becomes "inequality".
+
+### 2c. Red explanations for wrong answers
+
+There are about 104 distinct `misconceptionTag` values. Draft one short red explanation per tag, saying why that choice is wrong. Where the explanation needs the problem's numbers, write it as a template ("Adding 5 makes +10, not 0."). Follow the wording rules in Phase 3. Show each with a real example.
+
+### 2d. Long questions
+
+List every question template that runs over 12 words, with a shorter version beside it. Do not make a question vague to make it short. The worst cases are combining like terms in expressions and the quadratics skills.
+
+## Phase 3: Wording
+
+Apply across every skill, in questions, choices, actions, reasons, and red explanations.
+
+- Short phrases. No long sentences.
+- "You", never "we".
+- Never "cancel". Use "undo".
+- "Alone", never "isolated", "by itself", or "on its own".
+- "Symbol" always means <, >, ≤, or ≥. "Sign" always means positive or negative. Replace "inequality sign" everywhere.
+- Multiplication is the raised dot (`\cdot`). Remove ×, `\times`, and the plain middle dot written as text.
+- All math in questions and choices is rendered in the math typeface. Today some skills write math as plain text.
+- Operations in answer choices end in "-ing" ("Dividing both sides by 3"). Fix choices that use the command form ("Divide both sides by 7").
+- Actions beside the work use the command form ("Divide both sides by 3").
+
+Questions:
+
+| Step | Wording |
+|---|---|
+| Undoing a term, grade 7 and up | "What undoes +5?" |
+| Undoing a term, grade 6 | "What undoes adding 5?" |
+| Flip check | "Does the inequality symbol flip?" |
+| Swapping sides | "Does the symbol flip when you swap sides?" |
+| Asking for a product | Always the symbol, never "multiplied by" in words |
+
+**Grade 6 wording** applies only in the one-step equations skill, and only when every number in the problem is positive. Everything else uses the grade 7 wording.
+
+**Tests to add:** a wording check that fails if any generated text contains "cancel", "we", "isolated", "by itself", "inequality sign", ×, or `\times`, or if an answer-choice operation doesn't end in "-ing".
+
+## Phase 4: Elimination fix
+
+In `systemsElimination.ts`, an equation that would be multiplied by 1 gets no scaling questions at all: no "What should you multiply Equation 1 by?" and no "What is 1 · 4x?". When neither equation needs scaling, go straight to adding or subtracting.
+
+**Test to add:** no generated elimination problem contains a multiply-by-1 step.
+
+## Phase 5: Layout
+
+This is the largest change. It replaces the two-column page in `StepSolver.tsx`.
+
+### One split for every skill
+
+- Three columns: work 55%, explanations 20%, questions 25%.
+- No skill sets its own widths. Remove the `panelRatio` and `questionPanelPadding` overrides (multi-step equations, `linearGeneral`, combining expressions, and the horizontal systems substitution layout).
+
+### The work never moves
+
+- Every line of work has its place from the first step, including lines that haven't appeared yet. A new line fills its reserved place and pushes nothing down.
+- A line that changes (for example "3x = 15" becoming "3x/3 = 15/3") changes in the same spot.
+- Space is reserved from the start for explanations, number lines, the factor-pair list, and distribution arrows.
+- If any line in the problem needs shrinking to fit, the whole problem is drawn at that size from the first step. It never rescales partway through.
+- Nothing that happens in the question column changes the position of anything in the work or explanation columns.
+
+### Fitting
+
+- No sideways scrolling, ever, at any screen size.
+- Work that is too wide shrinks to fit, down to the minimum size, and wraps only past that.
+- Long problems scroll up and down. Only the work and explanations scroll. The question column stays in view.
+- Systems substitution: its two side-by-side tracks (`trackLayout`) stack one above the other.
+- Quadratics: the factor-pair list (`sideList`) moves inside the work column.
+- Phones: the columns stack as work, question, then explanations.
+
+Design for a 1366 × 768 school Chromebook first.
+
+**Tests to add (browser tests, Playwright is fine):** for every skill at 1366 × 768 and at phone width, there is no horizontal overflow, and the on-screen position of each line of work is identical before and after every step.
+
+## Phase 6: Explanations beside the work, and the Why? button
+
+- Each action sits on the same line as the math it describes, aligned with that line, not centered in a taller row.
+- When several steps change one line of work, their actions stack beside it in the order answered.
+- An action appears when its question is answered correctly, in space that was already reserved.
+- **Why? button:** one per line of work, placed at the end of the action text, not on its own line. It appears only on lines where at least one step has a reason.
+- Clicking Why? opens a small floating box with that line's reasons, in order. It closes when the student clicks elsewhere. It must not move anything underneath.
+- The single green explanation area under the work goes away.
+
+## Phase 7: Wrong answers
+
+- The number of choices per question stays as it is today.
+- When a student picks a wrong choice: the choice is crossed out, and the remaining choices lock.
+- A green check button appears below the choices, labeled "I understand why this option is wrong". The student must click it before choosing again.
+- The red explanation for that choice (from Phase 2c) appears below the button and stays on screen.
+- After the click, the button stays and reads "Understood". It does not disappear.
+- A second wrong answer adds a second red explanation under the first, and the button resets.
+- There are no hints.
+- When the student goes back to an earlier step, its wrong picks and red explanations are shown again.
+
+## Phase 8: Recording
+
+The history page is a placeholder today and nothing is saved.
+
+- For signed-in students, save each wrong pick (problem, step, choice, mistake label) and each Why? click (problem, step).
+- Add a database migration for this, with row-level security that matches the existing policies: students see their own records, and linked parents and teachers see their students'.
+- Students who aren't signed in get the same experience, with nothing saved.
+- Build the history page so a student can reopen a past problem and see their wrong picks with the red explanations.
+
+This is student data. Do not send it anywhere outside the existing database.
+
+---
+
+## When everything is done
+
+- Update `CLAUDE.md` to describe the new layout, the action and reason fields, and how to run the tests.
+- Give the owner a short list of anything that turned out different from this document, and why.
