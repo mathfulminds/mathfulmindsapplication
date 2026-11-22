@@ -64,7 +64,7 @@ Please decide: keep it this way (several wordings under one label), or should I 
 | `forgot_negative_case` | 1 | Absolute value is the distance from 0. Which two inequalities does \|2x + 9\| ≤ 9 make? | 2x + 9 ≤ 9 only | 2x + 9 ≤ 9 and 2x + 9 ≥ −9 | −9 is also 9 away from 0. You need a second inequality. | yes |
 | `forgot_negative_root` | 3 | How many numbers can you square to get 81? | One: 9 | Two: 9 and −9 | −9 works too: (−9) · (−9) = 81. | yes |
 | `forgot_outside_coefficient` | 5 | The minus sign goes with the 6, so you distribute −6. What is −6 × 2x? | 2x | −12x | The −6 multiplies 2x too. | yes |
-| `forgot_repeating_decimal_notation` | 1 | What is the value of x? Use bar notation if it repeats. | x = −1.63 | x = −1.63 | The digits repeat forever. Show that with a bar. | no |
+| `forgot_repeating_decimal_notation` | 1 | What is the value of x? Use bar notation if it repeats. | x = −1.63 | x = −1.6̅3̅ | The digits repeat forever. Show that with a bar. | no |
 | `forgot_second_factor` | 1 | If two factors multiply to 0, one of them has to be 0. Which two equations does (x + 9)(x − 2) = 0 make? | x + 9 = 0 only | x + 9 = 0 or x − 2 = 0 | x − 2 can be 0 too. You need both equations. | yes |
 | `forgot_square_root` | 1 | So x − 1 = ±√81. Which two equations does that make? | x − 1 = 81 or x − 1 = −81 | x − 1 = 9 or x − 1 = −9 | Take the square root first: √81 = 9. | yes |
 | `forgot_symbol_flips_on_side_swap` | 1 | −6 < x has the variable on the right. The goal is to get the variable on the left. Do we flip the sign when we swap sides? | No − the symbol stays the same | Yes − the symbol flips when you swap sides | −6 < x means x is the bigger one. With x first, that is x > −6. | yes |
@@ -72,7 +72,7 @@ Please decide: keep it this way (several wordings under one label), or should I 
 | `forgot_to_apply_operation` | 15 | What is 9 − 9? | 9 | 0 | 9 − 9 leaves nothing: 0. | yes |
 | `forgot_to_apply_operation` | 15 | What is 2 ÷ 2? | 2 | 1 | 2 ÷ 2 is 1, not 2. | yes |
 | `forgot_to_apply_operation` | 15 | What does the right side become? | 12 | 12 − 3y | The 3y is still there. It does not disappear. | yes |
-| `forgot_to_apply_operation` | 15 | What is −11.5 + 13? | −11.5 | 1.5 | You still need to add 13. | yes |
+| `forgot_to_apply_operation` | 15 | What is −11.5 + 13? | −11.5 | 1.5 | You still need to add 13. | yes |
 | `forgot_to_distribute_second_term` | 5 | What is −6 × −1? | − 1 | + 6 | The −6 multiplies the −1 too. | yes |
 | `forgot_to_flip_reciprocal` | 1 | What operation isolates x when its coefficient is −1/5? | Multiplying both sides by −1/5 | Multiplying both sides by −5/1 | −1/5 is the same fraction, not its reciprocal. Flip it: −5/1. | yes |
 | `forgot_to_flip_second_case` | 1 | Absolute value is the distance from 0. Which two inequalities does \|2x + 9\| ≤ 9 make? | 2x + 9 ≤ 9 and 2x + 9 ≤ −9 | 2x + 9 ≤ 9 and 2x + 9 ≥ −9 | For the −9 case the symbol flips: 2x + 9 ≥ −9. | yes |
