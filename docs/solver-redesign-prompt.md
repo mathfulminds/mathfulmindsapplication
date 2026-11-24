@@ -234,3 +234,4 @@ This is student data. Do not send it anywhere outside the existing database.
   - "You", never "we", as the plan says. The owner's own notes that used "we" were converted ("What do you divide on both sides to get x alone?").
   - Reasons stay short for now ("Adding 7 undoes −7."). The owner was unsure about a longer version ("…because they are opposites and equal 0") and may revisit it.
   - The drafts in `docs/review/` and the by-skill workbook were rebuilt with these on 2026-11-23.
+- Layout of `solver-review-by-skill.xlsx` changed 2026-11-23 at the owner's request: each step is a block read top to bottom (column A = label, column B = content, hidden column C = `status|code|n` and `text|code|n` beside the two yellow cells). To read the owner's answers, pair column C with column B.
