@@ -23,8 +23,8 @@ The wordings you already settled are used as written. Everything else is drafted
 | # | Step type | Example question (today) | Explanation today | New action | New reason (behind Why?) | Other versions |
 |---|---|---|---|---|---|---|
 | 1 | `abs_all_real_numbers` | Which numbers make \|2x + 5\| ≥ −9 true? | Absolute value is distance from 0, so it's always 0 or more − always bigger than −9. Every number works: all real numbers. | Every number works: all real numbers. | An absolute value is a distance from 0, so it is always 0 or more. |  |
-| 2 | `abs_cancel_constant` | What is −7 + 7? | The constants are opposites resulting in 0. | Opposites make 0. | none |  |
-| 3 | `abs_combine_constant` | What is 11 + 7? | The terms combine to 18. The rest of the equation gets brought down unchanged. | Combine. Bring down the rest of the equation. | none |  |
+| 2 | `abs_cancel_constant` | What is −7 + 7? | The constants are opposites resulting in 0. | The opposites combine to 0. | none |  |
+| 3 | `abs_combine_constant` | What is 11 + 7? | The terms combine to 18. The rest of the equation gets brought down unchanged. | Combine and bring down the rest of the equation. | none |  |
 | 4 | `abs_compute_value` | 18 ÷ 2 = ? What is \|x − 2\| equal to? | 18 ÷ 2 = 9. Same signs give a positive result. | Divide 18 by 2 | Sign rule, only when a number is negative. |  |
 | 5 | `abs_confirm_coefficient_one` | What is 2 ÷ 2? | The 2 divided by itself is 1, so the absolute value is by itself. | A number divided by itself is 1, so the absolute value is alone. | none |  |
 | 6 | `abs_eliminate_coefficient` | What undoes multiplying \|x − 2\| by 2? | The 2 cancels when we divide both sides by 2. | Divide both sides by 2 | Dividing undoes multiplication. |  |
@@ -39,11 +39,11 @@ The wordings you already settled are used as written. Everything else is drafted
 | 15 | `back_substitute` | We know y = −1. What is −9 × −1? | −9 × −1 = 9. | Replace y with −1. | none |  |
 | 16 | `back_substitute_compute` | What is 1 + 9? | 1 + 9 = 10. | Combine to find x. | none |  |
 | 17 | `bottoms_up` | Bottoms slide: the bottom number of a fraction that's left slides to the front of the x. What does it become? | The denominator slides in front of the x: x + 2/3 becomes 3x + 2. So it factors as (3x + 2)(x + 3). | Slide each bottom number in front of its x. | x + 2/3 = 0 and 3x + 2 = 0 have the same solution. |  |
-| 18 | `cancel_constant` | What is 9 − 9? | The constants are opposites resulting in 0. | Opposites make 0. | none |  |
-| 19 | `cancel_constant_N` | What is 9 − 9? | The constants are opposites resulting in 0. | Opposites make 0. | none |  |
-| 20 | `cancel_term` | What is 3y − 3y? | The 3y terms are opposites resulting in 0. | Opposites make 0. | none |  |
-| 21 | `cancel_term_N` | What is c − c? | The c terms are opposites resulting in 0. | Opposites make 0. | none |  |
-| 22 | `cancel_variable_term` | What is 5x − 5x? | The x terms are opposites resulting in 0. | Opposites make 0. | none |  |
+| 18 | `cancel_constant` | What is 9 − 9? | The constants are opposites resulting in 0. | The opposites combine to 0. | none |  |
+| 19 | `cancel_constant_N` | What is 9 − 9? | The constants are opposites resulting in 0. | The opposites combine to 0. | none |  |
+| 20 | `cancel_term` | What is 3y − 3y? | The 3y terms are opposites resulting in 0. | The opposites combine to 0. | none |  |
+| 21 | `cancel_term_N` | What is c − c? | The c terms are opposites resulting in 0. | The opposites combine to 0. | none |  |
+| 22 | `cancel_variable_term` | What is 5x − 5x? | The x terms are opposites resulting in 0. | The opposites combine to 0. | none |  |
 | 23 | `canonicalize_orientation` | −6 < x has the variable on the right. The goal is to get the variable on the left. Do we flip the sign when we swap sides? | We flip the inequality sign when we swap the sides: −6 < x is the same as x > −6. | Swapping sides flips the symbol: −6 < x becomes x > −6. | none | Literal equations (an equation, no symbol): "Swapping sides of an equation changes nothing." |
 | 24 | `choose_back_substitute` | We know y = −1. What should we substitute this into? | Substituting into the isolated equation gives x directly. | Substitute into x = 1 − 9y | x is already alone there, so you get x right away. |  |
 | 25 | `choose_isolate` | Which variable is easiest to isolate? | The x in Equation 2 has a coefficient of −1, the simplest one to work with. | Get x alone in Equation 2 | Its coefficient is −1, the easiest to undo. |  |
@@ -53,22 +53,22 @@ The wordings you already settled are used as written. Everything else is drafted
 | 29 | `clear_fraction` | The C term is multiplied by 9/5. What undoes multiplying by 9/5? | 9/5 × 5/9 = 1, so the fraction is gone. The whole left side gets multiplied by 5/9. | Multiply both sides by the reciprocal, 5/9 | Multiplying by the reciprocal undoes the fraction. A reciprocal is a flipped fraction. |  |
 | 30 | `clear_left_N` | Distribute the 5 to each term. What is 5 × 8/5x? | 5 ÷ 5 = 1, and 1 × 8x = 8x. | The denominator divides out. Multiply what is left. | none | A term with no fraction: "Every term gets multiplied, not only the fractions." |
 | 31 | `clear_right_N` | Multiply by 5. What is 5 × 20? | 5 × 20 = 100. Every term gets multiplied, not just the fractions. The fractions are cleared. | Every term gets multiplied, not only the fractions. | none | A fraction term: "The denominator divides out. Multiply what is left." |
-| 32 | `combine_constant` | What is 9 − 9? | The terms combine to 0. The rest of the equation gets brought down unchanged. | Combine. Bring down the rest of the equation. | none |  |
-| 33 | `combine_constant_N` | What is −9 − 9? | The terms combine to −18. The rest of the equation gets brought down unchanged. | Combine. Bring down the rest of the equation. | none |  |
-| 34 | `combine_constants` | Combine the numbers on the same side. What is 11 + 8? | 11 + 8 = 19. The −3x comes down unchanged. | Combine. Bring down the rest of the equation. | none |  |
-| 35 | `combine_left` | Combine the like terms on the left side. What is −8 + 12? | The constants combine to 4. The rest of the equation gets brought down unchanged. | Combine. Bring down the rest of the equation. | none |  |
-| 36 | `combine_left_number` | Combine the like terms on the left side. What is 15 − 22? | 15 − 22 = −7. | Combine. Bring down the rest of the equation. | none |  |
-| 37 | `combine_left_x` | Combine the like terms on the left side. What is 3x + 5x? | 3x + 5x = 8x. The rest of the equation gets brought down unchanged. | Combine. Bring down the rest of the equation. | none |  |
+| 32 | `combine_constant` | What is 9 − 9? | The terms combine to 0. The rest of the equation gets brought down unchanged. | Combine and bring down the rest of the equation. | none |  |
+| 33 | `combine_constant_N` | What is −9 − 9? | The terms combine to −18. The rest of the equation gets brought down unchanged. | Combine and bring down the rest of the equation. | none |  |
+| 34 | `combine_constants` | Combine the numbers on the same side. What is 11 + 8? | 11 + 8 = 19. The −3x comes down unchanged. | Combine and bring down the rest of the equation. | none |  |
+| 35 | `combine_left` | Combine the like terms on the left side. What is −8 + 12? | The constants combine to 4. The rest of the equation gets brought down unchanged. | Combine and bring down the rest of the equation. | none |  |
+| 36 | `combine_left_number` | Combine the like terms on the left side. What is 15 − 22? | 15 − 22 = −7. | Combine and bring down the rest of the equation. | none |  |
+| 37 | `combine_left_x` | Combine the like terms on the left side. What is 3x + 5x? | 3x + 5x = 8x. The rest of the equation gets brought down unchanged. | Combine and bring down the rest of the equation. | none |  |
 | 38 | `combine_like_terms` | Now combine each set of like terms. Combine the circled terms: what is −9x³ − 2x³ − x³? | −9x³ − 2x³ − x³ = −12x³. Only the numbers in front combine − the x³ stays the same. | Add the numbers in front. The x³ stays the same. | none |  |
 | 39 | `combine_like_terms_N` | Combine the terms in triangles: what is −2x² + 6x²? | −2x² + 6x² = 4x². Only the numbers in front combine − the x² stays the same. So the expression simplifies to −12x³ + 4x² − 9x. | Add the numbers in front. The x² stays the same. | none |  |
 | 40 | `combine_rhs` | What is −38 + 32? | −38 + 32 = −6. That leaves 3x = −6. | Combine. | none |  |
-| 41 | `combine_right` | Combine the like terms on the right side. What is −4x − 2x? | The terms combine to −6x. The rest of the equation gets brought down unchanged. | Combine. Bring down the rest of the equation. | none |  |
+| 41 | `combine_right` | Combine the like terms on the right side. What is −4x − 2x? | The terms combine to −6x. The rest of the equation gets brought down unchanged. | Combine and bring down the rest of the equation. | none |  |
 | 42 | `combine_side` | What does the right side become? | 12 and 3y aren't like terms, so they can't be combined. The right side is 12 − 3y. The rest of the equation gets brought down unchanged. | These are not like terms, so they stay separate. Bring down the rest of the equation. | none |  |
 | 43 | `combine_side_N` | What does the left side become? | P − b and c aren't like terms, so they can't be combined. The left side is P − b − c. The rest of the equation gets brought down unchanged. | These are not like terms, so they stay separate. Bring down the rest of the equation. | none |  |
-| 44 | `combine_terms` | 36y and 7y are like terms. What is 36y + 7y? | 36y + 7y = 43y. | Combine. Bring down the rest of the equation. | none |  |
-| 45 | `combine_variable_term` | What is 4x − 5x? | The terms combine to −x. The rest of the equation gets brought down unchanged. | Combine. Bring down the rest of the equation. | none |  |
-| 46 | `combine_xterms` | What is 9x + (−6x)? | 9x + (−6x) = 3x. | Combine. | none | When the terms are opposites: "Opposites make 0." |
-| 47 | `combine_yterms` | What is −2y + 2y? | −2y + 2y = 0. | Opposites make 0. | none | When the terms are not opposites: "Combine." |
+| 44 | `combine_terms` | 36y and 7y are like terms. What is 36y + 7y? | 36y + 7y = 43y. | Combine and bring down the rest of the equation. | none |  |
+| 45 | `combine_variable_term` | What is 4x − 5x? | The terms combine to −x. The rest of the equation gets brought down unchanged. | Combine and bring down the rest of the equation. | none |  |
+| 46 | `combine_xterms` | What is 9x + (−6x)? | 9x + (−6x) = 3x. | Combine. | none | When the terms are opposites: "The opposites combine to 0." |
+| 47 | `combine_yterms` | What is −2y + 2y? | −2y + 2y = 0. | The opposites combine to 0. | none | When the terms are not opposites: "Combine." |
 | 48 | `common_denominator` | To subtract these fractions, they need a common denominator. What is the least common denominator of 3 and 4? | 12 is the smallest number both 3 and 4 divide into. | 12 is the smallest number 3 and 4 both divide into. | none |  |
 | 49 | `compute_root` | What is ∛(−27)? | (−3)³ = −27. A cube root has just one answer, and it keeps the sign − a negative number cubed is negative. | A cube root keeps the sign. | none | Square root: "8 · 8 = 64." is visible in the work, so the phrase is "Take the square root." |
 | 50 | `compute_value` | 0 ÷ 2 = ? What is the value of x? | 0 ÷ 2 = 0. | Divide 0 by 2 | Sign rule, only when a number is negative. | "Multiply 5.5 by 7", "Subtract the numerators" and so on, to match the operation. |
@@ -151,8 +151,8 @@ The wordings you already settled are used as written. Everything else is drafted
 | 127 | `slide_reduce` | Reduce the fractions. What does it become? | 9/3 = 3. | Reduce the fractions. | none |  |
 | 128 | `slip_multiply` | We're going to use the slip and slide method. What is 3 × 6? | 3 × 6 = 18. The 3 slips off the x² and slides onto the last number, so it becomes x² + 11x + 18 = 0. | The 3 slips off x² and multiplies the last number. | none |  |
 | 129 | `split_inequality` | Let's split −3 < x + 3 < 2 into two inequalities and solve each one. Which two inequalities is it made of? | −3 < x + 3 < 2 means both are true at the same time, so the two inequalities are joined by "and". | Split into two inequalities, joined by "and" | Both parts are true at the same time. |  |
-| 130 | `sq_cancel_constant` | What is 5 − 5? | The constants are opposites resulting in 0. | Opposites make 0. | none |  |
-| 131 | `sq_combine_constant` | What is 329 − 5? | The terms combine to 324. The rest of the equation gets brought down unchanged. | Combine. Bring down the rest of the equation. | none |  |
+| 130 | `sq_cancel_constant` | What is 5 − 5? | The constants are opposites resulting in 0. | The opposites combine to 0. | none |  |
+| 131 | `sq_combine_constant` | What is 329 − 5? | The terms combine to 324. The rest of the equation gets brought down unchanged. | Combine and bring down the rest of the equation. | none |  |
 | 132 | `sq_compute_value` | 324 ÷ 4 = ? What is (x − 1)² equal to? | 324 ÷ 4 = 81. Same signs give a positive result. | Divide 324 by 4 | Sign rule, only when a number is negative. |  |
 | 133 | `sq_confirm_coefficient_one` | What is 4 ÷ 4? | The 4 divided by itself is 1, so the square is by itself. | A number divided by itself is 1, so the square is alone. | none |  |
 | 134 | `sq_count_roots` | How many numbers can you square to get 81? | 9² = 81 and (−9)² = 81, so both work. That's why we write ± (plus or minus). | Two numbers work: 9 and −9. | 9 · 9 = 81 and (−9) · (−9) = 81. That is why you write ±. |  |

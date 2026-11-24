@@ -161,7 +161,7 @@
  "find_lcd": {
   "status": null,
   "parts": [
-   "On the question: Change to, \"Let's clear the fraction first. What number can we use?"
+   "On the question: Change to, \"Let's clear the fraction first. What number can you use?"
   ]
  },
  "graph_solution": {
@@ -173,7 +173,7 @@
  "isolate_divide": {
   "status": null,
   "parts": [
-   "On the question: Change to \"What do we divide on both sides to get x alone?\""
+   "On the question: Change to \"What do you divide on both sides to get x alone?\""
   ]
  },
  "multiply_eqN_choose": {
@@ -291,16 +291,12 @@
   ]
  },
  "abs_cancel_constant": {
-  "status": "Change",
-  "parts": [
-   "Action: Opposites equal 0 when they are combined."
-  ]
+  "status": "OK",
+  "parts": []
  },
  "abs_combine_constant": {
-  "status": "Change",
-  "parts": [
-   "Action: Combine and bring down the rest of the equation."
-  ]
+  "status": "OK",
+  "parts": []
  },
  "abs_compute_value": {
   "status": "Change",
@@ -329,11 +325,8 @@
   "parts": []
  },
  "abs_goal_constant": {
-  "status": "Change",
-  "parts": [
-   "Action: Adding 7 to both sides.",
-   "Reason: Adding 7 undoes -7 because they are opposites and equal 0."
-  ]
+  "status": "OK",
+  "parts": []
  },
  "answer_as_decimal": {
   "status": "OK",
@@ -348,22 +341,16 @@
   "parts": []
  },
  "cancel_constant": {
-  "status": "Change",
-  "parts": [
-   "Action: Opposites equal 0 when they are combined."
-  ]
+  "status": "OK",
+  "parts": []
  },
  "cancel_term": {
-  "status": "Change",
-  "parts": [
-   "Action: Opposites equal 0 when they are combined."
-  ]
+  "status": "OK",
+  "parts": []
  },
  "cancel_variable_term": {
-  "status": "Change",
-  "parts": [
-   "Action: Opposites equal 0 when they are combined."
-  ]
+  "status": "OK",
+  "parts": []
  },
  "canonicalize_orientation": {
   "status": null,

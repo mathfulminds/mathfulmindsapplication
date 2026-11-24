@@ -227,4 +227,10 @@ This is student data. Do not send it anywhere outside the existing database.
 - The owner reviews in Google Sheets. First sheet (the four original tables, shared by link, view only): https://docs.google.com/spreadsheets/d/1H0MmIhPppBBgfrtxumdI9TKBKnq2WNbnOrRVw9fCBWk . Read it with `curl -L ".../export?format=xlsx"`. No Google connector is connected.
 - Marks read on 2026-11-23: 48 rows on 2a and 24 rows on 2b (alphabetical, down to `choose_back_substitute`); nothing yet on 2c, 2d or the questions. A copy is in `docs/review/owner-marks-2026-11-23.json` and they are carried into the yellow cells of `solver-review-by-skill.xlsx`.
 - **Standing instruction from the owner (written in the sheet): "If there are any typos or grammar inconsistencies, please check with me before changing anything."**
-- Several of the owner's marks differ from wordings this document calls settled ("Opposites equal 0 when they are combined." vs "Opposites make 0."; "Combine and bring down the rest of the equation."; actions ending in "-ing"; questions using "we"). These were raised with the owner and are not resolved yet. Do not apply either version until the owner decides.
+- **Owner decisions, 2026-11-23. These replace the matching "settled" wordings in Phase 2b above:**
+  - Opposites: the action is **"The opposites combine to 0."** (not "Opposites make 0.").
+  - Combining: the action is **"Combine and bring down the rest of the equation."** (one sentence).
+  - Actions beside the work stay in the command form ("Add 7 to both sides"), as the plan says.
+  - "You", never "we", as the plan says. The owner's own notes that used "we" were converted ("What do you divide on both sides to get x alone?").
+  - Reasons stay short for now ("Adding 7 undoes −7."). The owner was unsure about a longer version ("…because they are opposites and equal 0") and may revisit it.
+  - The drafts in `docs/review/` and the by-skill workbook were rebuilt with these on 2026-11-23.
