@@ -117,7 +117,7 @@
               }
             }
           ],
-          "prompt": "What is 6x + 6x?",
+          "prompt": "What is -6x + 6x?",
           "choices": [
             {
               "text": "6x",
@@ -241,7 +241,7 @@
               }
             }
           ],
-          "prompt": "What is 7 + 7?",
+          "prompt": "What is -7 + 7?",
           "choices": [
             {
               "text": "14",
@@ -1150,7 +1150,7 @@
               }
             }
           ],
-          "prompt": "What is 1 + 1?",
+          "prompt": "What is -1 + 1?",
           "choices": [
             {
               "text": "0",
