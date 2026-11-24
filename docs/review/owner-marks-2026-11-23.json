@@ -1,0 +1,380 @@
+{
+ "abs_all_real_numbers": {
+  "status": "Change",
+  "parts": [
+   "Type: Choice",
+   "On the question: Phrase changed to, \"Every number - absolute value is always positive, so it's always bigger than a negative number.\"",
+   "Action: Your suggestion is good.",
+   "Reason: Absolute value is the distance from 0, so it is always 0 or more."
+  ]
+ },
+ "abs_negative": {
+  "status": "OK",
+  "parts": [
+   "Type: Choice",
+   "On the question: Phrasing changed to, \"Absolute value is always positive, so it can't equal -9.\""
+  ]
+ },
+ "abs_no_solution": {
+  "status": "OK",
+  "parts": [
+   "Type: Choice",
+   "On the question: Phrasing changed to, \"Absolute value is always positive, so it can't be less than -1.\""
+  ]
+ },
+ "abs_split": {
+  "status": "Change",
+  "parts": [
+   "Type: Choice",
+   "Action: Your suggestion is good.",
+   "Reason: 9 and −9 are both 9 units away from 0."
+  ]
+ },
+ "add_or_subtract": {
+  "status": "Change",
+  "parts": [
+   "On the question: Will this always be the default? Will the user get to decide if they add or subtract?",
+   "Action: Your suggestion is good.",
+   "Reason: The y terms are opposites, so adding them makes 0."
+  ]
+ },
+ "bottoms_up": {
+  "status": "OK",
+  "parts": [
+   "On the question: Phrasing changed to, \"The bottom number of leftover fraction slides to the front of x. What does it change to?\""
+  ]
+ },
+ "choose_isolate": {
+  "status": null,
+  "parts": [
+   "On the question: Change to, \"Which variable is easiest to get alone?\""
+  ]
+ },
+ "combine_side": {
+  "status": null,
+  "parts": [
+   "On the question: Not sure what's wrong with this."
+  ]
+ },
+ "count_roots": {
+  "status": null,
+  "parts": [
+   "Type: Choice"
+  ]
+ },
+ "cross_multiply": {
+  "status": null,
+  "parts": [
+   "On the question: Change to \"What is the first step to solve this proportion?\""
+  ]
+ },
+ "distribute_constant": {
+  "status": null,
+  "parts": [
+   "On the question: Change to \"To clear the parentheses, use the distributive property. What is -4 * 1?"
+  ]
+ },
+ "distribute_first_term": {
+  "status": null,
+  "parts": [
+   "On the question: Change to \"The \"-\" in front of the parenthese means multiply by -1. What is -1 * 3x?\""
+  ]
+ },
+ "distribute_left_N_first": {
+  "status": null,
+  "parts": [
+   "On the question: All times questions should use dot, not x symbol."
+  ]
+ },
+ "distribute_left_N_second": {
+  "status": null,
+  "parts": [
+   "On the question: All times questions should use dot, not x symbol."
+  ]
+ },
+ "distribute_left_first_term": {
+  "status": null,
+  "parts": [
+   "On the question: All times questions should use dot, not x symbol."
+  ]
+ },
+ "distribute_left_second_term": {
+  "status": null,
+  "parts": [
+   "On the question: All times questions should use dot, not x symbol."
+  ]
+ },
+ "distribute_right_N_first": {
+  "status": null,
+  "parts": [
+   "On the question: All times questions should use dot, not x symbol."
+  ]
+ },
+ "distribute_right_N_second": {
+  "status": null,
+  "parts": [
+   "On the question: All times questions should use dot, not x symbol."
+  ]
+ },
+ "distribute_right_first_term": {
+  "status": null,
+  "parts": [
+   "On the question: All times questions should use dot, not x symbol."
+  ]
+ },
+ "distribute_right_second_term": {
+  "status": null,
+  "parts": [
+   "On the question: All times questions should use dot, not x symbol."
+  ]
+ },
+ "distribute_second_term": {
+  "status": null,
+  "parts": [
+   "On the question: All times questions should use dot, not x symbol."
+  ]
+ },
+ "distribute_variable": {
+  "status": null,
+  "parts": [
+   "On the question: All times questions should use dot, not x symbol."
+  ]
+ },
+ "factor_pick_pair": {
+  "status": null,
+  "parts": [
+   "On the question: This looks good. Some of the more complicated topics need longer questions."
+  ]
+ },
+ "factor_signs": {
+  "status": null,
+  "parts": [
+   "On the question: This looks good. Some of the more complicated topics need longer questions."
+  ]
+ },
+ "factor_zero_product": {
+  "status": null,
+  "parts": [
+   "On the question: This looks good. Some of the more complicated topics need longer questions."
+  ]
+ },
+ "find_lcd": {
+  "status": null,
+  "parts": [
+   "On the question: Change to, \"Let's clear the fraction first. What number can we use?"
+  ]
+ },
+ "graph_solution": {
+  "status": null,
+  "parts": [
+   "On the question: Looks good"
+  ]
+ },
+ "isolate_divide": {
+  "status": null,
+  "parts": [
+   "On the question: Change to \"What do we divide on both sides to get x alone?\""
+  ]
+ },
+ "multiply_eqN_choose": {
+  "status": null,
+  "parts": [
+   "On the question: I thought we were getting rid of this kind of step."
+  ]
+ },
+ "multiply_eqN_rhs": {
+  "status": null,
+  "parts": [
+   "On the question: I thought we were getting rid of this kind of step."
+  ]
+ },
+ "multiply_eqN_xterm": {
+  "status": null,
+  "parts": [
+   "On the question: I thought we were getting rid of this kind of step."
+  ]
+ },
+ "multiply_eqN_yterm": {
+  "status": null,
+  "parts": [
+   "On the question: I thought we were getting rid of this kind of step."
+  ]
+ },
+ "place": {
+  "status": null,
+  "parts": [
+   "On the question: This looks good."
+  ]
+ },
+ "place_bl": {
+  "status": null,
+  "parts": [
+   "On the question: This looks good."
+  ]
+ },
+ "place_tl": {
+  "status": null,
+  "parts": [
+   "On the question: This looks good."
+  ]
+ },
+ "place_tr": {
+  "status": null,
+  "parts": [
+   "On the question: This looks good."
+  ]
+ },
+ "place_variable": {
+  "status": null,
+  "parts": [
+   "On the question: This looks good."
+  ]
+ },
+ "rewrite_first_fraction": {
+  "status": null,
+  "parts": [
+   "On the question: I think an explanation of why this is the case would help a lot. Maybe showing the fractions changing. Maybe this already in green."
+  ]
+ },
+ "rewrite_second_fraction": {
+  "status": null,
+  "parts": [
+   "On the question: I think an explanation of why this is the case would help a lot. Maybe showing the fractions changing. Maybe this already in green."
+  ]
+ },
+ "slide_divide": {
+  "status": null,
+  "parts": [
+   "On the question: Change to \"Now slide the 3 back: divide both numbers by 3. Which is the correct option?\""
+  ]
+ },
+ "slide_reduce": {
+  "status": null,
+  "parts": [
+   "On the question: Change to \"Simplify the fractions. What is the correct option?\""
+  ]
+ },
+ "slip_multiply": {
+  "status": null,
+  "parts": [
+   "On the question: An explanation of multiplying the a and c coefficient is important."
+  ]
+ },
+ "split_inequality": {
+  "status": null,
+  "parts": [
+   "On the question: This looks good."
+  ]
+ },
+ "sq_compute_value": {
+  "status": null,
+  "parts": [
+   "On the question: Do I need to write, What is (x-1)^2 equal to if I already ask what 324 / 4 equals?"
+  ]
+ },
+ "sq_count_roots": {
+  "status": null,
+  "parts": [
+   "On the question: Maybe an explanation in green of 9*9 = 81 and (-9)*(-9)=81 is a good idea."
+  ]
+ },
+ "sq_split": {
+  "status": null,
+  "parts": [
+   "On the question: Maybe break this up into steps where the student has to figure out that square root of -81 is 9 and -9 and then ask them what the two equations are."
+  ]
+ },
+ "write_x_first": {
+  "status": null,
+  "parts": [
+   "On the question: I'm not sure if this step is necessary. if its 176 + 88x = 32 wouldn't they still be able to solve. Were there steps before then?"
+  ]
+ },
+ "abs_cancel_constant": {
+  "status": "Change",
+  "parts": [
+   "Action: Opposites equal 0 when they are combined."
+  ]
+ },
+ "abs_combine_constant": {
+  "status": "Change",
+  "parts": [
+   "Action: Combine and bring down the rest of the equation."
+  ]
+ },
+ "abs_compute_value": {
+  "status": "Change",
+  "parts": [
+   "Action: Divide 18 by 2."
+  ]
+ },
+ "abs_confirm_coefficient_one": {
+  "status": "OK",
+  "parts": []
+ },
+ "abs_eliminate_coefficient": {
+  "status": "OK",
+  "parts": [
+   "Action: Divide both sides by 2."
+  ]
+ },
+ "abs_flip_check_coefficient": {
+  "status": "OK",
+  "parts": [
+   "Note: Don't explain the why for dividing by a negative number when you are dividing by a positive number."
+  ]
+ },
+ "abs_flip_check_constant": {
+  "status": "OK",
+  "parts": []
+ },
+ "abs_goal_constant": {
+  "status": "Change",
+  "parts": [
+   "Action: Adding 7 to both sides.",
+   "Reason: Adding 7 undoes -7 because they are opposites and equal 0."
+  ]
+ },
+ "answer_as_decimal": {
+  "status": "OK",
+  "parts": []
+ },
+ "back_substitute": {
+  "status": "OK",
+  "parts": []
+ },
+ "back_substitute_compute": {
+  "status": "OK",
+  "parts": []
+ },
+ "cancel_constant": {
+  "status": "Change",
+  "parts": [
+   "Action: Opposites equal 0 when they are combined."
+  ]
+ },
+ "cancel_term": {
+  "status": "Change",
+  "parts": [
+   "Action: Opposites equal 0 when they are combined."
+  ]
+ },
+ "cancel_variable_term": {
+  "status": "Change",
+  "parts": [
+   "Action: Opposites equal 0 when they are combined."
+  ]
+ },
+ "canonicalize_orientation": {
+  "status": null,
+  "parts": [
+   "Note: I'm not sure what these versions would look like"
+  ]
+ },
+ "choose_back_substitute": {
+  "status": "Change",
+  "parts": [
+   "Action: Your suggestion is good."
+  ]
+ }
+}
