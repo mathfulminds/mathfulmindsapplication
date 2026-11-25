@@ -40,7 +40,7 @@ import { buildPowerInstance } from "@/lib/skills/squareCubeRoots";
 import { buildAbsInstance } from "@/lib/skills/absoluteValue";
 import { buildAbsIneqInstance, absIneqAfter } from "@/lib/skills/absoluteValueInequalities";
 import { buildSqInstance, sqValue } from "@/lib/skills/quadraticsSquareRoots";
-import { buildQuadraticInstance, quadProblemError, quadSkill, buildTrinomialInstance, trinomialError } from "@/lib/skills/quadraticsSetup";
+import { buildQuadraticInstance, quadProblemError, quadSkill, buildTrinomialInstance, trinomialError, trinomialInner } from "@/lib/skills/quadraticsSetup";
 import type { LeadingMethod, Trinomial } from "@/lib/skills/quadraticsSetup";
 import { parseExpression, buildExpressionInstance } from "@/lib/skills/combiningExpressions";
 import type { ExprProblem } from "@/lib/skills/combiningExpressions";
@@ -949,7 +949,7 @@ export function routeInput(raw: string): RouteResult {
       const err = trinomialError(tri.t);
       if (err) return { ok: false, error: err, latex: plain };
       const sk = SKILLS.factorExpr;
-      const methods: [LeadingMethod, string][] = tri.t.a === 1 ? [["slip", sk.name]] : [["slip", "Slip and slide"], ["australian", "Australian method"]];
+      const methods: [LeadingMethod, string][] = trinomialInner(tri.t).a === 1 ? [["slip", sk.name]] : [["slip", "Slip and slide method"], ["australian", "Australian method"]];
       return {
         ok: true,
         latex: plain,
@@ -994,7 +994,7 @@ export function routeInput(raw: string): RouteResult {
       } else {
         // a number in front of x²: two ways to factor it, the student's choice
         options = [
-          { id: SKILLS.quadSlip.id, label: "Slip and slide", skill: SKILLS.quadSlip, instance: buildQuadraticInstance(q, eqs[0].variables[0], "slip") },
+          { id: SKILLS.quadSlip.id, label: "Slip and slide method", skill: SKILLS.quadSlip, instance: buildQuadraticInstance(q, eqs[0].variables[0], "slip") },
           { id: SKILLS.quadAus.id, label: "Australian method", skill: SKILLS.quadAus, instance: buildQuadraticInstance(q, eqs[0].variables[0], "australian") },
         ];
       }

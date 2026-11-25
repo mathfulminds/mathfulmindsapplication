@@ -15,7 +15,7 @@ import { moveTag } from "./types";
 import { BLANK, renderMultiplyTerm, renderConstant, shuffle } from "./isolateVariableCore";
 import type { ComparisonSymbol } from "./inequalityCore";
 import { REL, JOIN, buildTwoPart, withCorrect, dedup, divideChoices, coefficientOneStep } from "./compoundInequalities";
-import { buildFactorInstance, factorNumbers, generateFactorProblem, zeroLeftText, zeroLeftLine } from "./quadraticsFactoring";
+import { buildFactorInstance, factorNumbers, generateFactorProblem, zeroLeftText, zeroLeftLine, exprLine } from "./quadraticsFactoring";
 import { buildSlipInstance, slipNumbers, generateSlipProblem } from "./quadraticsSlipSlide";
 import { buildAustralianInstance } from "./quadraticsAustralian";
 
@@ -441,25 +441,115 @@ export function trinomialError(t: Trinomial): string | null {
   const { a, b, c } = t;
   if (a < 1) return "Factoring is supported when the number in front of x² is positive - try one like 2x² + 7x + 3.";
   if (b === 0 || c === 0) return "Factoring is supported for three terms, like x² + 5x + 6 or 2x² + 7x + 3.";
-  const g = gcd(gcd(a, b), c);
-  if (g > 1) return `Every term here can be divided by ${g}. Taking out a common factor first isn't supported for factoring yet - try ${a / g === 1 ? "" : a / g}x² ${b < 0 ? "-" : "+"} ${Math.abs(b / g) === 1 ? "" : Math.abs(b / g)}x ${c < 0 ? "-" : "+"} ${Math.abs(c / g)}.`;
-  if (a === 1 ? !factorNumbers(b, c) : !slipNumbers(t)) return "This one doesn't factor with whole numbers.";
+  // (a common factor comes out first; what's left is what gets factored)
+  const i = trinomialInner(t);
+  if (i.a === 1 ? !factorNumbers(i.b, i.c) : !slipNumbers(i)) return "This one doesn't factor with whole numbers.";
   return null;
+}
+// What's left of ax² + bx + c once the greatest common factor is out.
+export function trinomialInner(t: Trinomial): Trinomial & { g: number } {
+  const g = gcd(gcd(t.a, t.b), t.c);
+  return { a: t.a / g, b: t.b / g, c: t.c / g, g };
 }
 export function buildTrinomialInstance(t: Trinomial, x: string = "x", method: LeadingMethod = "slip"): SolverInstance {
   const err = trinomialError(t);
   if (err) throw new Error(err);
-  const inst =
-    t.a === 1
-      ? buildFactorInstance({ b: t.b, c: t.c }, x, undefined, { factorOnly: true })
-      : (method === "australian" ? buildAustralianInstance : buildSlipInstance)(t, x, undefined, { factorOnly: true });
+  const inner = trinomialInner(t);
+  const g = inner.g;
+  const original = sideTex(trinomial(t.a, t.b, t.c), x);
+
+  // ---------- a common factor comes out first ----------
+  let prelude: Prelude | undefined;
+  if (g > 1) {
+    const innerTerms = trinomial(inner.a, inner.b, inner.c);
+    const partial = (k: number) => exprLine(`${g}(${seqTex(innerTerms, (i) => i < k, x)})`);
+    const steps: SolverStep[] = [];
+    const divisors = [...Array(g).keys()].map((k) => k + 1).filter((d) => d > 1 && d < g && g % d === 0);
+    steps.push({
+      stepId: "gcf_number",
+      rowUpdates: [{ slotId: "setup_gcf", row: partial(0) }],
+      prompt: `Before factoring, check for a GCF. What is the greatest number that goes into ${t.a}, ${t.b}, and ${t.c}?`,
+      choices: withCorrect(`${g}`, dedup(`${g}`, [
+        ...(divisors.length ? [{ text: `${divisors[divisors.length - 1]}`, tag: "not_the_greatest" }] : []),
+        { text: "1", tag: "missed_the_gcf" },
+        { text: `${g * 2}`, tag: "not_a_factor_of_every_term" },
+      ], 2)),
+      explanationOnCorrect: `${g} goes into ${t.a}, ${t.b}, and ${t.c}, so it comes out in front. Next, divide each term by ${g}.`,
+    });
+    const termTex = (n: number, pw: number) => (pw === 0 ? `${n}` : `${n < 0 ? "-" : ""}${monoTex(n, pw, x)}`);
+    const quotients: [number, number, number][] = [[t.a, 2, inner.a], [t.b, 1, inner.b], [t.c, 0, inner.c]];
+    quotients.forEach(([coef, pw, qv], k) => {
+      const right = $(termTex(qv, pw));
+      steps.push({
+        stepId: k === 0 ? "gcf_divide_term" : `gcf_divide_term_${k + 1}`,
+        rowUpdates: [{ slotId: "setup_gcf", row: partial(k + 1) }],
+        prompt: `What is ${$(`${termTex(coef, pw)} \\div ${g}`)}?`,
+        choices: withCorrect(right, dedup(right, [
+          { text: $(termTex(coef * g, pw)), tag: "multiplied_instead" },
+          { text: $(termTex(-qv, pw)), tag: "sign_error" },
+          { text: $(termTex(coef - g, pw)), tag: "subtracted_instead" },
+          { text: $(termTex(qv + 1, pw)), tag: "arithmetic_slip" },
+        ], 2)),
+        explanationOnCorrect:
+          `${$(`${termTex(coef, pw)} \\div ${g} = ${termTex(qv, pw)}`)}.` +
+          (k === quotients.length - 1 ? ` So far it is ${$(`${g}(${sideTex(innerTerms, x)})`)}. Next, factor what's in the parentheses. The ${g} waits in front.` : ""),
+      });
+    });
+    prelude = { initialRow: exprLine(original), steps, trinomial: { slotId: "setup_gcf", row: partial(3) } };
+  }
+
+  const built =
+    inner.a === 1
+      ? buildFactorInstance({ b: inner.b, c: inner.c }, x, prelude, { factorOnly: true })
+      : (method === "australian" ? buildAustralianInstance : buildSlipInstance)(inner, x, prelude, { factorOnly: true });
+  let inst = built;
+  if (g > 1) {
+    // The parentheses are factored: that line isn't the answer yet (no box);
+    // one more question puts the common factor back in front.
+    let innerFactored = "";
+    const steps = built.steps.map((st, i) =>
+      i !== built.steps.length - 1
+        ? st
+        : {
+            ...st,
+            rowUpdates: st.rowUpdates.map((u) => {
+              const row = u.row as GridRow;
+              if (row.highlight !== "success") return u;
+              innerFactored = row.cells[3];
+              return { ...u, row: exprLine(innerFactored) };
+            }),
+          }
+    );
+    const full = `${g}${innerFactored}`;
+    // (a common slip: the factor multiplied into both parentheses)
+    const both = innerFactored.replace(/\((\d*)([a-zA-Z]) ([+-]) (\d+)\)/g, (_m, s: string, v: string, sign: string, r: string) => `(${g * (s === "" ? 1 : Number(s))}${v} ${sign} ${g * Number(r)})`);
+    steps.push({
+      stepId: "gcf_restore",
+      rowUpdates: [{ slotId: "gcf_restored", row: exprLine(full, "success") }],
+      prompt: `Don't forget the ${g} you took out. What is ${$(original)} fully factored?`,
+      choices: withCorrect($(full), dedup($(full), [
+        { text: $(innerFactored), tag: "left_out_the_gcf" },
+        ...(both !== innerFactored ? [{ text: $(both), tag: "multiplied_gcf_into_both_factors" }] : []),
+        { text: $(`${g} + ${innerFactored}`), tag: "added_the_gcf" },
+      ], 2)),
+      explanationOnCorrect: `The ${g} stays in front, so ${$(original)} factors as ${$(full)}.`,
+    });
+    inst = { ...built, steps };
+  }
   // (what loads into the typing box when this is picked as an example)
   const term = (k: number, tail: string, first: boolean) => `${k < 0 ? (first ? "-" : " - ") : first ? "" : " + "}${Math.abs(k) === 1 && tail ? "" : Math.abs(k)}${tail}`;
   return { ...inst, exampleLatex: `${term(t.a, `${x}^2`, true)}${term(t.b, x, false)}${term(t.c, "", false)}` };
 }
-// (practice: a number in front of x², no common factor)
+// (practice: a number in front of x²; about a third of the time, a common
+// factor to take out first)
 export function generateTrinomial(): Trinomial {
-  return generateSlipProblem();
+  for (;;) {
+    const p = generateSlipProblem();
+    if (Math.random() >= 0.35) return p;
+    const g = [2, 3, 4, 5][Math.floor(Math.random() * 4)];
+    if (Math.abs(g * p.b) > 60 || Math.abs(g * p.c) > 60 || g * p.a > 30) continue;
+    return { a: g * p.a, b: g * p.b, c: g * p.c };
+  }
 }
 export function generateTrinomialInstance(): SolverInstance {
   return buildTrinomialInstance(generateTrinomial());

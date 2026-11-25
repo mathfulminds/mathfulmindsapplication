@@ -6,7 +6,7 @@ import { buildQuadraticInstance, generateLeadingProblem } from "@/lib/skills/qua
 import type { LeadingMethod, QuadInput } from "@/lib/skills/quadraticsSetup";
 
 const METHODS: { method: LeadingMethod; label: string }[] = [
-  { method: "slip", label: "Slip and slide" },
+  { method: "slip", label: "Slip and slide method" },
   { method: "australian", label: "Australian method" },
 ];
 
