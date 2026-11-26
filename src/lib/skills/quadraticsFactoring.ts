@@ -157,8 +157,8 @@ export function buildFactorInstance(
     choices: shuffle(pairChoices),
     explanationOnCorrect:
       c < 0
-        ? `${small} and ${big} are ${big - small} apart, so with one of them negative they can add to ${b}. The two blanks are for these numbers - next, their signs.`
-        : `${small} + ${big} = ${small + big}, so with the same sign on both they can add to ${b}. The two blanks are for these numbers - next, their signs.`,
+        ? `${small} and ${big} are ${big - small} apart, so with one of them negative they can add to ${b}. The two blanks are for these numbers.`
+        : `${small} + ${big} = ${small + big}, so with the same sign on both they can add to ${b}. The two blanks are for these numbers.`,
     sideList: { ...list, marked: chosen },
   });
 

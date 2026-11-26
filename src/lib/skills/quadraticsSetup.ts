@@ -286,7 +286,7 @@ export function buildQuadraticInstance(q: QuadInput, x: string = "x", method: Le
         ...(g > 1 ? [{ text: `${g}`, tag: "missed_the_x" }] : [{ text: "1", tag: "missed_the_x" }]),
         { text: $(renderMultiplyTerm(Math.abs(b), x)), tag: "too_big_a_factor" },
       ], 2)),
-      explanationOnCorrect: `${$(gx)} goes into both terms, so it comes out in front. Next, what's left of each term.`,
+      explanationOnCorrect: `${$(gx)} goes into both terms, so it comes out in front.`,
     });
     // each term divided by the GCF
     const termTex = (n: number, pw: number) => `${n < 0 ? "-" : ""}${monoTex(n, pw, x)}`;
@@ -353,7 +353,7 @@ export function buildQuadraticInstance(q: QuadInput, x: string = "x", method: Le
         { text: "1", tag: "missed_the_gcf" },
         { text: `${g * 2}`, tag: "not_a_factor_of_every_term" },
       ], 2)),
-      explanationOnCorrect: `${g} goes into ${a}, ${b}, and ${c}, so it comes out in front. Next, divide each term by ${g}.`,
+      explanationOnCorrect: `${g} goes into ${a}, ${b}, and ${c}, so it comes out in front.`,
     });
     // each term divided by the GCF
     const termTex = (n: number, pw: number) => (pw === 0 ? `${n}` : `${n < 0 ? "-" : ""}${monoTex(n, pw, x)}`);

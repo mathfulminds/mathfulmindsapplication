@@ -44,7 +44,7 @@ export function quadTex(a: number, b: number, c: number, x: string = "x"): strin
 const quadText = (a: number, b: number, c: number, x: string) => quadTex(a, b, c, x).replace("^2", "²");
 
 // (x + p/a) - a fraction stays a fraction; written over a with no reducing
-const overA = (p: number, a: number, x: string, hl = false) => `(${x} ${p < 0 ? "-" : "+"} \\dfrac{${Math.abs(p)}}{${hl ? hlNum(a) : a}})`;
+const overA = (p: number, a: number, x: string, hl = false) => `(${x} ${p < 0 ? "-" : "+"} \\dfrac{${Math.abs(p)}}{${hl ? redNum(a) : a}})`;
 // (x + r/s) in lowest terms, or (x + r) when it's whole
 function reduced(p: number, a: number): { r: number; s: number } {
   const g = gcd(p, a);
@@ -78,6 +78,8 @@ export function slipNumbers(prob: SlipProblem): [number, number] | null {
 // on - written as a plain bold number, so it sits right against its x² and
 // stays centered under a fraction bar.
 export const hlNum = (n: number) => `\\textcolor{#2e6fa3}{\\mathbf{${n}}}`;
+// ...and in bold red: the number that slid over, where it gets divided back out
+const redNum = (n: number) => `\\textcolor{#e2574c}{\\mathbf{${n}}}`;
 
 export function buildSlipInstance(
   prob: SlipProblem,
@@ -111,11 +113,30 @@ export function buildSlipInstance(
   // (getting it ready - one side 0, a GCF out - comes first, when needed)
   const steps: SolverStep[] = prelude ? [...prelude.steps] : [];
 
+  // The line ax² + bx + c is on - the problem itself, or the parentheses once a
+  // common factor is out ("2x(2x² + 7x + 3)"). Its first number (a) and last
+  // number (c) are called out in bold: both blue while they're multiplied
+  // (the slip), then a in red when it's divided back out (the slide).
+  const tri = prelude?.trinomial ?? { slotId: "__initial__", row: initialRow };
+  const leadAt = new RegExp(`(^|\\()${a}(${x}\\^2)`);
+  const lastAt = /([+-]) (\d+)(\}*\)?)$/;
+  const marked = (first: (n: number) => string): GridRow => ({
+    ...tri.row,
+    cells: tri.row.cells.map((cell) =>
+      leadAt.test(cell)
+        ? cell.replace(leadAt, (_m, open: string, rest: string) => `${open}${first(a)}${rest}`).replace(lastAt, (_m, sign: string, num: string, tail: string) => `${sign} ${hlNum(Number(num))}${tail}`)
+        : cell
+    ),
+  });
+
   // ---------- 1. slip: a times c ----------
   const slid = quadTex(1, b, ac, x);
+  // (the new last number, bold blue too)
+  const slidHl = slid.replace(/(\d+)$/, (num) => hlNum(Number(num)));
   steps.push({
     stepId: "slip_multiply",
-    rowUpdates: [{ slotId: "slipped", row: line(W(slid, "sum")) }],
+    rowUpdatesOnShow: [{ slotId: tri.slotId, row: marked(hlNum) }],
+    rowUpdates: [{ slotId: "slipped", row: line(W(slidHl, "sum")) }],
     prompt: `We're going to use the slip and slide method. What is ${a} × ${paren(c)}?`,
     choices: withCorrect(`${ac}`, dedup(`${ac}`, [
       { text: `${a + c}`, tag: "adds_instead_of_multiplies" },
@@ -153,8 +174,8 @@ export function buildSlipInstance(
     choices: shuffle(pairChoices),
     explanationOnCorrect:
       ac < 0
-        ? `${small} and ${big} are ${big - small} apart, so with one of them negative they can add to ${b}. The two blanks are for these numbers - next, their signs.`
-        : `${small} + ${big} = ${small + big}, so with the same sign on both they can add to ${b}. The two blanks are for these numbers - next, their signs.`,
+        ? `${small} and ${big} are ${big - small} apart, so with one of them negative they can add to ${b}. The two blanks are for these numbers.`
+        : `${small} + ${big} = ${small + big}, so with the same sign on both they can add to ${b}. The two blanks are for these numbers.`,
     sideList: { ...list, marked: chosen },
   });
   const fac = (u: number, v: number) => `(${x} ${signed(u)})(${x} ${signed(v)})`;
@@ -180,11 +201,7 @@ export function buildSlipInstance(
   const dividedText = $(divided);
   // the line ax² + bx + c = 0 is on: its leading coefficient is called out
   // while the question is asked
-  const tri = prelude?.trinomial ?? { slotId: "__initial__", row: initialRow };
-  // (at the start of the line, or just inside parentheses - "2x(2x² + 7x + 3)" -
-  // when a common factor came out first)
-  const leadAt = new RegExp(`(^|\\()${a}(${x}\\^2)`);
-  const triHl: GridRow = { ...tri.row, cells: tri.row.cells.map((cell) => cell.replace(leadAt, (_m, open: string, rest: string) => `${open}${hlNum(a)}${rest}`)) };
+  const triHl = marked(redNum);
   steps.push({
     stepId: "slide_divide",
     rowUpdatesOnShow: [{ slotId: tri.slotId, row: triHl }],

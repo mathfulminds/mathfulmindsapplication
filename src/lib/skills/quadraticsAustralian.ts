@@ -115,8 +115,8 @@ export function buildAustralianInstance(
     choices: shuffle(pairChoices),
     explanationOnCorrect:
       ac < 0
-        ? `${small} and ${big} are ${big - small} apart, so with one of them negative they can add to ${b}. Next, their signs.`
-        : `${small} + ${big} = ${small + big}, so with the same sign on both they can add to ${b}. Next, their signs.`,
+        ? `${small} and ${big} are ${big - small} apart, so with one of them negative they can add to ${b}.`
+        : `${small} + ${big} = ${small + big}, so with the same sign on both they can add to ${b}.`,
     sideList: { ...list, marked: chosen },
   });
   const ax = `${a}${x}`;

@@ -108,7 +108,7 @@ function gcfSteps(t: Trinomial, x: string, row: (shown: number) => GridRow, afte
         { text: "1", tag: "missed_the_gcf" },
         { text: `${g * 2}`, tag: "not_a_factor_of_every_term" },
       ], 2)),
-      explanationOnCorrect: `${g} goes into ${t.a}, ${t.b}, and ${t.c}.${k > 0 ? ` Next, the ${x} that every term has.` : ` It comes out in front. Next, divide each term by ${g}.`}`,
+      explanationOnCorrect: `${g} is the greatest number that goes into ${t.a}, ${t.b}, and ${t.c}${k > 0 ? "" : ", so it comes out in front"}.`,
     });
   }
   if (k > 0) {
@@ -122,7 +122,7 @@ function gcfSteps(t: Trinomial, x: string, row: (shown: number) => GridRow, afte
         { text: $(pow(x, k + 1)), tag: "too_big_a_factor" },
         ...(k > 1 ? [{ text: $(pow(x, k - 1)), tag: "not_the_greatest" }] : [{ text: "1", tag: "missed_the_x" }]),
       ], 2)),
-      explanationOnCorrect: `${$(pow(x, k))} is the lowest power here, so it goes into every term. ${g > 1 ? `The GCF is ${$(gx)}.` : "It comes out in front."} Next, divide each term by ${$(gx)}.`,
+      explanationOnCorrect: `${$(pow(x, k))} is the lowest power here, so it goes into every term. ${g > 1 ? `The GCF is ${$(gx)}.` : "It comes out in front."}`,
     });
   }
   const parts: [number, number, number][] = [[t.a, 2, inner.a], [t.b, 1, inner.b], [t.c, 0, inner.c]];
@@ -162,7 +162,7 @@ export function buildTrinomialInstance(t: Trinomial, x: string = "x", method: Le
   if (hasGcf) {
     const row = (shown: number) => exprLine(`${gx}(${partialTex(inner, shown, x)})`);
     gx = `${g > 1 ? g : ""}${pow(x, k)}`;
-    const made = gcfSteps(t, x, row, `So far it is ${$(`${gx}(${polyTex(inner, x)})`)}. Next, factor what's in the parentheses. The ${$(gx)} stays in front on every line.`);
+    const made = gcfSteps(t, x, row, `So ${$(original)} is the same as ${$(`${gx}(${polyTex(inner, x)})`)}.`);
     prelude = { initialRow: exprLine(original), steps: made.steps, trinomial: { slotId: "setup_gcf", row: row(3) } };
   }
 
@@ -228,7 +228,7 @@ export function buildPolyEquationInstance(t: Trinomial, x: string = "x", method:
       ...(k > 1 ? [{ text: $(`${x} = ${k}`), tag: "takes_the_power_as_the_answer" }] : []),
       { text: "No solution", tag: "thinks_zero_is_not_an_answer" },
     ], 2)),
-    explanationOnCorrect: `Only 0 works: ${$(`${g > 1 ? `${g} \\cdot ` : ""}0${k > 1 ? `^{${k}}` : ""} = 0`)}. That is one answer. Next, ${$(`${innerTex} = 0`)}.`,
+    explanationOnCorrect: `Only 0 works: ${$(`${g > 1 ? `${g} \\cdot ` : ""}0${k > 1 ? `^{${k}}` : ""} = 0`)}. That is one answer.`,
   });
 
   const prelude: Prelude = { initialRow: line(original), steps, trinomial: { slotId: "inner_equation", row: line(innerTex) } };
