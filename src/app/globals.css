@@ -99,3 +99,28 @@ span.katex span.overline span.overline-line {
   width: 0;
   max-width: 0;
 }
+/* ...and the overlays themselves ("llap" reaches left, "rlap" reaches right),
+   for the same reason. */
+.katex .llap,
+.katex .rlap,
+.katex .clap {
+  width: 0;
+  position: relative;
+}
+.katex .llap > .inner,
+.katex .rlap > .inner,
+.katex .clap > .inner {
+  position: absolute;
+}
+.katex .llap > .fix,
+.katex .rlap > .fix,
+.katex .clap > .fix {
+  display: inline-block;
+}
+.katex .llap > .inner {
+  right: 0;
+}
+.katex .rlap > .inner,
+.katex .clap > .inner {
+  left: 0;
+}

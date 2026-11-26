@@ -145,7 +145,7 @@ export function buildAustralianInstance(
   // common factor is out: its leading number is called out in bold blue from
   // here on, since that is the number everything gets divided by.
   const tri = prelude?.trinomial ?? { slotId: "__initial__", row: initialRow };
-  const leadAt = new RegExp(`(^|\\()${a}(${x}\\^2)`);
+  const leadAt = new RegExp(`(^|[(}\\s])${a}(${x}\\^2)(?! = 0)`);
   const triHl: GridRow = { ...tri.row, cells: tri.row.cells.map((cell) => cell.replace(leadAt, (_m, open: string, rest: string) => `${open}${hlNum(a)}${rest}`)) };
   const seen = new Set<string>();
   const signChoices: Choice[] = [];

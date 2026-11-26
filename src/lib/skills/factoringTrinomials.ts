@@ -34,7 +34,6 @@ export interface Trinomial {
 
 export const MAX_POWER = 100;
 const EQ = "=" as unknown as ComparisonSymbol;
-const WIDEST = "@@WIDEST@@";
 const $ = (t: string) => `$${t}$`;
 const gcd = (m: number, n: number): number => {
   m = Math.abs(m);
@@ -87,41 +86,6 @@ export function trinomialError(t: Trinomial): string | null {
   const i = trinomialInner(t);
   if (i.a === 1 ? !factorNumbers(i.b, i.c) : !slipNumbers(i)) return "This one doesn't factor with whole numbers.";
   return null;
-}
-
-// ---------- how wide a line of math is, roughly ----------
-// The two {…} groups right after a "\dfrac" at the start of `tex`, or null.
-function fracParts(tex: string): [string, string] | null {
-  if (!tex.startsWith("\\dfrac{")) return null;
-  const groups: string[] = [];
-  let i = "\\dfrac".length;
-  while (groups.length < 2 && tex[i] === "{") {
-    let depth = 0;
-    let j = i;
-    for (; j < tex.length; j++) {
-      if (tex[j] === "{") depth++;
-      else if (tex[j] === "}" && --depth === 0) break;
-    }
-    groups.push(tex.slice(i + 1, j));
-    i = j + 1;
-  }
-  return groups.length === 2 && i === tex.length ? [groups[0], groups[1]] : null;
-}
-// What is drawn, counted in rough character widths: commands and braces take
-// no room, signs and "=" take a little more than a digit (they're spaced).
-function roughWidth(tex: string): number {
-  const shown = tex
-    .replace(/\\textcolor\{[^{}]*\}/g, "")
-    .replace(/\\cdot/g, "·")
-    .replace(/\\[a-zA-Z]+/g, "")
-    .replace(/[{}\s^]/g, "");
-  return [...shown].reduce((w, ch) => w + (/[+\-=·]/.test(ch) ? 1.7 : /[()]/.test(ch) ? 0.8 : 1), 0);
-}
-// A line that is one fraction: its wider part (top or bottom); any other
-// line: itself.
-function widePart(tex: string): string {
-  const parts = fracParts(tex);
-  return parts ? (roughWidth(parts[0]) >= roughWidth(parts[1]) ? parts[0] : parts[1]) : tex;
 }
 
 // ---------- taking out the common factor ----------
@@ -233,13 +197,21 @@ export function buildPolyEquationInstance(t: Trinomial, x: string = "x", method:
   const innerTex = polyTex(inner, x);
   const gx = `${g > 1 ? g : ""}${pow(x, k)}`;
   const line = (left: string, extra?: Partial<GridRow>): GridRow => ({ cells: [left, BLANK, REL(EQ), "0", BLANK, BLANK, BLANK, BLANK, BLANK], spanNext: [0], noWidthCols: [0, 3], ...extra });
-  // The factor that came out gets its own short equation ("2x = 0", then
-  // "x = 0"): written whole, from the left edge of the work, so it stands apart
-  // from the quadratic that carries on underneath.
-  // (WIDEST stands for an unseen copy of the widest line of the work, filled
-  // in once the whole problem is built: the equation is drawn starting at that
-  // copy's left end, which is where the widest line starts)
-  const leftLine = (eq: string, extra?: Partial<GridRow>): GridRow => ({ cells: [`\\mathrlap{${eq}}${WIDEST}`, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK], spanNext: [0], noWidthCols: [0, 3], ...extra });
+  // The factor that came out gets its own short equation, written on the same
+  // line as the quadratic, to its left: "2x = 0  or  2x² + 7x + 3 = 0". The
+  // quadratic still ends at the "=" like every other line, so it stays lined
+  // up with the work underneath it.
+  const lead = `${gx} = 0 \\quad \\text{or} \\quad`;
+  const pairRow: GridRow = line(`${lead} ${innerTex}`);
+  // Its answer, "x = 0", goes right under it and starts where it starts: an
+  // unseen copy of the line above holds that place.
+  const rootRow: GridRow = {
+    cells: [`\\mathrlap{${x} = 0}\\hphantom{${lead} ${innerTex}}`, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK, BLANK],
+    spanNext: [0],
+    noWidthCols: [0, 3],
+    highlight: "success",
+    boxCols: [[0]],
+  };
   const row = (shown: number) => line(`${gx}(${partialTex(inner, shown, x)})`);
 
   const { steps } = gcfSteps(t, x, row, `So it is ${$(`${gx}(${innerTex}) = 0`)}.`);
@@ -249,10 +221,9 @@ export function buildPolyEquationInstance(t: Trinomial, x: string = "x", method:
   steps.push({
     stepId: "factor_zero_product_gcf",
     rowUpdates: [
-      { slotId: "gcf_factor", row: leftLine(`${gx} = 0`) },
-      // (its answer goes right under it, so that line holds its place here - empty for now)
+      { slotId: "inner_equation", row: pairRow },
+      // (the first equation's answer goes right under it: that line holds its place here, empty for now)
       { slotId: "gcf_root", row: { cells: Array(9).fill(BLANK) } },
-      { slotId: "inner_equation", row: line(innerTex) },
     ],
     prompt: `If two factors multiply to 0, one of them has to be 0. Which two equations does ${$(`${gx}(${innerTex}) = 0`)} make?`,
     choices: withCorrect(both, [
@@ -263,7 +234,7 @@ export function buildPolyEquationInstance(t: Trinomial, x: string = "x", method:
   });
   steps.push({
     stepId: "zero_factor_root",
-    rowUpdates: [{ slotId: "gcf_root", row: leftLine(`${x} = 0`, { highlight: "success", boxCols: [[0]] }) }],
+    rowUpdates: [{ slotId: "gcf_root", row: rootRow }],
     prompt: `Start with ${$(`${gx} = 0`)}. What is ${$(x)}?`,
     choices: withCorrect($(`${x} = 0`), dedup($(`${x} = 0`), [
       { text: $(`${x} = 1`), tag: "thinks_one_makes_zero" },
@@ -274,32 +245,8 @@ export function buildPolyEquationInstance(t: Trinomial, x: string = "x", method:
     explanationOnCorrect: `Only 0 works: ${$(`${g > 1 ? `${g} \\cdot ` : ""}0${k > 1 ? `^{${k}}` : ""} = 0`)}. That is one answer.`,
   });
 
-  const prelude: Prelude = { initialRow: line(original), steps, trinomial: { slotId: "inner_equation", row: line(innerTex) } };
-  const built = inner.a === 1 ? buildFactorInstance({ b: inner.b, c: inner.c }, x, prelude) : (method === "australian" ? buildAustralianInstance : buildSlipInstance)(inner, x, prelude);
-  // The widest left side the work will ever show: an unseen copy of it (one
-  // line tall, no height of its own) is what the short equations start from.
-  const rowsOf = (st: SolverStep) => [...(st.rowUpdatesOnShow ?? []), ...st.rowUpdates].map((u) => u.row as GridRow);
-  const lefts = new Set<string>();
-  for (const r of [built.initialRow as GridRow, ...built.steps.flatMap(rowsOf)]) {
-    // (only the one-equation lines: the two side-by-side equations at the end
-    // are narrower, and are written in pieces that aren't plain math)
-    if (!r.spanNext?.includes(0)) continue;
-    const c = (r.cells?.[0] ?? "").replace(/^[A-Z]+:/, "");
-    if (c && c !== BLANK && !c.includes(WIDEST) && !/[\u0000-\u001f]/.test(c)) lefts.add(c);
-  }
-  // (a fraction is as wide as the wider of its top and bottom, so that part
-  // stands in for it - a single line of math, which takes no extra height)
-  const flat = [...lefts].map(widePart);
-  const widest = `\\hphantom{${flat.reduce((best, c) => (roughWidth(c) > roughWidth(best) ? c : best), flat[0] ?? "")}}`;
-  const fill = (r: GridRow | SolverInstance["initialRow"]) => (Array.isArray((r as GridRow).cells) ? { ...(r as GridRow), cells: (r as GridRow).cells.map((c) => c.split(WIDEST).join(widest)) } : r);
-  const inst: SolverInstance = {
-    ...built,
-    steps: built.steps.map((st) => ({
-      ...st,
-      rowUpdates: st.rowUpdates.map((u) => ({ ...u, row: fill(u.row) })),
-      ...(st.rowUpdatesOnShow ? { rowUpdatesOnShow: st.rowUpdatesOnShow.map((u) => ({ ...u, row: fill(u.row) })) } : {}),
-    })),
-  };
+  const prelude: Prelude = { initialRow: line(original), steps, trinomial: { slotId: "inner_equation", row: pairRow } };
+  const inst = inner.a === 1 ? buildFactorInstance({ b: inner.b, c: inner.c }, x, prelude) : (method === "australian" ? buildAustralianInstance : buildSlipInstance)(inner, x, prelude);
   return { ...inst, exampleLatex: `${original} = 0` };
 }
 

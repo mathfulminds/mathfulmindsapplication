@@ -118,7 +118,7 @@ export function buildSlipInstance(
   // number (c) are called out in bold: both blue while they're multiplied
   // (the slip), then a in red when it's divided back out (the slide).
   const tri = prelude?.trinomial ?? { slotId: "__initial__", row: initialRow };
-  const leadAt = new RegExp(`(^|\\()${a}(${x}\\^2)`);
+  const leadAt = new RegExp(`(^|[(}\\s])${a}(${x}\\^2)(?! = 0)`);
   const lastAt = /([+-]) (\d+)(\}*\)?)$/;
   const marked = (first: (n: number) => string): GridRow => ({
     ...tri.row,
