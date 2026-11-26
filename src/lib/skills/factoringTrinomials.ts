@@ -285,7 +285,6 @@ export function buildPolyEquationInstance(t: Trinomial, x: string = "x", method:
     // are narrower, and are written in pieces that aren't plain math)
     if (!r.spanNext?.includes(0)) continue;
     const c = (r.cells?.[0] ?? "").replace(/^[A-Z]+:/, "");
-    // eslint-disable-next-line no-control-regex
     if (c && c !== BLANK && !c.includes(WIDEST) && !/[\u0000-\u001f]/.test(c)) lefts.add(c);
   }
   // (a fraction is as wide as the wider of its top and bottom, so that part
