@@ -181,8 +181,10 @@ export function buildSlipInstance(
   // the line ax² + bx + c = 0 is on: its leading coefficient is called out
   // while the question is asked
   const tri = prelude?.trinomial ?? { slotId: "__initial__", row: initialRow };
-  const lead = `${a}${x}^2`;
-  const triHl: GridRow = { ...tri.row, cells: tri.row.cells.map((cell) => (cell.startsWith(lead) ? `${hlNum(a)}${cell.slice(String(a).length)}` : cell)) };
+  // (at the start of the line, or just inside parentheses - "2x(2x² + 7x + 3)" -
+  // when a common factor came out first)
+  const leadAt = new RegExp(`(^|\\()${a}(${x}\\^2)`);
+  const triHl: GridRow = { ...tri.row, cells: tri.row.cells.map((cell) => cell.replace(leadAt, (_m, open: string, rest: string) => `${open}${hlNum(a)}${rest}`)) };
   steps.push({
     stepId: "slide_divide",
     rowUpdatesOnShow: [{ slotId: tri.slotId, row: triHl }],
