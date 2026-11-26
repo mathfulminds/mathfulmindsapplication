@@ -127,17 +127,21 @@ function gcfSteps(t: Trinomial, x: string, row: (shown: number) => GridRow, afte
   }
   const parts: [number, number, number][] = [[t.a, 2, inner.a], [t.b, 1, inner.b], [t.c, 0, inner.c]];
   parts.forEach(([coef, p, q], j) => {
-    const right = $(term(q, p, x));
+    // A term after the first is written with its sign - "+7x", "-3" - the way
+    // it goes inside the parentheses, so the student sees the "+" has to be
+    // written too.
+    const opt = (n: number, pp: number) => $(j === 0 ? term(n, pp, x) : `${n < 0 ? "-" : "+"}${mono(n, pp, x)}`);
+    const right = opt(q, p);
     steps.push({
       stepId: j === 0 ? "gcf_divide_term" : `gcf_divide_term_${j + 1}`,
       rowUpdates: [{ slotId: "setup_gcf", row: row(j + 1) }],
       prompt: `What is ${$(`${term(coef, p + k, x)} \\div ${gx}`)}?`,
       choices: withCorrect(right, dedup(right, [
-        ...(k > 0 ? [{ text: $(term(q, p + k, x)), tag: "kept_the_x" }] : []),
-        { text: $(term(-q, p, x)), tag: "sign_error" },
-        ...(g > 1 ? [{ text: $(term(coef * g, p, x)), tag: "multiplied_instead" }] : []),
-        ...(g > 1 ? [{ text: $(term(coef, p, x)), tag: "divided_only_the_x" }] : []),
-        { text: $(term(q + 1, p, x)), tag: "arithmetic_slip" },
+        ...(k > 0 ? [{ text: opt(q, p + k), tag: "kept_the_x" }] : []),
+        { text: opt(-q, p), tag: "sign_error" },
+        ...(g > 1 ? [{ text: opt(coef * g, p), tag: "multiplied_instead" }] : []),
+        ...(g > 1 ? [{ text: opt(coef, p), tag: "divided_only_the_x" }] : []),
+        { text: opt(q + 1, p), tag: "arithmetic_slip" },
       ], 2)),
       explanationOnCorrect: `${$(`${term(coef, p + k, x)} \\div ${gx} = ${term(q, p, x)}`)}.${j === parts.length - 1 ? ` ${after}` : ""}`,
     });
@@ -158,48 +162,17 @@ export function buildTrinomialInstance(t: Trinomial, x: string = "x", method: Le
   if (hasGcf) {
     const row = (shown: number) => exprLine(`${gx}(${partialTex(inner, shown, x)})`);
     gx = `${g > 1 ? g : ""}${pow(x, k)}`;
-    const made = gcfSteps(t, x, row, `So far it is ${$(`${gx}(${polyTex(inner, x)})`)}. Next, factor what's in the parentheses. The ${$(gx)} waits in front.`);
+    const made = gcfSteps(t, x, row, `So far it is ${$(`${gx}(${polyTex(inner, x)})`)}. Next, factor what's in the parentheses. The ${$(gx)} stays in front on every line.`);
     prelude = { initialRow: exprLine(original), steps: made.steps, trinomial: { slotId: "setup_gcf", row: row(3) } };
   }
 
-  const built =
+  // The common factor is written in front of every line of the work that
+  // follows, so the last line - boxed - is the whole answer.
+  const opts = { factorOnly: true, ...(hasGcf ? { front: gx } : {}) };
+  const inst =
     inner.a === 1
-      ? buildFactorInstance({ b: inner.b, c: inner.c }, x, prelude, { factorOnly: true })
-      : (method === "australian" ? buildAustralianInstance : buildSlipInstance)(inner, x, prelude, { factorOnly: true });
-  let inst = built;
-  if (hasGcf) {
-    // The parentheses are factored: that line isn't the answer yet (no box);
-    // one more question puts the common factor back in front.
-    let innerFactored = "";
-    const steps = built.steps.map((st, i) =>
-      i !== built.steps.length - 1
-        ? st
-        : {
-            ...st,
-            rowUpdates: st.rowUpdates.map((u) => {
-              const row = u.row as GridRow;
-              if (row.highlight !== "success") return u;
-              innerFactored = row.cells[3];
-              return { ...u, row: exprLine(innerFactored) };
-            }),
-          }
-    );
-    const full = `${gx}${innerFactored}`;
-    // (a common slip: the number multiplied into both parentheses)
-    const both = g > 1 ? innerFactored.replace(/\((\d*)([a-zA-Z]) ([+-]) (\d+)\)/g, (_m, s: string, v: string, sign: string, r: string) => `(${g * (s === "" ? 1 : Number(s))}${v} ${sign} ${g * Number(r)})`) : innerFactored;
-    steps.push({
-      stepId: "gcf_restore",
-      rowUpdates: [{ slotId: "gcf_restored", row: exprLine(full, "success") }],
-      prompt: `Don't forget the ${$(gx)} you took out. What is ${$(original)} fully factored?`,
-      choices: withCorrect($(full), dedup($(full), [
-        { text: $(innerFactored), tag: "left_out_the_gcf" },
-        ...(both !== innerFactored ? [{ text: $(both), tag: "multiplied_gcf_into_both_factors" }] : []),
-        { text: $(`${gx} + ${innerFactored}`), tag: "added_the_gcf" },
-      ], 2)),
-      explanationOnCorrect: `The ${$(gx)} stays in front, so ${$(original)} factors as ${$(full)}.`,
-    });
-    inst = { ...built, steps };
-  }
+      ? buildFactorInstance({ b: inner.b, c: inner.c }, x, prelude, opts)
+      : (method === "australian" ? buildAustralianInstance : buildSlipInstance)(inner, x, prelude, opts);
   // (what loads into the typing box when this is picked as an example)
   return { ...inst, exampleLatex: original };
 }

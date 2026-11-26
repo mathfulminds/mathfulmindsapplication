@@ -60,7 +60,17 @@ export function factorPairs(n: number): [number, number][] {
 // the factored form.
 export interface FactorOptions {
   factorOnly?: boolean;
+  // A common factor already taken out ("2x"): written in front of every line
+  // of the work, so the last line is the whole answer.
+  front?: string;
 }
+// How a line is written with that factor in front of it:
+//   a sum      x² + 7x + 6        ->  2x(x² + 7x + 6)
+//   a product  (x + 1)(x + 6)     ->  2x(x + 1)(x + 6)
+//   a fraction (2x + 6)(2x + 1)/2 ->  2x · (2x + 6)(2x + 1)/2
+export type LineKind = "sum" | "product" | "fraction";
+export const withFront = (front: string | undefined) => (t: string, kind: LineKind) =>
+  !front ? t : kind === "sum" ? `${front}(${t})` : kind === "fraction" ? `${front} \\cdot ${t}` : `${front}${t}`;
 // (the answer's box goes around the expression only, not the empty columns before it)
 export function exprLine(term: string, highlight?: GridRow["highlight"]): GridRow {
   return { cells: [BLANK, BLANK, BLANK, term, BLANK, BLANK, BLANK, BLANK, BLANK], spanNext: [3], ...(highlight ? { highlight, ...(highlight === "success" ? { boxCols: [[3]] } : {}) } : {}) };
@@ -95,6 +105,7 @@ export function buildFactorInstance(
   opts?: FactorOptions
 ): SolverInstance {
   const fo = !!opts?.factorOnly;
+  const W = withFront(fo ? opts?.front : undefined);
   const zl = !!prelude?.zeroLeft;
   const eq0 = (t: string) => (zl ? `0 = ${t}` : `${t} = 0`);
   const { b, c } = prob;
@@ -141,7 +152,7 @@ export function buildFactorInstance(
   const [small, big] = [Math.min(Math.abs(p), Math.abs(q)), Math.max(Math.abs(p), Math.abs(q))];
   steps.push({
     stepId: "factor_pick_pair",
-    rowUpdates: [{ slotId: "factored", row: line(blanks) }],
+    rowUpdates: [{ slotId: "factored", row: line(W(blanks, "product")) }],
     prompt: `Of these factor pairs, which one multiplies to ${c} and adds to give ${b}? (Each number can be positive or negative.)`,
     choices: shuffle(pairChoices),
     explanationOnCorrect:
@@ -171,7 +182,7 @@ export function buildFactorInstance(
   }
   steps.push({
     stepId: "factor_signs",
-    rowUpdates: [{ slotId: "factored", row: line(factored, fo ? "success" : undefined) }],
+    rowUpdates: [{ slotId: "factored", row: line(W(factored, "product"), fo ? "success" : undefined) }],
     prompt: `The two numbers have to multiply to ${c} and add to ${b}. Which signs make that work?`,
     choices: shuffle(signChoices.slice(0, 4)),
     explanationOnCorrect: `${paren(p)} × ${paren(q)} = ${c} and ${paren(p)} + ${paren(q)} = ${b}, so it factors as ${$(factored)}.`,

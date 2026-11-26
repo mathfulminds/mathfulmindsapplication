@@ -17,7 +17,7 @@ import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
 import { BLANK, randInt, renderConstant, renderMultiplyTerm, shuffle } from "./isolateVariableCore";
 import type { ComparisonSymbol } from "./inequalityCore";
 import { REL, JOIN, buildTwoPart, withCorrect, dedup } from "./compoundInequalities";
-import { factorNumbers, factorPairs, zeroLeftText, zeroLeftLine, exprLine, EXPR_LAYOUT, type FactorOptions } from "./quadraticsFactoring";
+import { factorNumbers, factorPairs, zeroLeftText, zeroLeftLine, exprLine, EXPR_LAYOUT, withFront, type FactorOptions } from "./quadraticsFactoring";
 
 export interface SlipProblem {
   a: number; // a x² + b x + c = 0, a ≥ 2
@@ -88,6 +88,7 @@ export function buildSlipInstance(
 ): SolverInstance {
   // (factoring only: an expression, with nothing to solve at the end)
   const fo = !!opts?.factorOnly;
+  const W = withFront(fo ? opts?.front : undefined);
   // (a 0 on the left - "0 = 2x² + 7x + 3" - stays on the left on every line)
   const zl = !!prelude?.zeroLeft;
   const eq0 = (t: string) => (fo ? t : zl ? `0 = ${t}` : `${t} = 0`);
@@ -114,7 +115,7 @@ export function buildSlipInstance(
   const slid = quadTex(1, b, ac, x);
   steps.push({
     stepId: "slip_multiply",
-    rowUpdates: [{ slotId: "slipped", row: line(slid) }],
+    rowUpdates: [{ slotId: "slipped", row: line(W(slid, "sum")) }],
     prompt: `We're going to use the slip and slide method. What is ${a} × ${paren(c)}?`,
     choices: withCorrect(`${ac}`, dedup(`${ac}`, [
       { text: `${a + c}`, tag: "adds_instead_of_multiplies" },
@@ -147,7 +148,7 @@ export function buildSlipInstance(
   const [small, big] = [Math.min(Math.abs(p), Math.abs(q)), Math.max(Math.abs(p), Math.abs(q))];
   steps.push({
     stepId: "factor_pick_pair",
-    rowUpdates: [{ slotId: "factored", row: factorLine(blanks) }],
+    rowUpdates: [{ slotId: "factored", row: factorLine(W(blanks, "product")) }],
     prompt: `Of these factor pairs, which one multiplies to ${ac} and adds to give ${b}? (Each number can be positive or negative.)`,
     choices: shuffle(pairChoices),
     explanationOnCorrect:
@@ -167,7 +168,7 @@ export function buildSlipInstance(
   }
   steps.push({
     stepId: "factor_signs",
-    rowUpdates: [{ slotId: "factored", row: factorLine(fac(p, q)) }],
+    rowUpdates: [{ slotId: "factored", row: factorLine(W(fac(p, q), "product")) }],
     prompt: `The two numbers have to multiply to ${ac} and add to ${b}. Which signs make that work?`,
     choices: shuffle(signChoices.slice(0, 4)),
     explanationOnCorrect: `${paren(p)} × ${paren(q)} = ${ac} and ${paren(p)} + ${paren(q)} = ${b}, so ${quadText(1, b, ac, x)} factors as ${$(fac(p, q))}.`,
@@ -185,7 +186,7 @@ export function buildSlipInstance(
   steps.push({
     stepId: "slide_divide",
     rowUpdatesOnShow: [{ slotId: tri.slotId, row: triHl }],
-    rowUpdates: [{ slotId: "factored", row: factorLine(dividedHl) }],
+    rowUpdates: [{ slotId: "factored", row: factorLine(W(dividedHl, "product")) }],
     prompt: `Now slide the ${a} back: divide both numbers by ${a}. Which is right?`,
     choices: shuffle<Choice>([
       { text: $(divided), isCorrect: true, misconceptionTag: null },
@@ -202,7 +203,7 @@ export function buildSlipInstance(
     const unreduced = `${overA(p, a, x)}${overA(q, a, x)}`;
     steps.push({
       stepId: "slide_reduce",
-      rowUpdates: [{ slotId: "reduced", row: line(red) }],
+      rowUpdates: [{ slotId: "reduced", row: line(W(red, "product")) }],
       prompt: "Reduce the fractions. What does it become?",
       choices: shuffle<Choice>([
         { text: $(red), isCorrect: true, misconceptionTag: null },
@@ -224,7 +225,7 @@ export function buildSlipInstance(
   const bad1 = `${reducedTex(p, a, x).replace(/\\dfrac\{(\d+)\}\{(\d+)\}/, "$1")}${reducedTex(q, a, x).replace(/\\dfrac\{(\d+)\}\{(\d+)\}/, "$1")}`;
   steps.push({
     stepId: "bottoms_up",
-    rowUpdates: [{ slotId: "bottoms_up", row: line(bottoms, fo ? "success" : undefined) }],
+    rowUpdates: [{ slotId: "bottoms_up", row: line(W(bottoms, "product"), fo ? "success" : undefined) }],
     prompt: "Bottoms slide: the bottom number of a fraction that's left slides to the front of the x. What does it become?",
     choices: withCorrect($(bottoms), dedup($(bottoms), [
       { text: $(bad1), tag: "drops_the_denominator" },

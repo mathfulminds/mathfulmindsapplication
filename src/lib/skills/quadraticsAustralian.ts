@@ -20,7 +20,7 @@ import type { SolverInstance, SolverStep, Choice, GridRow, SideList } from "./ty
 import { BLANK, renderConstant, renderMultiplyTerm, shuffle } from "./isolateVariableCore";
 import type { ComparisonSymbol } from "./inequalityCore";
 import { REL, JOIN, buildTwoPart, withCorrect, dedup } from "./compoundInequalities";
-import { factorPairs, zeroLeftText, zeroLeftLine, exprLine, EXPR_LAYOUT, type FactorOptions } from "./quadraticsFactoring";
+import { factorPairs, zeroLeftText, zeroLeftLine, exprLine, EXPR_LAYOUT, withFront, type FactorOptions } from "./quadraticsFactoring";
 import { slipNumbers, quadTex, hlNum, generateSlipProblem, type SlipProblem } from "./quadraticsSlipSlide";
 
 const EQ = "=" as unknown as ComparisonSymbol;
@@ -48,6 +48,7 @@ export function buildAustralianInstance(
 ): SolverInstance {
   // (factoring only: an expression, with nothing to solve at the end)
   const fo = !!opts?.factorOnly;
+  const W = withFront(fo ? opts?.front : undefined);
   const zl = !!prelude?.zeroLeft;
   const eq0 = (t: string) => (zl ? `0 = ${t}` : `${t} = 0`);
   const { a, b, c } = prob;
@@ -134,9 +135,9 @@ export function buildAustralianInstance(
   const blankFactor = (v: number) => `(\\phantom{${ax}}{} ${signed(v)})`;
   const blanksMath = `\\genfrac{}{}{0pt}{0}{${blankFactor(p)}${blankFactor(q)}}{\\phantom{${a}}}`;
   const blanksRow: GridRow = (() => {
-    const row = fracLine(blanksMath);
+    const row = fracLine(W(blanksMath, "fraction"));
     // (the "=" and the 0 on this line wait too)
-    return { ...row, cells: row.cells.map((cell) => (cell === blanksMath || cell === BLANK ? cell : unseen(cell))) };
+    return { ...row, cells: row.cells.map((cell) => (cell === W(blanksMath, "fraction") || cell === BLANK ? cell : unseen(cell))) };
   })();
   const seen = new Set<string>();
   const signChoices: Choice[] = [];
@@ -158,7 +159,7 @@ export function buildAustralianInstance(
   // ---------- 3. the setup ----------
   steps.push({
     stepId: "aus_setup",
-    rowUpdates: [{ slotId: "aus_setup", row: fracLine(setup()) }],
+    rowUpdates: [{ slotId: "aus_setup", row: fracLine(W(setup(), "fraction")) }],
     prompt: `Put ${$(ax)} in front of each number, all over ${$(`${a}`)}. Which setup is right?`,
     choices: shuffle<Choice>([
       { text: $(setup()), isCorrect: true, misconceptionTag: null },
@@ -180,8 +181,8 @@ export function buildAustralianInstance(
     `\\dfrac{${part(p, g1, red)}${upTo === 2 ? `${dot}${part(q, g2, red)}` : `\\phantom{${dot}${part(q, g2)}}`}}{${redBottom ? redNum(a) : a}}`;
   ([[p, g1, 1], [q, g2, 2]] as [number, number, 1 | 2][]).forEach(([v, g, i]) => {
     const absV = Math.abs(v);
-    const hlSetup: GridRow = fracLine(setup(true, i === 2));
-    const done: GridRow = fracLine(factored(i));
+    const hlSetup: GridRow = fracLine(W(setup(true, i === 2), "fraction"));
+    const done: GridRow = fracLine(W(factored(i), "fraction"));
     steps.push({
       stepId: `aus_gcf_${i}`,
       rowUpdatesOnShow: [{ slotId: "aus_setup", row: hlSetup }],
@@ -219,8 +220,8 @@ export function buildAustralianInstance(
   if (two) {
     steps.push({
       stepId: "aus_multiply_gcfs",
-      rowUpdatesOnShow: [{ slotId: "aus_factored", row: fracLine(factored(2, true)) }],
-      rowUpdates: [{ slotId: "aus_combined", row: fracLine(combined()) }],
+      rowUpdatesOnShow: [{ slotId: "aus_factored", row: fracLine(W(factored(2, true), "fraction")) }],
+      rowUpdates: [{ slotId: "aus_combined", row: fracLine(W(combined(), "fraction")) }],
       prompt: `Multiply the numbers in front. What is ${$(`${redNum(g1)} \\cdot ${redNum(g2)}`)}?`,
       choices: withCorrect(`${a}`, dedup(`${a}`, [
         { text: `${g1 + g2}`, tag: "adds_instead_of_multiplies" },
@@ -238,11 +239,11 @@ export function buildAustralianInstance(
   const topMath = two ? combined(true) : factored(2, true, true);
   steps.push({
     stepId: "aus_divide_a",
-    rowUpdatesOnShow: [{ slotId: topSlot, row: fracLine(topMath) }],
+    rowUpdatesOnShow: [{ slotId: topSlot, row: fracLine(W(topMath, "fraction")) }],
     rowUpdates: [
       // (crossed out, the two numbers stay bold red)
-      { slotId: topSlot, row: fracLine(`${CROSSFRAC}${topMath}`) },
-      { slotId: "aus_done", row: line(inner, fo ? "success" : undefined) },
+      { slotId: topSlot, row: fracLine(`${CROSSFRAC}${W(topMath, "fraction")}`) },
+      { slotId: "aus_done", row: line(W(inner, "product"), fo ? "success" : undefined) },
     ],
     prompt: `What is ${$(`${redNum(a)} \\div ${redNum(a)}`)}?`,
     choices: withCorrect("1", [

@@ -292,16 +292,18 @@ export function buildQuadraticInstance(q: QuadInput, x: string = "x", method: Le
     const termTex = (n: number, pw: number) => `${n < 0 ? "-" : ""}${monoTex(n, pw, x)}`;
     const quotients: [number, number, number][] = [[a, 2, ia], [b, 1, ib]];
     quotients.forEach(([coef, pw, qv], k) => {
-      const right = $(termTex(qv, pw - 1));
+      // (a term after the first is written with its sign, "+7x", the way it goes inside the parentheses)
+      const opt = (n: number, p: number) => $(`${k > 0 && n > 0 ? "+" : ""}${termTex(n, p)}`);
+      const right = opt(qv, pw - 1);
       steps.push({
         stepId: k === 0 ? "gcf_divide_term" : `gcf_divide_term_${k + 1}`,
         rowUpdates: [{ slotId: "setup_gcf", row: partial(k + 1) }],
         prompt: `What is ${$(`${termTex(coef, pw)} \\div ${gx}`)}?`,
         choices: withCorrect(right, dedup(right, [
-          { text: $(termTex(qv, pw)), tag: "kept_the_x" },
-          { text: $(termTex(-qv, pw - 1)), tag: "sign_error" },
-          { text: $(termTex(coef, pw - 1)), tag: "divided_only_the_x" },
-          { text: $(termTex(qv * 2 + 1, pw - 1)), tag: "arithmetic_slip" },
+          { text: opt(qv, pw), tag: "kept_the_x" },
+          { text: opt(-qv, pw - 1), tag: "sign_error" },
+          { text: opt(coef, pw - 1), tag: "divided_only_the_x" },
+          { text: opt(qv * 2 + 1, pw - 1), tag: "arithmetic_slip" },
         ], 2)),
         explanationOnCorrect: `${$(`${termTex(coef, pw)} \\div ${gx} = ${termTex(qv, pw - 1)}`)}.${k === quotients.length - 1 ? ` So it factors as ${$(eq0(factored))}.` : ""}`,
       });
@@ -357,16 +359,18 @@ export function buildQuadraticInstance(q: QuadInput, x: string = "x", method: Le
     const termTex = (n: number, pw: number) => (pw === 0 ? `${n}` : `${n < 0 ? "-" : ""}${monoTex(n, pw, x)}`);
     const quotients: [number, number, number][] = [[a, 2, ia], [b, 1, ib], [c, 0, ic]];
     quotients.forEach(([coef, pw, qv], k) => {
-      const right = $(termTex(qv, pw));
+      // (a term after the first is written with its sign, "+7x", the way it goes inside the parentheses)
+      const opt = (n: number, p: number) => $(`${k > 0 && n > 0 ? "+" : ""}${termTex(n, p)}`);
+      const right = opt(qv, pw);
       steps.push({
         stepId: k === 0 ? "gcf_divide_term" : `gcf_divide_term_${k + 1}`,
         rowUpdates: [{ slotId: "setup_gcf", row: partial(k + 1) }],
         prompt: `What is ${$(`${termTex(coef, pw)} \\div ${g}`)}?`,
         choices: withCorrect(right, dedup(right, [
-          { text: $(termTex(coef * g, pw)), tag: "multiplied_instead" },
-          { text: $(termTex(-qv, pw)), tag: "sign_error" },
-          { text: $(termTex(coef - g, pw)), tag: "subtracted_instead" },
-          { text: $(termTex(qv + 1, pw)), tag: "arithmetic_slip" },
+          { text: opt(coef * g, pw), tag: "multiplied_instead" },
+          { text: opt(-qv, pw), tag: "sign_error" },
+          { text: opt(coef - g, pw), tag: "subtracted_instead" },
+          { text: opt(qv + 1, pw), tag: "arithmetic_slip" },
         ], 2)),
         explanationOnCorrect: `${$(`${termTex(coef, pw)} \\div ${g} = ${termTex(qv, pw)}`)}.${k === quotients.length - 1 ? ` So it factors as ${$(eq0(factored))}.` : ""}`,
       });
