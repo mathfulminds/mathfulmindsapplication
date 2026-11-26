@@ -129,16 +129,24 @@ export function buildAustralianInstance(
   // as the finished line with those parts unseen, so the numbers are already
   // where they will stay.
   const unseen = (t: string) => `\\textcolor{transparent}{${t}}`;
-  // (a fraction with no bar drawn - \genfrac with a 0pt bar - whose missing
-  // parts are \phantom: nothing here depends on colors inside colors, which
+  // (the parts still to come are \phantom, so they hold their room:
+  // nothing here depends on colors inside colors, which
   // Safari doesn't draw the way other browsers do)
   const blankFactor = (v: number) => `(\\phantom{${ax}}{} ${signed(v)})`;
-  const blanksMath = `\\genfrac{}{}{0pt}{0}{${blankFactor(p)}${blankFactor(q)}}{\\phantom{${a}}}`;
+  // (the bar is drawn from this line on; the number under it and the ax in
+  // each parenthesis are still to come)
+  const blanksMath = `\\dfrac{${blankFactor(p)}${blankFactor(q)}}{\\phantom{${a}}}`;
   const blanksRow: GridRow = (() => {
     const row = fracLine(W(blanksMath, "fraction"));
     // (the "=" and the 0 on this line wait too)
     return { ...row, cells: row.cells.map((cell) => (cell === W(blanksMath, "fraction") || cell === BLANK ? cell : unseen(cell))) };
   })();
+  // The line ax² + bx + c is on - the problem itself, or the parentheses once a
+  // common factor is out: its leading number is called out in bold blue from
+  // here on, since that is the number everything gets divided by.
+  const tri = prelude?.trinomial ?? { slotId: "__initial__", row: initialRow };
+  const leadAt = new RegExp(`(^|\\()${a}(${x}\\^2)`);
+  const triHl: GridRow = { ...tri.row, cells: tri.row.cells.map((cell) => cell.replace(leadAt, (_m, open: string, rest: string) => `${open}${hlNum(a)}${rest}`)) };
   const seen = new Set<string>();
   const signChoices: Choice[] = [];
   for (const [u, v] of [[p, q], [-p, -q], [Math.abs(p), Math.abs(q)], [-Math.abs(p), -Math.abs(q)], [Math.abs(p), -Math.abs(q)], [-Math.abs(p), Math.abs(q)]] as [number, number][]) {
@@ -149,7 +157,7 @@ export function buildAustralianInstance(
   }
   steps.push({
     stepId: "factor_signs",
-    rowUpdates: [{ slotId: "aus_setup", row: blanksRow }],
+    rowUpdates: [{ slotId: tri.slotId, row: triHl }, { slotId: "aus_setup", row: blanksRow }],
     prompt: `The two numbers have to multiply to ${ac} and add to ${b}. Which signs make that work?`,
     choices: shuffle(signChoices.slice(0, 4)),
     explanationOnCorrect: `${$(`${paren(p)} \\cdot ${paren(q)} = ${ac}`)} and ${$(`${paren(p)} + ${paren(q)} = ${b}`)}.`,
