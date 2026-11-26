@@ -82,3 +82,20 @@ span.katex span.overline span.overline-line {
   border-bottom-width: 1.5px !important;
   min-height: 1.5px;
 }
+
+/* Math drawn over the top of its neighbors without taking any width
+   (KaTeX's \mathrlap and friends). The math renderer in use names these
+   boxes "vbox" and "thinbox"; the KaTeX stylesheet that ships alongside it
+   only styles the newer "katex-vbox" names, so the same rules are given here
+   under the names actually drawn. */
+.katex .vbox {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: baseline;
+}
+.katex .thinbox {
+  display: inline-flex;
+  flex-direction: row;
+  width: 0;
+  max-width: 0;
+}

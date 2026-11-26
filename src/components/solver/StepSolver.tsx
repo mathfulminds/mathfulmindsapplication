@@ -2831,6 +2831,12 @@ function AnchoredEquation({
           .flatMap((el) => Array.from(el.querySelectorAll<HTMLElement>(".katex-html .mord, .katex-html .mbin, .katex-html .mrel, .katex-html .mopen, .katex-html .mclose, .katex-html .mpunct, .katex-html .frac-line")))
           .filter((el) => !el.closest(".pstrut, .strut"))
           .filter((el) => getComputedStyle(el).visibility !== "hidden")
+          // (nor \phantom math: it holds room but nothing is drawn there)
+          .filter((el) => {
+            // (the pieces that draw something: text, or a fraction bar - not the empty spacers between them)
+            const drawn = el.childElementCount ? Array.from(el.querySelectorAll<HTMLElement>("*")).filter((d) => !d.childElementCount && (!!d.textContent?.trim() || d.classList.contains("frac-line"))) : [el];
+            return !(drawn.length > 0 && drawn.every((d) => getComputedStyle(d).color === "rgba(0, 0, 0, 0)"));
+          })
           .map((el) => el.getBoundingClientRect())
           .filter((b) => b.width > 0);
         if (!rects.length) continue;
