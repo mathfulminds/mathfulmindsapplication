@@ -85,7 +85,7 @@ export function buildSlipInstance(
   prob: SlipProblem,
   x: string = "x",
   // steps that get it ready first, and the line where ax² + bx + c ends up
-  prelude?: { initialRow: GridRow; steps: SolverStep[]; trinomial?: { slotId: string; row: GridRow }; zeroLeft?: boolean },
+  prelude?: { initialRow: GridRow; steps: SolverStep[]; trinomial?: { slotId: string; row: GridRow }; zeroLeft?: boolean; line?: (term: string) => GridRow },
   opts?: FactorOptions
 ): SolverInstance {
   // (factoring only: an expression, with nothing to solve at the end)
@@ -105,7 +105,7 @@ export function buildSlipInstance(
   const chosen = pairs.findIndex(([d, e]) => (d === Math.abs(p) && e === Math.abs(q)) || (d === Math.abs(q) && e === Math.abs(p)));
 
   const line = (term: string, highlight?: GridRow["highlight"]): GridRow =>
-    fo ? exprLine(term, highlight) : zl ? zeroLeftLine("0", term) : { cells: [term, BLANK, REL(EQ), "0", BLANK, BLANK, BLANK, BLANK, BLANK], spanNext: [0], noWidthCols: [0, 3] };
+    fo ? exprLine(term, highlight) : prelude?.line ? prelude.line(term) : zl ? zeroLeftLine("0", term) : { cells: [term, BLANK, REL(EQ), "0", BLANK, BLANK, BLANK, BLANK, BLANK], spanNext: [0], noWidthCols: [0, 3] };
   // the factors' line: the slide back (dividing by a) happens right on it,
   // lined up on the baseline so nothing shifts when the fractions appear
   const factorLine = (term: string): GridRow => ({ ...line(term), baseline: true });

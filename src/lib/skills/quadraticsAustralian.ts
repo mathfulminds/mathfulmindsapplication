@@ -43,7 +43,7 @@ export function buildAustralianInstance(
   prob: SlipProblem,
   x: string = "x",
   // steps that get it ready first (one side 0, a GCF out) - the same as slip and slide
-  prelude?: { initialRow: GridRow; steps: SolverStep[]; trinomial?: { slotId: string; row: GridRow }; zeroLeft?: boolean },
+  prelude?: { initialRow: GridRow; steps: SolverStep[]; trinomial?: { slotId: string; row: GridRow }; zeroLeft?: boolean; line?: (term: string) => GridRow },
   opts?: FactorOptions
 ): SolverInstance {
   // (factoring only: an expression, with nothing to solve at the end)
@@ -66,7 +66,7 @@ export function buildAustralianInstance(
   if (g1 * g2 !== a) throw new Error("the Australian method doesn't apply");
 
   const line = (term: string, highlight?: GridRow["highlight"]): GridRow =>
-    fo ? exprLine(term, highlight) : zl ? zeroLeftLine("0", term) : { cells: [term, BLANK, REL(EQ), "0", BLANK, BLANK, BLANK, BLANK, BLANK], spanNext: [0], noWidthCols: [0, 3] };
+    fo ? exprLine(term, highlight) : prelude?.line ? prelude.line(term) : zl ? zeroLeftLine("0", term) : { cells: [term, BLANK, REL(EQ), "0", BLANK, BLANK, BLANK, BLANK, BLANK], spanNext: [0], noWidthCols: [0, 3] };
   // (a line that is a fraction: lined up so the "= 0" sits level with its bar)
   const fracLine = (term: string): GridRow => ({ ...line(term), baseline: true });
   const initialRow = prelude ? prelude.initialRow : line(quadTex(a, b, c, x));

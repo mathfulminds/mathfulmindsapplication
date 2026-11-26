@@ -436,10 +436,11 @@ function RaysNumberLineGraph({
 // `full` is the fullest version the list will reach: its note, title and
 // every item hold their room from the start, and only what `list` has so far
 // is drawn - so the list grows in place and never moves the work.
-function SideListPanel({ list, full, shown }: { list: SideList; full: SideList; shown: boolean }) {
+function SideListPanel({ list, full, shown, top = 0 }: { list: SideList; full: SideList; shown: boolean; top?: number }) {
   const hide = (visible: boolean) => (visible ? undefined : ("hidden" as const));
   return (
-    <div aria-hidden={!shown} style={{ visibility: shown ? "visible" : "hidden", flex: "none", paddingTop: 14, fontSize: 20, color: "var(--ink)" }}>
+    // (`top`: pushed down to start level with a line further down the work)
+    <div aria-hidden={!shown} style={{ visibility: shown ? "visible" : "hidden", flex: "none", paddingTop: 14, marginTop: top || undefined, fontSize: 20, color: "var(--ink)" }}>
       {full.note !== undefined && (
         <div style={{ whiteSpace: "nowrap", padding: "1px 8px", lineHeight: 1.7, marginBottom: 10, visibility: hide(list.note !== undefined) }}>
           <InlineMath math={list.note ?? full.note} />
@@ -3126,7 +3127,9 @@ function AnchoredEquation({
     // Lined-up columns (compound inequalities): on the right side, a term
     // in the column just before an inequality sign hugs that sign.
     const connectorCol = (col: number | undefined) => col !== undefined && versions.some((v) => isConnector(v.cells[col]));
-    const alignFor = (c: number, width = 1): "left" | "right" => {
+    const alignFor = (c: number, width = 1, r?: GridRow): "left" | "right" => {
+      // (GridRow.alignRight: this line asks for that cell at the right end of its column)
+      if (r?.alignRight?.includes(c)) return "right";
       if (!alignColumns) return align;
       const at = cols.indexOf(c);
       if (connectorCol(cols[at + width])) return "right"; // a sign right after it
@@ -3178,7 +3181,7 @@ function AnchoredEquation({
                 overflow: "hidden",
                 visibility: "hidden",
                 whiteSpace: "nowrap",
-                ...(alignFor(c, spans(v, c) ? 2 : 1) === "right" ? { justifySelf: "end", display: "flex", justifyContent: "flex-end" } : { justifySelf: "start" }),
+                ...(alignFor(c, spans(v, c) ? 2 : 1, v) === "right" ? { justifySelf: "end", display: "flex", justifyContent: "flex-end" } : { justifySelf: "start" }),
               }}
             >
               <Cell math={startsTerm(v.cells, c, cols) ? naturalSign(texSpacing(v.cells[c] ?? "")) : spaceJoiningSign(texSpacing(v.cells[c] ?? ""))} color="var(--ink)" align={align} />
@@ -3359,7 +3362,7 @@ function AnchoredEquation({
                   // number after a sign extends to the right; a term before
                   // one ends where its column(s) end and extends to the left
                   ...(row.noWidthCols?.includes(c)
-                    ? alignFor(c, wide ? 2 : 1) === "right"
+                    ? alignFor(c, wide ? 2 : 1, row) === "right"
                       ? { width: 0, overflow: "visible", justifySelf: "end", display: "flex", justifyContent: "flex-end", whiteSpace: "nowrap" as const }
                       : { width: 0, overflow: "visible", justifySelf: "start", whiteSpace: "nowrap" as const }
                     : {}),
@@ -3369,7 +3372,7 @@ function AnchoredEquation({
                   math={topify(startsTerm(row.cells, c, cols) ? naturalSign(text) : spaceJoiningSign(text), slotId, c)}
                   // a second inequality sign, or "or"/"and": same color as the anchor sign
                   color={isConnector(row.cells[c]) ? "var(--ink-soft)" : row.successCols?.includes(c) ? "var(--green)" : color}
-                  align={alignFor(c, wide ? 2 : 1)}
+                  align={alignFor(c, wide ? 2 : 1, row)}
                 />
               </div>
             );
@@ -3710,6 +3713,7 @@ export default function StepSolver({
   // (some of the work is drawn past its own box, so CSS alone can't tell).
   const sideWrapRef = useRef<HTMLDivElement | null>(null);
   const [sideNeed, setSideNeed] = useState(0);
+  const [sideTop, setSideTop] = useState(0);
   useLayoutEffect(() => {
     const wrap = sideWrapRef.current;
     if (!wrap || wrap.children.length < 2) return;
@@ -3719,6 +3723,13 @@ export default function StepSolver({
     const pad = panel ? parseFloat(getComputedStyle(panel).paddingLeft) + parseFloat(getComputedStyle(panel).paddingRight) + 1 : 0;
     const need = Math.ceil(work.offsetWidth + gap + list.offsetWidth + pad);
     if (Math.abs(need - sideNeed) > 1) setSideNeed(need);
+    // (SideList.atSlot) how far down the work that line starts - every line
+    // holds its place from the first step, so this is known from the start
+    const at = instance?.steps.find((st) => st.sideList?.atSlot)?.sideList?.atSlot;
+    const first = work.querySelector<HTMLElement>("[data-line]");
+    const target = at ? work.querySelector<HTMLElement>(`[data-line="${CSS.escape(at)}"]`) : null;
+    const down = first && target ? Math.max(0, Math.round(target.getBoundingClientRect().top - first.getBoundingClientRect().top)) : 0;
+    if (Math.abs(down - sideTop) > 1) setSideTop(down);
   });
 
   useEffect(() => {
@@ -4240,7 +4251,7 @@ export default function StepSolver({
             alignColumns={instance.alignColumns}
           />
           </div>
-          {sideListAll && sideListFull && <SideListPanel list={sideListShown ?? sideListFull} full={sideListFull} shown={!!sideListShown} />}
+          {sideListAll && sideListFull && <SideListPanel list={sideListShown ?? sideListFull} full={sideListFull} shown={!!sideListShown} top={sideTop} />}
           </div>
         )}
         {/* The finished number line, under the work. Its room is held from

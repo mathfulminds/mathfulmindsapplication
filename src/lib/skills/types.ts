@@ -77,6 +77,10 @@ export interface GridRow {
   // into empty space instead) - the lines before an absolute value or a
   // square splits in two, so the split line's "and"/"or" stays close.
   noWidthCols?: number[];
+  // Optional: column indices whose cell sits at the right end of its column
+  // on this line, whatever side of the anchor it is on (a variable term that
+  // should stay right against the number after it when the column is wide).
+  alignRight?: number[];
   // The line's pieces line up on their baseline instead of being centered
   // (a line with a square root: the "=" stays level with the math).
   baseline?: boolean;
@@ -144,6 +148,9 @@ export interface SideList {
   // A step can show it on its own (no items yet); the room for the whole
   // list is held from the first step either way.
   note?: string;
+  // Optional: the line of the work the list starts level with (its slotId),
+  // when the factoring doesn't start on the first line. Default: the top.
+  atSlot?: string;
 }
 
 export interface DistributeVisual {
