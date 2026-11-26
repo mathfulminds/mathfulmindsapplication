@@ -2,8 +2,9 @@
 
 import { useRef, useState } from "react";
 import StepSolver from "@/components/solver/StepSolver";
-import { buildQuadraticInstance, generateLeadingProblem } from "@/lib/skills/quadraticsSetup";
-import type { LeadingMethod, QuadInput } from "@/lib/skills/quadraticsSetup";
+import { buildLeadingPractice, generateLeadingPractice } from "@/lib/skills/factoringTrinomials";
+import type { LeadingPractice } from "@/lib/skills/factoringTrinomials";
+import type { LeadingMethod } from "@/lib/skills/quadraticsSetup";
 
 const METHODS: { method: LeadingMethod; label: string }[] = [
   { method: "slip", label: "Slip and slide method" },
@@ -14,14 +15,14 @@ export default function QuadraticsPage() {
   const [method, setMethod] = useState<LeadingMethod>("slip");
   // The problem on the card. Switching methods keeps it (the same problem
   // is worked the other way); "Try a new problem" replaces it.
-  const problem = useRef<QuadInput | null>(null);
+  const problem = useRef<LeadingPractice | null>(null);
   // keep: the method was just switched. settling: the card is being drawn
   // (StepSolver asks for its problem twice in a row in development).
   const keep = useRef(false);
   const settling = useRef(false);
 
   function generate() {
-    if (!problem.current || !(keep.current || settling.current)) problem.current = generateLeadingProblem();
+    if (!problem.current || !(keep.current || settling.current)) problem.current = generateLeadingPractice();
     keep.current = false;
     if (!settling.current) {
       settling.current = true;
@@ -29,7 +30,7 @@ export default function QuadraticsPage() {
         settling.current = false;
       }, 0);
     }
-    return buildQuadraticInstance(problem.current, "x", method);
+    return buildLeadingPractice(problem.current, method);
   }
 
   function pick(next: LeadingMethod) {

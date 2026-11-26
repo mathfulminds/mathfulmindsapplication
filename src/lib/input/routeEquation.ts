@@ -40,8 +40,10 @@ import { buildPowerInstance } from "@/lib/skills/squareCubeRoots";
 import { buildAbsInstance } from "@/lib/skills/absoluteValue";
 import { buildAbsIneqInstance, absIneqAfter } from "@/lib/skills/absoluteValueInequalities";
 import { buildSqInstance, sqValue } from "@/lib/skills/quadraticsSquareRoots";
-import { buildQuadraticInstance, quadProblemError, quadSkill, buildTrinomialInstance, trinomialError, trinomialInner } from "@/lib/skills/quadraticsSetup";
-import type { LeadingMethod, Trinomial } from "@/lib/skills/quadraticsSetup";
+import { buildQuadraticInstance, quadProblemError, quadSkill } from "@/lib/skills/quadraticsSetup";
+import type { LeadingMethod } from "@/lib/skills/quadraticsSetup";
+import { buildTrinomialInstance, trinomialError, trinomialInner, buildPolyEquationInstance, polyEquationError } from "@/lib/skills/factoringTrinomials";
+import type { Trinomial } from "@/lib/skills/factoringTrinomials";
 import { parseExpression, buildExpressionInstance } from "@/lib/skills/combiningExpressions";
 import type { ExprProblem } from "@/lib/skills/combiningExpressions";
 import { planLinearEquation } from "@/lib/skills/linearGeneral";
@@ -928,8 +930,13 @@ function trinomialOf(ex: ExprProblem): { t: Trinomial; x: string } | null {
   if (ex.terms.length !== 3) return null;
   const [t2, t1, t0] = ex.terms;
   if (ex.terms.some((t) => t.coef.den !== 1 || t.style !== "int")) return null;
-  if (t2.vars.length !== 1 || t2.vars[0][1] !== 2 || t1.vars.length !== 1 || t1.vars[0][1] !== 1 || t1.vars[0][0] !== t2.vars[0][0] || t0.vars.length !== 0) return null;
-  return { t: { a: t2.coef.num, b: t1.coef.num, c: t0.coef.num }, x: t2.vars[0][0] };
+  // (every term may also have the same power of x: 2x³ + 7x² + 3x)
+  if (t2.vars.length !== 1 || t1.vars.length !== 1 || t0.vars.length > 1) return null;
+  const x = t2.vars[0][0];
+  const k = t0.vars.length ? t0.vars[0][1] : 0;
+  if (t1.vars[0][0] !== x || (t0.vars.length && t0.vars[0][0] !== x)) return null;
+  if (t2.vars[0][1] !== k + 2 || t1.vars[0][1] !== k + 1) return null;
+  return { t: { a: t2.coef.num, b: t1.coef.num, c: t0.coef.num, k }, x };
 }
 
 // ---------- entry point ----------
@@ -962,6 +969,25 @@ export function routeInput(raw: string): RouteResult {
       latex: plain,
       options: [{ id: SKILLS.exprCombine.id, label: SKILLS.exprCombine.name, skill: SKILLS.exprCombine, instance }],
     };
+  }
+  // An equation set equal to 0 whose terms all have an x - "4x³ + 14x² + 6x = 0":
+  // the x comes out as a common factor, and x = 0 is one of the answers.
+  const polyEq = plain.match(/^([^=<>]+?)\s*=\s*0$/);
+  if (polyEq && /[a-zA-Z]/.test(polyEq[1].replace(/\\[a-zA-Z]+/g, ""))) {
+    const ex = parseExpression(polyEq[1].trim());
+    const tri = typeof ex === "string" ? null : trinomialOf(ex);
+    if (tri && (tri.t.k ?? 0) > 0) {
+      const err = polyEquationError(tri.t);
+      if (err) return { ok: false, error: err, latex: plain };
+      const options: SolveOption[] =
+        trinomialInner(tri.t).a === 1
+          ? [{ id: SKILLS.quadFactor.id, label: SKILLS.quadFactor.name, skill: SKILLS.quadFactor, instance: buildPolyEquationInstance(tri.t, tri.x) }]
+          : [
+              { id: SKILLS.quadSlip.id, label: "Slip and slide method", skill: SKILLS.quadSlip, instance: buildPolyEquationInstance(tri.t, tri.x, "slip") },
+              { id: SKILLS.quadAus.id, label: "Australian method", skill: SKILLS.quadAus, instance: buildPolyEquationInstance(tri.t, tri.x, "australian") },
+            ];
+      return { ok: true, latex: plain, options };
+    }
   }
   let parsed: ReturnType<typeof parseInput>;
   try {

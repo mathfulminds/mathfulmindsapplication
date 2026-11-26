@@ -33,7 +33,7 @@ import { generateAbsIneqInstance } from "@/lib/skills/absoluteValueInequalities"
 import { generateSqInstance } from "@/lib/skills/quadraticsSquareRoots";
 import { generateFactorInstance } from "@/lib/skills/quadraticsFactoring";
 import { generateSlipInstance } from "@/lib/skills/quadraticsSlipSlide";
-import { generateTrinomialInstance } from "@/lib/skills/quadraticsSetup";
+import { generateTrinomialInstance } from "@/lib/skills/factoringTrinomials";
 import { generateExpressionInstance } from "@/lib/skills/combiningExpressions";
 import { generateClearFractionsInstance, generateMultiStepInequalityInstance } from "@/lib/skills/linearGeneral";
 import { generateOneStepRationalInstance } from "@/lib/skills/oneStepRational";

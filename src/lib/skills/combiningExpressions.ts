@@ -482,7 +482,7 @@ export function parseExpression(src: string): ExprProblem | string {
     if (sign === "-") coef = makeFraction(-coef.num, coef.den);
     const vars = new Map<string, number>();
     for (const vm of letters.matchAll(/([a-zA-Z])(?:\^\{?(\d+)\}?)?/g)) vars.set(vm[1], (vars.get(vm[1]) ?? 0) + Number(vm[2] ?? 1));
-    if ([...vars.values()].some((pw) => pw > 9)) return "Powers that big aren't supported here.";
+    if ([...vars.values()].some((pw) => pw > 100)) return "Powers that big aren't supported here.";
     terms.push({ coef, style, vars: [...vars.entries()].sort(([m], [n]) => (m < n ? -1 : 1)) });
     i = re.lastIndex;
   }
