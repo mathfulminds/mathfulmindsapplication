@@ -147,7 +147,7 @@ export function buildLiteralInstance(p: LiteralProblem): SolverInstance {
       others.map((m) => ({ text: $(natural(m)), tag: "picks_wrong_term" })),
       Math.min(2, others.length)
     ),
-    explanationOnCorrect: `${$(natural(T))} has the ${$(tt)}. We'll move everything else away from it, then undo what multiplies ${$(tt)}.`,
+    explanationOnCorrect: `${$(natural(T))} has the ${$(tt)}.`,
   });
 
   // 2. Move every other term on that side.
