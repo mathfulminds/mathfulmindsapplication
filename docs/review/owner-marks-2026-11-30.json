@@ -1,0 +1,62 @@
+{
+ "eliminate_coefficient": {
+  "tab": "01 One-step equations",
+  "edited_cells": [
+   {
+    "cell": "NEW action",
+    "before": "Multiply both sides by 9",
+    "now": "Multiply both sides by 9."
+   }
+  ],
+  "status": "OK"
+ },
+ "goal_eliminate_constant": {
+  "tab": "01 One-step equations",
+  "edited_cells": [
+   {
+    "cell": "NEW action",
+    "before": "Add 25 to both sides",
+    "now": "Add 25 to both sides."
+   }
+  ],
+  "status": "OK"
+ },
+ "cancel_constant": {
+  "tab": "01 One-step equations",
+  "status": "Change",
+  "text": "Action: Opposites combine to 0."
+ },
+ "confirm_coefficient_one": {
+  "tab": "01 One-step equations",
+  "status": "Change",
+  "text": "Action: Multiply 9*1/9 to get x alone. Reason: A number times its reciprocal is 1, so x is alone."
+ },
+ "compute_value": {
+  "tab": "01 One-step equations",
+  "status": "OK"
+ },
+ "sign_flip_check": {
+  "tab": "02 One-step inequalities",
+  "status": "Change",
+  "text": "Question: Does the inequality sign flip when we multiply both sides by 9? Action: Symbol stays the same. Reason: Multiplying by a positive number never flips the symbol."
+ },
+ "combine_constant": {
+  "tab": "02 One-step inequalities",
+  "status": "OK"
+ },
+ "canonicalize_orientation": {
+  "tab": "02 One-step inequalities",
+  "status": "Change",
+  "text": "Question: We want x on the left. Does the inequality symbol flip when you swap which side x is on? Answer: Yes, the symbol flips when you swap sides. Action: Flip the symbol. Reason: Swapping sides flips the symbol: 5 < x becomes x > 5."
+ },
+ "graph_solution": {
+  "tab": "02 One-step inequalities",
+  "status": "Change",
+  "text": "Reason: ≤ and ≥ use a closed circle. < and > use an open circle. When x is written first, the symbol and the arrow on the graph point in the same direction."
+ },
+ "multiply_by_reciprocal": {
+  "tab": "03 One-step fractions, decimals",
+  "status": "Change",
+  "text": "Action: Multiply 5/3*3/5 to get x alone. Reason: A number times its reciprocal is 1, so x is alone."
+ }
+}

@@ -254,3 +254,14 @@ Settled with the owner on two clickable models. Where this differs from Phases 5
 - **The owner's settled or approved wordings were not changed**, even where they are longer than one line. A shorter option for each is listed in that file for the owner to accept or refuse.
 - The two review workbooks (`.xlsx`) were not rebuilt and still show the older drafts.
 - The owner has not yet said that building (Phase 3 onward) may start on these unreviewed drafts. Ask first.
+
+### Owner's marks read on 2026-11-30
+
+- The owner imported `solver-review-by-skill.xlsx` into Google Sheets twice (both shared by link, view only). Sheet `1zdA2vTRgN-dCPcY8KrpmrDKABnU1rdUZ` has no marks. Sheet https://docs.google.com/spreadsheets/d/1Lhw3vngdxGq_3VLp_1YVUz_0UQ5kVLI-Zi_V4QvXRCs is the one being marked. Read it with `curl -L ".../export?format=xlsx"`.
+- New marks on 10 steps, in tabs 01 to 03 only. A copy is in `docs/review/owner-marks-2026-11-30.json`. They are **not yet carried into** `2b-actions-and-reasons.md`, because four of them need the owner's answer first:
+  1. The owner typed "Opposites combine to 0." On 2026-11-23 the owner chose "The opposites combine to 0." Which one?
+  2. The owner added a period to two command actions ("Add 25 to both sides."). Do all command actions end in a period?
+  3. The owner's flip-check question says "inequality sign" and "we" ("Does the inequality sign flip when we multiply both sides by 9?"). The owner's own rules say "symbol" and "you". Not changed without asking (standing instruction about typos and grammar).
+  4. `multiply_by_reciprocal` and `confirm_coefficient_one` were given the same kind of action ("Multiply 5/3*3/5 to get x alone."). The first is the choice step ("What undoes multiplying by 3/5?"), the second is the calculation. Confirm which step it belongs to.
+- Red explanation placement, owner's answer 2026-11-30: "Do whatever you think is best." Decision: the red card lies over the remaining (locked) choices inside the pinned area, so the pinned area never changes height.
+- The owner intends building to start after these questions.
