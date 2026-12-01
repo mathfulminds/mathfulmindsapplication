@@ -1,0 +1,3064 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "3x^2 + 11x + 6",
+          "\\phantom{0}",
+          "\\mkern1mu=\\mkern1mu",
+          "0",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0
+        ],
+        "noWidthCols": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "aus_multiply",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\textcolor{#2e6fa3}{\\mathbf{3}}x^2 + 11x + \\textcolor{#2e6fa3}{\\mathbf{6}}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "rowUpdates": [],
+          "prompt": "Multiply the first and last numbers. What is $3 \\cdot 6$?",
+          "choices": [
+            {
+              "text": "18",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-18",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "9",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            }
+          ],
+          "explanationOnCorrect": "$3 \\cdot 6 = 18$. It's written beside the problem.",
+          "sideList": {
+            "title": "Factor pairs of 18",
+            "items": [],
+            "note": "3 \\cdot 6 = \\textcolor{#2e6fa3}{\\mathbf{18}}"
+          }
+        },
+        {
+          "stepId": "factor_pairs",
+          "rowUpdates": [],
+          "prompt": "What are the factor pairs of 18?",
+          "choices": [
+            {
+              "text": "1 and 17, 2 and 16, 3 and 15",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            },
+            {
+              "text": "1 and 18, 2 and 9, 3 and 6",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "1 and 18, 2 and 9",
+              "isCorrect": false,
+              "misconceptionTag": "missed_a_factor_pair"
+            }
+          ],
+          "explanationOnCorrect": "$1 \\cdot 18$, $2 \\cdot 9$, $3 \\cdot 6$ all make 18. They're listed beside the problem.",
+          "sideList": {
+            "title": "Factor pairs of 18",
+            "items": [
+              "1 \\cdot 18",
+              "2 \\cdot 9",
+              "3 \\cdot 6"
+            ],
+            "note": "3 \\cdot 6 = \\textcolor{#2e6fa3}{\\mathbf{18}}"
+          }
+        },
+        {
+          "stepId": "factor_pick_pair",
+          "rowUpdates": [],
+          "prompt": "Of these factor pairs, which one multiplies to 18 and adds to give 11? (Each number can be positive or negative.)",
+          "choices": [
+            {
+              "text": "1 and 18",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_factor_pair"
+            },
+            {
+              "text": "3 and 6",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_factor_pair"
+            },
+            {
+              "text": "2 and 9",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "2 + 9 = 11, so with the same sign on both they can add to 11.",
+          "sideList": {
+            "title": "Factor pairs of 18",
+            "items": [
+              "1 \\cdot 18",
+              "2 \\cdot 9",
+              "3 \\cdot 6"
+            ],
+            "note": "3 \\cdot 6 = \\textcolor{#2e6fa3}{\\mathbf{18}}",
+            "marked": 1
+          }
+        },
+        {
+          "stepId": "factor_signs",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\textcolor{#2e6fa3}{\\mathbf{3}}x^2 + 11x + \\textcolor{#2e6fa3}{\\mathbf{6}}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "aus_setup",
+              "row": {
+                "cells": [
+                  "\\dfrac{(\\phantom{3x}{} + 2)(\\phantom{3x}{} + 9)}{\\phantom{3}}",
+                  "\\phantom{0}",
+                  "\\textcolor{transparent}{\\mkern1mu=\\mkern1mu}",
+                  "\\textcolor{transparent}{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "The two numbers have to multiply to 18 and add to 11. Which signs make that work?",
+          "choices": [
+            {
+              "text": "$-2$ and $-9$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$+2$ and $-9$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$-2$ and $+9$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$+2$ and $+9$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$2 \\cdot 9 = 18$ and $2 + 9 = 11$.",
+          "sideList": {
+            "title": "Factor pairs of 18",
+            "items": [
+              "1 \\cdot 18",
+              "2 \\cdot 9",
+              "3 \\cdot 6"
+            ],
+            "note": "3 \\cdot 6 = \\textcolor{#2e6fa3}{\\mathbf{18}}",
+            "marked": 1
+          }
+        },
+        {
+          "stepId": "aus_setup",
+          "rowUpdates": [
+            {
+              "slotId": "aus_setup",
+              "row": {
+                "cells": [
+                  "\\dfrac{(3x + 2)(3x + 9)}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "Put $3x$ in front of each number, all over $3$. Which setup is right?",
+          "choices": [
+            {
+              "text": "$\\dfrac{(x + 2)(x + 9)}{3}$",
+              "isCorrect": false,
+              "misconceptionTag": "left_out_the_leading_number"
+            },
+            {
+              "text": "$(3x + 2)(3x + 9)$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_divide_by_a"
+            },
+            {
+              "text": "$\\dfrac{(3x + 2)(3x + 9)}{3}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Both parentheses start with $3x$. That makes it 3 times too big, so the whole thing is divided by 3."
+        },
+        {
+          "stepId": "aus_gcf_1",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "aus_setup",
+              "row": {
+                "cells": [
+                  "\\dfrac{(\\textcolor{#2e6fa3}{\\mathbf{3}}x + \\textcolor{#2e6fa3}{\\mathbf{2}})(3x + 9)}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "rowUpdates": [
+            {
+              "slotId": "aus_factored",
+              "row": {
+                "cells": [
+                  "\\dfrac{(3x + 2)\\phantom{ \\cdot 3(x + 3)}}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "What is the GCF of $\\textcolor{#2e6fa3}{\\mathbf{3}}x$ and $\\textcolor{#2e6fa3}{\\mathbf{2}}$?",
+          "choices": [
+            {
+              "text": "3",
+              "isCorrect": false,
+              "misconceptionTag": "not_a_factor_of_every_term"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "not_a_factor_of_every_term"
+            }
+          ],
+          "explanationOnCorrect": "Only 1 goes into both 3 and 2, so $(3x + 2)$ stays the same."
+        },
+        {
+          "stepId": "aus_gcf_2",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "aus_setup",
+              "row": {
+                "cells": [
+                  "\\dfrac{(\\textcolor{#2e6fa3}{\\mathbf{3}}x + \\textcolor{#2e6fa3}{\\mathbf{2}})(\\textcolor{#2e6fa3}{\\mathbf{3}}x + \\textcolor{#2e6fa3}{\\mathbf{9}})}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "rowUpdates": [],
+          "prompt": "What is the GCF of $\\textcolor{#2e6fa3}{\\mathbf{3}}x$ and $\\textcolor{#2e6fa3}{\\mathbf{9}}$?",
+          "choices": [
+            {
+              "text": "9",
+              "isCorrect": false,
+              "misconceptionTag": "not_a_factor_of_every_term"
+            },
+            {
+              "text": "6",
+              "isCorrect": false,
+              "misconceptionTag": "not_a_factor_of_every_term"
+            },
+            {
+              "text": "3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "3 is the greatest number that goes into both 3 and 9."
+        },
+        {
+          "stepId": "aus_divide_2",
+          "rowUpdates": [
+            {
+              "slotId": "aus_factored",
+              "row": {
+                "cells": [
+                  "\\dfrac{(3x + 2) \\cdot 3(x + 3)}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "What is $\\dfrac{3x + 9}{3}$?",
+          "choices": [
+            {
+              "text": "$x + 3$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$3x + 3$",
+              "isCorrect": false,
+              "misconceptionTag": "divides_only_one_term"
+            },
+            {
+              "text": "$x + 9$",
+              "isCorrect": false,
+              "misconceptionTag": "divides_only_one_term"
+            }
+          ],
+          "explanationOnCorrect": "$3x \\div 3 = x$ and $9 \\div 3 = 3$, so $(3x + 9)$ is the same as $3(x + 3)$."
+        },
+        {
+          "stepId": "aus_divide_a",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "aus_factored",
+              "row": {
+                "cells": [
+                  "\\dfrac{(3x + 2) \\cdot \\textcolor{#e2574c}{\\mathbf{3}}(x + 3)}{\\textcolor{#e2574c}{\\mathbf{3}}}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "rowUpdates": [
+            {
+              "slotId": "aus_factored",
+              "row": {
+                "cells": [
+                  "CROSSFRAC:\\dfrac{(3x + 2) \\cdot \\textcolor{#e2574c}{\\mathbf{3}}(x + 3)}{\\textcolor{#e2574c}{\\mathbf{3}}}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            },
+            {
+              "slotId": "aus_done",
+              "row": {
+                "cells": [
+                  "(3x + 2)(x + 3)",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $\\textcolor{#e2574c}{\\mathbf{3}} \\div \\textcolor{#e2574c}{\\mathbf{3}}$?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "3",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "A number divided by itself is 1, so $3x^2 + 11x + 6$ factors as $(3x + 2)(x + 3)$."
+        },
+        {
+          "stepId": "factor_zero_product",
+          "rowUpdates": [
+            {
+              "slotId": "part1_line",
+              "row": {
+                "cells": [
+                  "3x",
+                  "+\\hspace{0.5em}2",
+                  "=",
+                  "\\phantom{0}",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "If two factors multiply to 0, one of them has to be 0. Which two equations does $(3x + 2)(x + 3) = 0$ make?",
+          "choices": [
+            {
+              "text": "3x + 2 = 0 only",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_second_factor"
+            },
+            {
+              "text": "x = 2 or x = 9",
+              "isCorrect": false,
+              "misconceptionTag": "takes_numbers_as_answers"
+            },
+            {
+              "text": "3x + 2 = 0 or x + 3 = 0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The only way a product is 0 is if one of the factors is 0. So 3x + 2 = 0 or x + 3 = 0."
+        },
+        {
+          "stepId": "goal_constant",
+          "rowUpdates": [
+            {
+              "slotId": "part1_cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-2",
+                  "",
+                  "\\phantom{0}",
+                  "-2",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Start with the first equation, $3x + 2 = 0$. Let's move the constant to the right side. What undoes $+2$?",
+          "choices": [
+            {
+              "text": "Adding 2 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Dividing both sides by 2",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 2 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "part1_line",
+              "row": {
+                "cells": [
+                  "3x",
+                  "MARKEDTERM:+\\hspace{0.5em}2",
+                  "=",
+                  "\\phantom{0}",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "part1_cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-2",
+                  "",
+                  "\\phantom{0}",
+                  "-2",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $2 - 2$?",
+          "choices": [
+            {
+              "text": "$4$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$2$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "part1_after_const_elim",
+              "row": {
+                "cells": [
+                  "3x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "-2",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $0 - 2$?",
+          "choices": [
+            {
+              "text": "$-2$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$2$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$-1$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $-2$. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "part1_after_const_elim",
+              "row": {
+                "cells": [
+                  "\\dfrac{3x}{3}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\dfrac{-2}{3}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by $3$?",
+          "choices": [
+            {
+              "text": "Subtracting 3 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 3",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $3$ cancels when you divide both sides by $3$."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "part1_after_const_elim",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:3\u0006x\u00053",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\dfrac{-2}{3}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "part1_coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $3 \\div 3$?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$3$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $3$ divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "part1_coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "-\\dfrac{2}{3}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "$-2 \\div 3$ = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "$x = -\\dfrac{2}{3}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$x = \\dfrac{2}{3}$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$x = -6$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_instead"
+            }
+          ],
+          "explanationOnCorrect": "$-2 \\div 3 = -\\dfrac{2}{3}$. It doesn't divide evenly, so the answer stays a fraction. Different signs give a negative result."
+        },
+        {
+          "stepId": "goal_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "part2_cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-3",
+                  "",
+                  "\\phantom{0}",
+                  "-3",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Now the second equation, $x + 3 = 0$. Let's move the constant to the right side. What undoes $+3$?",
+          "choices": [
+            {
+              "text": "Subtracting 3 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Dividing both sides by 3",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 3 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "part2_line",
+              "row": {
+                "cells": [
+                  "x",
+                  "+\\hspace{0.5em}3",
+                  "=",
+                  "\\phantom{0}",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "stepId": "cancel_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "part2_line",
+              "row": {
+                "cells": [
+                  "x",
+                  "MARKEDTERM:+\\hspace{0.5em}3",
+                  "=",
+                  "\\phantom{0}",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "part2_cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-3",
+                  "",
+                  "\\phantom{0}",
+                  "-3",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $3 - 3$?",
+          "choices": [
+            {
+              "text": "$6$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$3$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "part2_after_const_elim",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "-3",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What is $0 - 3$?",
+          "choices": [
+            {
+              "text": "$-2$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "$3$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$-3$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $-3$. Since the coefficient of x is already 1, this is the final answer."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 9
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "3x^2 - 8x - 16",
+          "\\phantom{0}",
+          "\\mkern1mu=\\mkern1mu",
+          "0",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0
+        ],
+        "noWidthCols": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "aus_multiply",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\textcolor{#2e6fa3}{\\mathbf{3}}x^2 - 8x - \\textcolor{#2e6fa3}{\\mathbf{16}}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "rowUpdates": [],
+          "prompt": "Multiply the first and last numbers. What is $3 \\cdot (-16)$?",
+          "choices": [
+            {
+              "text": "-48",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "48",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "-13",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            }
+          ],
+          "explanationOnCorrect": "$3 \\cdot (-16) = -48$. It's written beside the problem.",
+          "sideList": {
+            "title": "Factor pairs of 48",
+            "items": [],
+            "note": "3 \\cdot (-16) = \\textcolor{#2e6fa3}{\\mathbf{-48}}"
+          }
+        },
+        {
+          "stepId": "factor_pairs",
+          "rowUpdates": [],
+          "prompt": "What are the factor pairs of 48?",
+          "choices": [
+            {
+              "text": "1 and 47, 2 and 46, 3 and 45",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            },
+            {
+              "text": "1 and 48, 2 and 24, 3 and 16, 4 and 12, 6 and 8",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "1 and 48, 2 and 24, 3 and 16, 4 and 12",
+              "isCorrect": false,
+              "misconceptionTag": "missed_a_factor_pair"
+            }
+          ],
+          "explanationOnCorrect": "$1 \\cdot 48$, $2 \\cdot 24$, $3 \\cdot 16$, $4 \\cdot 12$, $6 \\cdot 8$ all make 48. They're listed beside the problem.",
+          "sideList": {
+            "title": "Factor pairs of 48",
+            "items": [
+              "1 \\cdot 48",
+              "2 \\cdot 24",
+              "3 \\cdot 16",
+              "4 \\cdot 12",
+              "6 \\cdot 8"
+            ],
+            "note": "3 \\cdot (-16) = \\textcolor{#2e6fa3}{\\mathbf{-48}}"
+          }
+        },
+        {
+          "stepId": "factor_pick_pair",
+          "rowUpdates": [],
+          "prompt": "Of these factor pairs, which one multiplies to -48 and adds to give -8? (Each number can be positive or negative.)",
+          "choices": [
+            {
+              "text": "4 and 12",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "2 and 24",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_factor_pair"
+            },
+            {
+              "text": "3 and 16",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_factor_pair"
+            },
+            {
+              "text": "6 and 8",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_factor_pair"
+            }
+          ],
+          "explanationOnCorrect": "4 and 12 are 8 apart, so with one of them negative they can add to -8.",
+          "sideList": {
+            "title": "Factor pairs of 48",
+            "items": [
+              "1 \\cdot 48",
+              "2 \\cdot 24",
+              "3 \\cdot 16",
+              "4 \\cdot 12",
+              "6 \\cdot 8"
+            ],
+            "note": "3 \\cdot (-16) = \\textcolor{#2e6fa3}{\\mathbf{-48}}",
+            "marked": 3
+          }
+        },
+        {
+          "stepId": "factor_signs",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\textcolor{#2e6fa3}{\\mathbf{3}}x^2 - 8x - \\textcolor{#2e6fa3}{\\mathbf{16}}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "aus_setup",
+              "row": {
+                "cells": [
+                  "\\dfrac{(\\phantom{3x}{} - 12)(\\phantom{3x}{} + 4)}{\\phantom{3}}",
+                  "\\phantom{0}",
+                  "\\textcolor{transparent}{\\mkern1mu=\\mkern1mu}",
+                  "\\textcolor{transparent}{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "The two numbers have to multiply to -48 and add to -8. Which signs make that work?",
+          "choices": [
+            {
+              "text": "$+12$ and $-4$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$-12$ and $-4$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$+12$ and $+4$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$-12$ and $+4$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$(-12) \\cdot 4 = -48$ and $(-12) + 4 = -8$.",
+          "sideList": {
+            "title": "Factor pairs of 48",
+            "items": [
+              "1 \\cdot 48",
+              "2 \\cdot 24",
+              "3 \\cdot 16",
+              "4 \\cdot 12",
+              "6 \\cdot 8"
+            ],
+            "note": "3 \\cdot (-16) = \\textcolor{#2e6fa3}{\\mathbf{-48}}",
+            "marked": 3
+          }
+        },
+        {
+          "stepId": "aus_setup",
+          "rowUpdates": [
+            {
+              "slotId": "aus_setup",
+              "row": {
+                "cells": [
+                  "\\dfrac{(3x - 12)(3x + 4)}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "Put $3x$ in front of each number, all over $3$. Which setup is right?",
+          "choices": [
+            {
+              "text": "$\\dfrac{(x - 12)(x + 4)}{3}$",
+              "isCorrect": false,
+              "misconceptionTag": "left_out_the_leading_number"
+            },
+            {
+              "text": "$(3x - 12)(3x + 4)$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_divide_by_a"
+            },
+            {
+              "text": "$\\dfrac{(3x - 12)(3x + 4)}{3}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Both parentheses start with $3x$. That makes it 3 times too big, so the whole thing is divided by 3."
+        },
+        {
+          "stepId": "aus_gcf_1",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "aus_setup",
+              "row": {
+                "cells": [
+                  "\\dfrac{(\\textcolor{#2e6fa3}{\\mathbf{3}}x - \\textcolor{#2e6fa3}{\\mathbf{12}})(3x + 4)}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "rowUpdates": [],
+          "prompt": "What is the GCF of $\\textcolor{#2e6fa3}{\\mathbf{3}}x$ and $\\textcolor{#2e6fa3}{\\mathbf{12}}$?",
+          "choices": [
+            {
+              "text": "6",
+              "isCorrect": false,
+              "misconceptionTag": "not_a_factor_of_every_term"
+            },
+            {
+              "text": "12",
+              "isCorrect": false,
+              "misconceptionTag": "not_a_factor_of_every_term"
+            },
+            {
+              "text": "3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "3 is the greatest number that goes into both 3 and 12."
+        },
+        {
+          "stepId": "aus_divide_1",
+          "rowUpdates": [
+            {
+              "slotId": "aus_factored",
+              "row": {
+                "cells": [
+                  "\\dfrac{3(x - 4)\\phantom{(3x + 4)}}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "What is $\\dfrac{3x - 12}{3}$?",
+          "choices": [
+            {
+              "text": "$x - 4$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$3x - 4$",
+              "isCorrect": false,
+              "misconceptionTag": "divides_only_one_term"
+            },
+            {
+              "text": "$x - 12$",
+              "isCorrect": false,
+              "misconceptionTag": "divides_only_one_term"
+            }
+          ],
+          "explanationOnCorrect": "$3x \\div 3 = x$ and $(-12) \\div 3 = -4$, so $(3x - 12)$ is the same as $3(x - 4)$."
+        },
+        {
+          "stepId": "aus_gcf_2",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "aus_setup",
+              "row": {
+                "cells": [
+                  "\\dfrac{(\\textcolor{#2e6fa3}{\\mathbf{3}}x - \\textcolor{#2e6fa3}{\\mathbf{12}})(\\textcolor{#2e6fa3}{\\mathbf{3}}x + \\textcolor{#2e6fa3}{\\mathbf{4}})}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "rowUpdates": [
+            {
+              "slotId": "aus_factored",
+              "row": {
+                "cells": [
+                  "\\dfrac{3(x - 4)(3x + 4)}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "What is the GCF of $\\textcolor{#2e6fa3}{\\mathbf{3}}x$ and $\\textcolor{#2e6fa3}{\\mathbf{4}}$?",
+          "choices": [
+            {
+              "text": "3",
+              "isCorrect": false,
+              "misconceptionTag": "not_a_factor_of_every_term"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "4",
+              "isCorrect": false,
+              "misconceptionTag": "not_a_factor_of_every_term"
+            }
+          ],
+          "explanationOnCorrect": "Only 1 goes into both 3 and 4, so $(3x + 4)$ stays the same."
+        },
+        {
+          "stepId": "aus_divide_a",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "aus_factored",
+              "row": {
+                "cells": [
+                  "\\dfrac{\\textcolor{#e2574c}{\\mathbf{3}}(x - 4)(3x + 4)}{\\textcolor{#e2574c}{\\mathbf{3}}}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "rowUpdates": [
+            {
+              "slotId": "aus_factored",
+              "row": {
+                "cells": [
+                  "CROSSFRAC:\\dfrac{\\textcolor{#e2574c}{\\mathbf{3}}(x - 4)(3x + 4)}{\\textcolor{#e2574c}{\\mathbf{3}}}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            },
+            {
+              "slotId": "aus_done",
+              "row": {
+                "cells": [
+                  "(x - 4)(3x + 4)",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $\\textcolor{#e2574c}{\\mathbf{3}} \\div \\textcolor{#e2574c}{\\mathbf{3}}$?",
+          "choices": [
+            {
+              "text": "3",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "A number divided by itself is 1, so $3x^2 - 8x - 16$ factors as $(x - 4)(3x + 4)$."
+        },
+        {
+          "stepId": "factor_zero_product",
+          "rowUpdates": [
+            {
+              "slotId": "part1_line",
+              "row": {
+                "cells": [
+                  "x",
+                  "-\\hspace{0.5em}4",
+                  "=",
+                  "\\phantom{0}",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "If two factors multiply to 0, one of them has to be 0. Which two equations does $(x - 4)(3x + 4) = 0$ make?",
+          "choices": [
+            {
+              "text": "x - 4 = 0 only",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_second_factor"
+            },
+            {
+              "text": "x = -12 or x = 4",
+              "isCorrect": false,
+              "misconceptionTag": "takes_numbers_as_answers"
+            },
+            {
+              "text": "x - 4 = 0 or 3x + 4 = 0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The only way a product is 0 is if one of the factors is 0. So x - 4 = 0 or 3x + 4 = 0."
+        },
+        {
+          "stepId": "goal_constant",
+          "rowUpdates": [
+            {
+              "slotId": "part1_cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+4",
+                  "",
+                  "\\phantom{0}",
+                  "+4",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Start with the first equation, $x - 4 = 0$. Let's move the constant to the right side. What undoes $-4$?",
+          "choices": [
+            {
+              "text": "Adding 4 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 4",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 4 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "part1_line",
+              "row": {
+                "cells": [
+                  "x",
+                  "MARKEDTERM:-\\hspace{0.5em}4",
+                  "=",
+                  "\\phantom{0}",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "part1_cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+4",
+                  "",
+                  "\\phantom{0}",
+                  "+4",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-4 + 4$?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$8$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$4$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "part1_after_const_elim",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "4",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What is $0 + 4$?",
+          "choices": [
+            {
+              "text": "$5$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "$4$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-4$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $4$. Since the coefficient of x is already 1, this is the final answer."
+        },
+        {
+          "stepId": "goal_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "part2_cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "-4",
+                  "",
+                  "\\phantom{0}",
+                  "-4",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Now the second equation, $3x + 4 = 0$. Let's move the constant to the right side. What undoes $+4$?",
+          "choices": [
+            {
+              "text": "Subtracting 4 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Dividing both sides by 4",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 4 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "part2_line",
+              "row": {
+                "cells": [
+                  "3x",
+                  "+\\hspace{0.5em}4",
+                  "=",
+                  "\\phantom{0}",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "stepId": "cancel_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "part2_line",
+              "row": {
+                "cells": [
+                  "3x",
+                  "MARKEDTERM:+\\hspace{0.5em}4",
+                  "=",
+                  "\\phantom{0}",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "part2_cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:-4",
+                  "",
+                  "\\phantom{0}",
+                  "-4",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $4 - 4$?",
+          "choices": [
+            {
+              "text": "$4$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$8$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "part2_after_const_elim",
+              "row": {
+                "cells": [
+                  "3x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "-4",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $0 - 4$?",
+          "choices": [
+            {
+              "text": "$-4$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$4$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$-3$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $-4$. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient_2",
+          "rowUpdates": [
+            {
+              "slotId": "part2_after_const_elim",
+              "row": {
+                "cells": [
+                  "\\dfrac{3x}{3}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\dfrac{-4}{3}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by $3$?",
+          "choices": [
+            {
+              "text": "Subtracting 3 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Dividing both sides by 3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 3",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $3$ cancels when you divide both sides by $3$."
+        },
+        {
+          "stepId": "confirm_coefficient_one_2",
+          "rowUpdates": [
+            {
+              "slotId": "part2_after_const_elim",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:3\u0006x\u00053",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\dfrac{-4}{3}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "part2_coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $3 \\div 3$?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "$3$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $3$ divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value_2",
+          "rowUpdates": [
+            {
+              "slotId": "part2_coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "-\\dfrac{4}{3}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "$-4 \\div 3$ = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "$x = \\dfrac{4}{3}$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "$x = -12$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_instead"
+            },
+            {
+              "text": "$x = -\\dfrac{4}{3}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$-4 \\div 3 = -\\dfrac{4}{3}$. It doesn't divide evenly, so the answer stays a fraction. Different signs give a negative result."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 9
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "3x^2 - 19x + 6",
+          "\\phantom{0}",
+          "\\mkern1mu=\\mkern1mu",
+          "0",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}",
+          "\\phantom{0}"
+        ],
+        "spanNext": [
+          0
+        ],
+        "noWidthCols": [
+          0,
+          3
+        ]
+      },
+      "steps": [
+        {
+          "stepId": "aus_multiply",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\textcolor{#2e6fa3}{\\mathbf{3}}x^2 - 19x + \\textcolor{#2e6fa3}{\\mathbf{6}}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "rowUpdates": [],
+          "prompt": "Multiply the first and last numbers. What is $3 \\cdot 6$?",
+          "choices": [
+            {
+              "text": "9",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            },
+            {
+              "text": "18",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "-18",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$3 \\cdot 6 = 18$. It's written beside the problem.",
+          "sideList": {
+            "title": "Factor pairs of 18",
+            "items": [],
+            "note": "3 \\cdot 6 = \\textcolor{#2e6fa3}{\\mathbf{18}}"
+          }
+        },
+        {
+          "stepId": "factor_pairs",
+          "rowUpdates": [],
+          "prompt": "What are the factor pairs of 18?",
+          "choices": [
+            {
+              "text": "1 and 17, 2 and 16, 3 and 15",
+              "isCorrect": false,
+              "misconceptionTag": "adds_instead_of_multiplies"
+            },
+            {
+              "text": "1 and 18, 2 and 9, 3 and 6",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "1 and 18, 2 and 9",
+              "isCorrect": false,
+              "misconceptionTag": "missed_a_factor_pair"
+            }
+          ],
+          "explanationOnCorrect": "$1 \\cdot 18$, $2 \\cdot 9$, $3 \\cdot 6$ all make 18. They're listed beside the problem.",
+          "sideList": {
+            "title": "Factor pairs of 18",
+            "items": [
+              "1 \\cdot 18",
+              "2 \\cdot 9",
+              "3 \\cdot 6"
+            ],
+            "note": "3 \\cdot 6 = \\textcolor{#2e6fa3}{\\mathbf{18}}"
+          }
+        },
+        {
+          "stepId": "factor_pick_pair",
+          "rowUpdates": [],
+          "prompt": "Of these factor pairs, which one multiplies to 18 and adds to give -19? (Each number can be positive or negative.)",
+          "choices": [
+            {
+              "text": "3 and 6",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_factor_pair"
+            },
+            {
+              "text": "2 and 9",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_factor_pair"
+            },
+            {
+              "text": "1 and 18",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "1 + 18 = 19, so with the same sign on both they can add to -19.",
+          "sideList": {
+            "title": "Factor pairs of 18",
+            "items": [
+              "1 \\cdot 18",
+              "2 \\cdot 9",
+              "3 \\cdot 6"
+            ],
+            "note": "3 \\cdot 6 = \\textcolor{#2e6fa3}{\\mathbf{18}}",
+            "marked": 0
+          }
+        },
+        {
+          "stepId": "factor_signs",
+          "rowUpdates": [
+            {
+              "slotId": "__initial__",
+              "row": {
+                "cells": [
+                  "\\textcolor{#2e6fa3}{\\mathbf{3}}x^2 - 19x + \\textcolor{#2e6fa3}{\\mathbf{6}}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            },
+            {
+              "slotId": "aus_setup",
+              "row": {
+                "cells": [
+                  "\\dfrac{(\\phantom{3x}{} - 1)(\\phantom{3x}{} - 18)}{\\phantom{3}}",
+                  "\\phantom{0}",
+                  "\\textcolor{transparent}{\\mkern1mu=\\mkern1mu}",
+                  "\\textcolor{transparent}{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "The two numbers have to multiply to 18 and add to -19. Which signs make that work?",
+          "choices": [
+            {
+              "text": "$+1$ and $-18$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$+1$ and $+18$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$-1$ and $+18$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_signs"
+            },
+            {
+              "text": "$-1$ and $-18$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$(-1) \\cdot (-18) = 18$ and $(-1) + (-18) = -19$.",
+          "sideList": {
+            "title": "Factor pairs of 18",
+            "items": [
+              "1 \\cdot 18",
+              "2 \\cdot 9",
+              "3 \\cdot 6"
+            ],
+            "note": "3 \\cdot 6 = \\textcolor{#2e6fa3}{\\mathbf{18}}",
+            "marked": 0
+          }
+        },
+        {
+          "stepId": "aus_setup",
+          "rowUpdates": [
+            {
+              "slotId": "aus_setup",
+              "row": {
+                "cells": [
+                  "\\dfrac{(3x - 1)(3x - 18)}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "Put $3x$ in front of each number, all over $3$. Which setup is right?",
+          "choices": [
+            {
+              "text": "$\\dfrac{(3x - 1)(3x - 18)}{3}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$(3x - 1)(3x - 18)$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_divide_by_a"
+            },
+            {
+              "text": "$\\dfrac{(x - 1)(x - 18)}{3}$",
+              "isCorrect": false,
+              "misconceptionTag": "left_out_the_leading_number"
+            }
+          ],
+          "explanationOnCorrect": "Both parentheses start with $3x$. That makes it 3 times too big, so the whole thing is divided by 3."
+        },
+        {
+          "stepId": "aus_gcf_1",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "aus_setup",
+              "row": {
+                "cells": [
+                  "\\dfrac{(\\textcolor{#2e6fa3}{\\mathbf{3}}x - \\textcolor{#2e6fa3}{\\mathbf{1}})(3x - 18)}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "rowUpdates": [
+            {
+              "slotId": "aus_factored",
+              "row": {
+                "cells": [
+                  "\\dfrac{(3x - 1)\\phantom{ \\cdot 3(x - 6)}}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "What is the GCF of $\\textcolor{#2e6fa3}{\\mathbf{3}}x$ and $\\textcolor{#2e6fa3}{\\mathbf{1}}$?",
+          "choices": [
+            {
+              "text": "3",
+              "isCorrect": false,
+              "misconceptionTag": "not_a_factor_of_every_term"
+            },
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "2",
+              "isCorrect": false,
+              "misconceptionTag": "not_a_factor_of_every_term"
+            }
+          ],
+          "explanationOnCorrect": "Only 1 goes into both 3 and 1, so $(3x - 1)$ stays the same."
+        },
+        {
+          "stepId": "aus_gcf_2",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "aus_setup",
+              "row": {
+                "cells": [
+                  "\\dfrac{(\\textcolor{#2e6fa3}{\\mathbf{3}}x - \\textcolor{#2e6fa3}{\\mathbf{1}})(\\textcolor{#2e6fa3}{\\mathbf{3}}x - \\textcolor{#2e6fa3}{\\mathbf{18}})}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "rowUpdates": [],
+          "prompt": "What is the GCF of $\\textcolor{#2e6fa3}{\\mathbf{3}}x$ and $\\textcolor{#2e6fa3}{\\mathbf{18}}$?",
+          "choices": [
+            {
+              "text": "18",
+              "isCorrect": false,
+              "misconceptionTag": "not_a_factor_of_every_term"
+            },
+            {
+              "text": "3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "6",
+              "isCorrect": false,
+              "misconceptionTag": "not_a_factor_of_every_term"
+            }
+          ],
+          "explanationOnCorrect": "3 is the greatest number that goes into both 3 and 18."
+        },
+        {
+          "stepId": "aus_divide_2",
+          "rowUpdates": [
+            {
+              "slotId": "aus_factored",
+              "row": {
+                "cells": [
+                  "\\dfrac{(3x - 1) \\cdot 3(x - 6)}{3}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "prompt": "What is $\\dfrac{3x - 18}{3}$?",
+          "choices": [
+            {
+              "text": "$x - 6$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$x - 18$",
+              "isCorrect": false,
+              "misconceptionTag": "divides_only_one_term"
+            },
+            {
+              "text": "$3x - 6$",
+              "isCorrect": false,
+              "misconceptionTag": "divides_only_one_term"
+            }
+          ],
+          "explanationOnCorrect": "$3x \\div 3 = x$ and $(-18) \\div 3 = -6$, so $(3x - 18)$ is the same as $3(x - 6)$."
+        },
+        {
+          "stepId": "aus_divide_a",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "aus_factored",
+              "row": {
+                "cells": [
+                  "\\dfrac{(3x - 1) \\cdot \\textcolor{#e2574c}{\\mathbf{3}}(x - 6)}{\\textcolor{#e2574c}{\\mathbf{3}}}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            }
+          ],
+          "rowUpdates": [
+            {
+              "slotId": "aus_factored",
+              "row": {
+                "cells": [
+                  "CROSSFRAC:\\dfrac{(3x - 1) \\cdot \\textcolor{#e2574c}{\\mathbf{3}}(x - 6)}{\\textcolor{#e2574c}{\\mathbf{3}}}",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ],
+                "baseline": true
+              }
+            },
+            {
+              "slotId": "aus_done",
+              "row": {
+                "cells": [
+                  "(3x - 1)(x - 6)",
+                  "\\phantom{0}",
+                  "\\mkern1mu=\\mkern1mu",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "spanNext": [
+                  0
+                ],
+                "noWidthCols": [
+                  0,
+                  3
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $\\textcolor{#e2574c}{\\mathbf{3}} \\div \\textcolor{#e2574c}{\\mathbf{3}}$?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            },
+            {
+              "text": "3",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "A number divided by itself is 1, so $3x^2 - 19x + 6$ factors as $(3x - 1)(x - 6)$."
+        },
+        {
+          "stepId": "factor_zero_product",
+          "rowUpdates": [
+            {
+              "slotId": "part1_line",
+              "row": {
+                "cells": [
+                  "3x",
+                  "-\\hspace{0.5em}1",
+                  "=",
+                  "\\phantom{0}",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "If two factors multiply to 0, one of them has to be 0. Which two equations does $(3x - 1)(x - 6) = 0$ make?",
+          "choices": [
+            {
+              "text": "3x - 1 = 0 only",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_second_factor"
+            },
+            {
+              "text": "x = -1 or x = -18",
+              "isCorrect": false,
+              "misconceptionTag": "takes_numbers_as_answers"
+            },
+            {
+              "text": "3x - 1 = 0 or x - 6 = 0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "The only way a product is 0 is if one of the factors is 0. So 3x - 1 = 0 or x - 6 = 0."
+        },
+        {
+          "stepId": "goal_constant",
+          "rowUpdates": [
+            {
+              "slotId": "part1_cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+1",
+                  "",
+                  "\\phantom{0}",
+                  "+1",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Start with the first equation, $3x - 1 = 0$. Let's move the constant to the right side. What undoes $-1$?",
+          "choices": [
+            {
+              "text": "Adding 1 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 1 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Multiplying both sides by 1",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+        },
+        {
+          "stepId": "cancel_constant",
+          "rowUpdates": [
+            {
+              "slotId": "part1_line",
+              "row": {
+                "cells": [
+                  "3x",
+                  "MARKEDTERM:-\\hspace{0.5em}1",
+                  "=",
+                  "\\phantom{0}",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "part1_cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+1",
+                  "",
+                  "\\phantom{0}",
+                  "+1",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-1 + 1$?",
+          "choices": [
+            {
+              "text": "$2$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$1$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant",
+          "rowUpdates": [
+            {
+              "slotId": "part1_after_const_elim",
+              "row": {
+                "cells": [
+                  "3x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "1",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $0 + 1$?",
+          "choices": [
+            {
+              "text": "$2$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            },
+            {
+              "text": "$1$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-1$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $1$. The rest of the equation gets brought down unchanged."
+        },
+        {
+          "stepId": "eliminate_coefficient",
+          "rowUpdates": [
+            {
+              "slotId": "part1_after_const_elim",
+              "row": {
+                "cells": [
+                  "\\dfrac{3x}{3}",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\dfrac{1}{3}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What undoes multiplying x by $3$?",
+          "choices": [
+            {
+              "text": "Dividing both sides by 3",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 3 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Multiplying both sides by 3",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $3$ cancels when you divide both sides by $3$."
+        },
+        {
+          "stepId": "confirm_coefficient_one",
+          "rowUpdates": [
+            {
+              "slotId": "part1_after_const_elim",
+              "row": {
+                "cells": [
+                  "MARKEDFRACTION:3\u0006x\u00053",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\dfrac{1}{3}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "part1_coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $3 \\div 3$?",
+          "choices": [
+            {
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$3$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+            }
+          ],
+          "explanationOnCorrect": "The coefficient $3$ divided by itself is 1, so the variable is isolated."
+        },
+        {
+          "stepId": "compute_value",
+          "rowUpdates": [
+            {
+              "slotId": "part1_coefficient_confirmed",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "\\dfrac{1}{3}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "$1 \\div 3$ = ? What is the value of x?",
+          "choices": [
+            {
+              "text": "$x = \\dfrac{1}{3}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$x = 3$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_instead"
+            },
+            {
+              "text": "$x = -\\dfrac{1}{3}$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
+            }
+          ],
+          "explanationOnCorrect": "$1 \\div 3 = \\dfrac{1}{3}$. It doesn't divide evenly, so the answer stays a fraction. Same signs give a positive result."
+        },
+        {
+          "stepId": "goal_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "part2_cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "+6",
+                  "",
+                  "\\phantom{0}",
+                  "+6",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Now the second equation, $x - 6 = 0$. Let's move the constant to the right side. What undoes $-6$?",
+          "choices": [
+            {
+              "text": "Multiplying both sides by 6",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 6 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 6 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            }
+          ],
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "part2_line",
+              "row": {
+                "cells": [
+                  "x",
+                  "-\\hspace{0.5em}6",
+                  "=",
+                  "\\phantom{0}",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "stepId": "cancel_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "part2_line",
+              "row": {
+                "cells": [
+                  "x",
+                  "MARKEDTERM:-\\hspace{0.5em}6",
+                  "=",
+                  "\\phantom{0}",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            },
+            {
+              "slotId": "part2_cancel_const_annotation",
+              "row": {
+                "cells": [
+                  "\\phantom{0}",
+                  "MARKEDTERM:+6",
+                  "",
+                  "\\phantom{0}",
+                  "+6",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-6 + 6$?",
+          "choices": [
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$12$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$6$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            }
+          ],
+          "explanationOnCorrect": "The constants are opposites resulting in 0."
+        },
+        {
+          "stepId": "combine_constant_2",
+          "rowUpdates": [
+            {
+              "slotId": "part2_after_const_elim",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "=",
+                  "\\phantom{0}",
+                  "6",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What is $0 + 6$?",
+          "choices": [
+            {
+              "text": "$6$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-6$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$7$",
+              "isCorrect": false,
+              "misconceptionTag": "arithmetic_slip"
+            }
+          ],
+          "explanationOnCorrect": "The terms combine to $6$. Since the coefficient of x is already 1, this is the final answer."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "columnCount": 9
+    }
+  }
+]

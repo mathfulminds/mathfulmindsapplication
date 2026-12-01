@@ -41,7 +41,11 @@ import { buildAbsInstance } from "@/lib/skills/absoluteValue";
 import { buildAbsIneqInstance, absIneqAfter } from "@/lib/skills/absoluteValueInequalities";
 import { buildSqInstance, sqValue } from "@/lib/skills/quadraticsSquareRoots";
 import { buildQuadraticInstance, quadProblemError, quadSkill } from "@/lib/skills/quadraticsSetup";
+import type { LeadingMethod } from "@/lib/skills/quadraticsSetup";
+import { buildTrinomialInstance, trinomialError, trinomialInner, buildPolyEquationInstance, polyEquationError } from "@/lib/skills/factoringTrinomials";
+import type { Trinomial } from "@/lib/skills/factoringTrinomials";
 import { parseExpression, buildExpressionInstance } from "@/lib/skills/combiningExpressions";
+import type { ExprProblem } from "@/lib/skills/combiningExpressions";
 import { planLinearEquation } from "@/lib/skills/linearGeneral";
 import type { CompoundInequality, InequalityPart } from "@/lib/skills/compoundInequalities";
 import { buildOneStepRationalInstance } from "@/lib/skills/oneStepRational";
@@ -86,7 +90,9 @@ export const SKILLS = {
   absIneq: { id: "absIneq", name: "Absolute value inequalities", href: "/solve/absolute-value-inequalities" },
   quadSqrt: { id: "quadSqrt", name: "Quadratics by square roots", href: "/solve/quadratics-square-roots" },
   quadFactor: { id: "quadFactor", name: "Quadratics by factoring", href: "/solve/quadratics-factoring" },
-  quadSlip: { id: "quadSlip", name: "Quadratics by factoring (ax² + bx + c)", href: "/solve/quadratics-slip-and-slide" },
+  quadSlip: { id: "quadSlip", name: "Quadratics by factoring (ax² + bx + c)", href: "/solve/quadratics" },
+  factorExpr: { id: "factorExpr", name: "Factoring trinomials (ax² + bx + c)", href: "/solve/factoring-trinomials" },
+  quadAus: { id: "quadAus", name: "Quadratics by factoring: Australian method", href: "/solve/quadratics" },
   exprCombine: { id: "exprCombine", name: "Combining like terms (expressions)", href: "/solve/combining-like-terms-expressions" },
   roots: { id: "roots", name: "Square & cube roots", href: "/solve/square-and-cube-roots" },
   literal: { id: "literal", name: "Literal equations", href: "/solve/literal-equations" },
@@ -918,6 +924,21 @@ function routeSystem(eqs: ParsedEquation[]): SolveOption[] {
   return options;
 }
 
+// "2x² + 7x + 3" as typed: an x² term, then an x term, then a number, all
+// whole numbers, one letter - or null for any other expression.
+function trinomialOf(ex: ExprProblem): { t: Trinomial; x: string } | null {
+  if (ex.terms.length !== 3) return null;
+  const [t2, t1, t0] = ex.terms;
+  if (ex.terms.some((t) => t.coef.den !== 1 || t.style !== "int")) return null;
+  // (every term may also have the same power of x: 2x³ + 7x² + 3x)
+  if (t2.vars.length !== 1 || t1.vars.length !== 1 || t0.vars.length > 1) return null;
+  const x = t2.vars[0][0];
+  const k = t0.vars.length ? t0.vars[0][1] : 0;
+  if (t1.vars[0][0] !== x || (t0.vars.length && t0.vars[0][0] !== x)) return null;
+  if (t2.vars[0][1] !== k + 2 || t1.vars[0][1] !== k + 1) return null;
+  return { t: { a: t2.coef.num, b: t1.coef.num, c: t0.coef.num, k }, x };
+}
+
 // ---------- entry point ----------
 
 
@@ -928,12 +949,45 @@ export function routeInput(raw: string): RouteResult {
   if (plain && !/[=<>≤≥≠%]|\\(le|ge|leq|geq|neq|lt|gt)(?![a-zA-Z])|\\(begin|text)/.test(plain) && /[a-zA-Z]/.test(plain.replace(/\\[a-zA-Z]+/g, ""))) {
     const ex = parseExpression(plain.replace(/\\[dt]?frac\s*(\d)\s*(\d)/g, "\\frac{$1}{$2}"));
     if (typeof ex === "string") return { ok: false, error: ex };
+    // A trinomial written in order - "2x² + 7x + 3" - has nothing to
+    // combine: it's a factoring problem.
+    const tri = trinomialOf(ex);
+    if (tri) {
+      const err = trinomialError(tri.t);
+      if (err) return { ok: false, error: err, latex: plain };
+      const sk = SKILLS.factorExpr;
+      const methods: [LeadingMethod, string][] = trinomialInner(tri.t).a === 1 ? [["slip", sk.name]] : [["slip", "Slip and slide method"], ["australian", "Australian method"]];
+      return {
+        ok: true,
+        latex: plain,
+        options: methods.map(([m, label]) => ({ id: `${sk.id}-${m}`, label, skill: sk, instance: buildTrinomialInstance(tri.t, tri.x, m) })),
+      };
+    }
     const instance = buildExpressionInstance(ex);
     return {
       ok: true,
       latex: plain,
       options: [{ id: SKILLS.exprCombine.id, label: SKILLS.exprCombine.name, skill: SKILLS.exprCombine, instance }],
     };
+  }
+  // An equation set equal to 0 whose terms all have an x - "4x³ + 14x² + 6x = 0":
+  // the x comes out as a common factor, and x = 0 is one of the answers.
+  const polyEq = plain.match(/^([^=<>]+?)\s*=\s*0$/);
+  if (polyEq && /[a-zA-Z]/.test(polyEq[1].replace(/\\[a-zA-Z]+/g, ""))) {
+    const ex = parseExpression(polyEq[1].trim());
+    const tri = typeof ex === "string" ? null : trinomialOf(ex);
+    if (tri && (tri.t.k ?? 0) > 0) {
+      const err = polyEquationError(tri.t);
+      if (err) return { ok: false, error: err, latex: plain };
+      const options: SolveOption[] =
+        trinomialInner(tri.t).a === 1
+          ? [{ id: SKILLS.quadFactor.id, label: SKILLS.quadFactor.name, skill: SKILLS.quadFactor, instance: buildPolyEquationInstance(tri.t, tri.x) }]
+          : [
+              { id: SKILLS.quadSlip.id, label: "Slip and slide method", skill: SKILLS.quadSlip, instance: buildPolyEquationInstance(tri.t, tri.x, "slip") },
+              { id: SKILLS.quadAus.id, label: "Australian method", skill: SKILLS.quadAus, instance: buildPolyEquationInstance(tri.t, tri.x, "australian") },
+            ];
+      return { ok: true, latex: plain, options };
+    }
   }
   let parsed: ReturnType<typeof parseInput>;
   try {
@@ -960,8 +1014,16 @@ export function routeInput(raw: string): RouteResult {
       const q = eqs[0].quad;
       const err = quadProblemError(q);
       if (err) fail(err);
-      const sk = quadSkill(q) === "factor" ? SKILLS.quadFactor : SKILLS.quadSlip;
-      options = [{ id: sk.id, label: sk.name, skill: sk, instance: buildQuadraticInstance(q, eqs[0].variables[0]) }];
+      if (quadSkill(q) === "factor") {
+        const sk = SKILLS.quadFactor;
+        options = [{ id: sk.id, label: sk.name, skill: sk, instance: buildQuadraticInstance(q, eqs[0].variables[0]) }];
+      } else {
+        // a number in front of x²: two ways to factor it, the student's choice
+        options = [
+          { id: SKILLS.quadSlip.id, label: "Slip and slide method", skill: SKILLS.quadSlip, instance: buildQuadraticInstance(q, eqs[0].variables[0], "slip") },
+          { id: SKILLS.quadAus.id, label: "Australian method", skill: SKILLS.quadAus, instance: buildQuadraticInstance(q, eqs[0].variables[0], "australian") },
+        ];
+      }
       variables = eqs[0].variables;
     } else if (eqs.length === 1 && eqs[0].sqRoot) {
       const sq = eqs[0].sqRoot;

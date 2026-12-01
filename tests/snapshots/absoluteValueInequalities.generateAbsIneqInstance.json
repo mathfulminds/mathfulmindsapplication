@@ -27,18 +27,18 @@
           "stepId": "abs_split",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part1_line",
               "row": {
                 "cells": [
                   "2x",
                   "+\\hspace{0.5em}9",
-                  "\\mkern1mu\\leq\\mkern1mu",
+                  "\\leq",
+                  "\\phantom{0}",
                   "9",
-                  "\\;\\text{and}\\;",
-                  "2x",
-                  "+\\hspace{0.5em}9",
-                  "\\mkern1mu\\geq\\mkern1mu",
-                  "-9"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
@@ -69,17 +69,17 @@
           "explanationOnCorrect": "|2x + 9| ≤ 9 means 2x + 9 is at most 9 away from 0 - between -9 and 9. So 2x + 9 ≤ 9 and 2x + 9 ≥ -9, and both have to be true."
         },
         {
-          "stepId": "goal_eliminate_constant",
+          "stepId": "goal_constant",
           "rowUpdates": [
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part1_cancel_const_annotation",
               "row": {
                 "cells": [
                   "\\phantom{0}",
                   "-9",
+                  "",
                   "\\phantom{0}",
                   "-9",
-                  "",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
@@ -88,17 +88,17 @@
               }
             }
           ],
-          "prompt": "Start with the first inequality, 2x + 9 ≤ 9. What undoes the +9?",
+          "prompt": "Start with the first inequality, $2x + 9 \\leq 9$. Let's move the constant to the right side. What undoes $+9$?",
           "choices": [
-            {
-              "text": "Subtracting 9 from the side with x only",
-              "isCorrect": false,
-              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
-            },
             {
               "text": "Subtracting 9 from both sides",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "Dividing both sides by 9",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             },
             {
               "text": "Adding 9 to both sides",
@@ -106,28 +106,24 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting 9 from both sides."
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
         },
         {
           "stepId": "sign_flip_check_constant",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part1_after_const_elim",
               "row": {
                 "cells": [
                   "\\phantom{0}",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
+                  "\\leq",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
                 ]
               }
             }
@@ -145,36 +141,36 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Adding or subtracting the same value from both sides never flips an inequality."
+          "explanationOnCorrect": "Adding or subtracting the same thing on both sides never flips an inequality."
         },
         {
           "stepId": "cancel_constant",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part1_line",
               "row": {
                 "cells": [
                   "2x",
                   "MARKEDTERM:+\\hspace{0.5em}9",
-                  "\\mkern1mu\\leq\\mkern1mu",
+                  "\\leq",
+                  "\\phantom{0}",
                   "9",
-                  "\\;\\text{and}\\;",
-                  "2x",
-                  "+\\hspace{0.5em}9",
-                  "\\mkern1mu\\geq\\mkern1mu",
-                  "-9"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             },
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part1_cancel_const_annotation",
               "row": {
                 "cells": [
                   "\\phantom{0}",
                   "MARKEDTERM:-9",
+                  "",
                   "\\phantom{0}",
                   "-9",
-                  "",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
@@ -183,10 +179,15 @@
               }
             }
           ],
-          "prompt": "What is 9 - 9?",
+          "prompt": "What is $9 - 9$?",
           "choices": [
             {
-              "text": "9",
+              "text": "$18$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$9$",
               "isCorrect": false,
               "misconceptionTag": "forgot_to_apply_operation"
             },
@@ -194,11 +195,6 @@
               "text": "0",
               "isCorrect": true,
               "misconceptionTag": null
-            },
-            {
-              "text": "18",
-              "isCorrect": false,
-              "misconceptionTag": "flipped_the_operation"
             }
           ],
           "explanationOnCorrect": "The constants are opposites resulting in 0."
@@ -207,81 +203,73 @@
           "stepId": "combine_constant",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part1_after_const_elim",
               "row": {
                 "cells": [
                   "2x",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
+                  "\\leq",
+                  "\\phantom{0}",
                   "0",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
-                  "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
                 ]
               }
             }
           ],
-          "prompt": "What is 9 - 9?",
+          "prompt": "What is $9 - 9$?",
           "choices": [
             {
-              "text": "0",
+              "text": "$0$",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "1",
+              "text": "$1$",
               "isCorrect": false,
               "misconceptionTag": "arithmetic_slip"
             },
             {
-              "text": "18",
+              "text": "$18$",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 0. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "The terms combine to $0$. The rest of the inequality gets brought down unchanged."
         },
         {
           "stepId": "eliminate_coefficient",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part1_after_const_elim",
               "row": {
                 "cells": [
                   "\\dfrac{2x}{2}",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
+                  "\\leq",
+                  "\\phantom{0}",
                   "\\dfrac{0}{2}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
-                  "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
                 ]
               }
             }
           ],
-          "prompt": "What undoes multiplying x by 2?",
+          "prompt": "What undoes multiplying x by $2$?",
           "choices": [
             {
-              "text": "Multiplying both sides by 2",
+              "text": "Subtracting 2 from both sides",
               "isCorrect": false,
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             },
             {
-              "text": "Dividing both sides by 9",
+              "text": "Multiplying both sides by 2",
               "isCorrect": false,
-              "misconceptionTag": "targets_wrong_term_first"
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             },
             {
               "text": "Dividing both sides by 2",
@@ -289,28 +277,24 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 cancels when we divide both sides by 2."
+          "explanationOnCorrect": "The coefficient $2$ cancels when you divide both sides by $2$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
           "rowUpdates": [
             {
-              "slotId": "isolated",
+              "slotId": "part1_coefficient_confirmed",
               "row": {
                 "cells": [
                   "\\phantom{0}",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
+                  "\\leq",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
                 ]
               }
             }
@@ -318,195 +302,189 @@
           "prompt": "Does the inequality sign flip here? (dividing both sides by 2)",
           "choices": [
             {
-              "text": "Yes, the sign flips",
-              "isCorrect": false,
-              "misconceptionTag": "flipped_when_not_needed"
-            },
-            {
               "text": "No, the sign stays the same",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "2 is positive, so dividing both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "$2$ is positive, so dividing both sides by it does not flip the inequality sign."
         },
         {
           "stepId": "confirm_coefficient_one",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part1_after_const_elim",
               "row": {
                 "cells": [
                   "MARKEDFRACTION:2\u0006x\u00052",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
+                  "\\leq",
+                  "\\phantom{0}",
                   "\\dfrac{0}{2}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
-                  "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
                 ]
               }
             },
             {
-              "slotId": "isolated",
+              "slotId": "part1_coefficient_confirmed",
               "row": {
                 "cells": [
                   "x",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
+                  "\\leq",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
                 ]
               }
             }
           ],
-          "prompt": "What is 2 ÷ 2?",
+          "prompt": "What is $2 \\div 2$?",
           "choices": [
-            {
-              "text": "1",
-              "isCorrect": true,
-              "misconceptionTag": null
-            },
             {
               "text": "0",
               "isCorrect": false,
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             },
             {
-              "text": "2",
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$2$",
               "isCorrect": false,
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is isolated."
         },
         {
           "stepId": "compute_value",
           "rowUpdates": [
             {
-              "slotId": "isolated",
+              "slotId": "part1_coefficient_confirmed",
               "row": {
                 "cells": [
                   "x",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
-                  "0",
+                  "\\leq",
                   "\\phantom{0}",
+                  "0",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}"
                 ],
-                "spanNext": [
-                  0,
-                  5
-                ],
-                "successCols": [
-                  0,
-                  1,
-                  2,
-                  3
-                ],
-                "boxCols": [
-                  [
-                    0,
-                    1,
-                    2,
-                    3
-                  ]
-                ]
+                "highlight": "success"
               }
             }
           ],
-          "prompt": "0 ÷ 2 = ? What number completes the inequality?",
+          "prompt": "$0 \\div 2$ = ? What number completes the inequality?",
           "choices": [
             {
-              "text": "0",
+              "text": "$0$",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "1",
+              "text": "$2$",
+              "isCorrect": false,
+              "misconceptionTag": "divided_the_wrong_way"
+            },
+            {
+              "text": "$1$",
               "isCorrect": false,
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "0 ÷ 2 = 0."
+          "explanationOnCorrect": "$0 \\div 2 = 0$."
         },
         {
-          "stepId": "goal_eliminate_constant_2",
+          "stepId": "goal_constant_2",
           "rowUpdates": [
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part2_cancel_const_annotation",
               "row": {
                 "cells": [
-                  "\\phantom{0}",
-                  "MARKEDTERM:-9",
                   "\\phantom{0}",
                   "-9",
                   "",
                   "\\phantom{0}",
                   "-9",
                   "\\phantom{0}",
-                  "-9"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
           ],
-          "prompt": "Now the second inequality, 2x + 9 ≥ -9. What undoes the +9?",
+          "prompt": "Now the second inequality, $2x + 9 \\geq -9$. Let's move the constant to the right side. What undoes $+9$?",
           "choices": [
-            {
-              "text": "Adding 9 to both sides",
-              "isCorrect": false,
-              "misconceptionTag": "flipped_the_operation"
-            },
-            {
-              "text": "Subtracting 9 from the side with x only",
-              "isCorrect": false,
-              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
-            },
             {
               "text": "Subtracting 9 from both sides",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "Dividing both sides by 9",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Adding 9 to both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting 9 from both sides."
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "part2_line",
+              "row": {
+                "cells": [
+                  "2x",
+                  "+\\hspace{0.5em}9",
+                  "\\geq",
+                  "\\phantom{0}",
+                  "-9",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ]
         },
         {
           "stepId": "sign_flip_check_constant_2",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part2_after_const_elim",
               "row": {
                 "cells": [
-                  "MARKEDFRACTION:2\u0006x\u00052",
-                  "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
-                  "\\dfrac{0}{2}",
                   "\\phantom{0}",
                   "\\phantom{0}",
+                  "\\geq",
                   "\\phantom{0}",
-                  "\\mkern1mu\\geq\\mkern1mu",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
                 ]
               }
             }
@@ -514,70 +492,70 @@
           "prompt": "Does the inequality sign flip here?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
-              "isCorrect": true,
-              "misconceptionTag": null
-            },
-            {
               "text": "Yes, the sign flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
+            },
+            {
+              "text": "No, the sign stays the same",
+              "isCorrect": true,
+              "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Adding or subtracting the same value from both sides never flips an inequality."
+          "explanationOnCorrect": "Adding or subtracting the same thing on both sides never flips an inequality."
         },
         {
           "stepId": "cancel_constant_2",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part2_line",
               "row": {
                 "cells": [
                   "2x",
                   "MARKEDTERM:+\\hspace{0.5em}9",
-                  "\\mkern1mu\\leq\\mkern1mu",
-                  "9",
-                  "\\;\\text{and}\\;",
-                  "2x",
-                  "MARKEDTERM:+\\hspace{0.5em}9",
-                  "\\mkern1mu\\geq\\mkern1mu",
-                  "-9"
+                  "\\geq",
+                  "\\phantom{0}",
+                  "-9",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             },
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part2_cancel_const_annotation",
               "row": {
                 "cells": [
                   "\\phantom{0}",
                   "MARKEDTERM:-9",
-                  "\\phantom{0}",
-                  "-9",
                   "",
                   "\\phantom{0}",
-                  "MARKEDTERM:-9",
+                  "-9",
                   "\\phantom{0}",
-                  "-9"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
           ],
-          "prompt": "What is 9 - 9?",
+          "prompt": "What is $9 - 9$?",
           "choices": [
             {
-              "text": "0",
-              "isCorrect": true,
-              "misconceptionTag": null
-            },
-            {
-              "text": "9",
+              "text": "$9$",
               "isCorrect": false,
               "misconceptionTag": "forgot_to_apply_operation"
             },
             {
-              "text": "18",
+              "text": "$18$",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": true,
+              "misconceptionTag": null
             }
           ],
           "explanationOnCorrect": "The constants are opposites resulting in 0."
@@ -586,71 +564,63 @@
           "stepId": "combine_constant_2",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part2_after_const_elim",
               "row": {
                 "cells": [
-                  "MARKEDFRACTION:2\u0006x\u00052",
-                  "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
-                  "\\dfrac{0}{2}",
-                  "\\phantom{0}",
                   "2x",
                   "\\phantom{0}",
-                  "\\mkern1mu\\geq\\mkern1mu",
-                  "-18"
-                ],
-                "spanNext": [
-                  0,
-                  5
+                  "\\geq",
+                  "\\phantom{0}",
+                  "-18",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
           ],
-          "prompt": "What is -9 - 9?",
+          "prompt": "What is $-9 - 9$?",
           "choices": [
             {
-              "text": "18",
+              "text": "$18$",
               "isCorrect": false,
               "misconceptionTag": "sign_error"
             },
             {
-              "text": "0",
+              "text": "$0$",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
             },
             {
-              "text": "-18",
+              "text": "$-18$",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to -18. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "The terms combine to $-18$. The rest of the inequality gets brought down unchanged."
         },
         {
           "stepId": "eliminate_coefficient_2",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part2_after_const_elim",
               "row": {
                 "cells": [
-                  "MARKEDFRACTION:2\u0006x\u00052",
-                  "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
-                  "\\dfrac{0}{2}",
-                  "\\phantom{0}",
                   "\\dfrac{2x}{2}",
                   "\\phantom{0}",
-                  "\\mkern1mu\\geq\\mkern1mu",
-                  "\\dfrac{-18}{2}"
-                ],
-                "spanNext": [
-                  0,
-                  5
+                  "\\geq",
+                  "\\phantom{0}",
+                  "\\dfrac{-18}{2}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
           ],
-          "prompt": "What undoes multiplying x by 2?",
+          "prompt": "What undoes multiplying x by $2$?",
           "choices": [
             {
               "text": "Dividing both sides by 2",
@@ -658,9 +628,9 @@
               "misconceptionTag": null
             },
             {
-              "text": "Dividing both sides by 9",
+              "text": "Subtracting 2 from both sides",
               "isCorrect": false,
-              "misconceptionTag": "targets_wrong_term_first"
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             },
             {
               "text": "Multiplying both sides by 2",
@@ -668,42 +638,24 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 cancels when we divide both sides by 2."
+          "explanationOnCorrect": "The coefficient $2$ cancels when you divide both sides by $2$."
         },
         {
           "stepId": "sign_flip_check_coefficient_2",
           "rowUpdates": [
             {
-              "slotId": "isolated",
+              "slotId": "part2_coefficient_confirmed",
               "row": {
                 "cells": [
-                  "x",
-                  "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
-                  "0",
                   "\\phantom{0}",
                   "\\phantom{0}",
+                  "\\geq",
                   "\\phantom{0}",
-                  "\\mkern1mu\\geq\\mkern1mu",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
-                ],
-                "successCols": [
-                  0,
-                  1,
-                  2,
-                  3
-                ],
-                "boxCols": [
-                  [
-                    0,
-                    1,
-                    2,
-                    3
-                  ]
                 ]
               }
             }
@@ -721,67 +673,45 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "2 is positive, so dividing both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "$2$ is positive, so dividing both sides by it does not flip the inequality sign."
         },
         {
           "stepId": "confirm_coefficient_one_2",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part2_after_const_elim",
               "row": {
                 "cells": [
                   "MARKEDFRACTION:2\u0006x\u00052",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
-                  "\\dfrac{0}{2}",
+                  "\\geq",
                   "\\phantom{0}",
-                  "MARKEDFRACTION:2\u0006x\u00052",
+                  "\\dfrac{-18}{2}",
                   "\\phantom{0}",
-                  "\\mkern1mu\\geq\\mkern1mu",
-                  "\\dfrac{-18}{2}"
-                ],
-                "spanNext": [
-                  0,
-                  5
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             },
             {
-              "slotId": "isolated",
+              "slotId": "part2_coefficient_confirmed",
               "row": {
                 "cells": [
                   "x",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
-                  "0",
+                  "\\geq",
                   "\\phantom{0}",
-                  "x",
                   "\\phantom{0}",
-                  "\\mkern1mu\\geq\\mkern1mu",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
-                ],
-                "successCols": [
-                  0,
-                  1,
-                  2,
-                  3
-                ],
-                "boxCols": [
-                  [
-                    0,
-                    1,
-                    2,
-                    3
-                  ]
                 ]
               }
             }
           ],
-          "prompt": "What is 2 ÷ 2?",
+          "prompt": "What is $2 \\div 2$?",
           "choices": [
             {
               "text": "0",
@@ -789,7 +719,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             },
             {
-              "text": "2",
+              "text": "$2$",
               "isCorrect": false,
               "misconceptionTag": "forgot_to_apply_operation"
             },
@@ -799,76 +729,48 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is isolated."
         },
         {
           "stepId": "compute_value_2",
           "rowUpdates": [
             {
-              "slotId": "isolated",
+              "slotId": "part2_coefficient_confirmed",
               "row": {
                 "cells": [
                   "x",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
-                  "0",
+                  "\\geq",
                   "\\phantom{0}",
-                  "x",
+                  "-9",
                   "\\phantom{0}",
-                  "\\mkern1mu\\geq\\mkern1mu",
-                  "-9"
-                ],
-                "spanNext": [
-                  0,
-                  5
-                ],
-                "successCols": [
-                  0,
-                  1,
-                  2,
-                  3,
-                  5,
-                  6,
-                  7,
-                  8
-                ],
-                "boxCols": [
-                  [
-                    0,
-                    1,
-                    2,
-                    3
-                  ],
-                  [
-                    5,
-                    6,
-                    7,
-                    8
-                  ]
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ],
                 "highlight": "success"
               }
             }
           ],
-          "prompt": "-18 ÷ 2 = ? What number completes the inequality?",
+          "prompt": "$-18 \\div 2$ = ? What number completes the inequality?",
           "choices": [
             {
-              "text": "9",
+              "text": "$9$",
               "isCorrect": false,
               "misconceptionTag": "sign_error"
             },
             {
-              "text": "-18",
-              "isCorrect": false,
-              "misconceptionTag": "forgot_final_operation"
-            },
-            {
-              "text": "-9",
+              "text": "$-9$",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "$-36$",
+              "isCorrect": false,
+              "misconceptionTag": "multiplied_instead"
             }
           ],
-          "explanationOnCorrect": "-18 ÷ 2 = -9. Different signs give a negative result."
+          "explanationOnCorrect": "$-18 \\div 2 = -9$. Different signs give a negative result."
         },
         {
           "stepId": "graph_solution",
@@ -896,13 +798,30 @@
               "misconceptionTag": "misreads_inequality_boundary"
             }
           ],
-          "explanationOnCorrect": "A closed circle at -9 and at 0, shaded between them, matches x ≤ 0 and x ≥ -9. With \"and\", a number has to make both true, so only the numbers between -9 and 0 work. (This is the same as -9 ≤ x ≤ 0.)"
+          "explanationOnCorrect": "A closed circle at -9 and at 0, shaded between them, matches x ≤ 0 and x ≥ -9. With \"and\", a number has to make both true, so only the numbers between -9 and 0 work. (This is the same as -9 ≤ x ≤ 0.)",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "both_answers",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\leq",
+                  "{0}",
+                  "\\;\\text{and}\\;",
+                  "x",
+                  "\\geq",
+                  "{-9}",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ]
         }
       ],
-      "eqColumnIndex": 4,
-      "columnCount": 9,
-      "termAlign": "right",
-      "alignColumns": true
+      "eqColumnIndex": 2,
+      "columnCount": 9
     }
   },
   {
@@ -933,18 +852,18 @@
           "stepId": "abs_split",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part1_line",
               "row": {
                 "cells": [
                   "2x",
                   "-\\hspace{0.5em}4",
-                  "\\mkern1mu>\\mkern1mu",
+                  ">",
+                  "\\phantom{0}",
                   "2",
-                  "\\;\\text{or}\\;",
-                  "2x",
-                  "-\\hspace{0.5em}4",
-                  "\\mkern1mu<\\mkern1mu",
-                  "-2"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
@@ -975,17 +894,17 @@
           "explanationOnCorrect": "|2x - 4| > 2 means 2x - 4 is more than 2 away from 0 - past 2, or past -2 the other way. So 2x - 4 > 2 or 2x - 4 < -2."
         },
         {
-          "stepId": "goal_eliminate_constant",
+          "stepId": "goal_constant",
           "rowUpdates": [
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part1_cancel_const_annotation",
               "row": {
                 "cells": [
                   "\\phantom{0}",
                   "+4",
+                  "",
                   "\\phantom{0}",
                   "+4",
-                  "",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
@@ -994,46 +913,42 @@
               }
             }
           ],
-          "prompt": "Start with the first inequality, 2x - 4 > 2. What undoes the -4?",
+          "prompt": "Start with the first inequality, $2x - 4 > 2$. Let's move the constant to the right side. What undoes $-4$?",
           "choices": [
-            {
-              "text": "Subtracting 4 from both sides",
-              "isCorrect": false,
-              "misconceptionTag": "flipped_the_operation"
-            },
-            {
-              "text": "Adding 4 to the side with x only",
-              "isCorrect": false,
-              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
-            },
             {
               "text": "Adding 4 to both sides",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "Multiplying both sides by 4",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 4 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "Undo subtraction by adding 4 to both sides."
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
         },
         {
           "stepId": "sign_flip_check_constant",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part1_after_const_elim",
               "row": {
                 "cells": [
                   "\\phantom{0}",
                   "\\phantom{0}",
-                  "\\mkern1mu>\\mkern1mu",
+                  ">",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
                 ]
               }
             }
@@ -1041,46 +956,46 @@
           "prompt": "Does the inequality sign flip here?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
-              "isCorrect": false,
-              "misconceptionTag": "flipped_when_not_needed"
-            },
-            {
               "text": "No, the sign stays the same",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "Adding or subtracting the same value from both sides never flips an inequality."
+          "explanationOnCorrect": "Adding or subtracting the same thing on both sides never flips an inequality."
         },
         {
           "stepId": "cancel_constant",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part1_line",
               "row": {
                 "cells": [
                   "2x",
                   "MARKEDTERM:-\\hspace{0.5em}4",
-                  "\\mkern1mu>\\mkern1mu",
+                  ">",
+                  "\\phantom{0}",
                   "2",
-                  "\\;\\text{or}\\;",
-                  "2x",
-                  "-\\hspace{0.5em}4",
-                  "\\mkern1mu<\\mkern1mu",
-                  "-2"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             },
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part1_cancel_const_annotation",
               "row": {
                 "cells": [
                   "\\phantom{0}",
                   "MARKEDTERM:+4",
+                  "",
                   "\\phantom{0}",
                   "+4",
-                  "",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
@@ -1089,22 +1004,22 @@
               }
             }
           ],
-          "prompt": "What is -4 + 4?",
+          "prompt": "What is $-4 + 4$?",
           "choices": [
-            {
-              "text": "4",
-              "isCorrect": false,
-              "misconceptionTag": "forgot_to_apply_operation"
-            },
-            {
-              "text": "8",
-              "isCorrect": false,
-              "misconceptionTag": "flipped_the_operation"
-            },
             {
               "text": "0",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "$4$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "$8$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
             }
           ],
           "explanationOnCorrect": "The constants are opposites resulting in 0."
@@ -1113,110 +1028,98 @@
           "stepId": "combine_constant",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part1_after_const_elim",
               "row": {
                 "cells": [
                   "2x",
                   "\\phantom{0}",
-                  "\\mkern1mu>\\mkern1mu",
+                  ">",
+                  "\\phantom{0}",
                   "6",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
-                  "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
                 ]
               }
             }
           ],
-          "prompt": "What is 2 + 4?",
+          "prompt": "What is $2 + 4$?",
           "choices": [
             {
-              "text": "6",
-              "isCorrect": true,
-              "misconceptionTag": null
-            },
-            {
-              "text": "-6",
+              "text": "$-6$",
               "isCorrect": false,
               "misconceptionTag": "sign_error"
             },
             {
-              "text": "-2",
+              "text": "$-2$",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$6$",
+              "isCorrect": true,
+              "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to 6. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "The terms combine to $6$. The rest of the inequality gets brought down unchanged."
         },
         {
           "stepId": "eliminate_coefficient",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part1_after_const_elim",
               "row": {
                 "cells": [
                   "\\dfrac{2x}{2}",
                   "\\phantom{0}",
-                  "\\mkern1mu>\\mkern1mu",
+                  ">",
+                  "\\phantom{0}",
                   "\\dfrac{6}{2}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
-                  "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
                 ]
               }
             }
           ],
-          "prompt": "What undoes multiplying x by 2?",
+          "prompt": "What undoes multiplying x by $2$?",
           "choices": [
-            {
-              "text": "Multiplying both sides by 2",
-              "isCorrect": false,
-              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
-            },
             {
               "text": "Dividing both sides by 2",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Dividing both sides by 4",
+              "text": "Multiplying both sides by 2",
               "isCorrect": false,
-              "misconceptionTag": "targets_wrong_term_first"
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 2 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 cancels when we divide both sides by 2."
+          "explanationOnCorrect": "The coefficient $2$ cancels when you divide both sides by $2$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
           "rowUpdates": [
             {
-              "slotId": "isolated",
+              "slotId": "part1_coefficient_confirmed",
               "row": {
                 "cells": [
                   "\\phantom{0}",
                   "\\phantom{0}",
-                  "\\mkern1mu>\\mkern1mu",
+                  ">",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
                 ]
               }
             }
@@ -1234,156 +1137,131 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "2 is positive, so dividing both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "$2$ is positive, so dividing both sides by it does not flip the inequality sign."
         },
         {
           "stepId": "confirm_coefficient_one",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part1_after_const_elim",
               "row": {
                 "cells": [
                   "MARKEDFRACTION:2\u0006x\u00052",
                   "\\phantom{0}",
-                  "\\mkern1mu>\\mkern1mu",
+                  ">",
+                  "\\phantom{0}",
                   "\\dfrac{6}{2}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
-                  "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
                 ]
               }
             },
             {
-              "slotId": "isolated",
+              "slotId": "part1_coefficient_confirmed",
               "row": {
                 "cells": [
                   "x",
                   "\\phantom{0}",
-                  "\\mkern1mu>\\mkern1mu",
+                  ">",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
                 ]
               }
             }
           ],
-          "prompt": "What is 2 ÷ 2?",
+          "prompt": "What is $2 \\div 2$?",
           "choices": [
-            {
-              "text": "0",
-              "isCorrect": false,
-              "misconceptionTag": "confuses_division_with_subtraction_pattern"
-            },
             {
               "text": "1",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "2",
+              "text": "$2$",
               "isCorrect": false,
               "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is isolated."
         },
         {
           "stepId": "compute_value",
           "rowUpdates": [
             {
-              "slotId": "isolated",
+              "slotId": "part1_coefficient_confirmed",
               "row": {
                 "cells": [
                   "x",
                   "\\phantom{0}",
-                  "\\mkern1mu>\\mkern1mu",
-                  "3",
+                  ">",
                   "\\phantom{0}",
+                  "3",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}"
                 ],
-                "spanNext": [
-                  0,
-                  5
-                ],
-                "successCols": [
-                  0,
-                  1,
-                  2,
-                  3
-                ],
-                "boxCols": [
-                  [
-                    0,
-                    1,
-                    2,
-                    3
-                  ]
-                ]
+                "highlight": "success"
               }
             }
           ],
-          "prompt": "6 ÷ 2 = ? What number completes the inequality?",
+          "prompt": "$6 \\div 2$ = ? What number completes the inequality?",
           "choices": [
             {
-              "text": "6",
+              "text": "$12$",
               "isCorrect": false,
-              "misconceptionTag": "forgot_final_operation"
+              "misconceptionTag": "multiplied_instead"
             },
             {
-              "text": "3",
+              "text": "$3$",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "-3",
+              "text": "$-3$",
               "isCorrect": false,
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "6 ÷ 2 = 3. Same signs give a positive result."
+          "explanationOnCorrect": "$6 \\div 2 = 3$. Same signs give a positive result."
         },
         {
-          "stepId": "goal_eliminate_constant_2",
+          "stepId": "goal_constant_2",
           "rowUpdates": [
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part2_cancel_const_annotation",
               "row": {
                 "cells": [
-                  "\\phantom{0}",
-                  "MARKEDTERM:+4",
                   "\\phantom{0}",
                   "+4",
                   "",
                   "\\phantom{0}",
                   "+4",
                   "\\phantom{0}",
-                  "+4"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
           ],
-          "prompt": "Now the second inequality, 2x - 4 < -2. What undoes the -4?",
+          "prompt": "Now the second inequality, $2x - 4 < -2$. Let's move the constant to the right side. What undoes $-4$?",
           "choices": [
             {
-              "text": "Adding 4 to the side with x only",
-              "isCorrect": false,
-              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+              "text": "Adding 4 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
             },
             {
               "text": "Subtracting 4 from both sides",
@@ -1391,33 +1269,47 @@
               "misconceptionTag": "flipped_the_operation"
             },
             {
-              "text": "Adding 4 to both sides",
-              "isCorrect": true,
-              "misconceptionTag": null
+              "text": "Multiplying both sides by 4",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo subtraction by adding 4 to both sides."
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "part2_line",
+              "row": {
+                "cells": [
+                  "2x",
+                  "-\\hspace{0.5em}4",
+                  "<",
+                  "\\phantom{0}",
+                  "-2",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ]
         },
         {
           "stepId": "sign_flip_check_constant_2",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part2_after_const_elim",
               "row": {
                 "cells": [
-                  "MARKEDFRACTION:2\u0006x\u00052",
-                  "\\phantom{0}",
-                  "\\mkern1mu>\\mkern1mu",
-                  "\\dfrac{6}{2}",
                   "\\phantom{0}",
                   "\\phantom{0}",
+                  "<",
                   "\\phantom{0}",
-                  "\\mkern1mu<\\mkern1mu",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
                 ]
               }
             }
@@ -1435,53 +1327,48 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "Adding or subtracting the same value from both sides never flips an inequality."
+          "explanationOnCorrect": "Adding or subtracting the same thing on both sides never flips an inequality."
         },
         {
           "stepId": "cancel_constant_2",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part2_line",
               "row": {
                 "cells": [
                   "2x",
                   "MARKEDTERM:-\\hspace{0.5em}4",
-                  "\\mkern1mu>\\mkern1mu",
-                  "2",
-                  "\\;\\text{or}\\;",
-                  "2x",
-                  "MARKEDTERM:-\\hspace{0.5em}4",
-                  "\\mkern1mu<\\mkern1mu",
-                  "-2"
+                  "<",
+                  "\\phantom{0}",
+                  "-2",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             },
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part2_cancel_const_annotation",
               "row": {
                 "cells": [
                   "\\phantom{0}",
                   "MARKEDTERM:+4",
-                  "\\phantom{0}",
-                  "+4",
                   "",
                   "\\phantom{0}",
-                  "MARKEDTERM:+4",
+                  "+4",
                   "\\phantom{0}",
-                  "+4"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
           ],
-          "prompt": "What is -4 + 4?",
+          "prompt": "What is $-4 + 4$?",
           "choices": [
             {
-              "text": "4",
-              "isCorrect": false,
-              "misconceptionTag": "forgot_to_apply_operation"
-            },
-            {
-              "text": "8",
+              "text": "$8$",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
             },
@@ -1489,6 +1376,11 @@
               "text": "0",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "$4$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
           "explanationOnCorrect": "The constants are opposites resulting in 0."
@@ -1497,81 +1389,73 @@
           "stepId": "combine_constant_2",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part2_after_const_elim",
               "row": {
                 "cells": [
-                  "MARKEDFRACTION:2\u0006x\u00052",
-                  "\\phantom{0}",
-                  "\\mkern1mu>\\mkern1mu",
-                  "\\dfrac{6}{2}",
-                  "\\phantom{0}",
                   "2x",
                   "\\phantom{0}",
-                  "\\mkern1mu<\\mkern1mu",
-                  "2"
-                ],
-                "spanNext": [
-                  0,
-                  5
+                  "<",
+                  "\\phantom{0}",
+                  "2",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
           ],
-          "prompt": "What is -2 + 4?",
+          "prompt": "What is $-2 + 4$?",
           "choices": [
             {
-              "text": "-2",
+              "text": "$-2$",
               "isCorrect": false,
               "misconceptionTag": "sign_error"
             },
             {
-              "text": "-6",
+              "text": "$-6$",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
             },
             {
-              "text": "2",
+              "text": "$2$",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to 2. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "The terms combine to $2$. The rest of the inequality gets brought down unchanged."
         },
         {
           "stepId": "eliminate_coefficient_2",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part2_after_const_elim",
               "row": {
                 "cells": [
-                  "MARKEDFRACTION:2\u0006x\u00052",
-                  "\\phantom{0}",
-                  "\\mkern1mu>\\mkern1mu",
-                  "\\dfrac{6}{2}",
-                  "\\phantom{0}",
                   "\\dfrac{2x}{2}",
                   "\\phantom{0}",
-                  "\\mkern1mu<\\mkern1mu",
-                  "\\dfrac{2}{2}"
-                ],
-                "spanNext": [
-                  0,
-                  5
+                  "<",
+                  "\\phantom{0}",
+                  "\\dfrac{2}{2}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
           ],
-          "prompt": "What undoes multiplying x by 2?",
+          "prompt": "What undoes multiplying x by $2$?",
           "choices": [
-            {
-              "text": "Dividing both sides by 4",
-              "isCorrect": false,
-              "misconceptionTag": "targets_wrong_term_first"
-            },
             {
               "text": "Dividing both sides by 2",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "Subtracting 2 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             },
             {
               "text": "Multiplying both sides by 2",
@@ -1579,42 +1463,24 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 cancels when we divide both sides by 2."
+          "explanationOnCorrect": "The coefficient $2$ cancels when you divide both sides by $2$."
         },
         {
           "stepId": "sign_flip_check_coefficient_2",
           "rowUpdates": [
             {
-              "slotId": "isolated",
+              "slotId": "part2_coefficient_confirmed",
               "row": {
                 "cells": [
-                  "x",
-                  "\\phantom{0}",
-                  "\\mkern1mu>\\mkern1mu",
-                  "3",
                   "\\phantom{0}",
                   "\\phantom{0}",
+                  "<",
                   "\\phantom{0}",
-                  "\\mkern1mu<\\mkern1mu",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
-                ],
-                "successCols": [
-                  0,
-                  1,
-                  2,
-                  3
-                ],
-                "boxCols": [
-                  [
-                    0,
-                    1,
-                    2,
-                    3
-                  ]
                 ]
               }
             }
@@ -1632,154 +1498,104 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "2 is positive, so dividing both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "$2$ is positive, so dividing both sides by it does not flip the inequality sign."
         },
         {
           "stepId": "confirm_coefficient_one_2",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part2_after_const_elim",
               "row": {
                 "cells": [
                   "MARKEDFRACTION:2\u0006x\u00052",
                   "\\phantom{0}",
-                  "\\mkern1mu>\\mkern1mu",
-                  "\\dfrac{6}{2}",
+                  "<",
                   "\\phantom{0}",
-                  "MARKEDFRACTION:2\u0006x\u00052",
+                  "\\dfrac{2}{2}",
                   "\\phantom{0}",
-                  "\\mkern1mu<\\mkern1mu",
-                  "\\dfrac{2}{2}"
-                ],
-                "spanNext": [
-                  0,
-                  5
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             },
             {
-              "slotId": "isolated",
+              "slotId": "part2_coefficient_confirmed",
               "row": {
                 "cells": [
                   "x",
                   "\\phantom{0}",
-                  "\\mkern1mu>\\mkern1mu",
-                  "3",
+                  "<",
                   "\\phantom{0}",
-                  "x",
                   "\\phantom{0}",
-                  "\\mkern1mu<\\mkern1mu",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
-                ],
-                "successCols": [
-                  0,
-                  1,
-                  2,
-                  3
-                ],
-                "boxCols": [
-                  [
-                    0,
-                    1,
-                    2,
-                    3
-                  ]
                 ]
               }
             }
           ],
-          "prompt": "What is 2 ÷ 2?",
+          "prompt": "What is $2 \\div 2$?",
           "choices": [
+            {
+              "text": "$2$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
             {
               "text": "0",
               "isCorrect": false,
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             },
             {
-              "text": "2",
-              "isCorrect": false,
-              "misconceptionTag": "forgot_to_apply_operation"
-            },
-            {
               "text": "1",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is isolated."
         },
         {
           "stepId": "compute_value_2",
           "rowUpdates": [
             {
-              "slotId": "isolated",
+              "slotId": "part2_coefficient_confirmed",
               "row": {
                 "cells": [
                   "x",
                   "\\phantom{0}",
-                  "\\mkern1mu>\\mkern1mu",
-                  "3",
+                  "<",
                   "\\phantom{0}",
-                  "x",
+                  "1",
                   "\\phantom{0}",
-                  "\\mkern1mu<\\mkern1mu",
-                  "1"
-                ],
-                "spanNext": [
-                  0,
-                  5
-                ],
-                "successCols": [
-                  0,
-                  1,
-                  2,
-                  3,
-                  5,
-                  6,
-                  7,
-                  8
-                ],
-                "boxCols": [
-                  [
-                    0,
-                    1,
-                    2,
-                    3
-                  ],
-                  [
-                    5,
-                    6,
-                    7,
-                    8
-                  ]
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ],
                 "highlight": "success"
               }
             }
           ],
-          "prompt": "2 ÷ 2 = ? What number completes the inequality?",
+          "prompt": "$2 \\div 2$ = ? What number completes the inequality?",
           "choices": [
             {
-              "text": "1",
+              "text": "$1$",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "-1",
+              "text": "$4$",
               "isCorrect": false,
-              "misconceptionTag": "sign_error"
+              "misconceptionTag": "multiplied_instead"
             },
             {
-              "text": "2",
+              "text": "$-1$",
               "isCorrect": false,
-              "misconceptionTag": "forgot_final_operation"
+              "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "2 ÷ 2 = 1. Same signs give a positive result."
+          "explanationOnCorrect": "$2 \\div 2 = 1$. Same signs give a positive result."
         },
         {
           "stepId": "graph_solution",
@@ -1807,13 +1623,30 @@
               "misconceptionTag": "misreads_inequality_boundary"
             }
           ],
-          "explanationOnCorrect": "An open circle at 1 and at 3, shaded to the left of 1 and to the right of 3, matches x > 3 or x < 1. With \"or\", a number only has to make one of the two true, so the graph goes out in both directions."
+          "explanationOnCorrect": "An open circle at 1 and at 3, shaded to the left of 1 and to the right of 3, matches x > 3 or x < 1. With \"or\", a number only has to make one of the two true, so the graph goes out in both directions.",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "both_answers",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  ">",
+                  "{3}",
+                  "\\;\\text{or}\\;",
+                  "x",
+                  "<",
+                  "{1}",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ]
         }
       ],
-      "eqColumnIndex": 4,
-      "columnCount": 9,
-      "termAlign": "right",
-      "alignColumns": true
+      "eqColumnIndex": 2,
+      "columnCount": 9
     }
   },
   {
@@ -2028,18 +1861,18 @@
           "stepId": "abs_split",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part1_line",
               "row": {
                 "cells": [
                   "2x",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
-                  "6",
-                  "\\;\\text{and}\\;",
-                  "2x",
+                  "\\leq",
                   "\\phantom{0}",
-                  "\\mkern1mu\\geq\\mkern1mu",
-                  "-6"
+                  "6",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
@@ -2073,29 +1906,24 @@
           "stepId": "eliminate_coefficient",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part1_line",
               "row": {
                 "cells": [
                   "\\dfrac{2x}{2}",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
-                  "\\dfrac{6}{2}",
-                  "\\;\\text{and}\\;",
-                  "2x",
+                  "\\leq",
                   "\\phantom{0}",
-                  "\\mkern1mu\\geq\\mkern1mu",
-                  "-6"
+                  "\\dfrac{6}{2}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
           ],
-          "prompt": "Start with the first inequality, 2x ≤ 6. What undoes multiplying x by 2?",
+          "prompt": "Start with the first inequality, $2x \\leq 6$. What undoes multiplying x by $2$?",
           "choices": [
-            {
-              "text": "Adding 2 to both sides",
-              "isCorrect": false,
-              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
-            },
             {
               "text": "Dividing both sides by 2",
               "isCorrect": true,
@@ -2105,30 +1933,31 @@
               "text": "Multiplying both sides by 2",
               "isCorrect": false,
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Subtracting 2 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 cancels when we divide both sides by 2."
+          "explanationOnCorrect": "The coefficient $2$ cancels when you divide both sides by $2$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
           "rowUpdates": [
             {
-              "slotId": "isolated",
+              "slotId": "part1_coefficient_confirmed",
               "row": {
                 "cells": [
                   "\\phantom{0}",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
+                  "\\leq",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
                 ]
               }
             }
@@ -2146,59 +1975,55 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "2 is positive, so dividing both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "$2$ is positive, so dividing both sides by it does not flip the inequality sign."
         },
         {
           "stepId": "confirm_coefficient_one",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part1_line",
               "row": {
                 "cells": [
                   "MARKEDFRACTION:2\u0006x\u00052",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
-                  "\\dfrac{6}{2}",
-                  "\\;\\text{and}\\;",
-                  "2x",
+                  "\\leq",
                   "\\phantom{0}",
-                  "\\mkern1mu\\geq\\mkern1mu",
-                  "-6"
+                  "\\dfrac{6}{2}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             },
             {
-              "slotId": "isolated",
+              "slotId": "part1_coefficient_confirmed",
               "row": {
                 "cells": [
                   "x",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
+                  "\\leq",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
                 ]
               }
             }
           ],
-          "prompt": "What is 2 ÷ 2?",
+          "prompt": "What is $2 \\div 2$?",
           "choices": [
+            {
+              "text": "$2$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
             {
               "text": "0",
               "isCorrect": false,
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
-            },
-            {
-              "text": "2",
-              "isCorrect": false,
-              "misconceptionTag": "forgot_to_apply_operation"
             },
             {
               "text": "1",
@@ -2206,140 +2031,123 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is isolated."
         },
         {
           "stepId": "compute_value",
           "rowUpdates": [
             {
-              "slotId": "isolated",
+              "slotId": "part1_coefficient_confirmed",
               "row": {
                 "cells": [
                   "x",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
-                  "3",
+                  "\\leq",
                   "\\phantom{0}",
+                  "3",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}"
                 ],
-                "spanNext": [
-                  0,
-                  5
-                ],
-                "successCols": [
-                  0,
-                  1,
-                  2,
-                  3
-                ],
-                "boxCols": [
-                  [
-                    0,
-                    1,
-                    2,
-                    3
-                  ]
-                ]
+                "highlight": "success"
               }
             }
           ],
-          "prompt": "6 ÷ 2 = ? What number completes the inequality?",
+          "prompt": "$6 \\div 2$ = ? What number completes the inequality?",
           "choices": [
             {
-              "text": "-3",
-              "isCorrect": false,
-              "misconceptionTag": "sign_error"
-            },
-            {
-              "text": "3",
+              "text": "$3$",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "6",
+              "text": "$12$",
               "isCorrect": false,
-              "misconceptionTag": "forgot_final_operation"
+              "misconceptionTag": "multiplied_instead"
+            },
+            {
+              "text": "$-3$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "6 ÷ 2 = 3. Same signs give a positive result."
+          "explanationOnCorrect": "$6 \\div 2 = 3$. Same signs give a positive result."
         },
         {
           "stepId": "eliminate_coefficient_2",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part2_line",
               "row": {
                 "cells": [
-                  "MARKEDFRACTION:2\u0006x\u00052",
-                  "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
-                  "\\dfrac{6}{2}",
-                  "\\;\\text{and}\\;",
                   "\\dfrac{2x}{2}",
                   "\\phantom{0}",
-                  "\\mkern1mu\\geq\\mkern1mu",
-                  "\\dfrac{-6}{2}"
+                  "\\geq",
+                  "\\phantom{0}",
+                  "\\dfrac{-6}{2}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
           ],
-          "prompt": "Now the second inequality, 2x ≥ -6. What undoes multiplying x by 2?",
+          "prompt": "Now the second inequality, $2x \\geq -6$. What undoes multiplying x by $2$?",
           "choices": [
-            {
-              "text": "Multiplying both sides by 2",
-              "isCorrect": false,
-              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
-            },
             {
               "text": "Dividing both sides by 2",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Adding 2 to both sides",
+              "text": "Subtracting 2 from both sides",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
+            {
+              "text": "Multiplying both sides by 2",
               "isCorrect": false,
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 cancels when we divide both sides by 2."
+          "explanationOnCorrect": "The coefficient $2$ cancels when you divide both sides by $2$.",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "part2_line",
+              "row": {
+                "cells": [
+                  "2x",
+                  "\\phantom{0}",
+                  "\\geq",
+                  "\\phantom{0}",
+                  "-6",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ]
         },
         {
           "stepId": "sign_flip_check_coefficient_2",
           "rowUpdates": [
             {
-              "slotId": "isolated",
+              "slotId": "part2_coefficient_confirmed",
               "row": {
                 "cells": [
-                  "x",
-                  "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
-                  "3",
                   "\\phantom{0}",
                   "\\phantom{0}",
+                  "\\geq",
                   "\\phantom{0}",
-                  "\\mkern1mu\\geq\\mkern1mu",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
-                ],
-                "successCols": [
-                  0,
-                  1,
-                  2,
-                  3
-                ],
-                "boxCols": [
-                  [
-                    0,
-                    1,
-                    2,
-                    3
-                  ]
                 ]
               }
             }
@@ -2347,78 +2155,60 @@
           "prompt": "Does the inequality sign flip here? (dividing both sides by 2)",
           "choices": [
             {
-              "text": "Yes, the sign flips",
-              "isCorrect": false,
-              "misconceptionTag": "flipped_when_not_needed"
-            },
-            {
               "text": "No, the sign stays the same",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "Yes, the sign flips",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "2 is positive, so dividing both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "$2$ is positive, so dividing both sides by it does not flip the inequality sign."
         },
         {
           "stepId": "confirm_coefficient_one_2",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part2_line",
               "row": {
                 "cells": [
                   "MARKEDFRACTION:2\u0006x\u00052",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
-                  "\\dfrac{6}{2}",
-                  "\\;\\text{and}\\;",
-                  "MARKEDFRACTION:2\u0006x\u00052",
+                  "\\geq",
                   "\\phantom{0}",
-                  "\\mkern1mu\\geq\\mkern1mu",
-                  "\\dfrac{-6}{2}"
+                  "\\dfrac{-6}{2}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             },
             {
-              "slotId": "isolated",
+              "slotId": "part2_coefficient_confirmed",
               "row": {
                 "cells": [
                   "x",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
-                  "3",
+                  "\\geq",
                   "\\phantom{0}",
-                  "x",
                   "\\phantom{0}",
-                  "\\mkern1mu\\geq\\mkern1mu",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
                   "\\phantom{0}"
-                ],
-                "spanNext": [
-                  0,
-                  5
-                ],
-                "successCols": [
-                  0,
-                  1,
-                  2,
-                  3
-                ],
-                "boxCols": [
-                  [
-                    0,
-                    1,
-                    2,
-                    3
-                  ]
                 ]
               }
             }
           ],
-          "prompt": "What is 2 ÷ 2?",
+          "prompt": "What is $2 \\div 2$?",
           "choices": [
             {
-              "text": "2",
+              "text": "0",
               "isCorrect": false,
-              "misconceptionTag": "forgot_to_apply_operation"
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
             },
             {
               "text": "1",
@@ -2426,81 +2216,53 @@
               "misconceptionTag": null
             },
             {
-              "text": "0",
+              "text": "$2$",
               "isCorrect": false,
-              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+              "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is isolated."
         },
         {
           "stepId": "compute_value_2",
           "rowUpdates": [
             {
-              "slotId": "isolated",
+              "slotId": "part2_coefficient_confirmed",
               "row": {
                 "cells": [
                   "x",
                   "\\phantom{0}",
-                  "\\mkern1mu\\leq\\mkern1mu",
-                  "3",
+                  "\\geq",
                   "\\phantom{0}",
-                  "x",
+                  "-3",
                   "\\phantom{0}",
-                  "\\mkern1mu\\geq\\mkern1mu",
-                  "-3"
-                ],
-                "spanNext": [
-                  0,
-                  5
-                ],
-                "successCols": [
-                  0,
-                  1,
-                  2,
-                  3,
-                  5,
-                  6,
-                  7,
-                  8
-                ],
-                "boxCols": [
-                  [
-                    0,
-                    1,
-                    2,
-                    3
-                  ],
-                  [
-                    5,
-                    6,
-                    7,
-                    8
-                  ]
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ],
                 "highlight": "success"
               }
             }
           ],
-          "prompt": "-6 ÷ 2 = ? What number completes the inequality?",
+          "prompt": "$-6 \\div 2$ = ? What number completes the inequality?",
           "choices": [
             {
-              "text": "3",
+              "text": "$-3$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$3$",
               "isCorrect": false,
               "misconceptionTag": "sign_error"
             },
             {
-              "text": "-6",
+              "text": "$-12$",
               "isCorrect": false,
-              "misconceptionTag": "forgot_final_operation"
-            },
-            {
-              "text": "-3",
-              "isCorrect": true,
-              "misconceptionTag": null
+              "misconceptionTag": "multiplied_instead"
             }
           ],
-          "explanationOnCorrect": "-6 ÷ 2 = -3. Different signs give a negative result."
+          "explanationOnCorrect": "$-6 \\div 2 = -3$. Different signs give a negative result."
         },
         {
           "stepId": "graph_solution",
@@ -2528,13 +2290,30 @@
               "misconceptionTag": "misreads_inequality_graph"
             }
           ],
-          "explanationOnCorrect": "A closed circle at -3 and at 3, shaded between them, matches x ≤ 3 and x ≥ -3. With \"and\", a number has to make both true, so only the numbers between -3 and 3 work. (This is the same as -3 ≤ x ≤ 3.)"
+          "explanationOnCorrect": "A closed circle at -3 and at 3, shaded between them, matches x ≤ 3 and x ≥ -3. With \"and\", a number has to make both true, so only the numbers between -3 and 3 work. (This is the same as -3 ≤ x ≤ 3.)",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "both_answers",
+              "row": {
+                "cells": [
+                  "x",
+                  "\\phantom{0}",
+                  "\\leq",
+                  "{3}",
+                  "\\;\\text{and}\\;",
+                  "x",
+                  "\\geq",
+                  "{-3}",
+                  "\\phantom{0}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ]
         }
       ],
-      "eqColumnIndex": 4,
-      "columnCount": 9,
-      "termAlign": "right",
-      "alignColumns": true
+      "eqColumnIndex": 2,
+      "columnCount": 9
     }
   }
 ]

@@ -276,3 +276,10 @@ Settled with the owner on two clickable models. Where this differs from Phases 5
 - Reciprocal: the choice step keeps "Multiply both sides by the reciprocal, 5/3." The calculation after it gets the action "Multiply 9 · 1/9 to get x alone." with the reason "A number times its reciprocal is 1, so x is alone."
 - Carried into `2b-actions-and-reasons.md`. **Derived by Claude Code from these, for the owner to confirm:** the other flip checks follow the same pattern (action "Symbol stays the same." or "Flip the symbol.", with the old one-line rule as the reason); the divide version of "coefficient becomes 1" reads "Divide 2 by 2 to get x alone." with the reason "A number divided by itself is 1, so x is alone."
 - `short-wording-drafts.md` was written before these answers; where the two differ, `2b-actions-and-reasons.md` is current.
+
+### Branches brought together, 2026-11-30
+
+- `australian-method` (Australian method, factoring trinomials, common factors, Start over, two equations solved one under the other) was merged into `solver-redesign` with no conflicts. That work is **not yet published**: it still waits for the owner's Safari check on `australian-method`, and a push to `main` needs the owner's yes.
+- `npm test`: 227 checks pass. Nine snapshots were refreshed for the skills that work changed on purpose, three snapshots were added for the new generators, and routing tests were added for typed factoring problems.
+- Still not on this branch's base: nothing. (`expression-over-number` is already inside `solver-redesign`.)
+- **Next: Phase 3 (wording).** The owner said building may start on the unreviewed drafts.

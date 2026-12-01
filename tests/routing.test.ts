@@ -60,7 +60,16 @@ const ROUTES: [typed: string, skills: string[]][] = [
   ["2x^2 = 50", ["roots"]],
   ["x^2 + 5x + 6 = 0", ["quadFactor"]],
   ["x^2 - x - 12 = 0", ["quadFactor"]],
-  ["2x^2 + 7x + 3 = 0", ["quadSlip"]],
+  // (a leading number: both methods are offered, slip and slide first)
+  ["2x^2 + 7x + 3 = 0", ["quadSlip", "quadAus"]],
+  // an x in every term: the common factor comes out first
+  ["4x^3 + 14x^2 + 12x = 0", ["quadSlip", "quadAus"]],
+  ["x^3 + 5x^2 + 6x = 0", ["quadFactor"]],
+  // factoring only (no "= 0")
+  ["x^2 + 5x + 6", ["factorExpr"]],
+  ["2x^2 + 7x + 3", ["factorExpr", "factorExpr"]],
+  ["4x^2 + 14x + 12", ["factorExpr", "factorExpr"]],
+  ["2x^3 + 7x^2 + 6x", ["factorExpr", "factorExpr"]],
   // expressions
   ["3x + 2x + 4", ["exprCombine"]],
   ["4x - 7 + 2x + 1", ["exprCombine"]],
@@ -102,8 +111,9 @@ describe("typed-problem routing", () => {
   for (const [typed, skills] of ROUTES) {
     it(`${typed}  ->  ${skills.join(" | ")}`, () => {
       // (an expression, with no "=" or inequality symbol, is read by the
-      // router itself rather than by the equation parser)
-      if (/[=<>]/.test(typed)) expect(parseInput(typed).ok).toBe(true);
+      // router itself rather than by the equation parser; so is an equation
+      // with a power above 2, whose common factor the router takes out)
+      if (/[=<>]/.test(typed) && !/\^[3-9]/.test(typed)) expect(parseInput(typed).ok).toBe(true);
       const routed = routeInput(typed);
       expect(routed.ok, routed.ok ? "" : routed.error).toBe(true);
       if (!routed.ok) return;

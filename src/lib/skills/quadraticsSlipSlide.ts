@@ -17,7 +17,7 @@ import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
 import { BLANK, randInt, renderConstant, renderMultiplyTerm, shuffle } from "./isolateVariableCore";
 import type { ComparisonSymbol } from "./inequalityCore";
 import { REL, JOIN, buildTwoPart, withCorrect, dedup } from "./compoundInequalities";
-import { factorNumbers, factorPairs, zeroLeftText, zeroLeftLine } from "./quadraticsFactoring";
+import { factorNumbers, factorPairs, zeroLeftText, zeroLeftLine, exprLine, EXPR_LAYOUT, withFront, type FactorOptions } from "./quadraticsFactoring";
 
 export interface SlipProblem {
   a: number; // a x² + b x + c = 0, a ≥ 2
@@ -44,7 +44,7 @@ export function quadTex(a: number, b: number, c: number, x: string = "x"): strin
 const quadText = (a: number, b: number, c: number, x: string) => quadTex(a, b, c, x).replace("^2", "²");
 
 // (x + p/a) - a fraction stays a fraction; written over a with no reducing
-const overA = (p: number, a: number, x: string, hl = false) => `(${x} ${p < 0 ? "-" : "+"} \\dfrac{${Math.abs(p)}}{${hl ? hlNum(a) : a}})`;
+const overA = (p: number, a: number, x: string, hl = false) => `(${x} ${p < 0 ? "-" : "+"} \\dfrac{${Math.abs(p)}}{${hl ? redNum(a) : a}})`;
 // (x + r/s) in lowest terms, or (x + r) when it's whole
 function reduced(p: number, a: number): { r: number; s: number } {
   const g = gcd(p, a);
@@ -78,16 +78,22 @@ export function slipNumbers(prob: SlipProblem): [number, number] | null {
 // on - written as a plain bold number, so it sits right against its x² and
 // stays centered under a fraction bar.
 export const hlNum = (n: number) => `\\textcolor{#2e6fa3}{\\mathbf{${n}}}`;
+// ...and in bold red: the number that slid over, where it gets divided back out
+const redNum = (n: number) => `\\textcolor{#e2574c}{\\mathbf{${n}}}`;
 
 export function buildSlipInstance(
   prob: SlipProblem,
   x: string = "x",
   // steps that get it ready first, and the line where ax² + bx + c ends up
-  prelude?: { initialRow: GridRow; steps: SolverStep[]; trinomial?: { slotId: string; row: GridRow }; zeroLeft?: boolean }
+  prelude?: { initialRow: GridRow; steps: SolverStep[]; trinomial?: { slotId: string; row: GridRow }; zeroLeft?: boolean },
+  opts?: FactorOptions
 ): SolverInstance {
+  // (factoring only: an expression, with nothing to solve at the end)
+  const fo = !!opts?.factorOnly;
+  const W = withFront(fo ? opts?.front : undefined);
   // (a 0 on the left - "0 = 2x² + 7x + 3" - stays on the left on every line)
   const zl = !!prelude?.zeroLeft;
-  const eq0 = (t: string) => (zl ? `0 = ${t}` : `${t} = 0`);
+  const eq0 = (t: string) => (fo ? t : zl ? `0 = ${t}` : `${t} = 0`);
   const { a, b, c } = prob;
   const fn = slipNumbers(prob);
   if (!fn) throw new Error("slip and slide doesn't apply");
@@ -98,8 +104,8 @@ export function buildSlipInstance(
   const pairText = ([d, e]: [number, number]) => `${d} and ${e}`;
   const chosen = pairs.findIndex(([d, e]) => (d === Math.abs(p) && e === Math.abs(q)) || (d === Math.abs(q) && e === Math.abs(p)));
 
-  const line = (term: string): GridRow =>
-    zl ? zeroLeftLine("0", term) : { cells: [term, BLANK, REL(EQ), "0", BLANK, BLANK, BLANK, BLANK, BLANK], spanNext: [0], noWidthCols: [0, 3] };
+  const line = (term: string, highlight?: GridRow["highlight"]): GridRow =>
+    fo ? exprLine(term, highlight) : zl ? zeroLeftLine("0", term) : { cells: [term, BLANK, REL(EQ), "0", BLANK, BLANK, BLANK, BLANK, BLANK], spanNext: [0], noWidthCols: [0, 3] };
   // the factors' line: the slide back (dividing by a) happens right on it,
   // lined up on the baseline so nothing shifts when the fractions appear
   const factorLine = (term: string): GridRow => ({ ...line(term), baseline: true });
@@ -107,11 +113,30 @@ export function buildSlipInstance(
   // (getting it ready - one side 0, a GCF out - comes first, when needed)
   const steps: SolverStep[] = prelude ? [...prelude.steps] : [];
 
+  // The line ax² + bx + c is on - the problem itself, or the parentheses once a
+  // common factor is out ("2x(2x² + 7x + 3)"). Its first number (a) and last
+  // number (c) are called out in bold: both blue while they're multiplied
+  // (the slip), then a in red when it's divided back out (the slide).
+  const tri = prelude?.trinomial ?? { slotId: "__initial__", row: initialRow };
+  const leadAt = new RegExp(`(^|[(}\\s])${a}(${x}\\^2)(?! = 0)`);
+  const lastAt = /([+-]) (\d+)(\}*\)?)$/;
+  const marked = (first: (n: number) => string): GridRow => ({
+    ...tri.row,
+    cells: tri.row.cells.map((cell) =>
+      leadAt.test(cell)
+        ? cell.replace(leadAt, (_m, open: string, rest: string) => `${open}${first(a)}${rest}`).replace(lastAt, (_m, sign: string, num: string, tail: string) => `${sign} ${hlNum(Number(num))}${tail}`)
+        : cell
+    ),
+  });
+
   // ---------- 1. slip: a times c ----------
   const slid = quadTex(1, b, ac, x);
+  // (the new last number, bold blue too)
+  const slidHl = slid.replace(/(\d+)$/, (num) => hlNum(Number(num)));
   steps.push({
     stepId: "slip_multiply",
-    rowUpdates: [{ slotId: "slipped", row: line(slid) }],
+    rowUpdatesOnShow: [{ slotId: tri.slotId, row: marked(hlNum) }],
+    rowUpdates: [{ slotId: "slipped", row: line(W(slidHl, "sum")) }],
     prompt: `We're going to use the slip and slide method. What is ${a} × ${paren(c)}?`,
     choices: withCorrect(`${ac}`, dedup(`${ac}`, [
       { text: `${a + c}`, tag: "adds_instead_of_multiplies" },
@@ -144,13 +169,13 @@ export function buildSlipInstance(
   const [small, big] = [Math.min(Math.abs(p), Math.abs(q)), Math.max(Math.abs(p), Math.abs(q))];
   steps.push({
     stepId: "factor_pick_pair",
-    rowUpdates: [{ slotId: "factored", row: factorLine(blanks) }],
+    rowUpdates: [{ slotId: "factored", row: factorLine(W(blanks, "product")) }],
     prompt: `Of these factor pairs, which one multiplies to ${ac} and adds to give ${b}? (Each number can be positive or negative.)`,
     choices: shuffle(pairChoices),
     explanationOnCorrect:
       ac < 0
-        ? `${small} and ${big} are ${big - small} apart, so with one of them negative they can add to ${b}. The two blanks are for these numbers - next, their signs.`
-        : `${small} + ${big} = ${small + big}, so with the same sign on both they can add to ${b}. The two blanks are for these numbers - next, their signs.`,
+        ? `${small} and ${big} are ${big - small} apart, so with one of them negative they can add to ${b}. The two blanks are for these numbers.`
+        : `${small} + ${big} = ${small + big}, so with the same sign on both they can add to ${b}. The two blanks are for these numbers.`,
     sideList: { ...list, marked: chosen },
   });
   const fac = (u: number, v: number) => `(${x} ${signed(u)})(${x} ${signed(v)})`;
@@ -164,7 +189,7 @@ export function buildSlipInstance(
   }
   steps.push({
     stepId: "factor_signs",
-    rowUpdates: [{ slotId: "factored", row: factorLine(fac(p, q)) }],
+    rowUpdates: [{ slotId: "factored", row: factorLine(W(fac(p, q), "product")) }],
     prompt: `The two numbers have to multiply to ${ac} and add to ${b}. Which signs make that work?`,
     choices: shuffle(signChoices.slice(0, 4)),
     explanationOnCorrect: `${paren(p)} × ${paren(q)} = ${ac} and ${paren(p)} + ${paren(q)} = ${b}, so ${quadText(1, b, ac, x)} factors as ${$(fac(p, q))}.`,
@@ -176,13 +201,11 @@ export function buildSlipInstance(
   const dividedText = $(divided);
   // the line ax² + bx + c = 0 is on: its leading coefficient is called out
   // while the question is asked
-  const tri = prelude?.trinomial ?? { slotId: "__initial__", row: initialRow };
-  const lead = `${a}${x}^2`;
-  const triHl: GridRow = { ...tri.row, cells: tri.row.cells.map((cell) => (cell.startsWith(lead) ? `${hlNum(a)}${cell.slice(String(a).length)}` : cell)) };
+  const triHl = marked(redNum);
   steps.push({
     stepId: "slide_divide",
     rowUpdatesOnShow: [{ slotId: tri.slotId, row: triHl }],
-    rowUpdates: [{ slotId: "factored", row: factorLine(dividedHl) }],
+    rowUpdates: [{ slotId: "factored", row: factorLine(W(dividedHl, "product")) }],
     prompt: `Now slide the ${a} back: divide both numbers by ${a}. Which is right?`,
     choices: shuffle<Choice>([
       { text: $(divided), isCorrect: true, misconceptionTag: null },
@@ -199,7 +222,7 @@ export function buildSlipInstance(
     const unreduced = `${overA(p, a, x)}${overA(q, a, x)}`;
     steps.push({
       stepId: "slide_reduce",
-      rowUpdates: [{ slotId: "reduced", row: line(red) }],
+      rowUpdates: [{ slotId: "reduced", row: line(W(red, "product")) }],
       prompt: "Reduce the fractions. What does it become?",
       choices: shuffle<Choice>([
         { text: $(red), isCorrect: true, misconceptionTag: null },
@@ -221,7 +244,7 @@ export function buildSlipInstance(
   const bad1 = `${reducedTex(p, a, x).replace(/\\dfrac\{(\d+)\}\{(\d+)\}/, "$1")}${reducedTex(q, a, x).replace(/\\dfrac\{(\d+)\}\{(\d+)\}/, "$1")}`;
   steps.push({
     stepId: "bottoms_up",
-    rowUpdates: [{ slotId: "bottoms_up", row: line(bottoms) }],
+    rowUpdates: [{ slotId: "bottoms_up", row: line(W(bottoms, "product"), fo ? "success" : undefined) }],
     prompt: "Bottoms slide: the bottom number of a fraction that's left slides to the front of the x. What does it become?",
     choices: withCorrect($(bottoms), dedup($(bottoms), [
       { text: $(bad1), tag: "drops_the_denominator" },
@@ -245,6 +268,9 @@ export function buildSlipInstance(
       })
       .join(", and ")}. So it factors as ${$(bottoms)}.`,
   });
+
+  // (factoring only: the factored form is the answer)
+  if (fo) return { initialRow, steps, ...EXPR_LAYOUT };
 
   // ---------- 6. zero product, then solve both ----------
   const f1 = reduced(p, a);
@@ -272,6 +298,7 @@ export function buildSlipInstance(
     zp.choices = zp.choices.map((ch) => ({ ...ch, text: zeroLeftText(ch.text) }));
     zp.explanationOnCorrect = `The only way a product is 0 is if one of the factors is 0. So ${zeroLeftText(ans)}.`;
   }
+  // (one under the other: buildTwoPart lays them out)
   return buildTwoPart(
     { kind: "twoPart", join: "or", p1: { a: f1.s, b: f1.r, sym: EQ, rhs: 0 }, p2: { a: f2.s, b: f2.r, sym: EQ, rhs: 0 } },
     x,

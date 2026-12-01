@@ -17,6 +17,10 @@ import type { ComparisonSymbol } from "./inequalityCore";
 import { REL, JOIN, buildTwoPart, withCorrect, dedup, divideChoices, coefficientOneStep } from "./compoundInequalities";
 import { buildFactorInstance, factorNumbers, generateFactorProblem, zeroLeftText, zeroLeftLine } from "./quadraticsFactoring";
 import { buildSlipInstance, slipNumbers, generateSlipProblem } from "./quadraticsSlipSlide";
+import { buildAustralianInstance } from "./quadraticsAustralian";
+
+// The two ways to factor ax² + bx + c when a isn't 1.
+export type LeadingMethod = "slip" | "australian";
 
 export interface QuadTerm {
   coef: number;
@@ -128,7 +132,8 @@ export function quadSkill(q: QuadInput): "factor" | "slip" {
   return a / g === 1 ? "factor" : "slip";
 }
 
-export function buildQuadraticInstance(q: QuadInput, x: string = "x"): SolverInstance {
+export function buildQuadraticInstance(q: QuadInput, x: string = "x", method: LeadingMethod = "slip"): SolverInstance {
+  const buildLeading = method === "australian" ? buildAustralianInstance : buildSlipInstance;
   const err = quadProblemError(q);
   if (err) throw new Error(err);
   const { a, b, c, flip, moved } = standardForm(q);
@@ -281,22 +286,24 @@ export function buildQuadraticInstance(q: QuadInput, x: string = "x"): SolverIns
         ...(g > 1 ? [{ text: `${g}`, tag: "missed_the_x" }] : [{ text: "1", tag: "missed_the_x" }]),
         { text: $(renderMultiplyTerm(Math.abs(b), x)), tag: "too_big_a_factor" },
       ], 2)),
-      explanationOnCorrect: `${$(gx)} goes into both terms, so it comes out in front. Next, what's left of each term.`,
+      explanationOnCorrect: `${$(gx)} goes into both terms, so it comes out in front.`,
     });
     // each term divided by the GCF
     const termTex = (n: number, pw: number) => `${n < 0 ? "-" : ""}${monoTex(n, pw, x)}`;
     const quotients: [number, number, number][] = [[a, 2, ia], [b, 1, ib]];
     quotients.forEach(([coef, pw, qv], k) => {
-      const right = $(termTex(qv, pw - 1));
+      // (a term after the first is written with its sign, "+7x", the way it goes inside the parentheses)
+      const opt = (n: number, p: number) => $(`${k > 0 && n > 0 ? "+" : ""}${termTex(n, p)}`);
+      const right = opt(qv, pw - 1);
       steps.push({
         stepId: k === 0 ? "gcf_divide_term" : `gcf_divide_term_${k + 1}`,
         rowUpdates: [{ slotId: "setup_gcf", row: partial(k + 1) }],
         prompt: `What is ${$(`${termTex(coef, pw)} \\div ${gx}`)}?`,
         choices: withCorrect(right, dedup(right, [
-          { text: $(termTex(qv, pw)), tag: "kept_the_x" },
-          { text: $(termTex(-qv, pw - 1)), tag: "sign_error" },
-          { text: $(termTex(coef, pw - 1)), tag: "divided_only_the_x" },
-          { text: $(termTex(qv * 2 + 1, pw - 1)), tag: "arithmetic_slip" },
+          { text: opt(qv, pw), tag: "kept_the_x" },
+          { text: opt(-qv, pw - 1), tag: "sign_error" },
+          { text: opt(coef, pw - 1), tag: "divided_only_the_x" },
+          { text: opt(qv * 2 + 1, pw - 1), tag: "arithmetic_slip" },
         ], 2)),
         explanationOnCorrect: `${$(`${termTex(coef, pw)} \\div ${gx} = ${termTex(qv, pw - 1)}`)}.${k === quotients.length - 1 ? ` So it factors as ${$(eq0(factored))}.` : ""}`,
       });
@@ -346,22 +353,24 @@ export function buildQuadraticInstance(q: QuadInput, x: string = "x"): SolverIns
         { text: "1", tag: "missed_the_gcf" },
         { text: `${g * 2}`, tag: "not_a_factor_of_every_term" },
       ], 2)),
-      explanationOnCorrect: `${g} goes into ${a}, ${b}, and ${c}, so it comes out in front. Next, divide each term by ${g}.`,
+      explanationOnCorrect: `${g} goes into ${a}, ${b}, and ${c}, so it comes out in front.`,
     });
     // each term divided by the GCF
     const termTex = (n: number, pw: number) => (pw === 0 ? `${n}` : `${n < 0 ? "-" : ""}${monoTex(n, pw, x)}`);
     const quotients: [number, number, number][] = [[a, 2, ia], [b, 1, ib], [c, 0, ic]];
     quotients.forEach(([coef, pw, qv], k) => {
-      const right = $(termTex(qv, pw));
+      // (a term after the first is written with its sign, "+7x", the way it goes inside the parentheses)
+      const opt = (n: number, p: number) => $(`${k > 0 && n > 0 ? "+" : ""}${termTex(n, p)}`);
+      const right = opt(qv, pw);
       steps.push({
         stepId: k === 0 ? "gcf_divide_term" : `gcf_divide_term_${k + 1}`,
         rowUpdates: [{ slotId: "setup_gcf", row: partial(k + 1) }],
         prompt: `What is ${$(`${termTex(coef, pw)} \\div ${g}`)}?`,
         choices: withCorrect(right, dedup(right, [
-          { text: $(termTex(coef * g, pw)), tag: "multiplied_instead" },
-          { text: $(termTex(-qv, pw)), tag: "sign_error" },
-          { text: $(termTex(coef - g, pw)), tag: "subtracted_instead" },
-          { text: $(termTex(qv + 1, pw)), tag: "arithmetic_slip" },
+          { text: opt(coef * g, pw), tag: "multiplied_instead" },
+          { text: opt(-qv, pw), tag: "sign_error" },
+          { text: opt(coef - g, pw), tag: "subtracted_instead" },
+          { text: opt(qv + 1, pw), tag: "arithmetic_slip" },
         ], 2)),
         explanationOnCorrect: `${$(`${termTex(coef, pw)} \\div ${g} = ${termTex(qv, pw)}`)}.${k === quotients.length - 1 ? ` So it factors as ${$(eq0(factored))}.` : ""}`,
       });
@@ -387,8 +396,8 @@ export function buildQuadraticInstance(q: QuadInput, x: string = "x"): SolverIns
     trinomialAt = { slotId: "setup_inner", row: workLine(inner) };
   }
 
-  if (!moved && g === 1 && !zl) return ia === 1 ? buildFactorInstance({ b: ib, c: ic }, x) : buildSlipInstance({ a: ia, b: ib, c: ic }, x);
-  return ia === 1 ? buildFactorInstance({ b: ib, c: ic }, x, prelude()) : buildSlipInstance({ a: ia, b: ib, c: ic }, x, prelude());
+  if (!moved && g === 1 && !zl) return ia === 1 ? buildFactorInstance({ b: ib, c: ic }, x) : buildLeading({ a: ia, b: ib, c: ic }, x);
+  return ia === 1 ? buildFactorInstance({ b: ib, c: ic }, x, prelude()) : buildLeading({ a: ia, b: ib, c: ic }, x, prelude());
 }
 
 // ---------- practice problems ----------
@@ -424,4 +433,14 @@ export function generateFactorPractice(): SolverInstance {
 export function generateSlipPractice(): SolverInstance {
   const p = generateSlipProblem();
   return buildQuadraticInstance(practice(p.a, p.b, p.c));
+}
+// A practice problem with a number in front of x², on its own - so the
+// practice page can work the same problem by either method.
+export function generateLeadingProblem(): QuadInput {
+  const p = generateSlipProblem();
+  return practice(p.a, p.b, p.c);
+}
+// (the same problems, worked with the Australian method)
+export function generateAustralianPractice(): SolverInstance {
+  return buildQuadraticInstance(generateLeadingProblem(), "x", "australian");
 }

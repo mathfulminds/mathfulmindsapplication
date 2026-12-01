@@ -32,7 +32,7 @@
               "misconceptionTag": "picks_wrong_term"
             }
           ],
-          "explanationOnCorrect": "$2x$ has the $x$. We'll move everything else away from it, then undo what multiplies $x$."
+          "explanationOnCorrect": "$2x$ has the $x$."
         },
         {
           "stepId": "goal_move_term",
@@ -315,7 +315,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$6x$ has the $x$. We'll move everything else away from it, then undo what multiplies $x$."
+          "explanationOnCorrect": "$6x$ has the $x$."
         },
         {
           "stepId": "goal_move_term",
@@ -598,7 +598,7 @@
               "misconceptionTag": "picks_wrong_term"
             }
           ],
-          "explanationOnCorrect": "$4x$ has the $x$. We'll move everything else away from it, then undo what multiplies $x$."
+          "explanationOnCorrect": "$4x$ has the $x$."
         },
         {
           "stepId": "goal_move_term",

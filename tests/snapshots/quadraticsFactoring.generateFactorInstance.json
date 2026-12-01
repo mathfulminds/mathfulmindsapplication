@@ -99,7 +99,7 @@
               "misconceptionTag": "wrong_factor_pair"
             }
           ],
-          "explanationOnCorrect": "2 and 9 are 7 apart, so with one of them negative they can add to 7. The two blanks are for these numbers - next, their signs.",
+          "explanationOnCorrect": "2 and 9 are 7 apart, so with one of them negative they can add to 7. The two blanks are for these numbers.",
           "sideList": {
             "title": "Factor pairs of 18",
             "items": [
@@ -166,18 +166,18 @@
           "stepId": "factor_zero_product",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part1_line",
               "row": {
                 "cells": [
                   "x",
                   "+\\hspace{0.5em}9",
-                  "\\mkern1mu=\\mkern1mu",
+                  "=",
+                  "\\phantom{0}",
                   "0",
-                  "\\;\\text{or}\\;",
-                  "x",
-                  "-\\hspace{0.5em}2",
-                  "\\mkern1mu=\\mkern1mu",
-                  "0"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
@@ -203,17 +203,17 @@
           "explanationOnCorrect": "The only way a product is 0 is if one of the factors is 0. So x + 9 = 0 or x - 2 = 0."
         },
         {
-          "stepId": "goal_eliminate_constant",
+          "stepId": "goal_constant",
           "rowUpdates": [
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part1_cancel_const_annotation",
               "row": {
                 "cells": [
                   "\\phantom{0}",
                   "-9",
+                  "",
                   "\\phantom{0}",
                   "-9",
-                  "",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
@@ -222,13 +222,8 @@
               }
             }
           ],
-          "prompt": "Start with the first equation, x + 9 = 0. What undoes the +9?",
+          "prompt": "Start with the first equation, $x + 9 = 0$. Let's move the constant to the right side. What undoes $+9$?",
           "choices": [
-            {
-              "text": "Subtracting 9 from the side with x only",
-              "isCorrect": false,
-              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
-            },
             {
               "text": "Subtracting 9 from both sides",
               "isCorrect": true,
@@ -238,38 +233,43 @@
               "text": "Adding 9 to both sides",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Dividing both sides by 9",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting 9 from both sides."
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part1_line",
               "row": {
                 "cells": [
                   "x",
                   "MARKEDTERM:+\\hspace{0.5em}9",
-                  "\\mkern1mu=\\mkern1mu",
+                  "=",
+                  "\\phantom{0}",
                   "0",
-                  "\\;\\text{or}\\;",
-                  "x",
-                  "-\\hspace{0.5em}2",
-                  "\\mkern1mu=\\mkern1mu",
-                  "0"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             },
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part1_cancel_const_annotation",
               "row": {
                 "cells": [
                   "\\phantom{0}",
                   "MARKEDTERM:-9",
+                  "",
                   "\\phantom{0}",
                   "-9",
-                  "",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
@@ -278,12 +278,12 @@
               }
             }
           ],
-          "prompt": "What is 9 - 9?",
+          "prompt": "What is $9 - 9$?",
           "choices": [
             {
-              "text": "9",
+              "text": "$18$",
               "isCorrect": false,
-              "misconceptionTag": "forgot_to_apply_operation"
+              "misconceptionTag": "flipped_the_operation"
             },
             {
               "text": "0",
@@ -291,9 +291,9 @@
               "misconceptionTag": null
             },
             {
-              "text": "18",
+              "text": "$9$",
               "isCorrect": false,
-              "misconceptionTag": "flipped_the_operation"
+              "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
           "explanationOnCorrect": "The constants are opposites resulting in 0."
@@ -302,140 +302,146 @@
           "stepId": "combine_constant",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part1_after_const_elim",
               "row": {
                 "cells": [
                   "x",
                   "\\phantom{0}",
-                  "\\mkern1mu=\\mkern1mu",
-                  "-9",
+                  "=",
                   "\\phantom{0}",
+                  "-9",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}"
                 ],
-                "spanNext": [
-                  0,
-                  5
-                ],
-                "successCols": [
-                  0,
-                  1,
-                  2,
-                  3
-                ],
-                "boxCols": [
-                  [
-                    0,
-                    1,
-                    2,
-                    3
-                  ]
-                ]
+                "highlight": "success"
               }
             }
           ],
-          "prompt": "What is 0 - 9?",
+          "prompt": "What is $0 - 9$?",
           "choices": [
             {
-              "text": "9",
-              "isCorrect": false,
-              "misconceptionTag": "flipped_the_operation"
-            },
-            {
-              "text": "-8",
+              "text": "$-8$",
               "isCorrect": false,
               "misconceptionTag": "arithmetic_slip"
             },
             {
-              "text": "-9",
+              "text": "$9$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$-9$",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to -9. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "The terms combine to $-9$. Since the coefficient of x is already 1, this is the final answer."
         },
         {
-          "stepId": "goal_eliminate_constant_2",
+          "stepId": "goal_constant_2",
           "rowUpdates": [
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part2_cancel_const_annotation",
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "MARKEDTERM:-9",
-                  "\\phantom{0}",
-                  "-9",
+                  "+2",
                   "",
                   "\\phantom{0}",
                   "+2",
                   "\\phantom{0}",
-                  "+2"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
           ],
-          "prompt": "Now the second equation, x - 2 = 0. What undoes the -2?",
+          "prompt": "Now the second equation, $x - 2 = 0$. Let's move the constant to the right side. What undoes $-2$?",
           "choices": [
+            {
+              "text": "Adding 2 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
             {
               "text": "Subtracting 2 from both sides",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
             },
             {
-              "text": "Adding 2 to the side with x only",
+              "text": "Multiplying both sides by 2",
               "isCorrect": false,
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
-            },
-            {
-              "text": "Adding 2 to both sides",
-              "isCorrect": true,
-              "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo subtraction by adding 2 to both sides."
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "part2_line",
+              "row": {
+                "cells": [
+                  "x",
+                  "-\\hspace{0.5em}2",
+                  "=",
+                  "\\phantom{0}",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ]
         },
         {
           "stepId": "cancel_constant_2",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part2_line",
               "row": {
                 "cells": [
                   "x",
-                  "MARKEDTERM:+\\hspace{0.5em}9",
-                  "\\mkern1mu=\\mkern1mu",
-                  "0",
-                  "\\;\\text{or}\\;",
-                  "x",
                   "MARKEDTERM:-\\hspace{0.5em}2",
-                  "\\mkern1mu=\\mkern1mu",
-                  "0"
+                  "=",
+                  "\\phantom{0}",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             },
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part2_cancel_const_annotation",
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "MARKEDTERM:-9",
-                  "\\phantom{0}",
-                  "-9",
+                  "MARKEDTERM:+2",
                   "",
                   "\\phantom{0}",
-                  "MARKEDTERM:+2",
+                  "+2",
                   "\\phantom{0}",
-                  "+2"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
           ],
-          "prompt": "What is -2 + 2?",
+          "prompt": "What is $-2 + 2$?",
           "choices": [
             {
-              "text": "4",
+              "text": "$2$",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
+            {
+              "text": "$4$",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
             },
@@ -443,11 +449,6 @@
               "text": "0",
               "isCorrect": true,
               "misconceptionTag": null
-            },
-            {
-              "text": "2",
-              "isCorrect": false,
-              "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
           "explanationOnCorrect": "The constants are opposites resulting in 0."
@@ -456,76 +457,46 @@
           "stepId": "combine_constant_2",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part2_after_const_elim",
               "row": {
                 "cells": [
                   "x",
                   "\\phantom{0}",
-                  "\\mkern1mu=\\mkern1mu",
-                  "-9",
+                  "=",
                   "\\phantom{0}",
-                  "x",
+                  "2",
                   "\\phantom{0}",
-                  "\\mkern1mu=\\mkern1mu",
-                  "2"
-                ],
-                "spanNext": [
-                  0,
-                  5
-                ],
-                "successCols": [
-                  0,
-                  1,
-                  2,
-                  3,
-                  5,
-                  6,
-                  7,
-                  8
-                ],
-                "boxCols": [
-                  [
-                    0,
-                    1,
-                    2,
-                    3
-                  ],
-                  [
-                    5,
-                    6,
-                    7,
-                    8
-                  ]
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ],
                 "highlight": "success"
               }
             }
           ],
-          "prompt": "What is 0 + 2?",
+          "prompt": "What is $0 + 2$?",
           "choices": [
             {
-              "text": "-2",
-              "isCorrect": false,
-              "misconceptionTag": "flipped_the_operation"
+              "text": "$2$",
+              "isCorrect": true,
+              "misconceptionTag": null
             },
             {
-              "text": "3",
+              "text": "$3$",
               "isCorrect": false,
               "misconceptionTag": "arithmetic_slip"
             },
             {
-              "text": "2",
-              "isCorrect": true,
-              "misconceptionTag": null
+              "text": "$-2$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 2. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "The terms combine to $2$. Since the coefficient of x is already 1, this is the final answer."
         }
       ],
-      "eqColumnIndex": 4,
-      "columnCount": 9,
-      "termAlign": "right",
-      "alignColumns": true
+      "eqColumnIndex": 2,
+      "columnCount": 9
     }
   },
   {
@@ -628,7 +599,7 @@
               "misconceptionTag": "wrong_factor_pair"
             }
           ],
-          "explanationOnCorrect": "3 and 4 are 1 apart, so with one of them negative they can add to -1. The two blanks are for these numbers - next, their signs.",
+          "explanationOnCorrect": "3 and 4 are 1 apart, so with one of them negative they can add to -1. The two blanks are for these numbers.",
           "sideList": {
             "title": "Factor pairs of 12",
             "items": [
@@ -695,18 +666,18 @@
           "stepId": "factor_zero_product",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part1_line",
               "row": {
                 "cells": [
                   "x",
                   "-\\hspace{0.5em}4",
-                  "\\mkern1mu=\\mkern1mu",
+                  "=",
+                  "\\phantom{0}",
                   "0",
-                  "\\;\\text{or}\\;",
-                  "x",
-                  "+\\hspace{0.5em}3",
-                  "\\mkern1mu=\\mkern1mu",
-                  "0"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
@@ -732,17 +703,17 @@
           "explanationOnCorrect": "The only way a product is 0 is if one of the factors is 0. So x - 4 = 0 or x + 3 = 0."
         },
         {
-          "stepId": "goal_eliminate_constant",
+          "stepId": "goal_constant",
           "rowUpdates": [
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part1_cancel_const_annotation",
               "row": {
                 "cells": [
                   "\\phantom{0}",
                   "+4",
+                  "",
                   "\\phantom{0}",
                   "+4",
-                  "",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
@@ -751,17 +722,17 @@
               }
             }
           ],
-          "prompt": "Start with the first equation, x - 4 = 0. What undoes the -4?",
+          "prompt": "Start with the first equation, $x - 4 = 0$. Let's move the constant to the right side. What undoes $-4$?",
           "choices": [
+            {
+              "text": "Multiplying both sides by 4",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
             {
               "text": "Subtracting 4 from both sides",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
-            },
-            {
-              "text": "Adding 4 to the side with x only",
-              "isCorrect": false,
-              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             },
             {
               "text": "Adding 4 to both sides",
@@ -769,36 +740,36 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo subtraction by adding 4 to both sides."
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part1_line",
               "row": {
                 "cells": [
                   "x",
                   "MARKEDTERM:-\\hspace{0.5em}4",
-                  "\\mkern1mu=\\mkern1mu",
+                  "=",
+                  "\\phantom{0}",
                   "0",
-                  "\\;\\text{or}\\;",
-                  "x",
-                  "+\\hspace{0.5em}3",
-                  "\\mkern1mu=\\mkern1mu",
-                  "0"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             },
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part1_cancel_const_annotation",
               "row": {
                 "cells": [
                   "\\phantom{0}",
                   "MARKEDTERM:+4",
+                  "",
                   "\\phantom{0}",
                   "+4",
-                  "",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
@@ -807,20 +778,20 @@
               }
             }
           ],
-          "prompt": "What is -4 + 4?",
+          "prompt": "What is $-4 + 4$?",
           "choices": [
+            {
+              "text": "$8$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
             {
               "text": "0",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "8",
-              "isCorrect": false,
-              "misconceptionTag": "flipped_the_operation"
-            },
-            {
-              "text": "4",
+              "text": "$4$",
               "isCorrect": false,
               "misconceptionTag": "forgot_to_apply_operation"
             }
@@ -831,89 +802,67 @@
           "stepId": "combine_constant",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part1_after_const_elim",
               "row": {
                 "cells": [
                   "x",
                   "\\phantom{0}",
-                  "\\mkern1mu=\\mkern1mu",
-                  "4",
+                  "=",
                   "\\phantom{0}",
+                  "4",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}"
                 ],
-                "spanNext": [
-                  0,
-                  5
-                ],
-                "successCols": [
-                  0,
-                  1,
-                  2,
-                  3
-                ],
-                "boxCols": [
-                  [
-                    0,
-                    1,
-                    2,
-                    3
-                  ]
-                ]
+                "highlight": "success"
               }
             }
           ],
-          "prompt": "What is 0 + 4?",
+          "prompt": "What is $0 + 4$?",
           "choices": [
             {
-              "text": "5",
+              "text": "$4$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$5$",
               "isCorrect": false,
               "misconceptionTag": "arithmetic_slip"
             },
             {
-              "text": "-4",
+              "text": "$-4$",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
-            },
-            {
-              "text": "4",
-              "isCorrect": true,
-              "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to 4. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "The terms combine to $4$. Since the coefficient of x is already 1, this is the final answer."
         },
         {
-          "stepId": "goal_eliminate_constant_2",
+          "stepId": "goal_constant_2",
           "rowUpdates": [
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part2_cancel_const_annotation",
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "MARKEDTERM:+4",
-                  "\\phantom{0}",
-                  "+4",
+                  "-3",
                   "",
                   "\\phantom{0}",
                   "-3",
                   "\\phantom{0}",
-                  "-3"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
           ],
-          "prompt": "Now the second equation, x + 3 = 0. What undoes the +3?",
+          "prompt": "Now the second equation, $x + 3 = 0$. Let's move the constant to the right side. What undoes $+3$?",
           "choices": [
             {
-              "text": "Subtracting 3 from both sides",
-              "isCorrect": true,
-              "misconceptionTag": null
-            },
-            {
-              "text": "Subtracting 3 from the side with x only",
+              "text": "Dividing both sides by 3",
               "isCorrect": false,
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             },
@@ -921,62 +870,85 @@
               "text": "Adding 3 to both sides",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Subtracting 3 from both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting 3 from both sides."
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "part2_line",
+              "row": {
+                "cells": [
+                  "x",
+                  "+\\hspace{0.5em}3",
+                  "=",
+                  "\\phantom{0}",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ]
         },
         {
           "stepId": "cancel_constant_2",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part2_line",
               "row": {
                 "cells": [
                   "x",
-                  "MARKEDTERM:-\\hspace{0.5em}4",
-                  "\\mkern1mu=\\mkern1mu",
-                  "0",
-                  "\\;\\text{or}\\;",
-                  "x",
                   "MARKEDTERM:+\\hspace{0.5em}3",
-                  "\\mkern1mu=\\mkern1mu",
-                  "0"
+                  "=",
+                  "\\phantom{0}",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             },
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part2_cancel_const_annotation",
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "MARKEDTERM:+4",
-                  "\\phantom{0}",
-                  "+4",
+                  "MARKEDTERM:-3",
                   "",
                   "\\phantom{0}",
-                  "MARKEDTERM:-3",
+                  "-3",
                   "\\phantom{0}",
-                  "-3"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
           ],
-          "prompt": "What is 3 - 3?",
+          "prompt": "What is $3 - 3$?",
           "choices": [
             {
-              "text": "3",
+              "text": "$3$",
               "isCorrect": false,
               "misconceptionTag": "forgot_to_apply_operation"
-            },
-            {
-              "text": "6",
-              "isCorrect": false,
-              "misconceptionTag": "flipped_the_operation"
             },
             {
               "text": "0",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "$6$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
             }
           ],
           "explanationOnCorrect": "The constants are opposites resulting in 0."
@@ -985,76 +957,46 @@
           "stepId": "combine_constant_2",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part2_after_const_elim",
               "row": {
                 "cells": [
                   "x",
                   "\\phantom{0}",
-                  "\\mkern1mu=\\mkern1mu",
-                  "4",
+                  "=",
                   "\\phantom{0}",
-                  "x",
+                  "-3",
                   "\\phantom{0}",
-                  "\\mkern1mu=\\mkern1mu",
-                  "-3"
-                ],
-                "spanNext": [
-                  0,
-                  5
-                ],
-                "successCols": [
-                  0,
-                  1,
-                  2,
-                  3,
-                  5,
-                  6,
-                  7,
-                  8
-                ],
-                "boxCols": [
-                  [
-                    0,
-                    1,
-                    2,
-                    3
-                  ],
-                  [
-                    5,
-                    6,
-                    7,
-                    8
-                  ]
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ],
                 "highlight": "success"
               }
             }
           ],
-          "prompt": "What is 0 - 3?",
+          "prompt": "What is $0 - 3$?",
           "choices": [
             {
-              "text": "3",
-              "isCorrect": false,
-              "misconceptionTag": "flipped_the_operation"
-            },
-            {
-              "text": "-2",
+              "text": "$-2$",
               "isCorrect": false,
               "misconceptionTag": "arithmetic_slip"
             },
             {
-              "text": "-3",
+              "text": "$-3$",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "$3$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -3. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "The terms combine to $-3$. Since the coefficient of x is already 1, this is the final answer."
         }
       ],
-      "eqColumnIndex": 4,
-      "columnCount": 9,
-      "termAlign": "right",
-      "alignColumns": true
+      "eqColumnIndex": 2,
+      "columnCount": 9
     }
   },
   {
@@ -1164,7 +1106,7 @@
               "misconceptionTag": "wrong_factor_pair"
             }
           ],
-          "explanationOnCorrect": "4 and 9 are 5 apart, so with one of them negative they can add to 5. The two blanks are for these numbers - next, their signs.",
+          "explanationOnCorrect": "4 and 9 are 5 apart, so with one of them negative they can add to 5. The two blanks are for these numbers.",
           "sideList": {
             "title": "Factor pairs of 36",
             "items": [
@@ -1233,18 +1175,18 @@
           "stepId": "factor_zero_product",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part1_line",
               "row": {
                 "cells": [
                   "x",
                   "+\\hspace{0.5em}9",
-                  "\\mkern1mu=\\mkern1mu",
+                  "=",
+                  "\\phantom{0}",
                   "0",
-                  "\\;\\text{or}\\;",
-                  "x",
-                  "-\\hspace{0.5em}4",
-                  "\\mkern1mu=\\mkern1mu",
-                  "0"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
@@ -1270,17 +1212,17 @@
           "explanationOnCorrect": "The only way a product is 0 is if one of the factors is 0. So x + 9 = 0 or x - 4 = 0."
         },
         {
-          "stepId": "goal_eliminate_constant",
+          "stepId": "goal_constant",
           "rowUpdates": [
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part1_cancel_const_annotation",
               "row": {
                 "cells": [
                   "\\phantom{0}",
                   "-9",
+                  "",
                   "\\phantom{0}",
                   "-9",
-                  "",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
@@ -1289,12 +1231,12 @@
               }
             }
           ],
-          "prompt": "Start with the first equation, x + 9 = 0. What undoes the +9?",
+          "prompt": "Start with the first equation, $x + 9 = 0$. Let's move the constant to the right side. What undoes $+9$?",
           "choices": [
             {
-              "text": "Adding 9 to both sides",
+              "text": "Dividing both sides by 9",
               "isCorrect": false,
-              "misconceptionTag": "flipped_the_operation"
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             },
             {
               "text": "Subtracting 9 from both sides",
@@ -1302,41 +1244,41 @@
               "misconceptionTag": null
             },
             {
-              "text": "Subtracting 9 from the side with x only",
+              "text": "Adding 9 to both sides",
               "isCorrect": false,
-              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+              "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting 9 from both sides."
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part1_line",
               "row": {
                 "cells": [
                   "x",
                   "MARKEDTERM:+\\hspace{0.5em}9",
-                  "\\mkern1mu=\\mkern1mu",
+                  "=",
+                  "\\phantom{0}",
                   "0",
-                  "\\;\\text{or}\\;",
-                  "x",
-                  "-\\hspace{0.5em}4",
-                  "\\mkern1mu=\\mkern1mu",
-                  "0"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             },
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part1_cancel_const_annotation",
               "row": {
                 "cells": [
                   "\\phantom{0}",
                   "MARKEDTERM:-9",
+                  "",
                   "\\phantom{0}",
                   "-9",
-                  "",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
@@ -1345,7 +1287,7 @@
               }
             }
           ],
-          "prompt": "What is 9 - 9?",
+          "prompt": "What is $9 - 9$?",
           "choices": [
             {
               "text": "0",
@@ -1353,12 +1295,12 @@
               "misconceptionTag": null
             },
             {
-              "text": "18",
+              "text": "$18$",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
             },
             {
-              "text": "9",
+              "text": "$9$",
               "isCorrect": false,
               "misconceptionTag": "forgot_to_apply_operation"
             }
@@ -1369,84 +1311,67 @@
           "stepId": "combine_constant",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part1_after_const_elim",
               "row": {
                 "cells": [
                   "x",
                   "\\phantom{0}",
-                  "\\mkern1mu=\\mkern1mu",
-                  "-9",
+                  "=",
                   "\\phantom{0}",
+                  "-9",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}",
                   "\\phantom{0}"
                 ],
-                "spanNext": [
-                  0,
-                  5
-                ],
-                "successCols": [
-                  0,
-                  1,
-                  2,
-                  3
-                ],
-                "boxCols": [
-                  [
-                    0,
-                    1,
-                    2,
-                    3
-                  ]
-                ]
+                "highlight": "success"
               }
             }
           ],
-          "prompt": "What is 0 - 9?",
+          "prompt": "What is $0 - 9$?",
           "choices": [
             {
-              "text": "-8",
+              "text": "$-9$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-8$",
               "isCorrect": false,
               "misconceptionTag": "arithmetic_slip"
             },
             {
-              "text": "9",
+              "text": "$9$",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
-            },
-            {
-              "text": "-9",
-              "isCorrect": true,
-              "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to -9. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "The terms combine to $-9$. Since the coefficient of x is already 1, this is the final answer."
         },
         {
-          "stepId": "goal_eliminate_constant_2",
+          "stepId": "goal_constant_2",
           "rowUpdates": [
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part2_cancel_const_annotation",
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "MARKEDTERM:-9",
-                  "\\phantom{0}",
-                  "-9",
+                  "+4",
                   "",
                   "\\phantom{0}",
                   "+4",
                   "\\phantom{0}",
-                  "+4"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
           ],
-          "prompt": "Now the second equation, x - 4 = 0. What undoes the -4?",
+          "prompt": "Now the second equation, $x - 4 = 0$. Let's move the constant to the right side. What undoes $-4$?",
           "choices": [
             {
-              "text": "Adding 4 to the side with x only",
+              "text": "Multiplying both sides by 4",
               "isCorrect": false,
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             },
@@ -1461,60 +1386,78 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo subtraction by adding 4 to both sides."
+          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "part2_line",
+              "row": {
+                "cells": [
+                  "x",
+                  "-\\hspace{0.5em}4",
+                  "=",
+                  "\\phantom{0}",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
+                ]
+              }
+            }
+          ]
         },
         {
           "stepId": "cancel_constant_2",
           "rowUpdates": [
             {
-              "slotId": "split",
+              "slotId": "part2_line",
               "row": {
                 "cells": [
                   "x",
-                  "MARKEDTERM:+\\hspace{0.5em}9",
-                  "\\mkern1mu=\\mkern1mu",
-                  "0",
-                  "\\;\\text{or}\\;",
-                  "x",
                   "MARKEDTERM:-\\hspace{0.5em}4",
-                  "\\mkern1mu=\\mkern1mu",
-                  "0"
+                  "=",
+                  "\\phantom{0}",
+                  "0",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             },
             {
-              "slotId": "cancel_annotation",
+              "slotId": "part2_cancel_const_annotation",
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "MARKEDTERM:-9",
-                  "\\phantom{0}",
-                  "-9",
+                  "MARKEDTERM:+4",
                   "",
                   "\\phantom{0}",
-                  "MARKEDTERM:+4",
+                  "+4",
                   "\\phantom{0}",
-                  "+4"
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ]
               }
             }
           ],
-          "prompt": "What is -4 + 4?",
+          "prompt": "What is $-4 + 4$?",
           "choices": [
+            {
+              "text": "$8$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
             {
               "text": "0",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "4",
+              "text": "$4$",
               "isCorrect": false,
               "misconceptionTag": "forgot_to_apply_operation"
-            },
-            {
-              "text": "8",
-              "isCorrect": false,
-              "misconceptionTag": "flipped_the_operation"
             }
           ],
           "explanationOnCorrect": "The constants are opposites resulting in 0."
@@ -1523,76 +1466,46 @@
           "stepId": "combine_constant_2",
           "rowUpdates": [
             {
-              "slotId": "simplified",
+              "slotId": "part2_after_const_elim",
               "row": {
                 "cells": [
                   "x",
                   "\\phantom{0}",
-                  "\\mkern1mu=\\mkern1mu",
-                  "-9",
+                  "=",
                   "\\phantom{0}",
-                  "x",
+                  "4",
                   "\\phantom{0}",
-                  "\\mkern1mu=\\mkern1mu",
-                  "4"
-                ],
-                "spanNext": [
-                  0,
-                  5
-                ],
-                "successCols": [
-                  0,
-                  1,
-                  2,
-                  3,
-                  5,
-                  6,
-                  7,
-                  8
-                ],
-                "boxCols": [
-                  [
-                    0,
-                    1,
-                    2,
-                    3
-                  ],
-                  [
-                    5,
-                    6,
-                    7,
-                    8
-                  ]
+                  "\\phantom{0}",
+                  "\\phantom{0}",
+                  "\\phantom{0}"
                 ],
                 "highlight": "success"
               }
             }
           ],
-          "prompt": "What is 0 + 4?",
+          "prompt": "What is $0 + 4$?",
           "choices": [
             {
-              "text": "5",
+              "text": "$-4$",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "$5$",
               "isCorrect": false,
               "misconceptionTag": "arithmetic_slip"
             },
             {
-              "text": "4",
+              "text": "$4$",
               "isCorrect": true,
               "misconceptionTag": null
-            },
-            {
-              "text": "-4",
-              "isCorrect": false,
-              "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 4. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "The terms combine to $4$. Since the coefficient of x is already 1, this is the final answer."
         }
       ],
-      "eqColumnIndex": 4,
-      "columnCount": 9,
-      "termAlign": "right",
-      "alignColumns": true
+      "eqColumnIndex": 2,
+      "columnCount": 9
     }
   }
 ]
