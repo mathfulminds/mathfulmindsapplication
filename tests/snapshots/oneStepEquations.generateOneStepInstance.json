@@ -90,7 +90,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "9 and $\\dfrac{1}{9}$ are reciprocals, so 9 × $\\dfrac{1}{9}$ equals 1, so the variable is isolated."
+          "explanationOnCorrect": "9 and $\\dfrac{1}{9}$ are reciprocals, so 9 · $\\dfrac{1}{9}$ equals 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -108,7 +108,7 @@
               }
             }
           ],
-          "prompt": "9 × 9 = ? What is the value of x?",
+          "prompt": "9 · 9 = ? What is the value of x?",
           "choices": [
             {
               "text": "x = -81",
@@ -126,7 +126,7 @@
               "misconceptionTag": "forgot_final_operation"
             }
           ],
-          "explanationOnCorrect": "9 × 9 = 81. Same signs give a positive result."
+          "explanationOnCorrect": "9 · 9 = 81. Same signs give a positive result."
         }
       ],
       "eqColumnIndex": 2,
@@ -224,7 +224,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient -14 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient -14 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -358,7 +358,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient 8.5 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient 8.5 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",

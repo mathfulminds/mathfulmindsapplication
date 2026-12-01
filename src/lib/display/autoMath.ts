@@ -13,7 +13,7 @@ const ATOM = new RegExp(
     String.raw`\d+(?:\.\d+)?(?:/\d+)?(?:[a-zA-Z]{1,2}(?![a-zA-Z]))?(?:\^\{?-?\d+\}?|[²³])?`, // 3, 1/2, 3x, 2xy, 4x^2
     String.raw`[a-zA-Z]{1,2}(?![a-zA-Z'’])(?:\^\{?-?\d+\}?|[²³])?`, // x, xy, x^2 (checked below)
     String.raw`\)[²³]`,
-    String.raw`[+\-−×·÷*/=<>≤≥≠()|]`,
+    String.raw`[+\-−×·÷*/=<>≤≥≠±()|]`,
   ].join("|"),
   "g"
 );
@@ -32,17 +32,39 @@ function toTex(run: string): string {
     .replace(/\s+/g, " ")
     .replace(/(\d+(?:\.\d+)?)\/(\d+)/g, "\\frac{$1}{$2}")
     .replace(/√\(?(\d+)\)?/g, "\\sqrt{$1}")
-    .replace(/×/g, "\\times ")
-    .replace(/·|\*/g, "\\cdot ")
+    .replace(/×|·|\*/g, "\\cdot ")
     .replace(/÷/g, "\\div ")
     .replace(/≤/g, "\\le ")
     .replace(/≥/g, "\\ge ")
     .replace(/≠/g, "\\ne ")
+    .replace(/±/g, "\\pm ")
     .replace(/\|/g, "\\vert ");
 }
 
+// A joining symbol left between two pieces of math ("$x$ = $-1.6$") belongs
+// to the math: "$x = -1.6$".
+const JOIN = /\$([^$]+)\$(\s*)([=+\-−·÷<>≤≥])(\s*)\$([^$]+)\$/;
+
 export function autoMath(text: string): string {
-  if (!text || text.includes("$") || /[\u0001-\u0004]/.test(text) || /^[A-Z]+:/.test(text)) return text;
+  if (!text || /^[A-Z]+:/.test(text)) return text;
+  // Text that already has some math marked ($...$, or a number written
+  // between number markers): only the words in between are looked at.
+  const mixed = text.includes("$") || /[\u0001-\u0004]/.test(text);
+  let out = mixed
+    ? text
+        .split(/(\$[^$]*\$|\u0003[^\u0004]*\u0004)/g)
+        .map((part) => (part.startsWith("$") || part.startsWith("\u0003") ? part : plainToMath(part)))
+        .join("")
+    : plainToMath(text);
+  for (let m = JOIN.exec(out); m; m = JOIN.exec(out)) out = out.replace(JOIN, (_all, a: string, _s1, op: string, _s2, b: string) => `$${a} ${toTex(op)} ${b}$`);
+  // a sign written just before marked math is its sign: "the +$\dfrac{1}{2}$"
+  out = out.replace(/(^|[\s(])([+\-−])\$([^$]+)\$/g, (_all, lead: string, sign: string, a: string) => `${lead}$${toTex(sign)}${a}$`);
+  // "18 ÷ 2 = ?" - the "= ?" is part of the math too
+  return out.replace(/\$([^$]+)\$\s*=\s*\?/g, (_all, a: string) => `$${a} = \\text{?}$`);
+}
+
+function plainToMath(text: string): string {
+  if (!text) return text;
   // Tokens with their positions; a math run is consecutive math tokens
   // separated only by spaces.
   type Tok = { s: number; e: number; t: string; kind: "num" | "var" | "op" };
@@ -55,7 +77,7 @@ export function autoMath(text: string): string {
       const before = text[s - 1] ?? " ";
       if (/[a-zA-Z'’]/.test(before)) continue;
       if (!isVarWord(t)) continue;
-      if (/^(a|A|I)$/.test(t.replace(/[\^²³].*$/, "")) && text.trim() !== t) continue; // the word "a"
+      if (/^(a|A|I)$/.test(t.replace(/[\^²³].*$/, "")) && text.trim() !== t && !/^\s*[=<>≤≥+\-−·÷^]/.test(text.slice(s + t.length))) continue; // the word "a"
     }
     if (/^\d/.test(t) && /[a-zA-Z]/.test(text[s - 1] ?? "")) continue;
     toks.push({ s, e: s + t.length, t, kind: /\d|√/.test(t) ? "num" : /^\)/.test(t) ? "op" : /^[a-zA-Z]/.test(t) ? "var" : "op" });

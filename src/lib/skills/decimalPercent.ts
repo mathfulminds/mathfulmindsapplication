@@ -139,7 +139,7 @@ function divideSteps(
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
       { text: plain(negFraction(a)), tag: "sign_error" },
     ], 2)),
-    explanationOnCorrect: `The coefficient ${aP} divided by itself is 1, so the variable is isolated.`,
+    explanationOnCorrect: `The coefficient ${aP} divided by itself is 1, so the variable is alone.`,
   });
   const correct = `${v} = ${plain(solution)}`;
   const sameSign = rhs.num < 0 === a.num < 0;
@@ -187,7 +187,7 @@ function buildTwoStep(prob: Extract<DecimalPercentProblem, { kind: "twoStep" }>,
   steps.push({
     stepId: "goal_eliminate_constant",
     rowUpdates: [{ slotId: "cancel_annotation", row: cancelRow }],
-    prompt: `What undoes ${positive ? "+" : "-"}${bP} on the side with the variable?`,
+    prompt: `What undoes ${positive ? "+" : "-"}${bP}?`,
     choices: shuffle<Choice>([
       { text: positive ? `Subtracting ${bP} from both sides` : `Adding ${bP} to both sides`, isCorrect: true, misconceptionTag: null },
       { text: `${positive ? "Dividing" : "Multiplying"} both sides by ${bP}`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
@@ -269,7 +269,7 @@ function buildPercentWord(prob: PercentWordProblem, v: string): SolverInstance {
   steps.push({
     stepId: "place_100",
     rowUpdates: [{ slotId: "setup", row: setupRow() }],
-    prompt: `We are going to solve this using ${FORMULA} as a proportion. What number goes on the bottom right?`,
+    prompt: `Solve this using ${FORMULA} as a proportion. What number goes on the bottom right?`,
     choices: choicesWith("100", dedup("100", [...known.map((k) => ({ text: k, tag: "misplaced_number" })), { text: "1", tag: "misplaced_number" }], 2)),
     explanationOnCorrect: "Percent means \"out of 100,\" so 100 always goes on the bottom right.",
   });
@@ -314,17 +314,17 @@ function buildPercentWord(prob: PercentWordProblem, v: string): SolverInstance {
   }
 
   placed.add(unknownSpot);
-  const unknownWhat = unknownSpot === "TR" ? "the percent" : "the number in our answer";
+  const unknownWhat = unknownSpot === "TR" ? "the percent" : "the number in the answer";
   steps.push({
     stepId: "place_variable",
     rowUpdates: [{ slotId: "setup", row: solved.initialRow }],
-    prompt: `Since we don't know ${unknownWhat}, what can we use?`,
+    prompt: `Since you don't know ${unknownWhat}, what can you use?`,
     choices: shuffle<Choice>([
       { text: `A variable, ${v}`, isCorrect: true, misconceptionTag: null },
       { text: "0", isCorrect: false, misconceptionTag: "zero_for_unknown" },
       { text: "100", isCorrect: false, misconceptionTag: "misplaced_number" },
     ]),
-    explanationOnCorrect: `We use a variable, ${v}, for the number we don't know. It goes in the ${SPOT_NAME[unknownSpot].toLowerCase()}.`,
+    explanationOnCorrect: `Use a variable, ${v}, for the number you don't know. It goes in the ${SPOT_NAME[unknownSpot].toLowerCase()}.`,
   });
 
   // Now it's a proportion - the Proportions skill's own steps, on this line.

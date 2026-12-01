@@ -54,7 +54,7 @@
               "misconceptionTag": "added_whole_number_to_numerator"
             }
           ],
-          "explanationOnCorrect": "Multiply the whole number by the denominator, then add the numerator: $1 \\times 5 + 3 = 8$. So $1\\dfrac{3}{5} = \\dfrac{8}{5}$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "Multiply the whole number by the denominator, then add the numerator: $1 \\cdot 5 + 3 = 8$. So $1\\dfrac{3}{5} = \\dfrac{8}{5}$. The rest of the equation gets brought down unchanged."
         },
         {
           "stepId": "find_lcd",
@@ -76,7 +76,7 @@
               }
             }
           ],
-          "prompt": "Let's clear the fraction first. Which number can every term be multiplied by so that the denominator $5$ cancels?",
+          "prompt": "Let's clear the fraction first. What number can you use?",
           "choices": [
             {
               "text": "$\\dfrac{1}{5}$",
@@ -94,7 +94,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Multiplying by $5$ cancels the denominator. Multiply every term on both sides of the equation by $5$."
+          "explanationOnCorrect": "Multiplying by $5$ undoes the denominator. Multiply every term on both sides of the equation by $5$."
         },
         {
           "stepId": "clear_left_0",
@@ -128,7 +128,7 @@
               }
             }
           ],
-          "prompt": "Distribute the $5$ to each term. What is $5 \\times \\dfrac{8}{5}x$?",
+          "prompt": "Distribute the $5$ to each term. What is $5 \\cdot \\dfrac{8}{5}x$?",
           "choices": [
             {
               "text": "$8x$",
@@ -146,7 +146,7 @@
               "misconceptionTag": "multiplied_without_dividing_by_denominator"
             }
           ],
-          "explanationOnCorrect": "$5 \\div 5 = 1$, and $1 \\times 8x = 8x$."
+          "explanationOnCorrect": "$5 \\div 5 = 1$, and $1 \\cdot 8x = 8x$."
         },
         {
           "stepId": "clear_left_1",
@@ -180,7 +180,7 @@
               }
             }
           ],
-          "prompt": "Distribute the $5$ to each term. What is $5 \\times 4$?",
+          "prompt": "Distribute the $5$ to each term. What is $5 \\cdot 4$?",
           "choices": [
             {
               "text": "$-20$",
@@ -198,7 +198,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$5 \\times 4 = 20$. Every term gets multiplied, not just the fractions."
+          "explanationOnCorrect": "$5 \\cdot 4 = 20$. Every term gets multiplied, not just the fractions."
         },
         {
           "stepId": "clear_right_0",
@@ -232,7 +232,7 @@
               }
             }
           ],
-          "prompt": "Multiply by $5$. What is $5 \\times 20$?",
+          "prompt": "Multiply by $5$. What is $5 \\cdot 20$?",
           "choices": [
             {
               "text": "$20$",
@@ -250,7 +250,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$5 \\times 20 = 100$. Every term gets multiplied, not just the fractions. The fractions are cleared."
+          "explanationOnCorrect": "$5 \\cdot 20 = 100$. Every term gets multiplied, not just the fractions. The fractions are cleared."
         },
         {
           "stepId": "goal_constant",
@@ -286,7 +286,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -406,7 +406,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $8$ cancels when you divide both sides by $8$."
+          "explanationOnCorrect": "Dividing both sides by $8$ undoes the coefficient $8$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -454,7 +454,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $8$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $8$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -556,7 +556,7 @@
               "misconceptionTag": "multiplied_whole_number_by_numerator"
             }
           ],
-          "explanationOnCorrect": "Multiply the whole number by the denominator, then add the numerator: $2 \\times 5 + 2 = 12$. So $2\\dfrac{2}{5} = \\dfrac{12}{5}$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "Multiply the whole number by the denominator, then add the numerator: $2 \\cdot 5 + 2 = 12$. So $2\\dfrac{2}{5} = \\dfrac{12}{5}$. The rest of the equation gets brought down unchanged."
         },
         {
           "stepId": "find_lcd",
@@ -578,7 +578,7 @@
               }
             }
           ],
-          "prompt": "Let's clear the fraction first. Which number can every term be multiplied by so that the denominator $5$ cancels?",
+          "prompt": "Let's clear the fraction first. What number can you use?",
           "choices": [
             {
               "text": "$5$",
@@ -596,7 +596,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "Multiplying by $5$ cancels the denominator. Multiply every term on both sides of the equation by $5$."
+          "explanationOnCorrect": "Multiplying by $5$ undoes the denominator. Multiply every term on both sides of the equation by $5$."
         },
         {
           "stepId": "clear_left_0",
@@ -630,7 +630,7 @@
               }
             }
           ],
-          "prompt": "Distribute the $5$ to each term. What is $5 \\times \\dfrac{12}{5}x$?",
+          "prompt": "Distribute the $5$ to each term. What is $5 \\cdot \\dfrac{12}{5}x$?",
           "choices": [
             {
               "text": "$60x$",
@@ -648,7 +648,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$5 \\div 5 = 1$, and $1 \\times 12x = 12x$."
+          "explanationOnCorrect": "$5 \\div 5 = 1$, and $1 \\cdot 12x = 12x$."
         },
         {
           "stepId": "clear_left_1",
@@ -682,7 +682,7 @@
               }
             }
           ],
-          "prompt": "Distribute the $5$ to each term. What is $5 \\times \\left(-8\\right)$?",
+          "prompt": "Distribute the $5$ to each term. What is $5 \\cdot \\left(-8\\right)$?",
           "choices": [
             {
               "text": "$-8$",
@@ -700,7 +700,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$5 \\times \\left(-8\\right) = -40$. Every term gets multiplied, not just the fractions."
+          "explanationOnCorrect": "$5 \\cdot \\left(-8\\right) = -40$. Every term gets multiplied, not just the fractions."
         },
         {
           "stepId": "clear_right_0",
@@ -734,7 +734,7 @@
               }
             }
           ],
-          "prompt": "Multiply by $5$. What is $5 \\times 4$?",
+          "prompt": "Multiply by $5$. What is $5 \\cdot 4$?",
           "choices": [
             {
               "text": "$20$",
@@ -752,7 +752,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$5 \\times 4 = 20$. Every term gets multiplied, not just the fractions. The fractions are cleared."
+          "explanationOnCorrect": "$5 \\cdot 4 = 20$. Every term gets multiplied, not just the fractions. The fractions are cleared."
         },
         {
           "stepId": "goal_constant",
@@ -788,7 +788,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -908,7 +908,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $12$ cancels when you divide both sides by $12$."
+          "explanationOnCorrect": "Dividing both sides by $12$ undoes the coefficient $12$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -956,7 +956,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $12$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $12$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -1092,7 +1092,7 @@
               }
             }
           ],
-          "prompt": "Distribute the $10$ to each term. What is $10 \\times \\dfrac{2}{5}x$?",
+          "prompt": "Distribute the $10$ to each term. What is $10 \\cdot \\dfrac{2}{5}x$?",
           "choices": [
             {
               "text": "$4x$",
@@ -1110,7 +1110,7 @@
               "misconceptionTag": "multiplied_without_dividing_by_denominator"
             }
           ],
-          "explanationOnCorrect": "$10 \\div 5 = 2$, and $2 \\times 2x = 4x$."
+          "explanationOnCorrect": "$10 \\div 5 = 2$, and $2 \\cdot 2x = 4x$."
         },
         {
           "stepId": "clear_left_1",
@@ -1144,7 +1144,7 @@
               }
             }
           ],
-          "prompt": "Distribute the $10$ to each term. What is $10 \\times \\left(-5\\right)$?",
+          "prompt": "Distribute the $10$ to each term. What is $10 \\cdot \\left(-5\\right)$?",
           "choices": [
             {
               "text": "$-50$",
@@ -1162,7 +1162,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$10 \\times \\left(-5\\right) = -50$. Every term gets multiplied, not just the fractions."
+          "explanationOnCorrect": "$10 \\cdot \\left(-5\\right) = -50$. Every term gets multiplied, not just the fractions."
         },
         {
           "stepId": "clear_right_0",
@@ -1196,7 +1196,7 @@
               }
             }
           ],
-          "prompt": "Distribute the $10$ to each term. What is $10 \\times \\dfrac{x}{2}$?",
+          "prompt": "Distribute the $10$ to each term. What is $10 \\cdot \\dfrac{x}{2}$?",
           "choices": [
             {
               "text": "$5x$",
@@ -1214,7 +1214,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$10 \\div 2 = 5$, and $5 \\times x = 5x$."
+          "explanationOnCorrect": "$10 \\div 2 = 5$, and $5 \\cdot x = 5x$."
         },
         {
           "stepId": "clear_right_1",
@@ -1248,7 +1248,7 @@
               }
             }
           ],
-          "prompt": "Distribute the $10$ to each term. What is $10 \\times \\left(-4\\right)$?",
+          "prompt": "Distribute the $10$ to each term. What is $10 \\cdot \\left(-4\\right)$?",
           "choices": [
             {
               "text": "$-4$",
@@ -1266,7 +1266,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$10 \\times \\left(-4\\right) = -40$. Every term gets multiplied, not just the fractions. The fractions are cleared."
+          "explanationOnCorrect": "$10 \\cdot \\left(-4\\right) = -40$. Every term gets multiplied, not just the fractions. The fractions are cleared."
         },
         {
           "stepId": "goal_variable_left",
@@ -1302,7 +1302,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "In order to get the variable term on the left side, we have to undo it on the right side."
+          "explanationOnCorrect": "To get the variable term on the left side, you have to undo it on the right side."
         },
         {
           "stepId": "cancel_variable_term",
@@ -1422,7 +1422,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -1542,7 +1542,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $-1$ cancels when you divide both sides by $-1$."
+          "explanationOnCorrect": "Dividing both sides by $-1$ undoes the coefficient $-1$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1590,7 +1590,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $-1$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $-1$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",

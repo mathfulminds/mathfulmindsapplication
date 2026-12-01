@@ -142,7 +142,7 @@ export function buildOneStepInstance(
         misconceptionTag: null,
       },
       {
-        text: `${constantIsPositive ? "Divide" : "Multiply"} both sides by ${Math.abs(b)}`,
+        text: `${constantIsPositive ? "Dividing" : "Multiplying"} both sides by ${Math.abs(b)}`,
         isCorrect: false,
         misconceptionTag: "confuses_additive_and_multiplicative_inverse",
       },
@@ -158,7 +158,8 @@ export function buildOneStepInstance(
     const stepOne: SolverStep = {
       stepId: "goal_eliminate_constant",
       rowUpdates: [{ slotId: "cancel_annotation", row: cancelRow }],
-      prompt: `What undoes the ${signedWord(b)} on the side with the variable?`,
+      // (grade 6 wording when every number in the problem is positive)
+      prompt: b > 0 && rhs > 0 ? `What undoes adding ${b}?` : `What undoes ${signedWord(b)}?`,
       choices: shuffle(stepOneChoices),
       explanationOnCorrect: constantIsPositive
         ? `Undo addition by subtracting ${Math.abs(b)} from both sides.`
@@ -285,7 +286,7 @@ export function buildOneStepInstance(
     ];
     explanationOnCorrect = `Undo multiplication by dividing both sides by ${a}.`;
     coeffConfirmPrompt = `What is ${a} \u00f7 ${a}?`;
-    coeffConfirmExplanation = `The coefficient ${a} divided by itself is 1, so the variable is isolated.`;
+    coeffConfirmExplanation = `The coefficient ${a} divided by itself is 1, so the variable is alone.`;
     coeffConfirmDistractorCandidates = [
       { text: `${a}`, tag: "forgot_to_apply_operation" },
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
@@ -324,7 +325,7 @@ export function buildOneStepInstance(
     ];
     explanationOnCorrect = `Undo division by multiplying both sides by ${a}.`;
     coeffConfirmPrompt = `What is ${a} multiplied by $\\dfrac{1}{${a}}$?`;
-    coeffConfirmExplanation = `${a} and $\\dfrac{1}{${a}}$ are reciprocals, so ${a} \u00d7 $\\dfrac{1}{${a}}$ equals 1, so the variable is isolated.`;
+    coeffConfirmExplanation = `${a} and $\\dfrac{1}{${a}}$ are reciprocals, so ${a} · $\\dfrac{1}{${a}}$ equals 1, so the variable is alone.`;
     coeffConfirmDistractorCandidates = [
       { text: `${a}`, tag: "forgot_to_apply_operation" },
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
@@ -332,7 +333,7 @@ export function buildOneStepInstance(
     ];
   }
 
-  const opSymbol = form === "multiply" ? "\u00f7" : "\u00d7";
+  const opSymbol = form === "multiply" ? "\u00f7" : "·";
   const computed = form === "multiply" ? rhs / a : rhs * a;
   const sameSign = (rhs >= 0) === (a >= 0);
   // rhs can equal solution or -solution when |a| === 1 (a legitimate input

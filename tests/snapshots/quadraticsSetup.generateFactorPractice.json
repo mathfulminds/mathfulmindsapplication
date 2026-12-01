@@ -44,7 +44,7 @@
               "misconceptionTag": "adds_instead_of_multiplies"
             }
           ],
-          "explanationOnCorrect": "1 × 9, 3 × 3 all make 9. They're listed beside the problem.",
+          "explanationOnCorrect": "1 · 9, 3 · 3 all make 9. They're listed beside the problem.",
           "sideList": {
             "title": "Factor pairs of 9",
             "items": [
@@ -153,7 +153,7 @@
               "misconceptionTag": "wrong_signs"
             }
           ],
-          "explanationOnCorrect": "9 × (-1) = -9 and 9 + (-1) = 8, so it factors as $(x + 9)(x - 1)$."
+          "explanationOnCorrect": "9 · (-1) = -9 and 9 + (-1) = 8, so it factors as $(x + 9)(x - 1)$."
         },
         {
           "stepId": "factor_zero_product",
@@ -233,7 +233,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -370,7 +370,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",
@@ -537,7 +537,7 @@
               "misconceptionTag": "adds_instead_of_multiplies"
             }
           ],
-          "explanationOnCorrect": "1 × 12, 2 × 6, 3 × 4 all make 12. They're listed beside the problem.",
+          "explanationOnCorrect": "1 · 12, 2 · 6, 3 · 4 all make 12. They're listed beside the problem.",
           "sideList": {
             "title": "Factor pairs of 12",
             "items": [
@@ -653,7 +653,7 @@
               "misconceptionTag": "wrong_signs"
             }
           ],
-          "explanationOnCorrect": "3 × 4 = 12 and 3 + 4 = 7, so it factors as $(x + 3)(x + 4)$."
+          "explanationOnCorrect": "3 · 4 = 12 and 3 + 4 = 7, so it factors as $(x + 3)(x + 4)$."
         },
         {
           "stepId": "factor_zero_product",
@@ -733,7 +733,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -870,7 +870,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",
@@ -1249,7 +1249,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by 3 cancels it (and 0 ÷ 3 is still 0)."
+          "explanationOnCorrect": "Dividing both sides by 3 undoes it (and 0 ÷ 3 is still 0)."
         },
         {
           "stepId": "gcf_cancel",
@@ -1342,7 +1342,7 @@
               "misconceptionTag": "adds_instead_of_multiplies"
             }
           ],
-          "explanationOnCorrect": "1 × 9, 3 × 3 all make 9. They're listed beside the problem.",
+          "explanationOnCorrect": "1 · 9, 3 · 3 all make 9. They're listed beside the problem.",
           "sideList": {
             "title": "Factor pairs of 9",
             "items": [
@@ -1451,7 +1451,7 @@
               "misconceptionTag": "wrong_signs"
             }
           ],
-          "explanationOnCorrect": "1 × 9 = 9 and 1 + 9 = 10, so it factors as $(x + 1)(x + 9)$."
+          "explanationOnCorrect": "1 · 9 = 9 and 1 + 9 = 10, so it factors as $(x + 1)(x + 9)$."
         },
         {
           "stepId": "factor_zero_product",
@@ -1531,7 +1531,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -1668,7 +1668,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",

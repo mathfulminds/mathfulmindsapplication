@@ -247,7 +247,7 @@ export function buildExpressionInstance(p: ExprProblem): SolverInstance {
       const need = { circle: "need to be circled", box: "need to be boxed in", triangle: "need a triangle", diamond: "need a diamond" }[shape]!;
       prompt = ki === 0 ? `Let's start with ${firstTex}. Are there any other terms that ${need}?` : `${lead} ${doIt} ${firstTex}. Are there any other terms that ${need}?`;
     } else if (constant) {
-      prompt = `${ki === 0 ? "Let's start with" : "Next,"} the numbers on their own (constants) - they don't get a line. ${firstTex} is one. Are there any other constants?`;
+      prompt = `${ki === 0 ? "Let's start with" : "Next,"} the numbers with no variable (constants) - they don't get a line. ${firstTex} is one. Are there any other constants?`;
     } else {
       prompt = `${ki === 0 ? "Let's start by underlining" : "Next, let's underline"} ${firstTex} with ${linesWords(ki)}. Are there any other terms that need ${linesWords(ki)}?`;
     }
@@ -284,7 +284,7 @@ export function buildExpressionInstance(p: ExprProblem): SolverInstance {
         : `${firstTex} is the only number with no variable.`
       : others.length
       ? `${others.length === 1 ? "Both" : "They all"} have exactly ${$(varsTex(k.vars))} - the same letter${k.vars.length > 1 ? "s" : ""} with the same power${k.vars.length > 1 ? "s" : ""} - so they're like terms.`
-      : `No other term has exactly ${$(varsTex(k.vars))} (the same letter${k.vars.length > 1 ? "s" : ""} with the same power${k.vars.length > 1 ? "s" : ""}), so it's on its own.`;
+      : `No other term has exactly ${$(varsTex(k.vars))} (the same letter${k.vars.length > 1 ? "s" : ""} with the same power${k.vars.length > 1 ? "s" : ""}), so it has no like terms.`;
     const before = [...marked];
     marked.push(...k.terms);
     steps.push({
@@ -349,7 +349,7 @@ export function buildExpressionInstance(p: ExprProblem): SolverInstance {
       explanationOnCorrect:
         `${$(`${expr} = ${val(r.coef)}`)}.` +
         (k.vars.length ? ` Only the numbers in front combine - the ${$(varsTex(k.vars))} stays the same.` : "") +
-        (r.coef.num === 0 ? " They cancel out." : "") +
+        (r.coef.num === 0 ? " They combine to 0." : "") +
         (last ? ` So the expression simplifies to ${$(finalText)}.` : ""),
     });
   });

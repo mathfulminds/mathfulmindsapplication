@@ -172,9 +172,9 @@ function buildDistributeStep1(m: number, n: number, x: string, sideLabel: string
   ]);
   return {
     resultCell: mnxNatural,
-    prompt: `Distribute on the ${sideLabel} side. What is $${m} \\times ${nxNatural}$?`,
+    prompt: `Distribute on the ${sideLabel} side. What is $${m} \\cdot ${nxNatural}$?`,
     choices,
-    explanation: `$${m} \\times ${nxNatural} = ${mnxNatural}$.`,
+    explanation: `$${m} \\cdot ${nxNatural} = ${mnxNatural}$.`,
   };
 }
 
@@ -190,9 +190,9 @@ function buildDistributeStep2(m: number, p: number, sideLabel: string) {
   return {
     mp,
     mpSigned,
-    prompt: `Distribute on the ${sideLabel} side. What is $${m} \\times ${p}$?`,
+    prompt: `Distribute on the ${sideLabel} side. What is $${m} \\cdot ${p}$?`,
     choices,
-    explanation: `$${m} \\times ${p} = ${mp}$.`,
+    explanation: `$${m} \\cdot ${p} = ${mp}$.`,
   };
 }
 

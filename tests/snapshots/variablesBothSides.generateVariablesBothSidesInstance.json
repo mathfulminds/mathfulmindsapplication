@@ -46,7 +46,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the variable term on the left side, we have to undo the right side."
+          "explanationOnCorrect": "To get the variable term on the left side, you have to undo the right side."
         },
         {
           "stepId": "cancel_variable_term",
@@ -166,7 +166,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -286,7 +286,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient 13 cancels when you divide both sides by 13."
+          "explanationOnCorrect": "Dividing both sides by 13 undoes the coefficient 13."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -334,7 +334,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient 13 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient 13 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -426,7 +426,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the variable term on the left side, we have to undo the right side."
+          "explanationOnCorrect": "To get the variable term on the left side, you have to undo the right side."
         },
         {
           "stepId": "cancel_variable_term",
@@ -546,7 +546,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -666,7 +666,7 @@
               "misconceptionTag": "targets_wrong_term_first"
             }
           ],
-          "explanationOnCorrect": "The coefficient 11 cancels when you divide both sides by 11."
+          "explanationOnCorrect": "Dividing both sides by 11 undoes the coefficient 11."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -714,7 +714,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient 11 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient 11 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -806,7 +806,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "In order to get the variable term on the left side, we have to undo the right side."
+          "explanationOnCorrect": "To get the variable term on the left side, you have to undo the right side."
         },
         {
           "stepId": "cancel_variable_term",
@@ -926,7 +926,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -1046,7 +1046,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 cancels when you divide both sides by 2."
+          "explanationOnCorrect": "Dividing both sides by 2 undoes the coefficient 2."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1094,7 +1094,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",

@@ -669,7 +669,7 @@ function routeCompound(eqs: ParsedEquation[], join: "and" | "or" | undefined): B
     const s1 = SYMBOL[eq.relation as Exclude<Relation, "=">];
     const s2 = SYMBOL[sw.relation2 as Exclude<Relation, "=">];
     const less = (s: ComparisonSymbol) => s === "<" || s === "\\leq";
-    if (less(s1) !== less(s2)) fail("Both inequality signs should point the same way, like -3 < 2x + 1 <= 7.");
+    if (less(s1) !== less(s2)) fail("Both inequality symbols should point the same way, like -3 < 2x + 1 <= 7.");
     prob = { kind: "sandwich", left: val(sw.left), s1, a, b, s2, right: val(sw.right) };
   } else {
     const parts: InequalityPart[] = eqs.map((eq) => {
@@ -943,7 +943,7 @@ function trinomialOf(ex: ExprProblem): { t: Trinomial; x: string } | null {
 
 
 export function routeInput(raw: string): RouteResult {
-  // An expression with no equals or inequality sign ("3a - 4 + 5b - 1 + 7a - b"):
+  // An expression with no equals or inequality symbol ("3a - 4 + 5b - 1 + 7a - b"):
   // simplify it by combining like terms.
   const plain = raw.replace(/\\(left|right|mleft|mright|displaystyle)/g, "").trim();
   if (plain && !/[=<>≤≥≠%]|\\(le|ge|leq|geq|neq|lt|gt)(?![a-zA-Z])|\\(begin|text)/.test(plain) && /[a-zA-Z]/.test(plain.replace(/\\[a-zA-Z]+/g, ""))) {
@@ -1073,7 +1073,7 @@ export function routeInput(raw: string): RouteResult {
         const present = eqs[0].variables.includes(target);
         fail(
           present
-            ? `Solving this formula for ${target} isn't supported yet (it appears more than once, is squared, or is already by itself).`
+            ? `Solving this formula for ${target} isn't supported yet (it appears more than once, is squared, or is already alone).`
             : `There's no ${target} in this formula.`
         );
       }

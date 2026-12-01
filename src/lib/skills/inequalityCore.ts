@@ -52,6 +52,28 @@ export function symbolFromDirectionInclusive(
 // Unicode rendering for use in plain MCQ choice text (not passed through
 // KaTeX), matching how existing skills embed symbols like the division
 // sign directly as Unicode in prompt/choice strings.
+// "Does the inequality symbol flip when you divide both sides by 4?" - the
+// owner's wording for every flip check. `doing` says what was just done, the
+// way the skills already describe it ("dividing both sides by 4"); with
+// nothing to name, the question is just "Does the inequality symbol flip?".
+const BASE_VERB: Record<string, string> = {
+  multiplying: "multiply",
+  dividing: "divide",
+  adding: "add",
+  subtracting: "subtract",
+  combining: "combine",
+  distributing: "distribute",
+  rewriting: "rewrite",
+  simplifying: "simplify",
+  clearing: "clear",
+  swapping: "swap",
+};
+export function flipQuestion(doing?: string): string {
+  if (!doing) return "Does the inequality symbol flip?";
+  const [first, ...rest] = doing.trim().split(" ");
+  return `Does the inequality symbol flip when you ${[BASE_VERB[first] ?? first, ...rest].join(" ")}?`;
+}
+
 export function plainSymbol(sym: ComparisonSymbol): string {
   switch (sym) {
     case "<":

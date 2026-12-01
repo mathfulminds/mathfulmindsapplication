@@ -564,7 +564,7 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
           misconceptionTag: "targets_wrong_term_first",
         },
       ]),
-      explanationOnCorrect: "In order to get the variable term on the left side, we have to undo the right side.",
+      explanationOnCorrect: "To get the variable term on the left side, you have to undo the right side.",
     });
 
     const cancel1Distractors = dedupNumeric("0", [
@@ -680,7 +680,7 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
             misconceptionTag: "flipped_the_operation",
           },
         ]),
-        explanationOnCorrect: "In order to get the constant on the right side, we have to undo the left side.",
+        explanationOnCorrect: "To get the constant on the right side, you have to undo the left side.",
       });
 
       const cancel2Distractors = dedupNumeric("0", [
@@ -783,7 +783,7 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
                 ]
           );
         })(),
-        explanationOnCorrect: `The coefficient ${newA} cancels when you divide both sides by ${newA}.`,
+        explanationOnCorrect: `Dividing both sides by ${newA} undoes the coefficient ${newA}.`,
       });
 
       // Confirming the coefficient is 1 reveals a NEW, partial line: only
@@ -823,7 +823,7 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
           { text: coeffOneDistractors1[0].text, isCorrect: false, misconceptionTag: coeffOneDistractors1[0].tag },
           { text: coeffOneDistractors1[1].text, isCorrect: false, misconceptionTag: coeffOneDistractors1[1].tag },
         ]),
-        explanationOnCorrect: `The coefficient ${newA} divided by itself is 1, so the variable is isolated.`,
+        explanationOnCorrect: `The coefficient ${newA} divided by itself is 1, so the variable is alone.`,
       });
 
       const sameSign = newRhs >= 0 === newA >= 0;
@@ -906,7 +906,7 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
       steps.push({
         stepId: "goal_eliminate_constant",
         rowUpdates: [{ slotId: "cancel_const_annotation", row: { cells: cancelRow } }],
-        prompt: `What undoes ${plainSignedConst(bOnVarSide)} on the side with the variable?`,
+        prompt: `What undoes ${plainSignedConst(bOnVarSide)}?`,
         choices: shuffle([
           {
             text: bPositive ? `Subtracting ${absB} from both sides` : `Adding ${absB} to both sides`,
@@ -924,7 +924,7 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
             misconceptionTag: "flipped_the_operation",
           },
         ]),
-        explanationOnCorrect: "In order to isolate the variable term, we have to undo the constant.",
+        explanationOnCorrect: "To get the variable term alone, you have to undo the constant.",
       });
 
       const cancelDistractors = dedupNumeric("0", [
@@ -1002,7 +1002,7 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
             misconceptionTag: "confuses_additive_and_multiplicative_inverse",
           },
         ]),
-        explanationOnCorrect: `The coefficient ${coef} cancels when you divide both sides by ${coef}.`,
+        explanationOnCorrect: `Dividing both sides by ${coef} undoes the coefficient ${coef}.`,
       });
 
       // Confirming the coefficient is 1 reveals a NEW, partial line: only
@@ -1033,7 +1033,7 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
           { text: coeffOneDistractors2[0].text, isCorrect: false, misconceptionTag: coeffOneDistractors2[0].tag },
           { text: coeffOneDistractors2[1].text, isCorrect: false, misconceptionTag: coeffOneDistractors2[1].tag },
         ]),
-        explanationOnCorrect: `The coefficient ${coef} divided by itself is 1, so the variable is isolated.`,
+        explanationOnCorrect: `The coefficient ${coef} divided by itself is 1, so the variable is alone.`,
       });
 
       const sameSign = newRhs >= 0 === coef >= 0;

@@ -26,20 +26,20 @@
               }
             }
           ],
-          "prompt": "How do you start solving this proportion?",
+          "prompt": "What is the first step to solve this proportion?",
           "choices": [
             {
-              "text": "Add across: 30 + x = 10 + 6",
+              "text": "Adding across: 30 + x = 10 + 6",
               "isCorrect": false,
               "misconceptionTag": "adds_instead_of_multiplies"
             },
             {
-              "text": "Multiply straight across: 30 · 6 = 10 · x",
+              "text": "Multiplying straight across: 30 · 6 = 10 · x",
               "isCorrect": false,
               "misconceptionTag": "multiplies_across_instead_of_cross"
             },
             {
-              "text": "Cross multiply: 30 · x = 10 · 6",
+              "text": "Cross multiplying: 30 · x = 10 · 6",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -269,20 +269,20 @@
               }
             }
           ],
-          "prompt": "How do you start solving this proportion?",
+          "prompt": "What is the first step to solve this proportion?",
           "choices": [
             {
-              "text": "Add across: 21 + x = 12 + 7",
+              "text": "Adding across: 21 + x = 12 + 7",
               "isCorrect": false,
               "misconceptionTag": "adds_instead_of_multiplies"
             },
             {
-              "text": "Cross multiply: 21 · x = 12 · 7",
+              "text": "Cross multiplying: 21 · x = 12 · 7",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Multiply straight across: 21 · 7 = 12 · x",
+              "text": "Multiplying straight across: 21 · 7 = 12 · x",
               "isCorrect": false,
               "misconceptionTag": "multiplies_across_instead_of_cross"
             }
@@ -512,20 +512,20 @@
               }
             }
           ],
-          "prompt": "How do you start solving this proportion?",
+          "prompt": "What is the first step to solve this proportion?",
           "choices": [
             {
-              "text": "Add across: 7 + x = 2 + 35",
+              "text": "Adding across: 7 + x = 2 + 35",
               "isCorrect": false,
               "misconceptionTag": "adds_instead_of_multiplies"
             },
             {
-              "text": "Cross multiply: 7 · x = 2 · 35",
+              "text": "Cross multiplying: 7 · x = 2 · 35",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Multiply straight across: 7 · 35 = 2 · x",
+              "text": "Multiplying straight across: 7 · 35 = 2 · x",
               "isCorrect": false,
               "misconceptionTag": "multiplies_across_instead_of_cross"
             }

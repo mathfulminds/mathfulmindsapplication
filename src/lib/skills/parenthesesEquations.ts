@@ -88,7 +88,7 @@ export function buildParenSolverInstance(
   // A lone minus sign in front of the parentheses, -(nx + p), is a
   // multiplier of -1 (used by the distributing-a-negative skill).
   const coefDisplay = m === -1 ? "-" : `${m}`;
-  const minusOneNote = m === -1 ? "A minus sign in front of parentheses means multiply by -1. " : "";
+  const minusOneNote = m === -1 ? "The \"−\" in front of the parentheses means multiply by −1. " : "";
   const term1ColOriginal = `${coefDisplay}(${nxNatural}`;
   const term2ColOriginal = `${pSigned})`;
 
@@ -143,9 +143,9 @@ export function buildParenSolverInstance(
   const distributeFirstTerm: SolverStep = {
     stepId: "distribute_first_term",
     rowUpdates: [{ slotId: "distributed", row: rowAfterFirstTerm }],
-    prompt: `${minusOneNote}What is $${m} \\times ${nxNatural}$?`,
+    prompt: `${minusOneNote}What is $${m} \\cdot ${nxNatural}$?`,
     choices: step1Choices,
-    explanationOnCorrect: `$${m} \\times ${nxNatural} = ${mnxNatural}$.`,
+    explanationOnCorrect: `$${m} \\cdot ${nxNatural} = ${mnxNatural}$.`,
     distributeVisual: { coefficient: coefDisplay, term1: nxNatural, term2: pSigned },
   };
 
@@ -161,9 +161,9 @@ export function buildParenSolverInstance(
   const distributeSecondTerm: SolverStep = {
     stepId: "distribute_second_term",
     rowUpdates: [{ slotId: "distributed", row: twoStep.initialRow }],
-    prompt: `What is $${m} \\times ${p}$?`,
+    prompt: `What is $${m} \\cdot ${p}$?`,
     choices: step2Choices,
-    explanationOnCorrect: `$${m} \\times ${p} = ${mp}$.${m === -1 ? " The rest of the equation gets brought down unchanged." : ""}`,
+    explanationOnCorrect: `$${m} \\cdot ${p} = ${mp}$.${m === -1 ? " The rest of the equation gets brought down unchanged." : ""}`,
     distributeVisual: { coefficient: coefDisplay, term1: nxNatural, term2: pSigned },
   };
 

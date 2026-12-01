@@ -4299,7 +4299,7 @@ export default function StepSolver({
                 fontWeight: 600,
               }}
             >
-              ✓ <MixedText content={currentStep.explanationOnCorrect} />
+              ✓ <MixedText content={autoMath(currentStep.explanationOnCorrect)} />
             </div>
           )
         ) : (
@@ -4320,12 +4320,12 @@ export default function StepSolver({
           >
             {instance.steps.map((st, si) => (
               <div key={`eprobe-${si}`} aria-hidden="true" style={{ gridArea: "1 / 1", visibility: "hidden", pointerEvents: "none" }}>
-                ✓ <MixedText content={st.explanationOnCorrect} />
+                ✓ <MixedText content={autoMath(st.explanationOnCorrect)} />
               </div>
             ))}
             {revealed && currentStep && (
               <div style={{ gridArea: "1 / 1" }}>
-                ✓ <MixedText content={currentStep.explanationOnCorrect} />
+                ✓ <MixedText content={autoMath(currentStep.explanationOnCorrect)} />
               </div>
             )}
           </div>
@@ -4362,7 +4362,7 @@ export default function StepSolver({
             >
               <div style={{ height: 6 }} />
               <p style={{ margin: 0, fontSize: 16, fontWeight: 700, overflow: "visible", lineHeight: 1.8 }}>
-                <MixedText content={st.prompt} />
+                <MixedText content={autoMath(st.prompt)} />
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {st.choices.map((choice, ci) => {
@@ -4442,7 +4442,7 @@ export default function StepSolver({
               />
             </div>
             <p style={{ margin: 0, fontSize: 16, fontWeight: 700, overflow: "visible", lineHeight: 1.8 }}>
-              <MixedText content={currentStep.prompt} />
+              <MixedText content={autoMath(currentStep.prompt)} />
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {currentStep.choices.map((choice, i) => {

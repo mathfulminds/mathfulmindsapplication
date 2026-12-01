@@ -289,7 +289,7 @@ export function buildNonIntegerSolverInstance(
   const goalConstant: SolverStep = {
     stepId: "goal_eliminate_constant",
     rowUpdates: [{ slotId: "cancel_annotation", row: cancelRow }],
-    prompt: `What undoes the ${b.num >= 0 ? "+" : "-"}${bAbsPrompt} on the side with the variable?`,
+    prompt: `What undoes ${b.num >= 0 ? "+" : "-"}${bAbsPrompt}?`,
     choices: shuffle(stepAChoices),
     explanationOnCorrect: bIsPositive
       ? `Undo addition by subtracting ${bAbsPrompt} from both sides.`
@@ -308,7 +308,7 @@ export function buildNonIntegerSolverInstance(
     choices: shuffle([
       { text: "$0$", isCorrect: true, misconceptionTag: null },
       {
-        text: `$${b.num >= 0 ? "2" : "-2"}$ \u00d7 ${bAbsPrompt}`,
+        text: `$${b.num >= 0 ? "2" : "-2"}$ · ${bAbsPrompt}`,
         isCorrect: false,
         misconceptionTag: "flipped_the_operation",
       },
@@ -376,7 +376,7 @@ export function buildNonIntegerSolverInstance(
     rowUpdates: [{ slotId: "simplified", row: stepBRow }],
     prompt:
       mode === "fraction"
-        ? `What operation isolates ${variableSymbol} when its coefficient is ${coefficientKatex}?`
+        ? `What operation gets ${variableSymbol} alone when its coefficient is ${coefficientKatex}?`
         : `What undoes multiplying ${variableSymbol} by ${a}?`,
     choices: shuffle(stepBChoices),
     explanationOnCorrect: stepBExplanation,
@@ -396,8 +396,8 @@ export function buildNonIntegerSolverInstance(
   let confirmExplanation: string;
   let confirmDistractorCandidates: { text: string; tag: string }[];
   if (mode === "fraction") {
-    confirmPrompt = `What is ${coefficientKatex} \u00d7 ${reciprocalKatex}?`;
-    confirmExplanation = `${coefficientKatex} and ${reciprocalKatex} are reciprocals, so ${coefficientKatex} \u00d7 ${reciprocalKatex} equals 1, so the variable is isolated.`;
+    confirmPrompt = `What is ${coefficientKatex} · ${reciprocalKatex}?`;
+    confirmExplanation = `${coefficientKatex} and ${reciprocalKatex} are reciprocals, so ${coefficientKatex} · ${reciprocalKatex} equals 1, so the variable is alone.`;
     confirmDistractorCandidates = [
       { text: coefficientKatex, tag: "forgot_to_apply_operation" },
       { text: "$0$", tag: "confuses_division_with_subtraction_pattern" },
@@ -405,7 +405,7 @@ export function buildNonIntegerSolverInstance(
     ];
   } else {
     confirmPrompt = `What is ${a} \u00f7 ${a}?`;
-    confirmExplanation = `The coefficient ${a} divided by itself is 1, so the variable is isolated.`;
+    confirmExplanation = `The coefficient ${a} divided by itself is 1, so the variable is alone.`;
     confirmDistractorCandidates = [
       { text: coefficientKatex, tag: "forgot_to_apply_operation" },
       { text: "$0$", tag: "confuses_division_with_subtraction_pattern" },

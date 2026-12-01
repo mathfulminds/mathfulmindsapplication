@@ -1,3 +1,4 @@
+import { flipQuestion } from "./inequalityCore";
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
 import {
   BLANK,
@@ -139,7 +140,7 @@ export function buildFractionSolverInstance(
       misconceptionTag: null,
     },
     {
-      text: `${constantIsPositive ? "Divide" : "Multiply"} both sides by ${absB}`,
+      text: `${constantIsPositive ? "Dividing" : "Multiplying"} both sides by ${absB}`,
       isCorrect: false,
       misconceptionTag: "confuses_additive_and_multiplicative_inverse",
     },
@@ -155,7 +156,7 @@ export function buildFractionSolverInstance(
   const goalConstant: SolverStep = {
     stepId: "goal_eliminate_constant",
     rowUpdates: [{ slotId: "cancel_annotation", row: cancelRow }],
-    prompt: `What undoes the ${signedWord(b)} on the side with the variable?`,
+    prompt: `What undoes ${signedWord(b)}?`,
     choices: shuffle(stepAChoices),
     explanationOnCorrect: constantIsPositive
       ? `Undo addition by subtracting ${absB} from both sides.`
@@ -168,10 +169,10 @@ export function buildFractionSolverInstance(
     // "simplified" line for the first time, showing just the resolved
     // symbol with the constant value still blank.
     rowUpdates: [{ slotId: "simplified", row: combinedRowSymbolOnly }],
-    prompt: "Does the inequality sign flip here?",
+    prompt: flipQuestion(),
     choices: shuffle([
-      { text: "No, the sign stays the same", isCorrect: true, misconceptionTag: null },
-      { text: "Yes, the sign flips", isCorrect: false, misconceptionTag: "flipped_when_not_needed" },
+      { text: "No, the symbol stays the same", isCorrect: true, misconceptionTag: null },
+      { text: "Yes, the symbol flips", isCorrect: false, misconceptionTag: "flipped_when_not_needed" },
     ]),
     explanationOnCorrect: "Adding or subtracting the same value from both sides never flips an inequality.",
   };
@@ -264,7 +265,7 @@ export function buildFractionSolverInstance(
   const stepB: SolverStep = {
     stepId: "multiply_by_reciprocal",
     rowUpdates: [{ slotId: "simplified", row: reciprocalRow }],
-    prompt: `What operation isolates ${variableSymbol} when its coefficient is ${coefficientKatex}?`,
+    prompt: `What operation gets ${variableSymbol} alone when its coefficient is ${coefficientKatex}?`,
     choices: shuffle(stepBChoices),
     explanationOnCorrect: `Multiplying both sides by the reciprocal, ${reciprocalKatex}, since a fraction times its reciprocal equals 1.`,
   };
@@ -284,22 +285,22 @@ export function buildFractionSolverInstance(
   const stepBFlip: SolverStep = {
     stepId: "sign_flip_check_coefficient",
     rowUpdates: [{ slotId: "final", row: finalRowSymbolOnly }],
-    prompt: `Does the inequality sign flip here? (multiplying both sides by ${reciprocalKatex})`,
+    prompt: flipQuestion(`multiplying both sides by ${reciprocalKatex}`),
     choices: shuffle([
       {
-        text: willFlip ? "Yes, the sign flips" : "No, the sign stays the same",
+        text: willFlip ? "Yes, the symbol flips" : "No, the symbol stays the same",
         isCorrect: true,
         misconceptionTag: null,
       },
       {
-        text: willFlip ? "No, the sign stays the same" : "Yes, the sign flips",
+        text: willFlip ? "No, the symbol stays the same" : "Yes, the symbol flips",
         isCorrect: false,
         misconceptionTag: willFlip ? "forgot_to_flip_sign" : "flipped_when_not_needed",
       },
     ]),
     explanationOnCorrect: willFlip
-      ? `The reciprocal, ${reciprocalKatex}, is negative, so multiplying both sides by it flips the inequality sign.`
-      : `The reciprocal, ${reciprocalKatex}, is positive, so multiplying both sides by it does not flip the inequality sign.`,
+      ? `The reciprocal, ${reciprocalKatex}, is negative, so multiplying both sides by it flips the inequality symbol.`
+      : `The reciprocal, ${reciprocalKatex}, is positive, so multiplying both sides by it does not flip the inequality symbol.`,
   };
 
   // ---------- Confirm the coefficient becomes 1 ----------
@@ -318,13 +319,13 @@ export function buildFractionSolverInstance(
   const confirmCoefficientOne: SolverStep = {
     stepId: "confirm_coefficient_one",
     rowUpdates: [{ slotId: "simplified", row: reciprocalRowMarked }, { slotId: "final", row: coeffConfirmedRow }],
-    prompt: `What is ${coefficientKatex} \u00d7 ${reciprocalKatex}?`,
+    prompt: `What is ${coefficientKatex} · ${reciprocalKatex}?`,
     choices: shuffle([
       { text: "1", isCorrect: true, misconceptionTag: null },
       { text: confirmDistractors[0].text, isCorrect: false, misconceptionTag: confirmDistractors[0].tag },
       { text: confirmDistractors[1].text, isCorrect: false, misconceptionTag: confirmDistractors[1].tag },
     ]),
-    explanationOnCorrect: `${coefficientKatex} and ${reciprocalKatex} are reciprocals, so ${coefficientKatex} \u00d7 ${reciprocalKatex} equals 1, so the variable is isolated.`,
+    explanationOnCorrect: `${coefficientKatex} and ${reciprocalKatex} are reciprocals, so ${coefficientKatex} · ${reciprocalKatex} equals 1, so the variable is alone.`,
   };
 
   // --- Step C: compute the resulting value ---
@@ -343,9 +344,9 @@ export function buildFractionSolverInstance(
   const stepC: SolverStep = {
     stepId: "compute_value",
     rowUpdates: [{ slotId: "final", row: finalRow }],
-    prompt: `${simplifiedRhs} \u00d7 ${reciprocalKatex} = ? What number completes the inequality?`,
+    prompt: `${simplifiedRhs} · ${reciprocalKatex} = ? What number completes the inequality?`,
     choices: shuffle(stepCChoices),
-    explanationOnCorrect: `${simplifiedRhs} \u00d7 ${reciprocalKatex} = ${boundary}.`,
+    explanationOnCorrect: `${simplifiedRhs} · ${reciprocalKatex} = ${boundary}.`,
   };
 
   const steps: SolverStep[] = [
@@ -375,20 +376,20 @@ export function buildFractionSolverInstance(
       // than silently overwriting it. Same fix already made for
       // twoStepInequalities.ts and oneStepInequalities.ts.
       rowUpdates: [{ slotId: "canonicalized", row: canonicalRow }],
-      prompt: "The goal is to get variable on the left. Do we flip the sign when we swap sides?",
+      prompt: `You want ${variableSymbol} on the left. Does the inequality symbol flip when you swap which side ${variableSymbol} is on?`,
       choices: shuffle([
         {
-          text: "Yes - the symbol flips when you swap sides",
+          text: "Yes, the symbol flips when you swap sides",
           isCorrect: true,
           misconceptionTag: null,
         },
         {
-          text: "No - the symbol stays the same",
+          text: "No, the symbol stays the same",
           isCorrect: false,
           misconceptionTag: "forgot_symbol_flips_on_side_swap",
         },
       ]),
-      explanationOnCorrect: "We flip the inequality signs when we swap the sides of the inequality.",
+      explanationOnCorrect: "Swapping sides flips the symbol.",
     });
   }
 

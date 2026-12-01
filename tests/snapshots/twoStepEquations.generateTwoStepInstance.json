@@ -26,7 +26,7 @@
               }
             }
           ],
-          "prompt": "What undoes -20 on the side with the variable?",
+          "prompt": "What undoes -20?",
           "choices": [
             {
               "text": "Multiplying both sides by 20",
@@ -206,7 +206,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "4 and $\\dfrac{1}{4}$ are reciprocals, so 4 × $\\dfrac{1}{4}$ equals 1, so the variable is isolated."
+          "explanationOnCorrect": "4 and $\\dfrac{1}{4}$ are reciprocals, so 4 · $\\dfrac{1}{4}$ equals 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -224,7 +224,7 @@
               }
             }
           ],
-          "prompt": "2 × 4 = ? What is the value of x?",
+          "prompt": "2 · 4 = ? What is the value of x?",
           "choices": [
             {
               "text": "x = -8",
@@ -242,7 +242,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "2 × 4 = 8. Same signs give a positive result."
+          "explanationOnCorrect": "2 · 4 = 8. Same signs give a positive result."
         }
       ],
       "eqColumnIndex": 2,
@@ -276,7 +276,7 @@
               }
             }
           ],
-          "prompt": "What undoes -11 on the side with the variable?",
+          "prompt": "What undoes -11?",
           "choices": [
             {
               "text": "Multiplying both sides by 11",
@@ -456,7 +456,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "7 and $\\dfrac{1}{7}$ are reciprocals, so 7 × $\\dfrac{1}{7}$ equals 1, so the variable is isolated."
+          "explanationOnCorrect": "7 and $\\dfrac{1}{7}$ are reciprocals, so 7 · $\\dfrac{1}{7}$ equals 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -474,7 +474,7 @@
               }
             }
           ],
-          "prompt": "-3 × 7 = ? What is the value of x?",
+          "prompt": "-3 · 7 = ? What is the value of x?",
           "choices": [
             {
               "text": "x = 21",
@@ -492,7 +492,7 @@
               "misconceptionTag": "forgot_final_operation"
             }
           ],
-          "explanationOnCorrect": "-3 × 7 = -21. Different signs give a negative result."
+          "explanationOnCorrect": "-3 · 7 = -21. Different signs give a negative result."
         }
       ],
       "eqColumnIndex": 2,
@@ -526,7 +526,7 @@
               }
             }
           ],
-          "prompt": "What undoes -2 on the side with the variable?",
+          "prompt": "What undoes -2?",
           "choices": [
             {
               "text": "Multiplying both sides by 2",
@@ -706,7 +706,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "5 and $\\dfrac{1}{5}$ are reciprocals, so 5 × $\\dfrac{1}{5}$ equals 1, so the variable is isolated."
+          "explanationOnCorrect": "5 and $\\dfrac{1}{5}$ are reciprocals, so 5 · $\\dfrac{1}{5}$ equals 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -724,7 +724,7 @@
               }
             }
           ],
-          "prompt": "-6 × 5 = ? What is the value of x?",
+          "prompt": "-6 · 5 = ? What is the value of x?",
           "choices": [
             {
               "text": "x = -6",
@@ -742,7 +742,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "-6 × 5 = -30. Different signs give a negative result."
+          "explanationOnCorrect": "-6 · 5 = -30. Different signs give a negative result."
         }
       ],
       "eqColumnIndex": 2,

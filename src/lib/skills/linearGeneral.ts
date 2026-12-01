@@ -21,10 +21,10 @@ import type { Fraction } from "./fraction";
 import { makeFraction, addFraction, mulFraction, divFraction, fromInt } from "./fraction";
 import type { SurfaceTerm, MixedNumber } from "../input/parseEquation";
 import type { ComparisonSymbol } from "./inequalityCore";
-import { flipSymbol, isInclusive, symbolDirection, symbolFromDirectionInclusive, graphChoiceText } from "./inequalityCore";
+import { flipQuestion, flipSymbol, isInclusive, symbolDirection, symbolFromDirectionInclusive, graphChoiceText } from "./inequalityCore";
 
 const BLANK = "\\phantom{0}";
-// The sign between the two sides ("=", or an inequality sign) and what the
+// The sign between the two sides ("=", or an inequality symbol) and what the
 // problem is called in messages. Set at the start of each plan.
 let REL = "=";
 let KIND = "equation";
@@ -44,7 +44,7 @@ const OVER: { left: Fraction | null; right: Fraction | null } = { left: null, ri
 // (said on a question whose numbers aren't all whole)
 const calcHint = (...nums: Fraction[]) => (CALCULATOR && nums.some((f) => f.den !== 1) ? " You can use a calculator." : "");
 const isIneq = () => REL !== "=";
-// "Does the inequality sign flip here?" - asked for every new line of an
+// "Does the inequality symbol flip here?" - asked for every new line of an
 // inequality. A line's sign is only written once this is answered: until
 // then the line shows no sign at all (it holds the room for it).
 const signOnly = (sign: string): GridRow => ({ cells: [BLANK, BLANK, sign, BLANK, BLANK] });
@@ -53,10 +53,10 @@ function flipCheck(stepId: string, rowUpdates: SolverStep["rowUpdates"], willFli
   return {
     stepId,
     rowUpdates,
-    prompt: why ? `Does the inequality sign flip here? (${why})` : "Does the inequality sign flip here?",
+    prompt: flipQuestion(why),
     choices: shuffle<Choice>([
-      { text: willFlip ? "Yes, the sign flips" : "No, the sign stays the same", isCorrect: true, misconceptionTag: null },
-      { text: willFlip ? "No, the sign stays the same" : "Yes, the sign flips", isCorrect: false, misconceptionTag: willFlip ? "forgot_to_flip_sign" : "flipped_when_not_needed" },
+      { text: willFlip ? "Yes, the symbol flips" : "No, the symbol stays the same", isCorrect: true, misconceptionTag: null },
+      { text: willFlip ? "No, the symbol stays the same" : "Yes, the symbol flips", isCorrect: false, misconceptionTag: willFlip ? "forgot_to_flip_sign" : "flipped_when_not_needed" },
     ]),
     explanationOnCorrect: explanation,
   };
@@ -354,7 +354,7 @@ function mixedNumberSteps(Lf: FTerm[], Rf: FTerm[], x: string, lineFor?: (upTo: 
         { text: frac(top + 1), tag: "arithmetic_slip" },
       ]),
       explanationOnCorrect:
-        `Multiply the whole number by the denominator, then add the numerator: ${$(`${m.whole} \\times ${m.den} + ${m.num} = ${top}`)}. So ${$(`${mixedTex(m)} = \\dfrac{${top}}{${m.den}}`)}.` +
+        `Multiply the whole number by the denominator, then add the numerator: ${$(`${m.whole} \\cdot ${m.den} + ${m.num} = ${top}`)}. So ${$(`${mixedTex(m)} = \\dfrac{${top}}{${m.den}}`)}.` +
         (last && !isIneq() ? ` The rest of the ${KIND} gets brought down unchanged.` : ""),
     });
   });
@@ -365,7 +365,7 @@ function mixedNumberSteps(Lf: FTerm[], Rf: FTerm[], x: string, lineFor?: (upTo: 
         [{ slotId: "improper", row: line(all.length, REL) }],
         false,
         "rewriting a mixed number",
-        "Rewriting a mixed number as a fraction doesn't change its value - nothing was done to both sides, so the sign stays the same. The rest of the inequality gets brought down unchanged."
+        "Rewriting a mixed number as a fraction doesn't change its value - nothing was done to both sides, so the symbol stays the same. The rest of the inequality gets brought down unchanged."
       )
     );
   }
@@ -502,7 +502,7 @@ function clearFractions(leftIn: SurfaceTerm[], rightIn: SurfaceTerm[], x: string
     rowUpdates: [{ slotId: lineSlot, row: wrapRow(true, 0) }],
     prompt:
       dens.length === 1
-        ? `Let's clear the ${all.filter((t) => t.shape !== "whole").length > 1 ? "fractions" : "fraction"} first. Which number can every term be multiplied by so that the denominator ${list} cancels?`
+        ? `Let's clear the ${all.filter((t) => t.shape !== "whole").length > 1 ? "fractions" : "fraction"} first. What number can you use?`
         : `Let's clear the fractions first. What is the least common denominator (LCD) of ${list}?`,
     choices:
       dens.length === 1
@@ -519,7 +519,7 @@ function clearFractions(leftIn: SurfaceTerm[], rightIn: SurfaceTerm[], x: string
           ]),
     explanationOnCorrect:
       dens.length === 1
-        ? `Multiplying by ${L} cancels the denominator. Multiply every term on both sides of the ${KIND} by ${L}.`
+        ? `Multiplying by ${L} undoes the denominator. Multiply every term on both sides of the ${KIND} by ${L}.`
         : `${L} is the smallest number that ${list} ${dens.length === 2 ? "both" : "all"} divide into evenly. Multiply every term on both sides of the ${KIND} by ${L}.`,
   });
   if (isIneq()) {
@@ -529,7 +529,7 @@ function clearFractions(leftIn: SurfaceTerm[], rightIn: SurfaceTerm[], x: string
         [{ slotId: "cleared", row: signOnly(REL) }],
         false,
         `multiplying both sides by ${lcd}`,
-        `${L} is positive, so multiplying both sides by it does not flip the inequality sign.`
+        `${L} is positive, so multiplying both sides by it does not flip the inequality symbol.`
       )
     );
   }
@@ -540,7 +540,7 @@ function clearFractions(leftIn: SurfaceTerm[], rightIn: SurfaceTerm[], x: string
     const p: Term = { coef: mulFraction(fromInt(lcd), t.coef), v: t.v };
     // a product written after another term shows its "+" when positive
     const opt = (q: Term) => `${pos > 0 && q.coef.num > 0 ? "+" : ""}${leadTex(q, x)}`;
-    const ask = `${lcd} \\times ${t.coef.num < 0 ? `\\left(-${fBody(t, x)}\\right)` : fBody(t, x)}`;
+    const ask = `${lcd} \\cdot ${t.coef.num < 0 ? `\\left(-${fBody(t, x)}\\right)` : fBody(t, x)}`;
     const last = j === all.length - 1;
     let wrong: { text: string; tag: string }[];
     let why: string;
@@ -562,7 +562,7 @@ function clearFractions(leftIn: SurfaceTerm[], rightIn: SurfaceTerm[], x: string
         { text: $(written(addFraction(q, fromInt(q.num < 0 ? -1 : 1)))), tag: "arithmetic_slip" },
       ];
       const left1 = lcd / t.coef.den;
-      why = `${$(`${lcd} \\div ${t.coef.den} = ${left1}`)}, and ${$(`${left1} \\times ${t.coef.num < 0 ? `\\left(-(${top})\\right)` : `(${top})`} = ${written(q).replace(/^\+/, "")}`)}.`;
+      why = `${$(`${lcd} \\div ${t.coef.den} = ${left1}`)}, and ${$(`${left1} \\cdot ${t.coef.num < 0 ? `\\left(-(${top})\\right)` : `(${top})`} = ${written(q).replace(/^\+/, "")}`)}.`;
     } else if (t.shape === "whole") {
       wrong = [
         { text: $(opt({ coef: t.coef, v: t.v })), tag: "forgot_to_multiply_whole_number_term" },
@@ -581,7 +581,7 @@ function clearFractions(leftIn: SurfaceTerm[], rightIn: SurfaceTerm[], x: string
         { text: $(opt(top)), tag: "dropped_denominator_without_multiplying" },
         { text: $(opt({ ...p, coef: addFraction(p.coef, fromInt(p.coef.num < 0 ? -1 : 1)) })), tag: "arithmetic_slip" },
       ];
-      why = `${$(`${lcd} \\div ${t.coef.den} = ${q}`)}, and ${$(`${q} \\times ${topTex} = ${leadTex(p, x)}`)}.`;
+      why = `${$(`${lcd} \\div ${t.coef.den} = ${q}`)}, and ${$(`${q} \\cdot ${topTex} = ${leadTex(p, x)}`)}.`;
     }
     steps.push({
       stepId: `clear_${onLeft ? "left" : "right"}_${pos}`,
@@ -794,14 +794,14 @@ export function planLinearEquation(
           steps.push({
             stepId: ids(n)[k],
             rowUpdates: [{ slotId: nextSlot, row: lineFor(found) }],
-            prompt: `Distribute on the ${sd} side. What is ${$(`${mAsk} \\times ${askTex(t)}`)}?`,
+            prompt: `Distribute on the ${sd} side. What is ${$(`${mAsk} \\cdot ${askTex(t)}`)}?`,
             choices: withCorrect(right, [
               { text: $(opt({ ...p, coef: neg(p.coef) })), tag: "sign_error" },
               { text: $(opt(t)), tag: k === 0 ? "forgot_outside_coefficient" : "forgot_to_distribute_second_term" },
               { text: $(opt({ ...p, coef: isZ(addFraction(m, t.coef)) ? addFraction(p.coef, fromInt(p.coef.num < 0 ? -1 : 1)) : addFraction(m, t.coef) })), tag: "added_instead_of_multiplied" },
             ]),
             explanationOnCorrect:
-              `${$(`${mAsk} \\times ${askTex(t)} = ${leadTex(p, x)}`)}.` +
+              `${$(`${mAsk} \\cdot ${askTex(t)} = ${leadTex(p, x)}`)}.` +
               (sideDone ? (si === sides.length - 1 ? (isIneq() ? "" : ` The rest of the ${KIND} gets brought down unchanged.`) : ` The rest of the ${sd} side gets brought down unchanged.`) : ""),
             distributeVisual: visual,
           });
@@ -818,7 +818,7 @@ export function planLinearEquation(
           [{ slotId: nextSlot, row: freeLine(sideTex(L, x), sideTex(R, x)) }],
           false,
           "distributing",
-          "Distributing only rewrites one side - nothing was done to both sides, so the sign stays the same. The rest of the inequality gets brought down unchanged."
+          "Distributing only rewrites one side - nothing was done to both sides, so the symbol stays the same. The rest of the inequality gets brought down unchanged."
         )
       );
     }
@@ -905,7 +905,7 @@ export function planLinearEquation(
           ]),
           explanationOnCorrect:
             `${$(`${expr} = ${isZ(total) ? "0" : leadTex({ coef: total, v: k.v }, x)}`)}.` +
-            (isZ(total) ? " They cancel out." : "") +
+            (isZ(total) ? " They combine to 0." : "") +
             (last ? ` The rest of the ${KIND} gets brought down unchanged.` : ""),
         });
       });
@@ -916,7 +916,7 @@ export function planLinearEquation(
             [{ slotId: "combined", row: lineNow(true) }],
             false,
             "combining like terms",
-            "Combining like terms only rewrites one side - nothing was done to both sides, so the sign stays the same. The rest of the inequality gets brought down unchanged."
+            "Combining like terms only rewrites one side - nothing was done to both sides, so the symbol stays the same. The rest of the inequality gets brought down unchanged."
           )
         );
       }
@@ -977,12 +977,12 @@ export function planLinearEquation(
       steps.push({
         stepId: "canonicalize_orientation",
         rowUpdates: [{ slotId: "canonicalized", row: { cells: [x, BLANK, sign, BLANK, answerTex(value)], highlight: "success" } }],
-        prompt: "The goal is to get the variable on the left. Do we flip the sign when we swap sides?",
+        prompt: `You want ${x} on the left. Does the inequality symbol flip when you swap which side ${x} is on?`,
         choices: shuffle<Choice>([
-          { text: "Yes, the sign flips when the sides swap", isCorrect: true, misconceptionTag: null },
-          { text: "No, the sign stays the same", isCorrect: false, misconceptionTag: "forgot_symbol_flips_on_side_swap" },
+          { text: "Yes, the symbol flips when you swap sides", isCorrect: true, misconceptionTag: null },
+          { text: "No, the symbol stays the same", isCorrect: false, misconceptionTag: "forgot_symbol_flips_on_side_swap" },
         ]),
-        explanationOnCorrect: `Swapping the sides flips the sign: ${$(before)} becomes ${$(`${x} ${sign} ${answerTex(value)}`)}.`,
+        explanationOnCorrect: `Swapping the sides flips the symbol: ${$(before)} becomes ${$(`${x} ${sign} ${answerTex(value)}`)}.`,
       });
     }
     const dir = symbolDirection(sign);
@@ -1081,7 +1081,7 @@ function solveTail(a: Fraction, b: Fraction, c: Fraction, d: Fraction, x: string
         { text: opWords(c, true, true), isCorrect: false, misconceptionTag: "flipped_the_operation" },
         { text: isZ(d) ? `Dividing both sides by ${say(c, false)}` : opWords(d, false), isCorrect: false, misconceptionTag: "targets_wrong_term_first" },
       ]),
-      explanationOnCorrect: "In order to get the variable term on the left side, we have to undo it on the right side.",
+      explanationOnCorrect: "To get the variable term on the left side, you have to undo it on the right side.",
     });
     const same = eqF(a, c);
     if (ineq) steps.push(flipCheck("sign_flip_check_variable", [{ slotId: same ? "reduced_equation" : "after_var_elim", row: signOnly(REL) }], false, "", NO_FLIP));
@@ -1110,7 +1110,7 @@ function solveTail(a: Fraction, b: Fraction, c: Fraction, d: Fraction, x: string
       steps.push({
         stepId: "interpret_result",
         rowUpdates: [{ slotId: "final", row: { cells: [], caption: isTrue ? "All Real Numbers" : "No Solution", highlight: "success" } }],
-        prompt: `The inequality simplifies to ${stmt}. What does this tell us about the solution?`,
+        prompt: `The inequality simplifies to ${stmt}. What does this tell you about the solution?`,
         choices: shuffle([
           { text: isTrue ? "All real numbers" : "No solution", isCorrect: true, misconceptionTag: null },
           { text: isTrue ? "No solution" : "All real numbers", isCorrect: false, misconceptionTag: "flips_identity_and_contradiction" },
@@ -1128,7 +1128,7 @@ function solveTail(a: Fraction, b: Fraction, c: Fraction, d: Fraction, x: string
       steps.push({
         stepId: "interpret_result",
         rowUpdates: [{ slotId: "final", row: { cells: [], caption: identity ? "Infinite Solutions" : "No Solution", highlight: "success" } }],
-        prompt: `The equation simplifies to ${$(`${bT} = ${dT}`)}. What does this tell us about the solution?`,
+        prompt: `The equation simplifies to ${$(`${bT} = ${dT}`)}. What does this tell you about the solution?`,
         choices: shuffle([
           { text: identity ? "Infinite solutions" : "No solution", isCorrect: true, misconceptionTag: null },
           { text: identity ? "No solution" : "Infinite solutions", isCorrect: false, misconceptionTag: "flips_identity_and_contradiction" },
@@ -1185,7 +1185,7 @@ function solveTail(a: Fraction, b: Fraction, c: Fraction, d: Fraction, x: string
         { text: `${own.num > 0 ? "Dividing" : "Multiplying"} both sides by ${say(own, false)}`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
         { text: opWords(own, false, true), isCorrect: false, misconceptionTag: "flipped_the_operation" },
       ]),
-      explanationOnCorrect: `In order to get the constant on the ${sideName} side, we have to undo it on the ${varLeft ? "left" : "right"} side.`,
+      explanationOnCorrect: `To get the constant on the ${sideName} side, you have to undo it on the ${varLeft ? "left" : "right"} side.`,
     });
     if (ineq) steps.push(flipCheck("sign_flip_check_constant", [{ slotId: "after_const_elim", row: signOnly(REL) }], false, "", NO_FLIP));
     const marks = [ownCol];
@@ -1261,8 +1261,8 @@ function solveTail(a: Fraction, b: Fraction, c: Fraction, d: Fraction, x: string
     const times = !!o && eqF(K, o);
     const by = times ? fromInt(K.num < 0 ? -K.den : K.den) : K;
     const byTex = by.num < 0 ? `\\left(${numTex(by)}\\right)` : numTex(by);
-    const note = `${times ? "\\times" : "\\div"}\\,${byTex}`;
-    const expr = `${numTex(value)} ${times ? "\\times" : "\\div"} ${byTex}`;
+    const note = `${times ? "\\cdot" : "\\div"}\\,${byTex}`;
+    const expr = `${numTex(value)} ${times ? "\\cdot" : "\\div"} ${byTex}`;
     const byWords = $(numTex(by));
     // "(3)" written on the line (a positive number only: the term keeps its
     // place, the (3) is added at the outer end of each side)
@@ -1291,7 +1291,7 @@ function solveTail(a: Fraction, b: Fraction, c: Fraction, d: Fraction, x: string
       ]),
       explanationOnCorrect: times
         ? `Undo division by multiplying both sides by ${$(numTex(by))}.`
-        : `The coefficient ${$(numTex(K))} cancels when you divide both sides by ${$(numTex(K))}.`,
+        : `Dividing both sides by ${$(numTex(K))} undoes the coefficient ${$(numTex(K))}.`,
     });
     if (ineq) {
       steps.push(
@@ -1301,8 +1301,8 @@ function solveTail(a: Fraction, b: Fraction, c: Fraction, d: Fraction, x: string
           flips,
           `${times ? "multiplying" : "dividing"} both sides by ${numTex(by)}`,
           flips
-            ? `Multiplying or dividing both sides by a negative number (${$(numTex(by))}) flips the inequality sign.`
-            : `${$(numTex(by))} is positive, so ${times ? "multiplying" : "dividing"} both sides by it does not flip the inequality sign.`
+            ? `Multiplying or dividing both sides by a negative number (${$(numTex(by))}) flips the inequality symbol.`
+            : `${$(numTex(by))} is positive, so ${times ? "multiplying" : "dividing"} both sides by it does not flip the inequality symbol.`
         )
       );
     }
@@ -1331,8 +1331,8 @@ function solveTail(a: Fraction, b: Fraction, c: Fraction, d: Fraction, x: string
         { text: "-1", tag: "sign_error" },
       ]),
       explanationOnCorrect: times
-        ? `${$(numTex(by))} divided by itself is 1, so the variable is isolated.`
-        : `The coefficient ${$(numTex(K))} divided by itself is 1, so the variable is isolated.`,
+        ? `${$(numTex(by))} divided by itself is 1, so the variable is alone.`
+        : `The coefficient ${$(numTex(K))} divided by itself is 1, so the variable is alone.`,
     });
     const ans = answerTex(answer);
     const pick = (v: Fraction) => (ineq ? $(answerTex(v)) : $(varLeft ? `${x} = ${answerTex(v)}` : `${answerTex(v)} = ${x}`));
@@ -1367,7 +1367,7 @@ function solveTail(a: Fraction, b: Fraction, c: Fraction, d: Fraction, x: string
       { text: `Multiplying both sides by ${say(K, false).replace(/^/, K.num < 0 ? "-" : "")}`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
       { text: `${K.num > 0 ? "Subtracting" : "Adding"} ${say(K, false)} ${K.num > 0 ? "from" : "to"} both sides`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
     ]),
-    explanationOnCorrect: `The coefficient ${$(numTex(K))} cancels when you divide both sides by ${$(numTex(K))}.`,
+    explanationOnCorrect: `Dividing both sides by ${$(numTex(K))} undoes the coefficient ${$(numTex(K))}.`,
   });
   if (ineq) {
     steps.push(
@@ -1377,8 +1377,8 @@ function solveTail(a: Fraction, b: Fraction, c: Fraction, d: Fraction, x: string
         willFlip,
         `dividing both sides by ${numTex(K)}`,
         willFlip
-          ? `Multiplying or dividing both sides by a negative number (${$(numTex(K))}) flips the inequality sign.`
-          : `${$(numTex(K))} is positive, so dividing both sides by it does not flip the inequality sign.`
+          ? `Multiplying or dividing both sides by a negative number (${$(numTex(K))}) flips the inequality symbol.`
+          : `${$(numTex(K))} is positive, so dividing both sides by it does not flip the inequality symbol.`
       )
     );
   }
@@ -1394,7 +1394,7 @@ function solveTail(a: Fraction, b: Fraction, c: Fraction, d: Fraction, x: string
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
       { text: "-1", tag: "sign_error" },
     ]),
-    explanationOnCorrect: `The coefficient ${$(numTex(K))} divided by itself is 1, so the variable is isolated.`,
+    explanationOnCorrect: `The coefficient ${$(numTex(K))} divided by itself is 1, so the variable is alone.`,
   });
   const ansTex = answerTex(answer);
   // (an inequality asks just for the number: its sign is already on the line)

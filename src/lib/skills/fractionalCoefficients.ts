@@ -166,7 +166,7 @@ export function buildFractionSolverInstance(
       misconceptionTag: null,
     },
     {
-      text: `${constantIsPositive ? "Divide" : "Multiply"} both sides by ${absB}`,
+      text: `${constantIsPositive ? "Dividing" : "Multiplying"} both sides by ${absB}`,
       isCorrect: false,
       misconceptionTag: "confuses_additive_and_multiplicative_inverse",
     },
@@ -186,7 +186,7 @@ export function buildFractionSolverInstance(
   const goalConstant: SolverStep = {
     stepId: "goal_eliminate_constant",
     rowUpdates: [{ slotId: "cancel_annotation", row: cancelRow }],
-    prompt: `What undoes the ${signedWord(b)} on the side with the variable?`,
+    prompt: `What undoes ${signedWord(b)}?`,
     choices: shuffle(stepAChoices),
     explanationOnCorrect: constantIsPositive
       ? `Undo addition by subtracting ${absB} from both sides.`
@@ -256,7 +256,7 @@ export function buildFractionSolverInstance(
   const stepB: SolverStep = {
     stepId: "multiply_by_reciprocal",
     rowUpdates: [{ slotId: "simplified", row: reciprocalRow }],
-    prompt: `What operation isolates ${variableSymbol} when its coefficient is ${coefficientKatex}?`,
+    prompt: `What operation gets ${variableSymbol} alone when its coefficient is ${coefficientKatex}?`,
     choices: shuffle(stepBChoices),
     explanationOnCorrect: `Multiplying both sides by the reciprocal, ${reciprocalKatex}, since a fraction times its reciprocal equals 1.`,
   };
@@ -270,13 +270,13 @@ export function buildFractionSolverInstance(
   const confirmCoefficientOne: SolverStep = {
     stepId: "confirm_coefficient_one",
     rowUpdates: [{ slotId: "simplified", row: reciprocalRowMarked }, { slotId: "coefficient_confirmed", row: coeffConfirmedRow }],
-    prompt: `What is ${coefficientKatex} \u00d7 ${reciprocalKatex}?`,
+    prompt: `What is ${coefficientKatex} · ${reciprocalKatex}?`,
     choices: shuffle([
       { text: "1", isCorrect: true, misconceptionTag: null },
       { text: confirmDistractors[0].text, isCorrect: false, misconceptionTag: confirmDistractors[0].tag },
       { text: confirmDistractors[1].text, isCorrect: false, misconceptionTag: confirmDistractors[1].tag },
     ]),
-    explanationOnCorrect: `${coefficientKatex} and ${reciprocalKatex} are reciprocals, so ${coefficientKatex} \u00d7 ${reciprocalKatex} equals 1, so the variable is isolated.`,
+    explanationOnCorrect: `${coefficientKatex} and ${reciprocalKatex} are reciprocals, so ${coefficientKatex} · ${reciprocalKatex} equals 1, so the variable is alone.`,
   };
 
   // ---- Step C: compute the final value ----
@@ -297,9 +297,9 @@ export function buildFractionSolverInstance(
   const stepC: SolverStep = {
     stepId: "compute_value",
     rowUpdates: [{ slotId: "coefficient_confirmed", row: finalRow }],
-    prompt: `${simplifiedRhs} \u00d7 ${reciprocalKatex} = ? What is the value of ${variableSymbol}?`,
+    prompt: `${simplifiedRhs} · ${reciprocalKatex} = ? What is the value of ${variableSymbol}?`,
     choices: shuffle(stepCChoices),
-    explanationOnCorrect: `${simplifiedRhs} \u00d7 ${reciprocalKatex} = ${solution}.`,
+    explanationOnCorrect: `${simplifiedRhs} · ${reciprocalKatex} = ${solution}.`,
   };
 
   return {

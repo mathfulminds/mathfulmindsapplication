@@ -269,7 +269,7 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
       },
     ]),
     explanationOnCorrect: variableTie
-      ? `Both variables take the same amount of work here, so either one works. We'll eliminate ${eliminateVar}.`
+      ? `Both variables take the same amount of work here, so either one works. Eliminate ${eliminateVar}.`
       : `Eliminating ${eliminateVar} takes the least work here.`,
   };
 
@@ -374,13 +374,13 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
     const xStep: SolverStep = {
       stepId: `multiply_eq${eqNum}_xterm`,
       rowUpdates: [{ slotId, row: scaleRowAt(true, false, false) }],
-      prompt: `What is $${m} \\times ${xNatural}$?`,
+      prompt: `What is $${m} \\cdot ${xNatural}$?`,
       choices: buildChoices(`$${xComputed}$`, [
         { text: `$${renderMultiplyTerm(-m * a, "x")}$`, tag: "sign_error" },
         { text: `$${xNatural}$`, tag: "forgot_to_multiply_term" },
         { text: `$${renderMultiplyTerm(m * a + 1, "x")}$`, tag: "arithmetic_slip" },
       ]),
-      explanationOnCorrect: `$${m} \\times ${xNatural} = ${xComputed}$.`,
+      explanationOnCorrect: `$${m} \\cdot ${xNatural} = ${xComputed}$.`,
     };
 
     const yNatural = renderMultiplyTerm(b, "y");
@@ -388,26 +388,26 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
     const yStep: SolverStep = {
       stepId: `multiply_eq${eqNum}_yterm`,
       rowUpdates: [{ slotId, row: scaleRowAt(true, true, false) }],
-      prompt: `What is $${m} \\times ${yNatural}$?`,
+      prompt: `What is $${m} \\cdot ${yNatural}$?`,
       choices: buildChoices(`$${yComputed}$`, [
         { text: `$${renderMultiplyTerm(-m * b, "y")}$`, tag: "sign_error" },
         { text: `$${yNatural}$`, tag: "forgot_to_multiply_term" },
         { text: `$${renderMultiplyTerm(m * b + 1, "y")}$`, tag: "arithmetic_slip" },
       ]),
-      explanationOnCorrect: `$${m} \\times ${yNatural} = ${yComputed}$.`,
+      explanationOnCorrect: `$${m} \\cdot ${yNatural} = ${yComputed}$.`,
     };
 
     const rhsComputed = m * c;
     const rhsStep: SolverStep = {
       stepId: `multiply_eq${eqNum}_rhs`,
       rowUpdates: [{ slotId, row: scaleRowAt(true, true, true) }],
-      prompt: `What is $${m} \\times ${c}$?`,
+      prompt: `What is $${m} \\cdot ${c}$?`,
       choices: buildChoices(`${rhsComputed}`, [
         { text: `${-rhsComputed}`, tag: "sign_error" },
         { text: `${c}`, tag: "forgot_to_multiply_term" },
         { text: `${rhsComputed + 1}`, tag: "arithmetic_slip" },
       ]),
-      explanationOnCorrect: `$${m} \\times ${c} = ${rhsComputed}$.`,
+      explanationOnCorrect: `$${m} \\cdot ${c} = ${rhsComputed}$.`,
     };
 
     return { steps: [chooseStep, xStep, yStep, rhsStep], annotatedInitialRow: thisAnnotated };
@@ -430,23 +430,23 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
         row: { eq1: scaledEq1Final, eq2: scaledEq2Final, eq1Highlight: "phase-blue", eq2Highlight: "phase-blue" },
       },
     ],
-    prompt: `Should we add or subtract the two equations to eliminate ${eliminateVar}?`,
+    prompt: `Should you add or subtract the two equations to eliminate ${eliminateVar}?`,
     choices: shuffle([
       {
-        text: "Add the equations",
+        text: "Adding the equations",
         isCorrect: operation === "add",
         misconceptionTag: operation === "add" ? null : "wrong_add_subtract_choice",
       },
       {
-        text: "Subtract the equations",
+        text: "Subtracting the equations",
         isCorrect: operation === "subtract",
         misconceptionTag: operation === "subtract" ? null : "wrong_add_subtract_choice",
       },
     ]),
     explanationOnCorrect:
       operation === "add"
-        ? `The ${eliminateVar} terms have opposite signs, so adding cancels them.`
-        : `The ${eliminateVar} terms have the same sign, so subtracting cancels them.`,
+        ? `The ${eliminateVar} terms have opposite signs, so adding makes 0.`
+        : `The ${eliminateVar} terms have the same sign, so subtracting makes 0.`,
   };
 
   // --- Steps 11-13: combine like terms, one column at a time ---
@@ -693,7 +693,7 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
       { slotId: "chosen_equation", row: chosenEquationRow },
       { slotId: "substituted", row: substitutionPendingRow },
     ],
-    prompt: `We know $${knownVar} = ${knownValue}$. Which equation is simpler to substitute it into?`,
+    prompt: `You know $${knownVar} = ${knownValue}$. Which equation is simpler to substitute it into?`,
     // Same idea as the variable choice: when both equations have the same
     // size coefficient on the known variable, either one is correct.
     choices: [
@@ -709,20 +709,20 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
       },
     ],
     explanationOnCorrect: equationTie
-      ? `Both equations have the same size coefficient on $${knownVar}$, so either one works. We'll use Equation ${substituteIntoEq}.`
+      ? `Both equations have the same size coefficient on $${knownVar}$, so either one works. Use Equation ${substituteIntoEq}.`
       : `The Equation ${substituteIntoEq} has the simpler coefficient to work with.`,
   };
 
   const substituteStep: SolverStep = {
     stepId: "substitute",
     rowUpdates: [{ slotId: "substituted_simplified", row: { ...backSubInstance.initialRow, highlight: "phase-green" } }],
-    prompt: `Substitute $${knownVar} = ${knownValue}$ into Equation ${substituteIntoEq}. What is $${subEqCoefKnown} \\times ${knownValue}$?`,
+    prompt: `Substitute $${knownVar} = ${knownValue}$ into Equation ${substituteIntoEq}. What is $${subEqCoefKnown} \\cdot ${knownValue}$?`,
     choices: buildChoices(`${substitutedConstant}`, [
       { text: `${-substitutedConstant}`, tag: "sign_error" },
       { text: `${subEqCoefKnown + knownValue}`, tag: "arithmetic_slip" },
       { text: `${substitutedConstant + 1}`, tag: "arithmetic_slip" },
     ]),
-    explanationOnCorrect: `$${subEqCoefKnown} \\times ${knownValue} = ${substitutedConstant}$.`,
+    explanationOnCorrect: `$${subEqCoefKnown} \\cdot ${knownValue} = ${substitutedConstant}$.`,
   };
 
   // --- Steps 18-20: solve for the second variable (reused from twoStepEquations.ts), colored green ---

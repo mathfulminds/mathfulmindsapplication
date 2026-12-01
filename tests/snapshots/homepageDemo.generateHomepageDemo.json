@@ -26,7 +26,7 @@
               }
             }
           ],
-          "prompt": "What undoes +11 on the side with the variable?",
+          "prompt": "What undoes +11?",
           "choices": [
             {
               "text": "Subtracting 11 from both sides",
@@ -206,7 +206,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient -12 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient -12 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -276,7 +276,7 @@
               }
             }
           ],
-          "prompt": "What undoes +11 on the side with the variable?",
+          "prompt": "What undoes +11?",
           "choices": [
             {
               "text": "Adding 11 to both sides",
@@ -456,7 +456,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient -12 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient -12 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -526,7 +526,7 @@
               }
             }
           ],
-          "prompt": "What undoes +11 on the side with the variable?",
+          "prompt": "What undoes +11?",
           "choices": [
             {
               "text": "Adding 11 to both sides",
@@ -706,7 +706,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient -12 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient -12 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",

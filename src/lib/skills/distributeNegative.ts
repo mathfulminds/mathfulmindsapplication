@@ -112,32 +112,32 @@ export function buildSubtractGroupInstance(prob: SubtractGroupProblem, v: string
     "combined"
   );
 
-  const minusNote = m === 1 ? "A minus sign in front of parentheses means multiply by -1. " : `The minus sign goes with the ${m}, so you distribute -${m}. `;
+  const minusNote = m === 1 ? "The \"−\" in front of the parentheses means multiply by −1. " : `The minus sign goes with the ${m}, so you distribute -${m}. `;
   const steps: SolverStep[] = [];
 
   steps.push({
     stepId: "distribute_first_term",
     rowUpdates: [{ slotId: "distributed", row: { cells: assemble5(BLANK, MnxNatural, BLANK, BLANK, orientation, "") } }],
-    prompt: `${minusNote}What is $${M} \\times ${nx}$?`,
+    prompt: `${minusNote}What is $${M} \\cdot ${nx}$?`,
     choices: uniqueChoices(`$${MnxNatural}$`, [
       { text: `$${renderMultiplyTerm(-Mn, v)}$`, tag: "sign_error" },
       { text: `$${nx}$`, tag: "forgot_outside_coefficient" },
       { text: `$${renderMultiplyTerm(Mn * 2, v)}$`, tag: "arithmetic_slip" },
     ]),
-    explanationOnCorrect: `$${M} \\times ${nx} = ${MnxNatural}$.`,
+    explanationOnCorrect: `$${M} \\cdot ${nx} = ${MnxNatural}$.`,
     distributeVisual,
   });
 
   steps.push({
     stepId: "distribute_second_term",
     rowUpdates: [{ slotId: "distributed", row: { cells: assemble5(`${k}`, MnxForced, MpForced, `${q}`, orientation) } }],
-    prompt: `What is $${M} \\times ${p}$?`,
+    prompt: `What is $${M} \\cdot ${p}$?`,
     choices: uniqueChoices(`$${MpForced}$`, [
       { text: `$${renderConstant(-Mp, true)}$`, tag: "sign_error" },
       { text: `$${pSigned}$`, tag: "forgot_to_distribute_second_term" },
       { text: `$${renderConstant(Mp - 1, true)}$`, tag: "arithmetic_slip" },
     ]),
-    explanationOnCorrect: `$${M} \\times ${p} = ${Mp}$. The rest of the equation gets brought down unchanged.`,
+    explanationOnCorrect: `$${M} \\cdot ${p} = ${Mp}$. The rest of the equation gets brought down unchanged.`,
     distributeVisual,
   });
 

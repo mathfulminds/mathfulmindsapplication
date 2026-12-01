@@ -171,7 +171,7 @@ export function buildSolverInstance(
   const goal: SolverStep = {
     stepId: "goal_eliminate_constant",
     rowUpdates: [{ slotId: "cancel_annotation", row: cancelRow }],
-    prompt: `What undoes ${signedWord(b)} on the side with the variable?`,
+    prompt: `What undoes ${signedWord(b)}?`,
     choices: shuffle([
       { text: correctOpText, isCorrect: true, misconceptionTag: null },
       {
@@ -185,7 +185,7 @@ export function buildSolverInstance(
         misconceptionTag: "flipped_the_operation",
       },
     ]),
-    explanationOnCorrect: "In order to isolate the variable term, we have to undo the constant.",
+    explanationOnCorrect: "To get the variable term alone, you have to undo the constant.",
   };
 
   // ---------- Step 3: arithmetic - the constant cancels ----------
@@ -301,7 +301,7 @@ export function buildSolverInstance(
     rowUpdates: [{ slotId: "reduced_equation", row: divRow }],
     prompt: `What undoes multiplying ${x} by ${combinedA}?`,
     choices: shuffle(step4Choices),
-    explanationOnCorrect: `The coefficient ${combinedA} cancels when you divide both sides by ${combinedA}.`,
+    explanationOnCorrect: `Dividing both sides by ${combinedA} undoes the coefficient ${combinedA}.`,
   };
 
   // ---------- Step 5: confirm the coefficient becomes 1 ----------
@@ -337,7 +337,7 @@ export function buildSolverInstance(
       { text: coeffOneDistractors[0].text, isCorrect: false, misconceptionTag: coeffOneDistractors[0].tag },
       { text: coeffOneDistractors[1].text, isCorrect: false, misconceptionTag: coeffOneDistractors[1].tag },
     ]),
-    explanationOnCorrect: `The coefficient ${combinedA} divided by itself is 1, so the variable is isolated.`,
+    explanationOnCorrect: `The coefficient ${combinedA} divided by itself is 1, so the variable is alone.`,
   };
 
   // ---------- Step 6: compute the final value ----------

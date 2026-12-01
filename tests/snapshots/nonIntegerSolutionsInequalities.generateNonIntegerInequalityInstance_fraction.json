@@ -36,7 +36,7 @@
               }
             }
           ],
-          "prompt": "Let's clear the fraction first. Which number can every term be multiplied by so that the denominator $2$ cancels?",
+          "prompt": "Let's clear the fraction first. What number can you use?",
           "choices": [
             {
               "text": "$3$",
@@ -54,7 +54,7 @@
               "misconceptionTag": "multiplies_by_reciprocal_of_denominator"
             }
           ],
-          "explanationOnCorrect": "Multiplying by $2$ cancels the denominator. Multiply every term on both sides of the inequality by $2$."
+          "explanationOnCorrect": "Multiplying by $2$ undoes the denominator. Multiply every term on both sides of the inequality by $2$."
         },
         {
           "stepId": "sign_flip_check_lcd",
@@ -72,20 +72,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (multiplying both sides by 2)",
+          "prompt": "Does the inequality symbol flip when you multiply both sides by 2?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$2$ is positive, so multiplying both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "$2$ is positive, so multiplying both sides by it does not flip the inequality symbol."
         },
         {
           "stepId": "clear_left_0",
@@ -119,7 +119,7 @@
               }
             }
           ],
-          "prompt": "Multiply by $2$. What is $2 \\times \\left(-\\dfrac{23}{2}\\right)$?",
+          "prompt": "Multiply by $2$. What is $2 \\cdot \\left(-\\dfrac{23}{2}\\right)$?",
           "choices": [
             {
               "text": "$-46$",
@@ -137,7 +137,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$2 \\div 2 = 1$, and $1 \\times (-23) = -23$."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, and $1 \\cdot (-23) = -23$."
         },
         {
           "stepId": "clear_right_0",
@@ -171,7 +171,7 @@
               }
             }
           ],
-          "prompt": "Distribute the $2$ to each term. What is $2 \\times \\left(-12x\\right)$?",
+          "prompt": "Distribute the $2$ to each term. What is $2 \\cdot \\left(-12x\\right)$?",
           "choices": [
             {
               "text": "$24x$",
@@ -189,7 +189,7 @@
               "misconceptionTag": "forgot_to_multiply_whole_number_term"
             }
           ],
-          "explanationOnCorrect": "$2 \\times \\left(-12x\\right) = -24x$. Every term gets multiplied, not just the fractions."
+          "explanationOnCorrect": "$2 \\cdot \\left(-12x\\right) = -24x$. Every term gets multiplied, not just the fractions."
         },
         {
           "stepId": "clear_right_1",
@@ -223,7 +223,7 @@
               }
             }
           ],
-          "prompt": "Distribute the $2$ to each term. What is $2 \\times \\left(-13\\right)$?",
+          "prompt": "Distribute the $2$ to each term. What is $2 \\cdot \\left(-13\\right)$?",
           "choices": [
             {
               "text": "$-26$",
@@ -241,7 +241,7 @@
               "misconceptionTag": "forgot_to_multiply_whole_number_term"
             }
           ],
-          "explanationOnCorrect": "$2 \\times \\left(-13\\right) = -26$. Every term gets multiplied, not just the fractions. The fractions are cleared."
+          "explanationOnCorrect": "$2 \\cdot \\left(-13\\right) = -26$. Every term gets multiplied, not just the fractions. The fractions are cleared."
         },
         {
           "stepId": "goal_constant",
@@ -277,7 +277,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the left side, we have to undo it on the right side."
+          "explanationOnCorrect": "To get the constant on the left side, you have to undo it on the right side."
         },
         {
           "stepId": "sign_flip_check_constant",
@@ -295,15 +295,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -428,7 +428,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $-24$ cancels when you divide both sides by $-24$."
+          "explanationOnCorrect": "Dividing both sides by $-24$ undoes the coefficient $-24$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -446,20 +446,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (dividing both sides by -24)",
+          "prompt": "Does the inequality symbol flip when you divide both sides by -24?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": false,
               "misconceptionTag": "forgot_to_flip_sign"
             }
           ],
-          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number ($-24$) flips the inequality sign."
+          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number ($-24$) flips the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -507,7 +507,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $-24$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $-24$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -562,20 +562,20 @@
               }
             }
           ],
-          "prompt": "The goal is to get the variable on the left. Do we flip the sign when we swap sides?",
+          "prompt": "You want x on the left. Does the inequality symbol flip when you swap which side x is on?",
           "choices": [
             {
-              "text": "Yes, the sign flips when the sides swap",
+              "text": "Yes, the symbol flips when you swap sides",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": false,
               "misconceptionTag": "forgot_symbol_flips_on_side_swap"
             }
           ],
-          "explanationOnCorrect": "Swapping the sides flips the sign: $-\\dfrac{1}{8} < x$ becomes $x > -\\dfrac{1}{8}$."
+          "explanationOnCorrect": "Swapping the sides flips the symbol: $-\\dfrac{1}{8} < x$ becomes $x > -\\dfrac{1}{8}$."
         },
         {
           "stepId": "graph_solution",
@@ -650,7 +650,7 @@
               }
             }
           ],
-          "prompt": "Let's clear the fraction first. Which number can every term be multiplied by so that the denominator $11$ cancels?",
+          "prompt": "Let's clear the fraction first. What number can you use?",
           "choices": [
             {
               "text": "$11$",
@@ -668,7 +668,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "Multiplying by $11$ cancels the denominator. Multiply every term on both sides of the inequality by $11$."
+          "explanationOnCorrect": "Multiplying by $11$ undoes the denominator. Multiply every term on both sides of the inequality by $11$."
         },
         {
           "stepId": "sign_flip_check_lcd",
@@ -686,20 +686,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (multiplying both sides by 11)",
+          "prompt": "Does the inequality symbol flip when you multiply both sides by 11?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$11$ is positive, so multiplying both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "$11$ is positive, so multiplying both sides by it does not flip the inequality symbol."
         },
         {
           "stepId": "clear_left_0",
@@ -737,7 +737,7 @@
               }
             }
           ],
-          "prompt": "Distribute the $11$ to each term. What is $11 \\times 16$?",
+          "prompt": "Distribute the $11$ to each term. What is $11 \\cdot 16$?",
           "choices": [
             {
               "text": "$16$",
@@ -755,7 +755,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$11 \\times 16 = 176$. Every term gets multiplied, not just the fractions."
+          "explanationOnCorrect": "$11 \\cdot 16 = 176$. Every term gets multiplied, not just the fractions."
         },
         {
           "stepId": "clear_left_1",
@@ -793,7 +793,7 @@
               }
             }
           ],
-          "prompt": "Distribute the $11$ to each term. What is $11 \\times 8x$?",
+          "prompt": "Distribute the $11$ to each term. What is $11 \\cdot 8x$?",
           "choices": [
             {
               "text": "$+8x$",
@@ -811,7 +811,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$11 \\times 8x = 88x$. Every term gets multiplied, not just the fractions."
+          "explanationOnCorrect": "$11 \\cdot 8x = 88x$. Every term gets multiplied, not just the fractions."
         },
         {
           "stepId": "clear_right_0",
@@ -849,7 +849,7 @@
               }
             }
           ],
-          "prompt": "Multiply by $11$. What is $11 \\times \\dfrac{32}{11}$?",
+          "prompt": "Multiply by $11$. What is $11 \\cdot \\dfrac{32}{11}$?",
           "choices": [
             {
               "text": "$352$",
@@ -867,7 +867,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$11 \\div 11 = 1$, and $1 \\times 32 = 32$. The fractions are cleared."
+          "explanationOnCorrect": "$11 \\div 11 = 1$, and $1 \\cdot 32 = 32$. The fractions are cleared."
         },
         {
           "stepId": "write_x_first",
@@ -939,7 +939,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "sign_flip_check_constant",
@@ -957,15 +957,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -1090,7 +1090,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $88$ cancels when you divide both sides by $88$."
+          "explanationOnCorrect": "Dividing both sides by $88$ undoes the coefficient $88$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -1108,20 +1108,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (dividing both sides by 88)",
+          "prompt": "Does the inequality symbol flip when you divide both sides by 88?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "$88$ is positive, so dividing both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "$88$ is positive, so dividing both sides by it does not flip the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1169,7 +1169,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $88$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $88$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -1281,7 +1281,7 @@
               }
             }
           ],
-          "prompt": "Let's clear the fraction first. Which number can every term be multiplied by so that the denominator $9$ cancels?",
+          "prompt": "Let's clear the fraction first. What number can you use?",
           "choices": [
             {
               "text": "$10$",
@@ -1299,7 +1299,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Multiplying by $9$ cancels the denominator. Multiply every term on both sides of the inequality by $9$."
+          "explanationOnCorrect": "Multiplying by $9$ undoes the denominator. Multiply every term on both sides of the inequality by $9$."
         },
         {
           "stepId": "sign_flip_check_lcd",
@@ -1317,20 +1317,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (multiplying both sides by 9)",
+          "prompt": "Does the inequality symbol flip when you multiply both sides by 9?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$9$ is positive, so multiplying both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "$9$ is positive, so multiplying both sides by it does not flip the inequality symbol."
         },
         {
           "stepId": "clear_left_0",
@@ -1364,7 +1364,7 @@
               }
             }
           ],
-          "prompt": "Multiply by $9$. What is $9 \\times \\dfrac{86}{9}$?",
+          "prompt": "Multiply by $9$. What is $9 \\cdot \\dfrac{86}{9}$?",
           "choices": [
             {
               "text": "$86$",
@@ -1382,7 +1382,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$9 \\div 9 = 1$, and $1 \\times 86 = 86$."
+          "explanationOnCorrect": "$9 \\div 9 = 1$, and $1 \\cdot 86 = 86$."
         },
         {
           "stepId": "clear_right_0",
@@ -1416,7 +1416,7 @@
               }
             }
           ],
-          "prompt": "Distribute the $9$ to each term. What is $9 \\times \\left(-2x\\right)$?",
+          "prompt": "Distribute the $9$ to each term. What is $9 \\cdot \\left(-2x\\right)$?",
           "choices": [
             {
               "text": "$18x$",
@@ -1434,7 +1434,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$9 \\times \\left(-2x\\right) = -18x$. Every term gets multiplied, not just the fractions."
+          "explanationOnCorrect": "$9 \\cdot \\left(-2x\\right) = -18x$. Every term gets multiplied, not just the fractions."
         },
         {
           "stepId": "clear_right_1",
@@ -1468,7 +1468,7 @@
               }
             }
           ],
-          "prompt": "Distribute the $9$ to each term. What is $9 \\times 10$?",
+          "prompt": "Distribute the $9$ to each term. What is $9 \\cdot 10$?",
           "choices": [
             {
               "text": "$-90$",
@@ -1486,7 +1486,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$9 \\times 10 = 90$. Every term gets multiplied, not just the fractions. The fractions are cleared."
+          "explanationOnCorrect": "$9 \\cdot 10 = 90$. Every term gets multiplied, not just the fractions. The fractions are cleared."
         },
         {
           "stepId": "goal_constant",
@@ -1522,7 +1522,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the left side, we have to undo it on the right side."
+          "explanationOnCorrect": "To get the constant on the left side, you have to undo it on the right side."
         },
         {
           "stepId": "sign_flip_check_constant",
@@ -1540,15 +1540,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
@@ -1673,7 +1673,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $-18$ cancels when you divide both sides by $-18$."
+          "explanationOnCorrect": "Dividing both sides by $-18$ undoes the coefficient $-18$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -1691,20 +1691,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (dividing both sides by -18)",
+          "prompt": "Does the inequality symbol flip when you divide both sides by -18?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": false,
               "misconceptionTag": "forgot_to_flip_sign"
             }
           ],
-          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number ($-18$) flips the inequality sign."
+          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number ($-18$) flips the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1752,7 +1752,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $-18$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $-18$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -1807,20 +1807,20 @@
               }
             }
           ],
-          "prompt": "The goal is to get the variable on the left. Do we flip the sign when we swap sides?",
+          "prompt": "You want x on the left. Does the inequality symbol flip when you swap which side x is on?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": false,
               "misconceptionTag": "forgot_symbol_flips_on_side_swap"
             },
             {
-              "text": "Yes, the sign flips when the sides swap",
+              "text": "Yes, the symbol flips when you swap sides",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Swapping the sides flips the sign: $\\dfrac{2}{9} > x$ becomes $x < \\dfrac{2}{9}$."
+          "explanationOnCorrect": "Swapping the sides flips the symbol: $\\dfrac{2}{9} > x$ becomes $x < \\dfrac{2}{9}$."
         },
         {
           "stepId": "graph_solution",

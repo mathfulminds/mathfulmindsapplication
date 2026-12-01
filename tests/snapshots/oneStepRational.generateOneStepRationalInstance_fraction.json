@@ -26,7 +26,7 @@
               }
             }
           ],
-          "prompt": "What undoes the +$\\dfrac{3}{4}$ on the side with the variable?",
+          "prompt": "What undoes +$\\dfrac{3}{4}$?",
           "choices": [
             {
               "text": "Dividing both sides by $\\dfrac{3}{4}$",
@@ -253,7 +253,7 @@
               }
             }
           ],
-          "prompt": "What undoes the -$\\dfrac{3}{8}$ on the side with the variable?",
+          "prompt": "What undoes -$\\dfrac{3}{8}$?",
           "choices": [
             {
               "text": "Subtracting $\\dfrac{3}{8}$ from both sides",
@@ -445,7 +445,7 @@
               }
             }
           ],
-          "prompt": "What undoes the +$\\dfrac{2}{5}$ on the side with the variable?",
+          "prompt": "What undoes +$\\dfrac{2}{5}$?",
           "choices": [
             {
               "text": "Adding $\\dfrac{2}{5}$ to both sides",

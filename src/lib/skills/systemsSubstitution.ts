@@ -173,7 +173,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
   const chooseIsolate: SolverStep = {
     stepId: "choose_isolate",
     rowUpdates: [],
-    prompt: "Which variable is easiest to isolate?",
+    prompt: "Which variable is easiest to get alone?",
     // Fixed order (not shuffled) - x in Eq1, y in Eq1, x in Eq2, y in Eq2 -
     // so the choices are predictable to scan, not rearranged every time.
     choices: ([1, 2] as const).flatMap((eqNum) =>
@@ -226,7 +226,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
       { text: `${moveDirection === "Subtract" ? "Adding" : "Subtracting"} $${moveTermText}$ ${moveWord === "from" ? "to" : "from"} both sides`, tag: "flipped_the_operation" },
       { text: `Dividing both sides by $${Math.abs(otherCoefInIsolateEq)}$`, tag: "targets_wrong_term_first" },
     ]),
-    explanationOnCorrect: `${moveDirection}ing $${moveTermText}$ ${moveWord.replace("to", "on")} both sides isolates the $${isolateVar}$-term.`,
+    explanationOnCorrect: `${moveDirection}ing $${moveTermText}$ ${moveWord.replace("to", "on")} both sides gets the $${isolateVar}$-term alone.`,
   };
 
   // --- Step 2b: divide by the coefficient (always +-1, but always asked) ---
@@ -263,7 +263,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
   const isolateDivide: SolverStep = {
     stepId: "isolate_divide",
     rowUpdates: [{ slotId: "isolate", row: divideAnnotationRow }],
-    prompt: `What do we divide both sides by to isolate $${isolateVar}$?`,
+    prompt: `What do you divide on both sides to get $${isolateVar}$ alone?`,
     choices: buildChoices(`${isoCoef}`, [
       { text: `${-isoCoef}`, tag: "sign_error" },
       { text: `2`, tag: "arithmetic_slip" },
@@ -341,7 +341,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
   const chooseSubstitute: SolverStep = {
     stepId: "choose_substitute",
     rowUpdates: [{ slotId: "substitute", row: substitutedRow }],
-    prompt: `We know $${isolatedDisplay}$. What should we substitute this into?`,
+    prompt: `You know $${isolatedDisplay}$. What should you substitute this into?`,
     // Fixed chronological order (not shuffled) - Equation 1 before
     // Equation 2, x before y - so the choices are predictable to scan.
     // The one combination that isn't a real option here (substituting
@@ -355,7 +355,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
     ]
       .sort((a, b) => a.eqNum - b.eqNum || (a.varName === b.varName ? 0 : a.varName === "x" ? -1 : 1))
       .map((o) => ({ text: `Equation ${o.eqNum}, in place of $${o.varName}$`, isCorrect: o.isCorrect, misconceptionTag: o.misconceptionTag })),
-    explanationOnCorrect: `Substituting into Equation ${otherEqNum} (not the equation we isolated from) gives one equation in a single variable.`,
+    explanationOnCorrect: `Substituting into Equation ${otherEqNum} (not the equation you rearranged) gives one equation in a single variable.`,
   };
 
   // --- Steps 4-5: distribute the multiplier into the substituted expression, combining as we go ---
@@ -398,7 +398,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
   const distributeConst: SolverStep = {
     stepId: "distribute_constant",
     rowUpdates: [{ slotId: "expand", row: afterConstRow }],
-    prompt: `To clear the parentheses, we need to distribute the $${multiplierCoef}$. What is $${multiplierCoef} \\times ${isoTerm1}$?`,
+    prompt: `To clear the parentheses, use the distributive property. What is $${multiplierCoef} \\cdot ${isoTerm1}$?`,
     choices: buildChoices(`${distributedConst}`, [
       { text: `${-distributedConst}`, tag: "sign_error" },
       { text: `${isoTerm1}`, tag: "forgot_to_multiply_term" },
@@ -408,7 +408,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
       { text: `${distributedConst + multiplierCoef}`, tag: "arithmetic_slip" },
       { text: `${distributedConst - multiplierCoef}`, tag: "arithmetic_slip" },
     ]),
-    explanationOnCorrect: `$${multiplierCoef} \\times ${isoTerm1} = ${distributedConst}$.`,
+    explanationOnCorrect: `$${multiplierCoef} \\cdot ${isoTerm1} = ${distributedConst}$.`,
     distributeVisual: {
       coefficient: isolateVar === "y" ? (multiplierCoef >= 0 ? `\\textcolor{${otherHex}}{+${SIGN_GAP}${multiplierCoef}}` : `\\textcolor{${otherHex}}{${multiplierCoef}}`) : `\\textcolor{${otherHex}}{${multiplierCoef}}`,
       term1: `\\textcolor{${isolateHex}}{${isoTerm1Text}}`,
@@ -443,12 +443,12 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
   const distributeVariable: SolverStep = {
     stepId: "distribute_variable",
     rowUpdates: [{ slotId: "expand", row: distributedRow }],
-    prompt: `To clear the parentheses, we need to distribute the $${multiplierCoef}$. What is $${multiplierCoef} \\times (${isoTerm2Text})$?`,
+    prompt: `To clear the parentheses, use the distributive property. What is $${multiplierCoef} \\cdot (${isoTerm2Text})$?`,
     choices: buildChoices(`$${renderMultiplyTerm(distributedVarCoef, remainingVar)}$`, [
       { text: `$${renderMultiplyTerm(-distributedVarCoef, remainingVar)}$`, tag: "sign_error" },
       { text: `$${renderMultiplyTerm(isoTerm2Coef, remainingVar)}$`, tag: "forgot_to_multiply_term" },
     ]),
-    explanationOnCorrect: `$${multiplierCoef} \\times ${isoTerm2Text} = ${renderMultiplyTerm(
+    explanationOnCorrect: `$${multiplierCoef} \\cdot ${isoTerm2Text} = ${renderMultiplyTerm(
       distributedVarCoef,
       remainingVar
     )}$, and the rest of the equation's parts, $${keptTermNatural}$, $=$, and $${otherRHS}$, get brought down unchanged.`,
@@ -539,13 +539,13 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
     // happen as soon as they identify where it belongs, not on some
     // later step.
     rowUpdates: [{ slotId: "back_substitute_pending", row: backSubPendingRow }],
-    prompt: `We know $${remainingVar} = ${remainingValue}$. What should we substitute this into?`,
+    prompt: `You know $${remainingVar} = ${remainingValue}$. What should you substitute this into?`,
     choices: shuffle([
-      { text: `The isolated equation ($${isolateVar} = ...$)`, isCorrect: true, misconceptionTag: null },
-      { text: `Equation ${otherEqNum} (the one we just solved)`, isCorrect: false, misconceptionTag: "substituted_into_wrong_equation" },
-      { text: `The original Equation ${isolateEq} (before isolating)`, isCorrect: false, misconceptionTag: "used_unsimplified_form" },
+      { text: `The equation with $${isolateVar}$ alone ($${isolateVar} = ...$)`, isCorrect: true, misconceptionTag: null },
+      { text: `Equation ${otherEqNum} (the one you just solved)`, isCorrect: false, misconceptionTag: "substituted_into_wrong_equation" },
+      { text: `The original Equation ${isolateEq} (before it was rearranged)`, isCorrect: false, misconceptionTag: "used_unsimplified_form" },
     ]),
-    explanationOnCorrect: `Substituting into the isolated equation gives $${isolateVar}$ directly.`,
+    explanationOnCorrect: `Substituting into that equation gives $${isolateVar}$ directly.`,
   };
   // Intermediate line showing the multiplication actually applied
   // (e.g. "x = 18 - 27"), as its own persistent row - not overwriting
@@ -560,7 +560,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
   const backSubStep: SolverStep = {
     stepId: "back_substitute",
     rowUpdates: [{ slotId: "back_substitute_computed", row: backSubIntermediateRow }],
-    prompt: `We know $${remainingVar} = ${remainingValue}$. What is $${isoTerm2Coef} \\times ${remainingValue}$?`,
+    prompt: `You know $${remainingVar} = ${remainingValue}$. What is $${isoTerm2Coef} \\cdot ${remainingValue}$?`,
     choices: buildChoices(`${backSubComputed}`, [
       { text: `${-backSubComputed}`, tag: "sign_error" },
       { text: `${isoTerm2Coef + remainingValue}`, tag: "arithmetic_slip" },
@@ -570,7 +570,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
       // the correct answer itself.
       { text: `${backSubComputed + 1}`, tag: "arithmetic_slip" },
     ]),
-    explanationOnCorrect: `$${isoTerm2Coef} \\times ${remainingValue} = ${backSubComputed}$.`,
+    explanationOnCorrect: `$${isoTerm2Coef} \\cdot ${remainingValue} = ${backSubComputed}$.`,
   };
 
   const backSubFinalRow: GridRow = {

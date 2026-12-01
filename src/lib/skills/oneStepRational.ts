@@ -230,7 +230,7 @@ function buildAdditive(prob: OneStepRationalProblem, v: string): SolverInstance 
   steps.push({
     stepId: "goal_eliminate_constant",
     rowUpdates: [{ slotId: "cancel_annotation", row: cancelRow }],
-    prompt: `What undoes the ${positive ? "+" : "-"}${bP} on the side with the variable?`,
+    prompt: `What undoes ${positive ? "+" : "-"}${bP}?`,
     choices: shuffle<Choice>([
       { text: positive ? `Subtracting ${bP} from both sides` : `Adding ${bP} to both sides`, isCorrect: true, misconceptionTag: null },
       { text: `${positive ? "Dividing" : "Multiplying"} both sides by ${bP}`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
@@ -283,7 +283,7 @@ function buildAdditive(prob: OneStepRationalProblem, v: string): SolverInstance 
         { text: `$\\dfrac{${Math.abs(whole.num) + other.den}}{${other.den}}$`, tag: "added_instead_of_multiplied" },
         { text: `$\\dfrac{${Math.abs(whole.num) * other.den + 1}}{${other.den}}$`, tag: "arithmetic_slip" },
       ], 2);
-      explanation = `${Pabs(whole, mode)} = ${correct}, since ${Math.abs(whole.num)} × ${other.den} = ${Math.abs(whole.num) * other.den}.`;
+      explanation = `${Pabs(whole, mode)} = ${correct}, since ${Math.abs(whole.num)} · ${other.den} = ${Math.abs(whole.num) * other.den}.`;
     } else {
       // Two fractions: find the least common denominator, then rewrite
       // each fraction over it, one question at a time.
@@ -473,7 +473,7 @@ function buildMultiplyByReciprocal(prob: OneStepRationalProblem, v: string): Sol
   steps.push({
     stepId: "multiply_by_reciprocal",
     rowUpdates: [{ slotId: "__initial__", row: recipRow }],
-    prompt: `What isolates ${v} when its coefficient is ${aP}?`,
+    prompt: `What gets ${v} alone when its coefficient is ${aP}?`,
     choices: shuffle<Choice>([
       { text: `Multiplying both sides by ${rP}`, isCorrect: true, misconceptionTag: null },
       { text: `Multiplying both sides by ${aP}`, isCorrect: false, misconceptionTag: "forgot_to_flip_reciprocal" },
@@ -487,7 +487,7 @@ function buildMultiplyByReciprocal(prob: OneStepRationalProblem, v: string): Sol
       { slotId: "__initial__", row: recipRowMarked },
       { slotId: "coefficient_confirmed", row: varAlone(BLANK) },
     ],
-    prompt: `What is ${aP} × ${rP}?`,
+    prompt: `What is ${aP} · ${rP}?`,
     choices: choicesWith("1", dedup("1", [
       { text: aP, tag: "forgot_to_apply_operation" },
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
@@ -500,14 +500,14 @@ function buildMultiplyByReciprocal(prob: OneStepRationalProblem, v: string): Sol
   steps.push({
     stepId: "compute_value",
     rowUpdates: [{ slotId: "coefficient_confirmed", row: varAlone(K(solution, mode), "success") }],
-    prompt: `${cP} × ${rP} = ? What is the value of ${v}?`,
+    prompt: `${cP} · ${rP} = ? What is the value of ${v}?`,
     choices: choicesWith(correct, dedup(correct, [
       { text: `${v} = ${P(mulFraction(c, a), mode)}`, tag: "multiplied_by_coefficient_not_reciprocal" },
       { text: `${v} = ${P(negFraction(solution), mode)}`, tag: "sign_error" },
       { text: `${v} = ${P(mulFraction(c, makeFraction(recipF.num, 1)), mode)}`, tag: "forgot_to_divide_by_denominator" },
       { text: `${v} = ${P(c, mode)}`, tag: "forgot_final_operation" },
     ], 2)),
-    explanationOnCorrect: `${cP} × ${rP} = ${P(solution, mode)}.`,
+    explanationOnCorrect: `${cP} · ${rP} = ${P(solution, mode)}.`,
   });
   return { initialRow, steps, eqColumnIndex: eqColumnIndexFor(orientation), termAlign: "right" };
 }
@@ -560,13 +560,13 @@ function buildDivide(prob: OneStepRationalProblem, v: string): SolverInstance {
   steps.push({
     stepId: "compute_value",
     rowUpdates: [{ slotId: "coefficient_confirmed", row: varAlone(K(solution, mode), "success") }],
-    prompt: `${cP} × ${a} = ? What is the value of ${v}?`,
+    prompt: `${cP} · ${a} = ? What is the value of ${v}?`,
     choices: choicesWith(correct, dedup(correct, [
       { text: `${v} = ${P(divFraction(c, aF), mode)}`, tag: "divided_instead_of_multiplied" },
       { text: `${v} = ${P(mulFraction(solution, fromInt(10)), mode)}`, tag: "misplaced_decimal_point" },
       { text: `${v} = ${P(negFraction(solution), mode)}`, tag: "sign_error" },
     ], 2)),
-    explanationOnCorrect: `${cP} × ${a} = ${P(solution, mode)}.`,
+    explanationOnCorrect: `${cP} · ${a} = ${P(solution, mode)}.`,
   });
   return { initialRow, steps, eqColumnIndex: eqColumnIndexFor(orientation), termAlign: "right" };
 }

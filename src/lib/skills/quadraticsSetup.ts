@@ -105,8 +105,8 @@ export function standardForm(q: QuadInput): { a: number; b: number; c: number; f
 // Why this one can't be done here, or null.
 export function quadProblemError(q: QuadInput): string | null {
   const { a, b, c } = standardForm(q);
-  if (a === 0) return "Once everything is on one side, the x² terms cancel out - that's a linear equation, not a quadratic.";
-  if (b === 0) return "Once everything is on one side, there's no x term - solve that one with Quadratics by square roots (get x² by itself, then take the square root).";
+  if (a === 0) return "Once everything is on one side, the x² terms combine to 0 - that's a linear equation, not a quadratic.";
+  if (b === 0) return "Once everything is on one side, there's no x term - solve that one with Quadratics by square roots (get x² alone, then take the square root).";
   if (c === 0) return null; // x(ax + b) = 0 always works
   const g = gcd(gcd(a, b), c);
   const [ia, ib, ic] = [a / g, b / g, c / g];
@@ -195,7 +195,7 @@ export function buildQuadraticInstance(q: QuadInput, x: string = "x", method: Le
           { slotId: "__initial__", row: problemRow(i + 1) },
           { slotId: "setup_moved", row: carriedRow(i + 1) },
         ],
-        prompt: `${intro}To move the ${named}, what do we do to both sides?`,
+        prompt: `${intro}To move the ${named}, what do you do to both sides?`,
         choices: shuffle<Choice>([
           { text: `${verb(sub)} both sides`, isCorrect: true, misconceptionTag: null },
           { text: `${verb(!sub)} both sides`, isCorrect: false, misconceptionTag: "flipped_the_operation" },
@@ -280,7 +280,7 @@ export function buildQuadraticInstance(q: QuadInput, x: string = "x", method: Le
     steps.push({
       stepId: "gcf_x",
       rowUpdates: [{ slotId: "setup_gcf", row: partial(0) }],
-      prompt: `There's no number on its own, so every term has an ${x} in it. What is the GCF of ${$(ax2)} and ${$(bx)}?`,
+      prompt: `Every term has an ${x} in it. What is the GCF of ${$(ax2)} and ${$(bx)}?`,
       choices: withCorrect($(gx), dedup($(gx), [
         { text: $(g === 1 ? `${x}^2` : x), tag: g === 1 ? "too_big_a_factor" : "missed_the_number" },
         ...(g > 1 ? [{ text: `${g}`, tag: "missed_the_x" }] : [{ text: "1", tag: "missed_the_x" }]),
@@ -384,7 +384,7 @@ export function buildQuadraticInstance(q: QuadInput, x: string = "x", method: Le
       rowUpdates: [{ slotId: "setup_gcf", row: div(false) }],
       prompt: `What undoes multiplying by ${g}?`,
       choices: divideChoices(g, "both sides", 0),
-      explanationOnCorrect: `Dividing both sides by ${g} cancels it (and 0 ÷ ${g} is still 0).`,
+      explanationOnCorrect: `Dividing both sides by ${g} undoes it (and 0 ÷ ${g} is still 0).`,
     });
     const co = coefficientOneStep(g, [
       { slotId: "setup_gcf", row: div(true) },

@@ -139,7 +139,7 @@ export function buildFactorInstance(
       ...(sumPairs ? [{ text: sumPairs, tag: "adds_instead_of_multiplies" }] : []),
       { text: `${all}, ${pairs[pairs.length - 1][0] + 1} and ${pairs[pairs.length - 1][1] + 1}`, tag: "includes_a_non_factor" },
     ], 2)),
-    explanationOnCorrect: `${pairs.map(([d, e2]) => `${d} × ${e2}`).join(", ")} ${pairs.length > 1 ? "all make" : "makes"} ${n}. They're listed beside the problem.`,
+    explanationOnCorrect: `${pairs.map(([d, e2]) => `${d} · ${e2}`).join(", ")} ${pairs.length > 1 ? "all make" : "makes"} ${n}. They're listed beside the problem.`,
     sideList: list,
   });
 
@@ -185,7 +185,7 @@ export function buildFactorInstance(
     rowUpdates: [{ slotId: "factored", row: line(W(factored, "product"), fo ? "success" : undefined) }],
     prompt: `The two numbers have to multiply to ${c} and add to ${b}. Which signs make that work?`,
     choices: shuffle(signChoices.slice(0, 4)),
-    explanationOnCorrect: `${paren(p)} × ${paren(q)} = ${c} and ${paren(p)} + ${paren(q)} = ${b}, so it factors as ${$(factored)}.`,
+    explanationOnCorrect: `${paren(p)} · ${paren(q)} = ${c} and ${paren(p)} + ${paren(q)} = ${b}, so it factors as ${$(factored)}.`,
   });
 
   // (factoring only: the factored form is the answer)

@@ -88,13 +88,13 @@ export function buildSqInstance(p: SqProblem, x: string = "x"): SolverInstance {
   const steps: SolverStep[] = [];
   let curSlot = "__initial__";
 
-  // ---------- 1. get the square by itself ----------
+  // ---------- 1. get the square alone ----------
   if (b !== 0) {
     const cTex = renderConstant(-b, true, false);
     steps.push({
       stepId: "sq_goal_constant",
       rowUpdates: [{ slotId: "sq_annotation", row: notes(cTex, cTex) }],
-      prompt: `First, get the square by itself. What undoes the ${b >= 0 ? "+" : ""}${b}?`,
+      prompt: `First, get the square alone. What undoes the ${b >= 0 ? "+" : ""}${b}?`,
       choices: goalChoices(b, "both sides", "the side with the square only"),
       explanationOnCorrect: b >= 0 ? `Undo addition by subtracting ${b} from both sides.` : `Undo subtraction by adding ${-b} to both sides.`,
     });
@@ -122,16 +122,16 @@ export function buildSqInstance(p: SqProblem, x: string = "x"): SolverInstance {
     steps.push({
       stepId: "sq_eliminate_coefficient",
       rowUpdates: [{ slotId: divSlot, row: divLine(false) }],
-      prompt: `${b === 0 ? "First, get the square by itself. " : ""}What undoes multiplying ${sqText} by ${a}?`,
+      prompt: `${b === 0 ? "First, get the square alone. " : ""}What undoes multiplying ${sqText} by ${a}?`,
       choices: divideChoices(a, "both sides", b),
-      explanationOnCorrect: `The ${a} cancels when we divide both sides by ${a}.`,
+      explanationOnCorrect: `Dividing both sides by ${a} undoes the ${a}.`,
     });
     const co = coefficientOneStep(a, [
       { slotId: divSlot, row: divLine(true) },
       { slotId: "sq_isolated", row: rootLine(ghostRoot(sqTex), BLANK) },
     ]);
     co.stepId = "sq_confirm_coefficient_one";
-    co.explanationOnCorrect = `The ${a} divided by itself is 1, so the square is by itself.`;
+    co.explanationOnCorrect = `The ${a} divided by itself is 1, so the square is alone.`;
     steps.push(co);
     steps.push(computeStep("sq_compute_value", flat, a, [{ slotId: "sq_isolated", row: rootLine(ghostRoot(sqTex), `${k}`) }], "", `What is ${sqText} equal to?`));
   }
@@ -161,7 +161,7 @@ export function buildSqInstance(p: SqProblem, x: string = "x"): SolverInstance {
         { text: "No - a number times itself is never negative", isCorrect: true, misconceptionTag: null },
         { text: `Yes: (-${Math.round(Math.sqrt(-k)) || 1})² = ${k}`, isCorrect: false, misconceptionTag: "thinks_square_can_be_negative" },
       ]),
-      explanationOnCorrect: `Positive × positive and negative × negative are both positive, so nothing squared gives ${k}. There is no real solution.`,
+      explanationOnCorrect: `A positive times a positive and a negative times a negative are both positive, so nothing squared gives ${k}. There is no real solution.`,
     });
     return { initialRow, steps, eqColumnIndex: e, columnCount: 9, termAlign: "right", alignColumns: true };
   }
@@ -176,7 +176,7 @@ export function buildSqInstance(p: SqProblem, x: string = "x"): SolverInstance {
       { text: `One: ${r}`, isCorrect: false, misconceptionTag: "forgot_negative_root" },
       { text: "None", isCorrect: false, misconceptionTag: "no_roots" },
     ]),
-    explanationOnCorrect: `${r}² = ${k} and (-${r})² = ${k}, so both work. That's why we write ± (plus or minus).`,
+    explanationOnCorrect: `${r}² = ${k} and (-${r})² = ${k}, so both work. That's why you write ± (plus or minus).`,
   });
 
   // ---------- 3. split into two equations ----------

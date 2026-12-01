@@ -114,7 +114,7 @@ export function buildSolverInstance(
         misconceptionTag: "targets_wrong_term_first",
       },
     ]),
-    explanationOnCorrect: "In order to get the variable term on the left side, we have to undo the right side.",
+    explanationOnCorrect: "To get the variable term on the left side, you have to undo the right side.",
   };
 
   // ---------- Step 2: the x-terms cancel on BOTH sides at once, since ----------
@@ -164,7 +164,7 @@ export function buildSolverInstance(
   const interpret: SolverStep = {
     stepId: "interpret_result",
     rowUpdates: [{ slotId: "final", row: finalRow }],
-    prompt: `The equation simplifies to ${bLeft} = ${bRight}. What does this tell us about the solution?`,
+    prompt: `The equation simplifies to ${bLeft} = ${bRight}. What does this tell you about the solution?`,
     choices: shuffle([
       { text: correctVerdict, isCorrect: true, misconceptionTag: null },
       { text: flippedVerdict, isCorrect: false, misconceptionTag: "flips_identity_and_contradiction" },

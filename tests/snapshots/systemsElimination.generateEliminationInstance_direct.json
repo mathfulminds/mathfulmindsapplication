@@ -101,7 +101,7 @@
               }
             }
           ],
-          "prompt": "What is $1 \\times 9x$?",
+          "prompt": "What is $1 \\cdot 9x$?",
           "choices": [
             {
               "text": "$10x$",
@@ -119,7 +119,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$1 \\times 9x = 9x$."
+          "explanationOnCorrect": "$1 \\cdot 9x = 9x$."
         },
         {
           "stepId": "multiply_eq1_yterm",
@@ -137,7 +137,7 @@
               }
             }
           ],
-          "prompt": "What is $1 \\times -2y$?",
+          "prompt": "What is $1 \\cdot -2y$?",
           "choices": [
             {
               "text": "$2y$",
@@ -155,7 +155,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$1 \\times -2y = -2y$."
+          "explanationOnCorrect": "$1 \\cdot -2y = -2y$."
         },
         {
           "stepId": "multiply_eq1_rhs",
@@ -173,7 +173,7 @@
               }
             }
           ],
-          "prompt": "What is $1 \\times -38$?",
+          "prompt": "What is $1 \\cdot -38$?",
           "choices": [
             {
               "text": "38",
@@ -191,7 +191,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$1 \\times -38 = -38$."
+          "explanationOnCorrect": "$1 \\cdot -38 = -38$."
         },
         {
           "stepId": "multiply_eq2_choose",
@@ -266,7 +266,7 @@
               }
             }
           ],
-          "prompt": "What is $1 \\times -6x$?",
+          "prompt": "What is $1 \\cdot -6x$?",
           "choices": [
             {
               "text": "$6x$",
@@ -284,7 +284,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$1 \\times -6x = -6x$."
+          "explanationOnCorrect": "$1 \\cdot -6x = -6x$."
         },
         {
           "stepId": "multiply_eq2_yterm",
@@ -309,7 +309,7 @@
               }
             }
           ],
-          "prompt": "What is $1 \\times 2y$?",
+          "prompt": "What is $1 \\cdot 2y$?",
           "choices": [
             {
               "text": "$2y$",
@@ -327,7 +327,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$1 \\times 2y = 2y$."
+          "explanationOnCorrect": "$1 \\cdot 2y = 2y$."
         },
         {
           "stepId": "multiply_eq2_rhs",
@@ -352,7 +352,7 @@
               }
             }
           ],
-          "prompt": "What is $1 \\times 32$?",
+          "prompt": "What is $1 \\cdot 32$?",
           "choices": [
             {
               "text": "-32",
@@ -370,7 +370,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "$1 \\times 32 = 32$."
+          "explanationOnCorrect": "$1 \\cdot 32 = 32$."
         },
         {
           "stepId": "add_or_subtract",
@@ -395,20 +395,20 @@
               }
             }
           ],
-          "prompt": "Should we add or subtract the two equations to eliminate y?",
+          "prompt": "Should you add or subtract the two equations to eliminate y?",
           "choices": [
             {
-              "text": "Subtract the equations",
+              "text": "Subtracting the equations",
               "isCorrect": false,
               "misconceptionTag": "wrong_add_subtract_choice"
             },
             {
-              "text": "Add the equations",
+              "text": "Adding the equations",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The y terms have opposite signs, so adding cancels them."
+          "explanationOnCorrect": "The y terms have opposite signs, so adding makes 0."
         },
         {
           "stepId": "combine_xterms",
@@ -600,7 +600,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient 3 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient 3 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -666,7 +666,7 @@
               }
             }
           ],
-          "prompt": "We know $x = -2$. Which equation is simpler to substitute it into?",
+          "prompt": "You know $x = -2$. Which equation is simpler to substitute it into?",
           "choices": [
             {
               "text": "Equation 1: $9x -\\hspace{0.5em}2y = -38$",
@@ -697,7 +697,7 @@
               }
             }
           ],
-          "prompt": "Substitute $x = -2$ into Equation 2. What is $-6 \\times -2$?",
+          "prompt": "Substitute $x = -2$ into Equation 2. What is $-6 \\cdot -2$?",
           "choices": [
             {
               "text": "-12",
@@ -715,7 +715,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "$-6 \\times -2 = 12$."
+          "explanationOnCorrect": "$-6 \\cdot -2 = 12$."
         },
         {
           "stepId": "goal_eliminate_constant",
@@ -733,7 +733,7 @@
               }
             }
           ],
-          "prompt": "What undoes +12 on the side with the variable?",
+          "prompt": "What undoes +12?",
           "choices": [
             {
               "text": "Adding 12 to both sides",
@@ -919,7 +919,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -1087,7 +1087,7 @@
               }
             }
           ],
-          "prompt": "What is $1 \\times -8x$?",
+          "prompt": "What is $1 \\cdot -8x$?",
           "choices": [
             {
               "text": "$-8x$",
@@ -1105,7 +1105,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "$1 \\times -8x = -8x$."
+          "explanationOnCorrect": "$1 \\cdot -8x = -8x$."
         },
         {
           "stepId": "multiply_eq1_yterm",
@@ -1123,7 +1123,7 @@
               }
             }
           ],
-          "prompt": "What is $1 \\times 3y$?",
+          "prompt": "What is $1 \\cdot 3y$?",
           "choices": [
             {
               "text": "$4y$",
@@ -1141,7 +1141,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$1 \\times 3y = 3y$."
+          "explanationOnCorrect": "$1 \\cdot 3y = 3y$."
         },
         {
           "stepId": "multiply_eq1_rhs",
@@ -1159,7 +1159,7 @@
               }
             }
           ],
-          "prompt": "What is $1 \\times -72$?",
+          "prompt": "What is $1 \\cdot -72$?",
           "choices": [
             {
               "text": "-72",
@@ -1177,7 +1177,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$1 \\times -72 = -72$."
+          "explanationOnCorrect": "$1 \\cdot -72 = -72$."
         },
         {
           "stepId": "multiply_eq2_choose",
@@ -1252,7 +1252,7 @@
               }
             }
           ],
-          "prompt": "What is $1 \\times 5x$?",
+          "prompt": "What is $1 \\cdot 5x$?",
           "choices": [
             {
               "text": "$-5x$",
@@ -1270,7 +1270,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$1 \\times 5x = 5x$."
+          "explanationOnCorrect": "$1 \\cdot 5x = 5x$."
         },
         {
           "stepId": "multiply_eq2_yterm",
@@ -1295,7 +1295,7 @@
               }
             }
           ],
-          "prompt": "What is $1 \\times -3y$?",
+          "prompt": "What is $1 \\cdot -3y$?",
           "choices": [
             {
               "text": "$3y$",
@@ -1313,7 +1313,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$1 \\times -3y = -3y$."
+          "explanationOnCorrect": "$1 \\cdot -3y = -3y$."
         },
         {
           "stepId": "multiply_eq2_rhs",
@@ -1338,7 +1338,7 @@
               }
             }
           ],
-          "prompt": "What is $1 \\times 54$?",
+          "prompt": "What is $1 \\cdot 54$?",
           "choices": [
             {
               "text": "-54",
@@ -1356,7 +1356,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "$1 \\times 54 = 54$."
+          "explanationOnCorrect": "$1 \\cdot 54 = 54$."
         },
         {
           "stepId": "add_or_subtract",
@@ -1381,20 +1381,20 @@
               }
             }
           ],
-          "prompt": "Should we add or subtract the two equations to eliminate y?",
+          "prompt": "Should you add or subtract the two equations to eliminate y?",
           "choices": [
             {
-              "text": "Add the equations",
+              "text": "Adding the equations",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Subtract the equations",
+              "text": "Subtracting the equations",
               "isCorrect": false,
               "misconceptionTag": "wrong_add_subtract_choice"
             }
           ],
-          "explanationOnCorrect": "The y terms have opposite signs, so adding cancels them."
+          "explanationOnCorrect": "The y terms have opposite signs, so adding makes 0."
         },
         {
           "stepId": "combine_xterms",
@@ -1586,7 +1586,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient -3 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient -3 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -1652,7 +1652,7 @@
               }
             }
           ],
-          "prompt": "We know $x = 6$. Which equation is simpler to substitute it into?",
+          "prompt": "You know $x = 6$. Which equation is simpler to substitute it into?",
           "choices": [
             {
               "text": "Equation 1: $-8x +\\hspace{0.5em}3y = -72$",
@@ -1683,7 +1683,7 @@
               }
             }
           ],
-          "prompt": "Substitute $x = 6$ into Equation 2. What is $5 \\times 6$?",
+          "prompt": "Substitute $x = 6$ into Equation 2. What is $5 \\cdot 6$?",
           "choices": [
             {
               "text": "30",
@@ -1701,7 +1701,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "$5 \\times 6 = 30$."
+          "explanationOnCorrect": "$5 \\cdot 6 = 30$."
         },
         {
           "stepId": "goal_eliminate_constant",
@@ -1719,7 +1719,7 @@
               }
             }
           ],
-          "prompt": "What undoes +30 on the side with the variable?",
+          "prompt": "What undoes +30?",
           "choices": [
             {
               "text": "Adding 30 to both sides",
@@ -1905,7 +1905,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient -3 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient -3 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -2073,7 +2073,7 @@
               }
             }
           ],
-          "prompt": "What is $1 \\times 7x$?",
+          "prompt": "What is $1 \\cdot 7x$?",
           "choices": [
             {
               "text": "$7x$",
@@ -2091,7 +2091,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$1 \\times 7x = 7x$."
+          "explanationOnCorrect": "$1 \\cdot 7x = 7x$."
         },
         {
           "stepId": "multiply_eq1_yterm",
@@ -2109,7 +2109,7 @@
               }
             }
           ],
-          "prompt": "What is $1 \\times 2y$?",
+          "prompt": "What is $1 \\cdot 2y$?",
           "choices": [
             {
               "text": "$-2y$",
@@ -2127,7 +2127,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "$1 \\times 2y = 2y$."
+          "explanationOnCorrect": "$1 \\cdot 2y = 2y$."
         },
         {
           "stepId": "multiply_eq1_rhs",
@@ -2145,7 +2145,7 @@
               }
             }
           ],
-          "prompt": "What is $1 \\times -33$?",
+          "prompt": "What is $1 \\cdot -33$?",
           "choices": [
             {
               "text": "33",
@@ -2163,7 +2163,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "$1 \\times -33 = -33$."
+          "explanationOnCorrect": "$1 \\cdot -33 = -33$."
         },
         {
           "stepId": "multiply_eq2_choose",
@@ -2238,7 +2238,7 @@
               }
             }
           ],
-          "prompt": "What is $1 \\times 5x$?",
+          "prompt": "What is $1 \\cdot 5x$?",
           "choices": [
             {
               "text": "$5x$",
@@ -2256,7 +2256,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "$1 \\times 5x = 5x$."
+          "explanationOnCorrect": "$1 \\cdot 5x = 5x$."
         },
         {
           "stepId": "multiply_eq2_yterm",
@@ -2281,7 +2281,7 @@
               }
             }
           ],
-          "prompt": "What is $1 \\times 2y$?",
+          "prompt": "What is $1 \\cdot 2y$?",
           "choices": [
             {
               "text": "$3y$",
@@ -2299,7 +2299,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$1 \\times 2y = 2y$."
+          "explanationOnCorrect": "$1 \\cdot 2y = 2y$."
         },
         {
           "stepId": "multiply_eq2_rhs",
@@ -2324,7 +2324,7 @@
               }
             }
           ],
-          "prompt": "What is $1 \\times -23$?",
+          "prompt": "What is $1 \\cdot -23$?",
           "choices": [
             {
               "text": "-22",
@@ -2342,7 +2342,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$1 \\times -23 = -23$."
+          "explanationOnCorrect": "$1 \\cdot -23 = -23$."
         },
         {
           "stepId": "add_or_subtract",
@@ -2367,20 +2367,20 @@
               }
             }
           ],
-          "prompt": "Should we add or subtract the two equations to eliminate y?",
+          "prompt": "Should you add or subtract the two equations to eliminate y?",
           "choices": [
             {
-              "text": "Add the equations",
+              "text": "Adding the equations",
               "isCorrect": false,
               "misconceptionTag": "wrong_add_subtract_choice"
             },
             {
-              "text": "Subtract the equations",
+              "text": "Subtracting the equations",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The y terms have the same sign, so subtracting cancels them."
+          "explanationOnCorrect": "The y terms have the same sign, so subtracting makes 0."
         },
         {
           "stepId": "combine_xterms",
@@ -2572,7 +2572,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -2638,7 +2638,7 @@
               }
             }
           ],
-          "prompt": "We know $x = -5$. Which equation is simpler to substitute it into?",
+          "prompt": "You know $x = -5$. Which equation is simpler to substitute it into?",
           "choices": [
             {
               "text": "Equation 1: $7x +\\hspace{0.5em}2y = -33$",
@@ -2669,7 +2669,7 @@
               }
             }
           ],
-          "prompt": "Substitute $x = -5$ into Equation 2. What is $5 \\times -5$?",
+          "prompt": "Substitute $x = -5$ into Equation 2. What is $5 \\cdot -5$?",
           "choices": [
             {
               "text": "0",
@@ -2687,7 +2687,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$5 \\times -5 = -25$."
+          "explanationOnCorrect": "$5 \\cdot -5 = -25$."
         },
         {
           "stepId": "goal_eliminate_constant",
@@ -2705,7 +2705,7 @@
               }
             }
           ],
-          "prompt": "What undoes -25 on the side with the variable?",
+          "prompt": "What undoes -25?",
           "choices": [
             {
               "text": "Multiplying both sides by 25",
@@ -2891,7 +2891,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",

@@ -70,13 +70,13 @@ export function buildAbsInstance(p: AbsProblem, x: string = "x"): SolverInstance
   const steps: SolverStep[] = [];
   let curSlot = "__initial__";
 
-  // ---------- 1. get the absolute value by itself ----------
+  // ---------- 1. get the absolute value alone ----------
   if (b !== 0) {
     const cTex = renderConstant(-b, true, false);
     steps.push({
       stepId: "abs_goal_constant",
       rowUpdates: [{ slotId: "abs_annotation", row: notes(cTex, cTex) }],
-      prompt: `First, get the absolute value by itself. What undoes the ${b >= 0 ? "+" : ""}${b}?`,
+      prompt: `First, get the absolute value alone. What undoes the ${b >= 0 ? "+" : ""}${b}?`,
       choices: goalChoices(b, "both sides", "the absolute value side only"),
       explanationOnCorrect: b >= 0 ? `Undo addition by subtracting ${b} from both sides.` : `Undo subtraction by adding ${-b} to both sides.`,
     });
@@ -105,16 +105,16 @@ export function buildAbsInstance(p: AbsProblem, x: string = "x"): SolverInstance
     steps.push({
       stepId: "abs_eliminate_coefficient",
       rowUpdates: [{ slotId: divSlot, row: divLine(false) }],
-      prompt: `${b === 0 ? "First, get the absolute value by itself. " : ""}What undoes multiplying ${absText} by ${a}?`,
+      prompt: `${b === 0 ? "First, get the absolute value alone. " : ""}What undoes multiplying ${absText} by ${a}?`,
       choices: divideChoices(a, "both sides", b),
-      explanationOnCorrect: `The ${a} cancels when we divide both sides by ${a}.`,
+      explanationOnCorrect: `Dividing both sides by ${a} undoes the ${a}.`,
     });
     const co = coefficientOneStep(a, [
       { slotId: divSlot, row: divLine(true) },
       { slotId: "abs_isolated", row: line(absTex, BLANK, BLANK) },
     ]);
     co.stepId = "abs_confirm_coefficient_one";
-    co.explanationOnCorrect = `The ${a} divided by itself is 1, so the absolute value is by itself.`;
+    co.explanationOnCorrect = `The ${a} divided by itself is 1, so the absolute value is alone.`;
     steps.push(co);
     const cv = computeStep("abs_compute_value", flat, a, [{ slotId: "abs_isolated", row: line(absTex, BLANK, `${k}`) }], "", `What is ${absText} equal to?`);
     steps.push(cv);
@@ -127,7 +127,7 @@ export function buildAbsInstance(p: AbsProblem, x: string = "x"): SolverInstance
       rowUpdates: [{ slotId: "abs_answer", row: { cells: [], caption: "No solution", highlight: "success" } }],
       prompt: `Can an absolute value equal ${k}?`,
       choices: shuffle<Choice>([
-        { text: "No - an absolute value is a distance, so it's never negative", isCorrect: true, misconceptionTag: null },
+        { text: `Absolute value is always positive, so it can't equal ${k}`, isCorrect: true, misconceptionTag: null },
         { text: `Yes, ${innerText(m, n, x)} = ${k}`, isCorrect: false, misconceptionTag: "thinks_absolute_value_can_be_negative" },
         { text: `Yes, ${innerText(m, n, x)} = ${-k}`, isCorrect: false, misconceptionTag: "drops_the_sign" },
       ]),

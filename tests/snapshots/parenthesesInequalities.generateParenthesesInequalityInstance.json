@@ -26,7 +26,7 @@
               }
             }
           ],
-          "prompt": "What is $7 \\times -3x$?",
+          "prompt": "What is $7 \\cdot -3x$?",
           "choices": [
             {
               "text": "$-3x$",
@@ -44,7 +44,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$7 \\times -3x = -21x$.",
+          "explanationOnCorrect": "$7 \\cdot -3x = -21x$.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "-3x",
@@ -66,7 +66,7 @@
               }
             }
           ],
-          "prompt": "What is $7 \\times 12$?",
+          "prompt": "What is $7 \\cdot 12$?",
           "choices": [
             {
               "text": "$+\\hspace{0.5em}84$",
@@ -84,7 +84,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$7 \\times 12 = 84$. The rest of the inequality gets brought down.",
+          "explanationOnCorrect": "$7 \\cdot 12 = 84$. The rest of the inequality gets brought down.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "-3x",
@@ -106,10 +106,10 @@
               }
             }
           ],
-          "prompt": "What undoes the +84 on the side with the variable?",
+          "prompt": "What undoes +84?",
           "choices": [
             {
-              "text": "Divide both sides by 84",
+              "text": "Dividing both sides by 84",
               "isCorrect": false,
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             },
@@ -141,15 +141,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -287,20 +287,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (dividing both sides by -21)",
+          "prompt": "Does the inequality symbol flip when you divide both sides by -21?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": false,
               "misconceptionTag": "forgot_to_flip_sign"
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number (-21) flips the inequality sign."
+          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number (-21) flips the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -346,7 +346,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient -21 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient -21 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -399,20 +399,20 @@
               }
             }
           ],
-          "prompt": "The goal is to get variable on the left. Do we flip the sign when we swap sides?",
+          "prompt": "You want x on the left. Does the inequality symbol flip when you swap which side x is on?",
           "choices": [
             {
-              "text": "No - the symbol stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": false,
               "misconceptionTag": "forgot_symbol_flips_on_side_swap"
             },
             {
-              "text": "Yes - the symbol flips when you swap sides",
+              "text": "Yes, the symbol flips when you swap sides",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "We flip the inequality signs when we swap the sides of the inequality."
+          "explanationOnCorrect": "Swapping sides flips the symbol."
         },
         {
           "stepId": "graph_solution",
@@ -474,7 +474,7 @@
               }
             }
           ],
-          "prompt": "What is $7 \\times -2x$?",
+          "prompt": "What is $7 \\cdot -2x$?",
           "choices": [
             {
               "text": "$14x$",
@@ -492,7 +492,7 @@
               "misconceptionTag": "forgot_outside_coefficient"
             }
           ],
-          "explanationOnCorrect": "$7 \\times -2x = -14x$.",
+          "explanationOnCorrect": "$7 \\cdot -2x = -14x$.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "-2x",
@@ -514,7 +514,7 @@
               }
             }
           ],
-          "prompt": "What is $7 \\times -11$?",
+          "prompt": "What is $7 \\cdot -11$?",
           "choices": [
             {
               "text": "$-\\hspace{0.5em}11$",
@@ -532,7 +532,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$7 \\times -11 = -77$. The rest of the inequality gets brought down.",
+          "explanationOnCorrect": "$7 \\cdot -11 = -77$. The rest of the inequality gets brought down.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "-2x",
@@ -554,10 +554,10 @@
               }
             }
           ],
-          "prompt": "What undoes the -77 on the side with the variable?",
+          "prompt": "What undoes -77?",
           "choices": [
             {
-              "text": "Multiply both sides by 77",
+              "text": "Multiplying both sides by 77",
               "isCorrect": false,
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             },
@@ -589,15 +589,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
@@ -735,20 +735,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (dividing both sides by -14)",
+          "prompt": "Does the inequality symbol flip when you divide both sides by -14?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": false,
               "misconceptionTag": "forgot_to_flip_sign"
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number (-14) flips the inequality sign."
+          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number (-14) flips the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -794,7 +794,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient -14 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient -14 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -847,20 +847,20 @@
               }
             }
           ],
-          "prompt": "The goal is to get variable on the left. Do we flip the sign when we swap sides?",
+          "prompt": "You want x on the left. Does the inequality symbol flip when you swap which side x is on?",
           "choices": [
             {
-              "text": "No - the symbol stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": false,
               "misconceptionTag": "forgot_symbol_flips_on_side_swap"
             },
             {
-              "text": "Yes - the symbol flips when you swap sides",
+              "text": "Yes, the symbol flips when you swap sides",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "We flip the inequality signs when we swap the sides of the inequality."
+          "explanationOnCorrect": "Swapping sides flips the symbol."
         },
         {
           "stepId": "graph_solution",
@@ -922,7 +922,7 @@
               }
             }
           ],
-          "prompt": "What is $7 \\times 2x$?",
+          "prompt": "What is $7 \\cdot 2x$?",
           "choices": [
             {
               "text": "$-14x$",
@@ -940,7 +940,7 @@
               "misconceptionTag": "forgot_outside_coefficient"
             }
           ],
-          "explanationOnCorrect": "$7 \\times 2x = 14x$.",
+          "explanationOnCorrect": "$7 \\cdot 2x = 14x$.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "2x",
@@ -962,7 +962,7 @@
               }
             }
           ],
-          "prompt": "What is $7 \\times 10$?",
+          "prompt": "What is $7 \\cdot 10$?",
           "choices": [
             {
               "text": "$-\\hspace{0.5em}70$",
@@ -980,7 +980,7 @@
               "misconceptionTag": "forgot_to_distribute_second_term"
             }
           ],
-          "explanationOnCorrect": "$7 \\times 10 = 70$. The rest of the inequality gets brought down.",
+          "explanationOnCorrect": "$7 \\cdot 10 = 70$. The rest of the inequality gets brought down.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "2x",
@@ -1002,10 +1002,10 @@
               }
             }
           ],
-          "prompt": "What undoes the +70 on the side with the variable?",
+          "prompt": "What undoes +70?",
           "choices": [
             {
-              "text": "Divide both sides by 70",
+              "text": "Dividing both sides by 70",
               "isCorrect": false,
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             },
@@ -1037,15 +1037,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -1183,20 +1183,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (dividing both sides by 14)",
+          "prompt": "Does the inequality symbol flip when you divide both sides by 14?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "14 is positive, so dividing both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "14 is positive, so dividing both sides by it does not flip the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1242,7 +1242,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient 14 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient 14 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",

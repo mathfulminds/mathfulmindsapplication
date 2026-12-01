@@ -26,7 +26,7 @@
               }
             }
           ],
-          "prompt": "What undoes the -20 on the side with the variable?",
+          "prompt": "What undoes -20?",
           "choices": [
             {
               "text": "Adding 20 to both sides",
@@ -39,7 +39,7 @@
               "misconceptionTag": "flipped_the_operation"
             },
             {
-              "text": "Multiply both sides by 20",
+              "text": "Multiplying both sides by 20",
               "isCorrect": false,
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
@@ -142,7 +142,7 @@
               }
             }
           ],
-          "prompt": "What operation isolates x when its coefficient is $-\\dfrac{1}{5}$?",
+          "prompt": "What operation gets x alone when its coefficient is $-\\dfrac{1}{5}$?",
           "choices": [
             {
               "text": "Multiplying both sides by $-\\dfrac{1}{5}$",
@@ -188,7 +188,7 @@
               }
             }
           ],
-          "prompt": "What is $-\\dfrac{1}{5}$ × $-\\dfrac{5}{1}$?",
+          "prompt": "What is $-\\dfrac{1}{5}$ · $-\\dfrac{5}{1}$?",
           "choices": [
             {
               "text": "0",
@@ -206,7 +206,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "$-\\dfrac{1}{5}$ and $-\\dfrac{5}{1}$ are reciprocals, so $-\\dfrac{1}{5}$ × $-\\dfrac{5}{1}$ equals 1, so the variable is isolated."
+          "explanationOnCorrect": "$-\\dfrac{1}{5}$ and $-\\dfrac{5}{1}$ are reciprocals, so $-\\dfrac{1}{5}$ · $-\\dfrac{5}{1}$ equals 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -224,7 +224,7 @@
               }
             }
           ],
-          "prompt": "4 × $-\\dfrac{5}{1}$ = ? What is the value of x?",
+          "prompt": "4 · $-\\dfrac{5}{1}$ = ? What is the value of x?",
           "choices": [
             {
               "text": "x = -20",
@@ -242,7 +242,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "4 × $-\\dfrac{5}{1}$ = -20."
+          "explanationOnCorrect": "4 · $-\\dfrac{5}{1}$ = -20."
         }
       ],
       "eqColumnIndex": 1,
@@ -276,10 +276,10 @@
               }
             }
           ],
-          "prompt": "What undoes the -11 on the side with the variable?",
+          "prompt": "What undoes -11?",
           "choices": [
             {
-              "text": "Multiply both sides by 11",
+              "text": "Multiplying both sides by 11",
               "isCorrect": false,
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             },
@@ -392,7 +392,7 @@
               }
             }
           ],
-          "prompt": "What operation isolates x when its coefficient is $\\dfrac{2}{5}$?",
+          "prompt": "What operation gets x alone when its coefficient is $\\dfrac{2}{5}$?",
           "choices": [
             {
               "text": "Dividing both sides by $\\dfrac{5}{2}$",
@@ -438,7 +438,7 @@
               }
             }
           ],
-          "prompt": "What is $\\dfrac{2}{5}$ × $\\dfrac{5}{2}$?",
+          "prompt": "What is $\\dfrac{2}{5}$ · $\\dfrac{5}{2}$?",
           "choices": [
             {
               "text": "$\\dfrac{2}{5}$",
@@ -456,7 +456,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "$\\dfrac{2}{5}$ and $\\dfrac{5}{2}$ are reciprocals, so $\\dfrac{2}{5}$ × $\\dfrac{5}{2}$ equals 1, so the variable is isolated."
+          "explanationOnCorrect": "$\\dfrac{2}{5}$ and $\\dfrac{5}{2}$ are reciprocals, so $\\dfrac{2}{5}$ · $\\dfrac{5}{2}$ equals 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -474,7 +474,7 @@
               }
             }
           ],
-          "prompt": "4 × $\\dfrac{5}{2}$ = ? What is the value of x?",
+          "prompt": "4 · $\\dfrac{5}{2}$ = ? What is the value of x?",
           "choices": [
             {
               "text": "x = -10",
@@ -492,7 +492,7 @@
               "misconceptionTag": "forgot_final_operation"
             }
           ],
-          "explanationOnCorrect": "4 × $\\dfrac{5}{2}$ = 10."
+          "explanationOnCorrect": "4 · $\\dfrac{5}{2}$ = 10."
         }
       ],
       "eqColumnIndex": 2,
@@ -526,10 +526,10 @@
               }
             }
           ],
-          "prompt": "What undoes the -2 on the side with the variable?",
+          "prompt": "What undoes -2?",
           "choices": [
             {
-              "text": "Multiply both sides by 2",
+              "text": "Multiplying both sides by 2",
               "isCorrect": false,
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             },
@@ -642,7 +642,7 @@
               }
             }
           ],
-          "prompt": "What operation isolates x when its coefficient is $\\dfrac{1}{5}$?",
+          "prompt": "What operation gets x alone when its coefficient is $\\dfrac{1}{5}$?",
           "choices": [
             {
               "text": "Dividing both sides by $\\dfrac{5}{1}$",
@@ -688,7 +688,7 @@
               }
             }
           ],
-          "prompt": "What is $\\dfrac{1}{5}$ × $\\dfrac{5}{1}$?",
+          "prompt": "What is $\\dfrac{1}{5}$ · $\\dfrac{5}{1}$?",
           "choices": [
             {
               "text": "0",
@@ -706,7 +706,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$\\dfrac{1}{5}$ and $\\dfrac{5}{1}$ are reciprocals, so $\\dfrac{1}{5}$ × $\\dfrac{5}{1}$ equals 1, so the variable is isolated."
+          "explanationOnCorrect": "$\\dfrac{1}{5}$ and $\\dfrac{5}{1}$ are reciprocals, so $\\dfrac{1}{5}$ · $\\dfrac{5}{1}$ equals 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -724,7 +724,7 @@
               }
             }
           ],
-          "prompt": "-6 × $\\dfrac{5}{1}$ = ? What is the value of x?",
+          "prompt": "-6 · $\\dfrac{5}{1}$ = ? What is the value of x?",
           "choices": [
             {
               "text": "x = -30",
@@ -742,7 +742,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "-6 × $\\dfrac{5}{1}$ = -30."
+          "explanationOnCorrect": "-6 · $\\dfrac{5}{1}$ = -30."
         }
       ],
       "eqColumnIndex": 2,

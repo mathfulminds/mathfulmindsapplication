@@ -256,7 +256,7 @@
               "misconceptionTag": "unlike_term_included"
             }
           ],
-          "explanationOnCorrect": "No other term has exactly $x$ (the same letter with the same power), so it's on its own."
+          "explanationOnCorrect": "No other term has exactly $x$ (the same letter with the same power), so it has no like terms."
         },
         {
           "stepId": "mark_like_terms_3",
@@ -695,7 +695,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "No other term has exactly $x^{2}$ (the same letter with the same power), so it's on its own."
+          "explanationOnCorrect": "No other term has exactly $x^{2}$ (the same letter with the same power), so it has no like terms."
         },
         {
           "stepId": "combine_like_terms",

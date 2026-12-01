@@ -39,7 +39,7 @@
               }
             }
           ],
-          "prompt": "First, get the square by itself. What undoes the +5?",
+          "prompt": "First, get the square alone. What undoes the +5?",
           "choices": [
             {
               "text": "Adding 5 to both sides",
@@ -210,7 +210,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The 4 cancels when we divide both sides by 4."
+          "explanationOnCorrect": "Dividing both sides by 4 undoes the 4."
         },
         {
           "stepId": "sq_confirm_coefficient_one",
@@ -281,7 +281,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The 4 divided by itself is 1, so the square is by itself."
+          "explanationOnCorrect": "The 4 divided by itself is 1, so the square is alone."
         },
         {
           "stepId": "sq_compute_value",
@@ -425,7 +425,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "9² = 81 and (-9)² = 81, so both work. That's why we write ± (plus or minus)."
+          "explanationOnCorrect": "9² = 81 and (-9)² = 81, so both work. That's why you write ± (plus or minus)."
         },
         {
           "stepId": "sq_split",
@@ -505,7 +505,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -642,7 +642,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",
@@ -815,7 +815,7 @@
               }
             }
           ],
-          "prompt": "First, get the square by itself. What undoes multiplying (2x - 5)² by 2?",
+          "prompt": "First, get the square alone. What undoes multiplying (2x - 5)² by 2?",
           "choices": [
             {
               "text": "Dividing both sides by 2",
@@ -833,7 +833,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The 2 cancels when we divide both sides by 2."
+          "explanationOnCorrect": "Dividing both sides by 2 undoes the 2."
         },
         {
           "stepId": "sq_confirm_coefficient_one",
@@ -904,7 +904,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The 2 divided by itself is 1, so the square is by itself."
+          "explanationOnCorrect": "The 2 divided by itself is 1, so the square is alone."
         },
         {
           "stepId": "sq_compute_value",
@@ -1048,7 +1048,7 @@
               "misconceptionTag": "no_roots"
             }
           ],
-          "explanationOnCorrect": "5² = 25 and (-5)² = 25, so both work. That's why we write ± (plus or minus)."
+          "explanationOnCorrect": "5² = 25 and (-5)² = 25, so both work. That's why you write ± (plus or minus)."
         },
         {
           "stepId": "sq_split",
@@ -1128,7 +1128,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -1264,7 +1264,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ cancels when you divide both sides by $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1320,7 +1320,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -1401,7 +1401,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",
@@ -1555,7 +1555,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ cancels when you divide both sides by $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
         },
         {
           "stepId": "confirm_coefficient_one_2",
@@ -1611,7 +1611,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value_2",
@@ -1699,7 +1699,7 @@
               }
             }
           ],
-          "prompt": "First, get the square by itself. What undoes the +2?",
+          "prompt": "First, get the square alone. What undoes the +2?",
           "choices": [
             {
               "text": "Adding 2 to both sides",
@@ -1920,7 +1920,7 @@
               "misconceptionTag": "forgot_negative_root"
             }
           ],
-          "explanationOnCorrect": "5² = 25 and (-5)² = 25, so both work. That's why we write ± (plus or minus)."
+          "explanationOnCorrect": "5² = 25 and (-5)² = 25, so both work. That's why you write ± (plus or minus)."
         },
         {
           "stepId": "sq_split",
@@ -2000,7 +2000,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -2136,7 +2136,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ cancels when you divide both sides by $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -2192,7 +2192,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -2273,7 +2273,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",
@@ -2427,7 +2427,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ cancels when you divide both sides by $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
         },
         {
           "stepId": "confirm_coefficient_one_2",
@@ -2483,7 +2483,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value_2",

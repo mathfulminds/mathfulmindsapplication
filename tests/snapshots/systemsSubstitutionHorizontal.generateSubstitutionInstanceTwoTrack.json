@@ -24,7 +24,7 @@
         {
           "stepId": "choose_isolate",
           "rowUpdates": [],
-          "prompt": "Which variable is easiest to isolate?",
+          "prompt": "Which variable is easiest to get alone?",
           "choices": [
             {
               "text": "x in Equation 1",
@@ -97,7 +97,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "Adding $9y$ on both sides isolates the $x$-term."
+          "explanationOnCorrect": "Adding $9y$ on both sides gets the $x$-term alone."
         },
         {
           "stepId": "isolate_divide",
@@ -116,7 +116,7 @@
               }
             }
           ],
-          "prompt": "What do we divide both sides by to isolate $x$?",
+          "prompt": "What do you divide on both sides to get $x$ alone?",
           "choices": [
             {
               "text": "2",
@@ -190,7 +190,7 @@
               }
             }
           ],
-          "prompt": "We know $x = 1 - 9y$. What should we substitute this into?",
+          "prompt": "You know $x = 1 - 9y$. What should you substitute this into?",
           "choices": [
             {
               "text": "Equation 1, in place of $x$",
@@ -208,7 +208,7 @@
               "misconceptionTag": "substituted_into_same_equation"
             }
           ],
-          "explanationOnCorrect": "Substituting into Equation 1 (not the equation we isolated from) gives one equation in a single variable."
+          "explanationOnCorrect": "Substituting into Equation 1 (not the equation you rearranged) gives one equation in a single variable."
         },
         {
           "stepId": "distribute_constant",
@@ -227,7 +227,7 @@
               }
             }
           ],
-          "prompt": "To clear the parentheses, we need to distribute the $-4$. What is $-4 \\times 1$?",
+          "prompt": "To clear the parentheses, use the distributive property. What is $-4 \\cdot 1$?",
           "choices": [
             {
               "text": "4",
@@ -245,7 +245,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$-4 \\times 1 = -4$.",
+          "explanationOnCorrect": "$-4 \\cdot 1 = -4$.",
           "distributeVisual": {
             "coefficient": "\\textcolor{#3f6fa8}{-4}",
             "term1": "\\textcolor{#e2574c}{1}",
@@ -277,7 +277,7 @@
               }
             }
           ],
-          "prompt": "To clear the parentheses, we need to distribute the $-4$. What is $-4 \\times (-9y)$?",
+          "prompt": "To clear the parentheses, use the distributive property. What is $-4 \\cdot (-9y)$?",
           "choices": [
             {
               "text": "$-36y$",
@@ -295,7 +295,7 @@
               "misconceptionTag": "forgot_to_multiply_term"
             }
           ],
-          "explanationOnCorrect": "$-4 \\times -9y = 36y$, and the rest of the equation's parts, $7y$, $=$, and $-47$, get brought down unchanged."
+          "explanationOnCorrect": "$-4 \\cdot -9y = 36y$, and the rest of the equation's parts, $7y$, $=$, and $-47$, get brought down unchanged."
         },
         {
           "stepId": "combine_terms",
@@ -351,7 +351,7 @@
               }
             }
           ],
-          "prompt": "What undoes -4 on the side with the variable?",
+          "prompt": "What undoes -4?",
           "choices": [
             {
               "text": "Multiplying both sides by 4",
@@ -543,7 +543,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient 43 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient 43 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -599,25 +599,25 @@
               }
             }
           ],
-          "prompt": "We know $y = -1$. What should we substitute this into?",
+          "prompt": "You know $y = -1$. What should you substitute this into?",
           "choices": [
             {
-              "text": "Equation 1 (the one we just solved)",
+              "text": "Equation 1 (the one you just solved)",
               "isCorrect": false,
               "misconceptionTag": "substituted_into_wrong_equation"
             },
             {
-              "text": "The isolated equation ($x = ...$)",
+              "text": "The equation with $x$ alone ($x = ...$)",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "The original Equation 2 (before isolating)",
+              "text": "The original Equation 2 (before it was rearranged)",
               "isCorrect": false,
               "misconceptionTag": "used_unsimplified_form"
             }
           ],
-          "explanationOnCorrect": "Substituting into the isolated equation gives $x$ directly."
+          "explanationOnCorrect": "Substituting into that equation gives $x$ directly."
         },
         {
           "stepId": "back_substitute",
@@ -636,7 +636,7 @@
               }
             }
           ],
-          "prompt": "We know $y = -1$. What is $-9 \\times -1$?",
+          "prompt": "You know $y = -1$. What is $-9 \\cdot -1$?",
           "choices": [
             {
               "text": "-9",
@@ -654,7 +654,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "$-9 \\times -1 = 9$."
+          "explanationOnCorrect": "$-9 \\cdot -1 = 9$."
         },
         {
           "stepId": "back_substitute_compute",
@@ -771,7 +771,7 @@
         {
           "stepId": "choose_isolate",
           "rowUpdates": [],
-          "prompt": "Which variable is easiest to isolate?",
+          "prompt": "Which variable is easiest to get alone?",
           "choices": [
             {
               "text": "x in Equation 1",
@@ -844,7 +844,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Adding $6y$ on both sides isolates the $x$-term."
+          "explanationOnCorrect": "Adding $6y$ on both sides gets the $x$-term alone."
         },
         {
           "stepId": "isolate_divide",
@@ -863,7 +863,7 @@
               }
             }
           ],
-          "prompt": "What do we divide both sides by to isolate $x$?",
+          "prompt": "What do you divide on both sides to get $x$ alone?",
           "choices": [
             {
               "text": "1",
@@ -937,7 +937,7 @@
               }
             }
           ],
-          "prompt": "We know $x = -44 + 6y$. What should we substitute this into?",
+          "prompt": "You know $x = -44 + 6y$. What should you substitute this into?",
           "choices": [
             {
               "text": "Equation 1, in place of $x$",
@@ -955,7 +955,7 @@
               "misconceptionTag": "substituted_into_same_equation"
             }
           ],
-          "explanationOnCorrect": "Substituting into Equation 1 (not the equation we isolated from) gives one equation in a single variable."
+          "explanationOnCorrect": "Substituting into Equation 1 (not the equation you rearranged) gives one equation in a single variable."
         },
         {
           "stepId": "distribute_constant",
@@ -974,7 +974,7 @@
               }
             }
           ],
-          "prompt": "To clear the parentheses, we need to distribute the $7$. What is $7 \\times -44$?",
+          "prompt": "To clear the parentheses, use the distributive property. What is $7 \\cdot -44$?",
           "choices": [
             {
               "text": "-308",
@@ -992,7 +992,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$7 \\times -44 = -308$.",
+          "explanationOnCorrect": "$7 \\cdot -44 = -308$.",
           "distributeVisual": {
             "coefficient": "\\textcolor{#3f6fa8}{7}",
             "term1": "\\textcolor{#e2574c}{-44}",
@@ -1024,7 +1024,7 @@
               }
             }
           ],
-          "prompt": "To clear the parentheses, we need to distribute the $7$. What is $7 \\times (6y)$?",
+          "prompt": "To clear the parentheses, use the distributive property. What is $7 \\cdot (6y)$?",
           "choices": [
             {
               "text": "$6y$",
@@ -1042,7 +1042,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$7 \\times 6y = 42y$, and the rest of the equation's parts, $-4y$, $=$, and $-80$, get brought down unchanged."
+          "explanationOnCorrect": "$7 \\cdot 6y = 42y$, and the rest of the equation's parts, $-4y$, $=$, and $-80$, get brought down unchanged."
         },
         {
           "stepId": "combine_terms",
@@ -1098,7 +1098,7 @@
               }
             }
           ],
-          "prompt": "What undoes -308 on the side with the variable?",
+          "prompt": "What undoes -308?",
           "choices": [
             {
               "text": "Multiplying both sides by 308",
@@ -1290,7 +1290,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient 38 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient 38 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -1346,25 +1346,25 @@
               }
             }
           ],
-          "prompt": "We know $y = 6$. What should we substitute this into?",
+          "prompt": "You know $y = 6$. What should you substitute this into?",
           "choices": [
             {
-              "text": "The original Equation 2 (before isolating)",
+              "text": "The original Equation 2 (before it was rearranged)",
               "isCorrect": false,
               "misconceptionTag": "used_unsimplified_form"
             },
             {
-              "text": "Equation 1 (the one we just solved)",
+              "text": "Equation 1 (the one you just solved)",
               "isCorrect": false,
               "misconceptionTag": "substituted_into_wrong_equation"
             },
             {
-              "text": "The isolated equation ($x = ...$)",
+              "text": "The equation with $x$ alone ($x = ...$)",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Substituting into the isolated equation gives $x$ directly."
+          "explanationOnCorrect": "Substituting into that equation gives $x$ directly."
         },
         {
           "stepId": "back_substitute",
@@ -1383,7 +1383,7 @@
               }
             }
           ],
-          "prompt": "We know $y = 6$. What is $6 \\times 6$?",
+          "prompt": "You know $y = 6$. What is $6 \\cdot 6$?",
           "choices": [
             {
               "text": "-36",
@@ -1401,7 +1401,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "$6 \\times 6 = 36$."
+          "explanationOnCorrect": "$6 \\cdot 6 = 36$."
         },
         {
           "stepId": "back_substitute_compute",
@@ -1518,7 +1518,7 @@
         {
           "stepId": "choose_isolate",
           "rowUpdates": [],
-          "prompt": "Which variable is easiest to isolate?",
+          "prompt": "Which variable is easiest to get alone?",
           "choices": [
             {
               "text": "x in Equation 1",
@@ -1591,7 +1591,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Adding $2y$ on both sides isolates the $x$-term."
+          "explanationOnCorrect": "Adding $2y$ on both sides gets the $x$-term alone."
         },
         {
           "stepId": "isolate_divide",
@@ -1610,7 +1610,7 @@
               }
             }
           ],
-          "prompt": "What do we divide both sides by to isolate $x$?",
+          "prompt": "What do you divide on both sides to get $x$ alone?",
           "choices": [
             {
               "text": "1",
@@ -1684,7 +1684,7 @@
               }
             }
           ],
-          "prompt": "We know $x = 13 + 2y$. What should we substitute this into?",
+          "prompt": "You know $x = 13 + 2y$. What should you substitute this into?",
           "choices": [
             {
               "text": "Equation 1, in place of $x$",
@@ -1702,7 +1702,7 @@
               "misconceptionTag": "substituted_into_same_equation"
             }
           ],
-          "explanationOnCorrect": "Substituting into Equation 1 (not the equation we isolated from) gives one equation in a single variable."
+          "explanationOnCorrect": "Substituting into Equation 1 (not the equation you rearranged) gives one equation in a single variable."
         },
         {
           "stepId": "distribute_constant",
@@ -1721,7 +1721,7 @@
               }
             }
           ],
-          "prompt": "To clear the parentheses, we need to distribute the $5$. What is $5 \\times 13$?",
+          "prompt": "To clear the parentheses, use the distributive property. What is $5 \\cdot 13$?",
           "choices": [
             {
               "text": "-65",
@@ -1739,7 +1739,7 @@
               "misconceptionTag": "forgot_to_multiply_term"
             }
           ],
-          "explanationOnCorrect": "$5 \\times 13 = 65$.",
+          "explanationOnCorrect": "$5 \\cdot 13 = 65$.",
           "distributeVisual": {
             "coefficient": "\\textcolor{#3f6fa8}{5}",
             "term1": "\\textcolor{#e2574c}{13}",
@@ -1771,7 +1771,7 @@
               }
             }
           ],
-          "prompt": "To clear the parentheses, we need to distribute the $5$. What is $5 \\times (2y)$?",
+          "prompt": "To clear the parentheses, use the distributive property. What is $5 \\cdot (2y)$?",
           "choices": [
             {
               "text": "$10y$",
@@ -1789,7 +1789,7 @@
               "misconceptionTag": "forgot_to_multiply_term"
             }
           ],
-          "explanationOnCorrect": "$5 \\times 2y = 10y$, and the rest of the equation's parts, $3y$, $=$, and $-13$, get brought down unchanged."
+          "explanationOnCorrect": "$5 \\cdot 2y = 10y$, and the rest of the equation's parts, $3y$, $=$, and $-13$, get brought down unchanged."
         },
         {
           "stepId": "combine_terms",
@@ -1845,7 +1845,7 @@
               }
             }
           ],
-          "prompt": "What undoes +65 on the side with the variable?",
+          "prompt": "What undoes +65?",
           "choices": [
             {
               "text": "Adding 65 to both sides",
@@ -2037,7 +2037,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient 13 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient 13 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -2093,25 +2093,25 @@
               }
             }
           ],
-          "prompt": "We know $y = -6$. What should we substitute this into?",
+          "prompt": "You know $y = -6$. What should you substitute this into?",
           "choices": [
             {
-              "text": "The isolated equation ($x = ...$)",
+              "text": "The equation with $x$ alone ($x = ...$)",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "The original Equation 2 (before isolating)",
+              "text": "The original Equation 2 (before it was rearranged)",
               "isCorrect": false,
               "misconceptionTag": "used_unsimplified_form"
             },
             {
-              "text": "Equation 1 (the one we just solved)",
+              "text": "Equation 1 (the one you just solved)",
               "isCorrect": false,
               "misconceptionTag": "substituted_into_wrong_equation"
             }
           ],
-          "explanationOnCorrect": "Substituting into the isolated equation gives $x$ directly."
+          "explanationOnCorrect": "Substituting into that equation gives $x$ directly."
         },
         {
           "stepId": "back_substitute",
@@ -2130,7 +2130,7 @@
               }
             }
           ],
-          "prompt": "We know $y = -6$. What is $2 \\times -6$?",
+          "prompt": "You know $y = -6$. What is $2 \\cdot -6$?",
           "choices": [
             {
               "text": "-12",
@@ -2148,7 +2148,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$2 \\times -6 = -12$."
+          "explanationOnCorrect": "$2 \\cdot -6 = -12$."
         },
         {
           "stepId": "back_substitute_compute",

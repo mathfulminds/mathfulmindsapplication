@@ -160,7 +160,7 @@
               }
             }
           ],
-          "prompt": "What undoes the +4.99 on the side with the variable?",
+          "prompt": "What undoes +4.99?",
           "choices": [
             {
               "text": "Dividing both sides by 4.99",
@@ -294,7 +294,7 @@
               }
             }
           ],
-          "prompt": "What undoes the +4.9 on the side with the variable?",
+          "prompt": "What undoes +4.9?",
           "choices": [
             {
               "text": "Adding 4.9 to both sides",

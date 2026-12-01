@@ -26,10 +26,10 @@
               }
             }
           ],
-          "prompt": "What undoes the -20 on the side with the variable?",
+          "prompt": "What undoes -20?",
           "choices": [
             {
-              "text": "Multiply both sides by 20",
+              "text": "Multiplying both sides by 20",
               "isCorrect": false,
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             },
@@ -61,15 +61,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -207,20 +207,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (multiplying both sides by -6)",
+          "prompt": "Does the inequality symbol flip when you multiply both sides by -6?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": false,
               "misconceptionTag": "forgot_to_flip_sign"
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number (-6) flips the inequality sign."
+          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number (-6) flips the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -266,7 +266,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "-6 and $\\dfrac{1}{-6}$ are reciprocals, so -6 × $\\dfrac{1}{-6}$ equals 1, so the variable is isolated."
+          "explanationOnCorrect": "-6 and $\\dfrac{1}{-6}$ are reciprocals, so -6 · $\\dfrac{1}{-6}$ equals 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -284,7 +284,7 @@
               }
             }
           ],
-          "prompt": "-1 × -6 = ? What number completes the inequality?",
+          "prompt": "-1 · -6 = ? What number completes the inequality?",
           "choices": [
             {
               "text": "-6",
@@ -302,7 +302,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "-1 × -6 = 6. Same signs give a positive result."
+          "explanationOnCorrect": "-1 · -6 = 6. Same signs give a positive result."
         },
         {
           "stepId": "graph_solution",
@@ -364,7 +364,7 @@
               }
             }
           ],
-          "prompt": "What undoes the -11 on the side with the variable?",
+          "prompt": "What undoes -11?",
           "choices": [
             {
               "text": "Subtracting 11 from both sides",
@@ -372,7 +372,7 @@
               "misconceptionTag": "flipped_the_operation"
             },
             {
-              "text": "Multiply both sides by 11",
+              "text": "Multiplying both sides by 11",
               "isCorrect": false,
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             },
@@ -399,15 +399,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -545,20 +545,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (multiplying both sides by 5)",
+          "prompt": "Does the inequality symbol flip when you multiply both sides by 5?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "5 is positive, so multiplying both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "5 is positive, so multiplying both sides by it does not flip the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -604,7 +604,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "5 and $\\dfrac{1}{5}$ are reciprocals, so 5 × $\\dfrac{1}{5}$ equals 1, so the variable is isolated."
+          "explanationOnCorrect": "5 and $\\dfrac{1}{5}$ are reciprocals, so 5 · $\\dfrac{1}{5}$ equals 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -622,7 +622,7 @@
               }
             }
           ],
-          "prompt": "5 × 5 = ? What number completes the inequality?",
+          "prompt": "5 · 5 = ? What number completes the inequality?",
           "choices": [
             {
               "text": "-25",
@@ -640,7 +640,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "5 × 5 = 25. Same signs give a positive result."
+          "explanationOnCorrect": "5 · 5 = 25. Same signs give a positive result."
         },
         {
           "stepId": "graph_solution",
@@ -702,7 +702,7 @@
               }
             }
           ],
-          "prompt": "What undoes the -2 on the side with the variable?",
+          "prompt": "What undoes -2?",
           "choices": [
             {
               "text": "Subtracting 2 from both sides",
@@ -715,7 +715,7 @@
               "misconceptionTag": null
             },
             {
-              "text": "Multiply both sides by 2",
+              "text": "Multiplying both sides by 2",
               "isCorrect": false,
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
@@ -737,15 +737,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
@@ -883,20 +883,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (multiplying both sides by 5)",
+          "prompt": "Does the inequality symbol flip when you multiply both sides by 5?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "5 is positive, so multiplying both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "5 is positive, so multiplying both sides by it does not flip the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -942,7 +942,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "5 and $\\dfrac{1}{5}$ are reciprocals, so 5 × $\\dfrac{1}{5}$ equals 1, so the variable is isolated."
+          "explanationOnCorrect": "5 and $\\dfrac{1}{5}$ are reciprocals, so 5 · $\\dfrac{1}{5}$ equals 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -960,7 +960,7 @@
               }
             }
           ],
-          "prompt": "-4 × 5 = ? What number completes the inequality?",
+          "prompt": "-4 · 5 = ? What number completes the inequality?",
           "choices": [
             {
               "text": "-20",
@@ -978,7 +978,7 @@
               "misconceptionTag": "forgot_final_operation"
             }
           ],
-          "explanationOnCorrect": "-4 × 5 = -20. Different signs give a negative result."
+          "explanationOnCorrect": "-4 · 5 = -20. Different signs give a negative result."
         },
         {
           "stepId": "graph_solution",

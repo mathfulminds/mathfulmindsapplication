@@ -109,20 +109,20 @@ export function buildProportionInstance(prob: ProportionProblem, v: string = "x"
   steps.push({
     stepId: "cross_multiply",
     rowUpdates: [{ slotId: "cross_products", row: crossRow }],
-    prompt: "How do you start solving this proportion?",
+    prompt: "What is the first step to solve this proportion?",
     choices: shuffle<Choice>([
       {
-        text: `Cross multiply: ${plainProduct("TL", "BR")} = ${plainProduct("BL", "TR")}`,
+        text: `Cross multiplying: ${plainProduct("TL", "BR")} = ${plainProduct("BL", "TR")}`,
         isCorrect: true,
         misconceptionTag: null,
       },
       {
-        text: `Multiply straight across: ${plainProduct("TL", "TR")} = ${plainProduct("BL", "BR")}`,
+        text: `Multiplying straight across: ${plainProduct("TL", "TR")} = ${plainProduct("BL", "BR")}`,
         isCorrect: false,
         misconceptionTag: "multiplies_across_instead_of_cross",
       },
       {
-        text: `Add across: ${show("TL")} + ${show("BR")} = ${show("BL")} + ${show("TR")}`,
+        text: `Adding across: ${show("TL")} + ${show("BR")} = ${show("BL")} + ${show("TR")}`,
         isCorrect: false,
         misconceptionTag: "adds_instead_of_multiplies",
       },

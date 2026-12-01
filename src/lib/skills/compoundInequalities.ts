@@ -10,7 +10,7 @@
 //                                    side by side on the same lines.
 //
 // Same steps and wording as the other inequality skills: undo the constant
-// (with a "Does the inequality sign flip here?" check that reveals the next
+// (with a "Does the inequality symbol flip here?" check that reveals the next
 // line with only its symbols), cancel, combine ("the rest gets brought down
 // unchanged"), divide (flip check), coefficient becomes 1, "What number
 // completes the inequality?", and finally graphing the answer on a number
@@ -23,7 +23,7 @@
 
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
 import { BLANK, randBool, randInt, renderConstant, renderMultiplyTerm, shuffle, divNumerator } from "./isolateVariableCore";
-import { ComparisonSymbol, flipSymbol, isInclusive, plainSymbol, symbolDirection } from "./inequalityCore";
+import { ComparisonSymbol, flipQuestion, flipSymbol, isInclusive, plainSymbol, symbolDirection } from "./inequalityCore";
 import { solveInSequence, type StackPart } from "./solveInSequence";
 
 export interface InequalityPart {
@@ -76,12 +76,12 @@ export function withCorrect(correct: string, wrong: { text: string; tag: string 
 }
 
 export function flipCheck(stepId: string, slotId: string, row: GridRow, willFlip: boolean, why: string, plural: boolean, explanation: string): SolverStep {
-  const yes = plural ? "Yes, both signs flip" : "Yes, the sign flips";
-  const no = plural ? "No, the signs stay the same" : "No, the sign stays the same";
+  const yes = plural ? "Yes, both symbols flip" : "Yes, the symbol flips";
+  const no = plural ? "No, the symbols stay the same" : "No, the symbol stays the same";
   return {
     stepId,
     rowUpdates: [{ slotId, row }],
-    prompt: why ? `Does the inequality sign flip here? (${why})` : "Does the inequality sign flip here?",
+    prompt: flipQuestion(why),
     choices: shuffle<Choice>([
       { text: willFlip ? yes : no, isCorrect: true, misconceptionTag: null },
       { text: willFlip ? no : yes, isCorrect: false, misconceptionTag: willFlip ? "forgot_to_flip_sign" : "flipped_when_not_needed" },
@@ -152,7 +152,7 @@ export function coefficientOneStep(a: number, rowUpdates: SolverStep["rowUpdates
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
       { text: `${-a}`, tag: "sign_error" },
     ])),
-    explanationOnCorrect: `The coefficient ${a} divided by itself is 1, so the variable is isolated.`,
+    explanationOnCorrect: `The coefficient ${a} divided by itself is 1, so the variable is alone.`,
   };
 }
 
@@ -520,7 +520,7 @@ export function buildTwoPartSideBySide(p: Extract<CompoundInequality, { kind: "t
   const hasWork = parts.map((q) => q.b !== 0 || q.a !== 1);
   const done = [false, false];
   // On the lines after the problem, the variable term sits right next to
-  // its inequality sign (in the column the constant used to fill), so
+  // its inequality symbol (in the column the constant used to fill), so
   // "2x < 4" isn't spread out.
   const tcol = (i: number) => COLS[i].v; // spans the constant's (now empty) column too
   const put = (cells: string[], i: number, v: string, sym: ComparisonSymbol, r: string) => {
@@ -617,7 +617,7 @@ export function buildTwoPartSideBySide(p: Extract<CompoundInequality, { kind: "t
         rowUpdates: [{ slotId: divSlot, row: rowFor(divSlot) }],
         prompt: `${lead()}What undoes multiplying ${x} by ${q.a}?`,
         choices: divideChoices(q.a, "both sides", q.b),
-        explanationOnCorrect: `The coefficient ${q.a} cancels when we divide both sides by ${q.a}.`,
+        explanationOnCorrect: `Dividing both sides by ${q.a} undoes the coefficient ${q.a}.`,
       });
       const note = startFinal(i, resSlot);
       res[k.s] = symCell(i, fs);
@@ -631,8 +631,8 @@ export function buildTwoPartSideBySide(p: Extract<CompoundInequality, { kind: "t
           `dividing both sides by ${q.a}`,
           false,
           (willFlip
-            ? `Multiplying or dividing both sides by a negative number (${q.a}) flips the inequality sign.`
-            : `${q.a} is positive, so dividing both sides by it does not flip the inequality sign.`) + note
+            ? `Multiplying or dividing both sides by a negative number (${q.a}) flips the inequality symbol.`
+            : `${q.a} is positive, so dividing both sides by it does not flip the inequality symbol.`) + note
         )
       );
       div[divSlot === startSlot ? k.v : tcol(i)] = `MARKEDFRACTION:${q.a}\u0006${x}\u0005${q.a}`;
@@ -737,12 +737,12 @@ export function buildTwoPartSideBySide(p: Extract<CompoundInequality, { kind: "t
     steps.push({
       stepId: "canonicalize_orientation",
       rowUpdates: [{ slotId: "canonicalized", row: { ...row(c, "success"), boxCols: [[0, 1, 2, 3]] } }],
-      prompt: `${f.value} ${ps(f.sym)} ${x} has the variable on the right. The goal is to get the variable on the left. Do we flip the sign when we swap sides?`,
+      prompt: `You want ${x} on the left. Does the inequality symbol flip when you swap which side ${x} is on?`,
       choices: shuffle<Choice>([
-        { text: "Yes - the symbol flips when you swap sides", isCorrect: true, misconceptionTag: null },
-        { text: "No - the symbol stays the same", isCorrect: false, misconceptionTag: "forgot_symbol_flips_on_side_swap" },
+        { text: "Yes, the symbol flips when you swap sides", isCorrect: true, misconceptionTag: null },
+        { text: "No, the symbol stays the same", isCorrect: false, misconceptionTag: "forgot_symbol_flips_on_side_swap" },
       ]),
-      explanationOnCorrect: `We flip the inequality sign when we swap the sides: ${f.value} ${ps(f.sym)} ${x} is the same as ${x} ${ps(canonical)} ${f.value}.`,
+      explanationOnCorrect: `Swapping sides flips the symbol: ${f.value} ${ps(f.sym)} ${x} is the same as ${x} ${ps(canonical)} ${f.value}.`,
     });
     finals[0] = { sym: canonical, value: f.value };
   }

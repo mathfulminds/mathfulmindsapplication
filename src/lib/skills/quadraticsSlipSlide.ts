@@ -137,13 +137,13 @@ export function buildSlipInstance(
     stepId: "slip_multiply",
     rowUpdatesOnShow: [{ slotId: tri.slotId, row: marked(hlNum) }],
     rowUpdates: [{ slotId: "slipped", row: line(W(slidHl, "sum")) }],
-    prompt: `We're going to use the slip and slide method. What is ${a} × ${paren(c)}?`,
+    prompt: `Slip and slide: multiply the first and last numbers. What is ${a} · ${paren(c)}?`,
     choices: withCorrect(`${ac}`, dedup(`${ac}`, [
       { text: `${a + c}`, tag: "adds_instead_of_multiplies" },
       { text: `${-ac}`, tag: "sign_error" },
       { text: `${c}`, tag: "forgot_to_multiply" },
     ], 2)),
-    explanationOnCorrect: `${a} × ${paren(c)} = ${ac}. The ${a} slips off the x² and slides onto the last number, so it becomes ${$(eq0(slid))}.`,
+    explanationOnCorrect: `${a} · ${paren(c)} = ${ac}. The ${a} slips off the x² and slides onto the last number, so it becomes ${$(eq0(slid))}.`,
   });
 
   // ---------- 2. factor it (the same questions as Quadratics by Factoring) ----------
@@ -159,7 +159,7 @@ export function buildSlipInstance(
       ...(sumPairs ? [{ text: sumPairs, tag: "adds_instead_of_multiplies" }] : []),
       { text: `${all}, ${pairs[pairs.length - 1][0] + 1} and ${pairs[pairs.length - 1][1] + 1}`, tag: "includes_a_non_factor" },
     ], 2)),
-    explanationOnCorrect: `${pairs.map(([d, e]) => `${d} × ${e}`).join(", ")} ${pairs.length > 1 ? "all make" : "makes"} ${n}. They're listed beside the problem.`,
+    explanationOnCorrect: `${pairs.map(([d, e]) => `${d} · ${e}`).join(", ")} ${pairs.length > 1 ? "all make" : "makes"} ${n}. They're listed beside the problem.`,
     sideList: list,
   });
   const blanks = `(${x}\\phantom{{}${signed(p)}})(${x}\\phantom{{}${signed(q)}})`;
@@ -192,7 +192,7 @@ export function buildSlipInstance(
     rowUpdates: [{ slotId: "factored", row: factorLine(W(fac(p, q), "product")) }],
     prompt: `The two numbers have to multiply to ${ac} and add to ${b}. Which signs make that work?`,
     choices: shuffle(signChoices.slice(0, 4)),
-    explanationOnCorrect: `${paren(p)} × ${paren(q)} = ${ac} and ${paren(p)} + ${paren(q)} = ${b}, so ${quadText(1, b, ac, x)} factors as ${$(fac(p, q))}.`,
+    explanationOnCorrect: `${paren(p)} · ${paren(q)} = ${ac} and ${paren(p)} + ${paren(q)} = ${b}, so ${quadText(1, b, ac, x)} factors as ${$(fac(p, q))}.`,
   });
 
   // ---------- 3. slide back: divide both numbers by a ----------
@@ -206,13 +206,13 @@ export function buildSlipInstance(
     stepId: "slide_divide",
     rowUpdatesOnShow: [{ slotId: tri.slotId, row: triHl }],
     rowUpdates: [{ slotId: "factored", row: factorLine(W(dividedHl, "product")) }],
-    prompt: `Now slide the ${a} back: divide both numbers by ${a}. Which is right?`,
+    prompt: `Now slide the ${a} back: divide both numbers by ${a}. Which is the correct option?`,
     choices: shuffle<Choice>([
       { text: $(divided), isCorrect: true, misconceptionTag: null },
       { text: $(`(${x} ${signed(p * a)})(${x} ${signed(q * a)})`), isCorrect: false, misconceptionTag: "multiplies_instead_of_divides" },
       { text: $(`(\\dfrac{${x}}{${a}} ${signed(p)})(\\dfrac{${x}}{${a}} ${signed(q)})`), isCorrect: false, misconceptionTag: "divides_the_x" },
     ]),
-    explanationOnCorrect: `We multiplied by ${a} to slip it over, so we divide both numbers by ${a} to slide it back: ${dividedText}.`,
+    explanationOnCorrect: `You multiplied by ${a} to slip it over, so you divide both numbers by ${a} to slide it back: ${dividedText}.`,
   });
 
   // ---------- 4. reduce (when something reduces) ----------
@@ -223,7 +223,7 @@ export function buildSlipInstance(
     steps.push({
       stepId: "slide_reduce",
       rowUpdates: [{ slotId: "reduced", row: line(W(red, "product")) }],
-      prompt: "Reduce the fractions. What does it become?",
+      prompt: "Simplify the fractions. What is the correct option?",
       choices: shuffle<Choice>([
         { text: $(red), isCorrect: true, misconceptionTag: null },
         { text: $(unreduced.replace(/\\dfrac\{(\d+)\}\{(\d+)\}/g, "\\dfrac{$2}{$1}")), isCorrect: false, misconceptionTag: "flips_the_fraction" },
@@ -245,7 +245,7 @@ export function buildSlipInstance(
   steps.push({
     stepId: "bottoms_up",
     rowUpdates: [{ slotId: "bottoms_up", row: line(W(bottoms, "product"), fo ? "success" : undefined) }],
-    prompt: "Bottoms slide: the bottom number of a fraction that's left slides to the front of the x. What does it become?",
+    prompt: "The bottom number of leftover fraction slides to the front of x. What does it change to?",
     choices: withCorrect($(bottoms), dedup($(bottoms), [
       { text: $(bad1), tag: "drops_the_denominator" },
       {

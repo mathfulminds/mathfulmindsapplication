@@ -121,9 +121,9 @@ export function buildParenInequalitySolverInstance(
   const distributeFirstTerm: SolverStep = {
     stepId: "distribute_first_term",
     rowUpdates: [{ slotId: "distributed", row: rowAfterFirstTerm }],
-    prompt: `What is $${m} \\times ${nxNatural}$?`,
+    prompt: `What is $${m} \\cdot ${nxNatural}$?`,
     choices: step1Choices,
-    explanationOnCorrect: `$${m} \\times ${nxNatural} = ${mnxNatural}$.`,
+    explanationOnCorrect: `$${m} \\cdot ${nxNatural} = ${mnxNatural}$.`,
     distributeVisual: { coefficient: `${m}`, term1: nxNatural, term2: pSigned },
   };
 
@@ -136,9 +136,9 @@ export function buildParenInequalitySolverInstance(
   const distributeSecondTerm: SolverStep = {
     stepId: "distribute_second_term",
     rowUpdates: [{ slotId: "distributed", row: twoStep.initialRow }],
-    prompt: `What is $${m} \\times ${p}$?`,
+    prompt: `What is $${m} \\cdot ${p}$?`,
     choices: step2Choices,
-    explanationOnCorrect: `$${m} \\times ${p} = ${mp}$. The rest of the inequality gets brought down.`,
+    explanationOnCorrect: `$${m} \\cdot ${p} = ${mp}$. The rest of the inequality gets brought down.`,
     distributeVisual: { coefficient: `${m}`, term1: nxNatural, term2: pSigned },
   };
 

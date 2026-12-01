@@ -26,7 +26,7 @@
               }
             }
           ],
-          "prompt": "What is $7 \\times -3x$?",
+          "prompt": "What is $7 \\cdot -3x$?",
           "choices": [
             {
               "text": "$21x$",
@@ -44,7 +44,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$7 \\times -3x = -21x$.",
+          "explanationOnCorrect": "$7 \\cdot -3x = -21x$.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "-3x",
@@ -66,7 +66,7 @@
               }
             }
           ],
-          "prompt": "What is $7 \\times 12$?",
+          "prompt": "What is $7 \\cdot 12$?",
           "choices": [
             {
               "text": "$-\\hspace{0.5em}84$",
@@ -84,7 +84,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$7 \\times 12 = 84$.",
+          "explanationOnCorrect": "$7 \\cdot 12 = 84$.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "-3x",
@@ -106,7 +106,7 @@
               }
             }
           ],
-          "prompt": "What undoes +84 on the side with the variable?",
+          "prompt": "What undoes +84?",
           "choices": [
             {
               "text": "Adding 84 to both sides",
@@ -286,7 +286,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient -21 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient -21 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -356,7 +356,7 @@
               }
             }
           ],
-          "prompt": "What is $7 \\times -2x$?",
+          "prompt": "What is $7 \\cdot -2x$?",
           "choices": [
             {
               "text": "$14x$",
@@ -374,7 +374,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$7 \\times -2x = -14x$.",
+          "explanationOnCorrect": "$7 \\cdot -2x = -14x$.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "-2x",
@@ -396,7 +396,7 @@
               }
             }
           ],
-          "prompt": "What is $7 \\times -11$?",
+          "prompt": "What is $7 \\cdot -11$?",
           "choices": [
             {
               "text": "$+\\hspace{0.5em}77$",
@@ -414,7 +414,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$7 \\times -11 = -77$.",
+          "explanationOnCorrect": "$7 \\cdot -11 = -77$.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "-2x",
@@ -436,7 +436,7 @@
               }
             }
           ],
-          "prompt": "What undoes -77 on the side with the variable?",
+          "prompt": "What undoes -77?",
           "choices": [
             {
               "text": "Multiplying both sides by 77",
@@ -616,7 +616,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient -14 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient -14 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -686,7 +686,7 @@
               }
             }
           ],
-          "prompt": "What is $7 \\times 2x$?",
+          "prompt": "What is $7 \\cdot 2x$?",
           "choices": [
             {
               "text": "$14x$",
@@ -704,7 +704,7 @@
               "misconceptionTag": "forgot_outside_coefficient"
             }
           ],
-          "explanationOnCorrect": "$7 \\times 2x = 14x$.",
+          "explanationOnCorrect": "$7 \\cdot 2x = 14x$.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "2x",
@@ -726,7 +726,7 @@
               }
             }
           ],
-          "prompt": "What is $7 \\times 10$?",
+          "prompt": "What is $7 \\cdot 10$?",
           "choices": [
             {
               "text": "$+\\hspace{0.5em}10$",
@@ -744,7 +744,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$7 \\times 10 = 70$.",
+          "explanationOnCorrect": "$7 \\cdot 10 = 70$.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "2x",
@@ -766,7 +766,7 @@
               }
             }
           ],
-          "prompt": "What undoes +70 on the side with the variable?",
+          "prompt": "What undoes +70?",
           "choices": [
             {
               "text": "Adding 70 to both sides",
@@ -946,7 +946,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient 14 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient 14 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",

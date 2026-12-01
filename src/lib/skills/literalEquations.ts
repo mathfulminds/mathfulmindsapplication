@@ -141,7 +141,7 @@ export function buildLiteralInstance(p: LiteralProblem): SolverInstance {
   steps.push({
     stepId: "identify_term",
     rowUpdates: [],
-    prompt: `We're solving for ${$(tt)}. Which term has the ${$(tt)} in it?`,
+    prompt: `You're solving for ${$(tt)}. Which term has the ${$(tt)} in it?`,
     choices: dedupChoices(
       $(natural(T)),
       others.map((m) => ({ text: $(natural(m)), tag: "picks_wrong_term" })),
@@ -259,7 +259,7 @@ export function buildLiteralInstance(p: LiteralProblem): SolverInstance {
         { text: `Multiplying both sides by ${$(fracTex(T.coef))}`, tag: "uses_same_fraction" },
         { text: `Multiplying only the ${$(tt)} side by ${$(recipTex)}`, tag: "one_side_only" },
       ]),
-      explanationOnCorrect: `${$(`${fracTex(T.coef)} \\times ${recipTex} = 1`)}, so the fraction is gone. The whole ${sideName} side gets multiplied by ${$(recipTex)}.`,
+      explanationOnCorrect: `${$(`${fracTex(T.coef)} \\cdot ${recipTex} = 1`)}, so the fraction is gone. The whole ${sideName} side gets multiplied by ${$(recipTex)}.`,
     });
     curSlot = "cleared";
     curCells = cells;
@@ -297,8 +297,8 @@ export function buildLiteralInstance(p: LiteralProblem): SolverInstance {
         { text: `Subtracting ${$(kPlain)} from both sides`, tag: "confuses_additive_and_multiplicative_inverse" },
       ]),
       explanationOnCorrect: one
-        ? `${$(kPlain)} cancels when we divide both sides by ${$(kPlain)}.`
-        : `${$(kPlain)} cancels when we divide both sides by ${$(kPlain)}. The whole ${sideName} side, ${$(oTex)}, gets divided - not just one term.`,
+        ? `Dividing both sides by ${$(kPlain)} undoes multiplying by ${$(kPlain)}.`
+        : `Dividing both sides by ${$(kPlain)} undoes multiplying by ${$(kPlain)}. The whole ${sideName} side, ${$(oTex)}, gets divided - not just one term.`,
     });
     const sMarked = blanks(S.length);
     // The canceled part, crossed out where it sits: before the letter, after
@@ -323,7 +323,7 @@ export function buildLiteralInstance(p: LiteralProblem): SolverInstance {
         { text: "0", tag: "confuses_division_with_subtraction_pattern" },
         { text: $(kPlain), tag: "forgot_to_apply_operation" },
       ]),
-      explanationOnCorrect: `Anything divided by itself is 1, so ${$(tt)} is by itself.`,
+      explanationOnCorrect: `Anything divided by itself is 1, so ${$(tt)} is alone.`,
     });
 
     finalTex = `\\dfrac{${oTex}}{${kPlain}}`;
@@ -371,7 +371,7 @@ export function buildLiteralInstance(p: LiteralProblem): SolverInstance {
     // nothing multiplies the letter: the last line is the answer
     const last = steps[steps.length - 1];
     last.rowUpdates = last.rowUpdates.map((u) => (u.slotId === curSlot ? { ...u, row: { ...u.row, highlight: "success" } } : u));
-    last.explanationOnCorrect += ` Since ${$(tt)} is already by itself, that's the answer.`;
+    last.explanationOnCorrect += ` Since ${$(tt)} is already alone, that's the answer.`;
   }
 
   // 5. Letter on the right: write it on the left.

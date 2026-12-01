@@ -61,20 +61,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (multiplying both sides by 9)",
+          "prompt": "Does the inequality symbol flip when you multiply both sides by 9?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "9 is positive, so multiplying both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "9 is positive, so multiplying both sides by it does not flip the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -120,7 +120,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "9 and $\\dfrac{1}{9}$ are reciprocals, so 9 × $\\dfrac{1}{9}$ equals 1, so the variable is isolated."
+          "explanationOnCorrect": "9 and $\\dfrac{1}{9}$ are reciprocals, so 9 · $\\dfrac{1}{9}$ equals 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -138,7 +138,7 @@
               }
             }
           ],
-          "prompt": "2 × 9 = ? What number completes the inequality?",
+          "prompt": "2 · 9 = ? What number completes the inequality?",
           "choices": [
             {
               "text": "-18",
@@ -156,7 +156,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "2 × 9 = 18. Same signs give a positive result."
+          "explanationOnCorrect": "2 · 9 = 18. Same signs give a positive result."
         },
         {
           "stepId": "graph_solution",
@@ -253,20 +253,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (multiplying both sides by -9)",
+          "prompt": "Does the inequality symbol flip when you multiply both sides by -9?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": false,
               "misconceptionTag": "forgot_to_flip_sign"
             }
           ],
-          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number (-9) flips the inequality sign."
+          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number (-9) flips the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -312,7 +312,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "-9 and $\\dfrac{1}{-9}$ are reciprocals, so -9 × $\\dfrac{1}{-9}$ equals 1, so the variable is isolated."
+          "explanationOnCorrect": "-9 and $\\dfrac{1}{-9}$ are reciprocals, so -9 · $\\dfrac{1}{-9}$ equals 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -330,7 +330,7 @@
               }
             }
           ],
-          "prompt": "-3 × -9 = ? What number completes the inequality?",
+          "prompt": "-3 · -9 = ? What number completes the inequality?",
           "choices": [
             {
               "text": "27",
@@ -348,7 +348,7 @@
               "misconceptionTag": "forgot_final_operation"
             }
           ],
-          "explanationOnCorrect": "-3 × -9 = 27. Same signs give a positive result."
+          "explanationOnCorrect": "-3 · -9 = 27. Same signs give a positive result."
         },
         {
           "stepId": "graph_solution",
@@ -445,20 +445,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (dividing both sides by 8)",
+          "prompt": "Does the inequality symbol flip when you divide both sides by 8?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "8 is positive, so dividing both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "8 is positive, so dividing both sides by it does not flip the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -504,7 +504,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient 8 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient 8 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",

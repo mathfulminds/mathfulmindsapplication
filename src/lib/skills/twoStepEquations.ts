@@ -192,7 +192,7 @@ export function buildSolverInstance(
           ];
     stepBExplanation = `Undo multiplication by dividing both sides by ${a}.`;
     coeffConfirmPrompt = `What is ${a} \u00f7 ${a}?`;
-    coeffConfirmExplanation = `The coefficient ${a} divided by itself is 1, so the variable is isolated.`;
+    coeffConfirmExplanation = `The coefficient ${a} divided by itself is 1, so the variable is alone.`;
     coeffConfirmDistractorCandidates = [
       { text: `${a}`, tag: "forgot_to_apply_operation" },
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
@@ -248,7 +248,7 @@ export function buildSolverInstance(
           ];
     stepBExplanation = `Undo division by multiplying both sides by ${a}.`;
     coeffConfirmPrompt = `What is ${a} multiplied by $\\dfrac{1}{${a}}$?`;
-    coeffConfirmExplanation = `${a} and $\\dfrac{1}{${a}}$ are reciprocals, so ${a} \u00d7 $\\dfrac{1}{${a}}$ equals 1, so the variable is isolated.`;
+    coeffConfirmExplanation = `${a} and $\\dfrac{1}{${a}}$ are reciprocals, so ${a} · $\\dfrac{1}{${a}}$ equals 1, so the variable is alone.`;
     coeffConfirmDistractorCandidates = [
       { text: `${a}`, tag: "forgot_to_apply_operation" },
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
@@ -324,7 +324,7 @@ export function buildSolverInstance(
   const goalConstant: SolverStep = {
     stepId: "goal_eliminate_constant",
     rowUpdates: [{ slotId: "cancel_annotation", row: cancelRow }],
-    prompt: `What undoes ${signedWord(b)} on the side with the variable?`,
+    prompt: `What undoes ${signedWord(b)}?`,
     choices: shuffle(stepAChoices),
     explanationOnCorrect: constantIsPositive
       ? `Undo addition by subtracting ${absB} from both sides.`
@@ -383,7 +383,7 @@ export function buildSolverInstance(
     explanationOnCorrect: stepBExplanation,
   };
 
-  const opSymbol = form === "multiply" ? "\u00f7" : "\u00d7";
+  const opSymbol = form === "multiply" ? "\u00f7" : "·";
   const computed = form === "multiply" ? newRhs / a : newRhs * a;
   const sameSign = (newRhs >= 0) === (a >= 0);
   const correctText = `${variableSymbol} = ${solution}`;

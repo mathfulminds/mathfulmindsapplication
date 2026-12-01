@@ -36,7 +36,7 @@
               }
             }
           ],
-          "prompt": "Distribute on the left side. What is $5 \\times x$?",
+          "prompt": "Distribute on the left side. What is $5 \\cdot x$?",
           "choices": [
             {
               "text": "$-5x$",
@@ -54,7 +54,7 @@
               "misconceptionTag": "forgot_outside_coefficient"
             }
           ],
-          "explanationOnCorrect": "$5 \\times x = 5x$.",
+          "explanationOnCorrect": "$5 \\cdot x = 5x$.",
           "distributeVisual": {
             "coefficient": "5",
             "term1": "x",
@@ -89,7 +89,7 @@
               }
             }
           ],
-          "prompt": "Distribute on the left side. What is $5 \\times 3$?",
+          "prompt": "Distribute on the left side. What is $5 \\cdot 3$?",
           "choices": [
             {
               "text": "$+3$",
@@ -107,7 +107,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$5 \\times 3 = 15$. The rest of the left side gets brought down unchanged.",
+          "explanationOnCorrect": "$5 \\cdot 3 = 15$. The rest of the left side gets brought down unchanged.",
           "distributeVisual": {
             "coefficient": "5",
             "term1": "x",
@@ -142,7 +142,7 @@
               }
             }
           ],
-          "prompt": "Distribute on the right side. What is $3 \\times x$?",
+          "prompt": "Distribute on the right side. What is $3 \\cdot x$?",
           "choices": [
             {
               "text": "$x$",
@@ -160,7 +160,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$3 \\times x = 3x$.",
+          "explanationOnCorrect": "$3 \\cdot x = 3x$.",
           "distributeVisual": {
             "coefficient": "3",
             "term1": "x",
@@ -194,7 +194,7 @@
               }
             }
           ],
-          "prompt": "Distribute on the right side. What is $3 \\times (-1)$?",
+          "prompt": "Distribute on the right side. What is $3 \\cdot (-1)$?",
           "choices": [
             {
               "text": "$+3$",
@@ -212,7 +212,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$3 \\times (-1) = -3$.",
+          "explanationOnCorrect": "$3 \\cdot (-1) = -3$.",
           "distributeVisual": {
             "coefficient": "3",
             "term1": "x",
@@ -246,20 +246,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (distributing)",
+          "prompt": "Does the inequality symbol flip when you distribute?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Distributing only rewrites one side - nothing was done to both sides, so the sign stays the same. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "Distributing only rewrites one side - nothing was done to both sides, so the symbol stays the same. The rest of the inequality gets brought down unchanged."
         },
         {
           "stepId": "combine_left_number",
@@ -313,20 +313,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (combining like terms)",
+          "prompt": "Does the inequality symbol flip when you combine like terms?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Combining like terms only rewrites one side - nothing was done to both sides, so the sign stays the same. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "Combining like terms only rewrites one side - nothing was done to both sides, so the symbol stays the same. The rest of the inequality gets brought down unchanged."
         },
         {
           "stepId": "goal_variable_left",
@@ -362,7 +362,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "In order to get the variable term on the left side, we have to undo it on the right side."
+          "explanationOnCorrect": "To get the variable term on the left side, you have to undo it on the right side."
         },
         {
           "stepId": "sign_flip_check_variable",
@@ -380,15 +380,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -513,7 +513,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "sign_flip_check_constant",
@@ -531,15 +531,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
@@ -664,7 +664,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ cancels when you divide both sides by $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -682,20 +682,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (dividing both sides by 2)",
+          "prompt": "Does the inequality symbol flip when you divide both sides by 2?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "$2$ is positive, so dividing both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "$2$ is positive, so dividing both sides by it does not flip the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -743,7 +743,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -886,20 +886,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (combining like terms)",
+          "prompt": "Does the inequality symbol flip when you combine like terms?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Combining like terms only rewrites one side - nothing was done to both sides, so the sign stays the same. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "Combining like terms only rewrites one side - nothing was done to both sides, so the symbol stays the same. The rest of the inequality gets brought down unchanged."
         },
         {
           "stepId": "goal_variable_left",
@@ -935,7 +935,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the variable term on the left side, we have to undo it on the right side."
+          "explanationOnCorrect": "To get the variable term on the left side, you have to undo it on the right side."
         },
         {
           "stepId": "sign_flip_check_variable",
@@ -953,15 +953,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
@@ -1086,7 +1086,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "sign_flip_check_constant",
@@ -1104,15 +1104,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -1237,7 +1237,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $9$ cancels when you divide both sides by $9$."
+          "explanationOnCorrect": "Dividing both sides by $9$ undoes the coefficient $9$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -1255,20 +1255,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (dividing both sides by 9)",
+          "prompt": "Does the inequality symbol flip when you divide both sides by 9?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "$9$ is positive, so dividing both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "$9$ is positive, so dividing both sides by it does not flip the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1316,7 +1316,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $9$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $9$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -1459,20 +1459,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (combining like terms)",
+          "prompt": "Does the inequality symbol flip when you combine like terms?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Combining like terms only rewrites one side - nothing was done to both sides, so the sign stays the same. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "Combining like terms only rewrites one side - nothing was done to both sides, so the symbol stays the same. The rest of the inequality gets brought down unchanged."
         },
         {
           "stepId": "goal_variable_left",
@@ -1508,7 +1508,7 @@
               "misconceptionTag": "targets_wrong_term_first"
             }
           ],
-          "explanationOnCorrect": "In order to get the variable term on the left side, we have to undo it on the right side."
+          "explanationOnCorrect": "To get the variable term on the left side, you have to undo it on the right side."
         },
         {
           "stepId": "sign_flip_check_variable",
@@ -1526,15 +1526,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
@@ -1659,7 +1659,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "sign_flip_check_constant",
@@ -1677,15 +1677,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }

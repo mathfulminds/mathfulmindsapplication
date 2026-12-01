@@ -26,7 +26,7 @@
               }
             }
           ],
-          "prompt": "What undoes the +\u00039\u0004 on the side with the variable?",
+          "prompt": "What undoes +\u00039\u0004?",
           "choices": [
             {
               "text": "Subtracting \u00039\u0004 from both sides",
@@ -61,15 +61,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -105,7 +105,7 @@
           "prompt": "What is \u00039\u0004 - \u00039\u0004?",
           "choices": [
             {
-              "text": "$2$ × \u00039\u0004",
+              "text": "$2$ · \u00039\u0004",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
             },
@@ -207,20 +207,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (dividing both sides by 7)",
+          "prompt": "Does the inequality symbol flip when you divide both sides by 7?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "7 is positive, so dividing both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "7 is positive, so dividing both sides by it does not flip the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -266,7 +266,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient 7 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient 7 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -364,7 +364,7 @@
               }
             }
           ],
-          "prompt": "What undoes the +\u00032.5\u0004 on the side with the variable?",
+          "prompt": "What undoes +\u00032.5\u0004?",
           "choices": [
             {
               "text": "Adding \u00032.5\u0004 to both sides",
@@ -399,15 +399,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -443,7 +443,7 @@
           "prompt": "What is \u00032.5\u0004 - \u00032.5\u0004?",
           "choices": [
             {
-              "text": "$2$ × \u00032.5\u0004",
+              "text": "$2$ · \u00032.5\u0004",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
             },
@@ -545,20 +545,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (dividing both sides by 7)",
+          "prompt": "Does the inequality symbol flip when you divide both sides by 7?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "7 is positive, so dividing both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "7 is positive, so dividing both sides by it does not flip the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -604,7 +604,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient 7 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient 7 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -657,15 +657,15 @@
               }
             }
           ],
-          "prompt": "We want x written first. Does the inequality symbol flip when you swap which side x is on?",
+          "prompt": "You want x on the left. Does the inequality symbol flip when you swap which side x is on?",
           "choices": [
             {
-              "text": "No - the symbol stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": false,
               "misconceptionTag": "forgot_symbol_flips_on_side_swap"
             },
             {
-              "text": "Yes - the symbol flips when you swap sides",
+              "text": "Yes, the symbol flips when you swap sides",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -732,7 +732,7 @@
               }
             }
           ],
-          "prompt": "What undoes the +\u00034\u0004 on the side with the variable?",
+          "prompt": "What undoes +\u00034\u0004?",
           "choices": [
             {
               "text": "Dividing both sides by \u00034\u0004",
@@ -767,15 +767,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
@@ -811,7 +811,7 @@
           "prompt": "What is \u00034\u0004 - \u00034\u0004?",
           "choices": [
             {
-              "text": "$2$ × \u00034\u0004",
+              "text": "$2$ · \u00034\u0004",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
             },
@@ -913,20 +913,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (dividing both sides by 10)",
+          "prompt": "Does the inequality symbol flip when you divide both sides by 10?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "10 is positive, so dividing both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "10 is positive, so dividing both sides by it does not flip the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -972,7 +972,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient 10 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient 10 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",

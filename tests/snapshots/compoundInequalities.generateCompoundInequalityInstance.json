@@ -54,7 +54,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part1_line",
@@ -94,15 +94,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
@@ -243,7 +243,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $5$ cancels when you divide both sides by $5$."
+          "explanationOnCorrect": "Dividing both sides by $5$ undoes the coefficient $5$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -265,20 +265,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (dividing both sides by 5)",
+          "prompt": "Does the inequality symbol flip when you divide both sides by 5?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "$5$ is positive, so dividing both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "$5$ is positive, so dividing both sides by it does not flip the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -334,7 +334,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $5$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $5$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -415,7 +415,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",
@@ -455,15 +455,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -604,7 +604,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $-5$ cancels when you divide both sides by $-5$."
+          "explanationOnCorrect": "Dividing both sides by $-5$ undoes the coefficient $-5$."
         },
         {
           "stepId": "sign_flip_check_coefficient_2",
@@ -626,20 +626,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (dividing both sides by -5)",
+          "prompt": "Does the inequality symbol flip when you divide both sides by -5?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": false,
               "misconceptionTag": "forgot_to_flip_sign"
             }
           ],
-          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number ($-5$) flips the inequality sign."
+          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number ($-5$) flips the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one_2",
@@ -695,7 +695,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $-5$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $-5$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value_2",
@@ -845,7 +845,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part1_line",
@@ -885,15 +885,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -1034,7 +1034,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $5$ cancels when you divide both sides by $5$."
+          "explanationOnCorrect": "Dividing both sides by $5$ undoes the coefficient $5$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -1056,20 +1056,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (dividing both sides by 5)",
+          "prompt": "Does the inequality symbol flip when you divide both sides by 5?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "$5$ is positive, so dividing both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "$5$ is positive, so dividing both sides by it does not flip the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1125,7 +1125,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $5$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $5$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -1206,7 +1206,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",
@@ -1246,15 +1246,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -1465,7 +1465,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part1_line",
@@ -1505,15 +1505,15 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here?",
+          "prompt": "Does the inequality symbol flip?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             }
@@ -1654,7 +1654,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $4$ cancels when you divide both sides by $4$."
+          "explanationOnCorrect": "Dividing both sides by $4$ undoes the coefficient $4$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -1676,20 +1676,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (dividing both sides by 4)",
+          "prompt": "Does the inequality symbol flip when you divide both sides by 4?",
           "choices": [
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": false,
               "misconceptionTag": "flipped_when_not_needed"
             },
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$4$ is positive, so dividing both sides by it does not flip the inequality sign."
+          "explanationOnCorrect": "$4$ is positive, so dividing both sides by it does not flip the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1745,7 +1745,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient $4$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $4$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -1826,7 +1826,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $-3$ cancels when you divide both sides by $-3$.",
+          "explanationOnCorrect": "Dividing both sides by $-3$ undoes the coefficient $-3$.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",
@@ -1866,20 +1866,20 @@
               }
             }
           ],
-          "prompt": "Does the inequality sign flip here? (dividing both sides by -3)",
+          "prompt": "Does the inequality symbol flip when you divide both sides by -3?",
           "choices": [
             {
-              "text": "No, the sign stays the same",
+              "text": "No, the symbol stays the same",
               "isCorrect": false,
               "misconceptionTag": "forgot_to_flip_sign"
             },
             {
-              "text": "Yes, the sign flips",
+              "text": "Yes, the symbol flips",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number ($-3$) flips the inequality sign."
+          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number ($-3$) flips the inequality symbol."
         },
         {
           "stepId": "confirm_coefficient_one_2",
@@ -1935,7 +1935,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $-3$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $-3$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value_2",

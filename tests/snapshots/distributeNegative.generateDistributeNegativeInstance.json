@@ -26,7 +26,7 @@
               }
             }
           ],
-          "prompt": "A minus sign in front of parentheses means multiply by -1. What is $-1 \\times 3x$?",
+          "prompt": "The \"−\" in front of the parentheses means multiply by −1. What is $-1 \\cdot 3x$?",
           "choices": [
             {
               "text": "$3x$",
@@ -44,7 +44,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$-1 \\times 3x = -3x$.",
+          "explanationOnCorrect": "$-1 \\cdot 3x = -3x$.",
           "distributeVisual": {
             "coefficient": "-",
             "term1": "3x",
@@ -66,7 +66,7 @@
               }
             }
           ],
-          "prompt": "What is $-1 \\times 9$?",
+          "prompt": "What is $-1 \\cdot 9$?",
           "choices": [
             {
               "text": "$+\\hspace{0.5em}9$",
@@ -84,7 +84,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "$-1 \\times 9 = -9$. The rest of the equation gets brought down unchanged.",
+          "explanationOnCorrect": "$-1 \\cdot 9 = -9$. The rest of the equation gets brought down unchanged.",
           "distributeVisual": {
             "coefficient": "-",
             "term1": "3x",
@@ -106,7 +106,7 @@
               }
             }
           ],
-          "prompt": "What undoes -9 on the side with the variable?",
+          "prompt": "What undoes -9?",
           "choices": [
             {
               "text": "Multiplying both sides by 9",
@@ -286,7 +286,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient -3 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient -3 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -356,7 +356,7 @@
               }
             }
           ],
-          "prompt": "A minus sign in front of parentheses means multiply by -1. What is $-1 \\times 2x$?",
+          "prompt": "The \"−\" in front of the parentheses means multiply by −1. What is $-1 \\cdot 2x$?",
           "choices": [
             {
               "text": "$-2x$",
@@ -374,7 +374,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$-1 \\times 2x = -2x$.",
+          "explanationOnCorrect": "$-1 \\cdot 2x = -2x$.",
           "distributeVisual": {
             "coefficient": "-",
             "term1": "2x",
@@ -396,7 +396,7 @@
               }
             }
           ],
-          "prompt": "What is $-1 \\times 1$?",
+          "prompt": "What is $-1 \\cdot 1$?",
           "choices": [
             {
               "text": "$-\\hspace{0.5em}2$",
@@ -414,7 +414,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$-1 \\times 1 = -1$. The rest of the equation gets brought down unchanged.",
+          "explanationOnCorrect": "$-1 \\cdot 1 = -1$. The rest of the equation gets brought down unchanged.",
           "distributeVisual": {
             "coefficient": "-",
             "term1": "2x",
@@ -436,7 +436,7 @@
               }
             }
           ],
-          "prompt": "What undoes -1 on the side with the variable?",
+          "prompt": "What undoes -1?",
           "choices": [
             {
               "text": "Adding 1 to both sides",
@@ -616,7 +616,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient -2 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient -2 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -686,7 +686,7 @@
               }
             }
           ],
-          "prompt": "A minus sign in front of parentheses means multiply by -1. What is $-1 \\times 2x$?",
+          "prompt": "The \"−\" in front of the parentheses means multiply by −1. What is $-1 \\cdot 2x$?",
           "choices": [
             {
               "text": "$2x$",
@@ -704,7 +704,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "$-1 \\times 2x = -2x$.",
+          "explanationOnCorrect": "$-1 \\cdot 2x = -2x$.",
           "distributeVisual": {
             "coefficient": "-",
             "term1": "2x",
@@ -726,7 +726,7 @@
               }
             }
           ],
-          "prompt": "What is $-1 \\times -8$?",
+          "prompt": "What is $-1 \\cdot -8$?",
           "choices": [
             {
               "text": "$+\\hspace{0.5em}8$",
@@ -744,7 +744,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "$-1 \\times -8 = 8$. The rest of the equation gets brought down unchanged.",
+          "explanationOnCorrect": "$-1 \\cdot -8 = 8$. The rest of the equation gets brought down unchanged.",
           "distributeVisual": {
             "coefficient": "-",
             "term1": "2x",
@@ -766,7 +766,7 @@
               }
             }
           ],
-          "prompt": "What undoes +8 on the side with the variable?",
+          "prompt": "What undoes +8?",
           "choices": [
             {
               "text": "Dividing both sides by 8",
@@ -946,7 +946,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient -2 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient -2 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",

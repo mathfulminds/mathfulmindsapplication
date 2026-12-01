@@ -148,7 +148,7 @@ export function buildSolverInstance(
         misconceptionTag: "targets_wrong_term_first",
       },
     ]),
-    explanationOnCorrect: "In order to get the variable term on the left side, we have to undo the right side.",
+    explanationOnCorrect: "To get the variable term on the left side, you have to undo the right side.",
   };
 
   const cancel1Correct = "0";
@@ -256,7 +256,7 @@ export function buildSolverInstance(
         misconceptionTag: "flipped_the_operation",
       },
     ]),
-    explanationOnCorrect: "In order to get the constant on the right side, we have to undo the left side.",
+    explanationOnCorrect: "To get the constant on the right side, you have to undo the left side.",
   };
 
   const cancel2Correct = "0";
@@ -371,7 +371,7 @@ export function buildSolverInstance(
     rowUpdates: [{ slotId: "after_const_elim", row: divRow }],
     prompt: `What undoes multiplying ${x} by ${newA}?`,
     choices: shuffle(step3Choices),
-    explanationOnCorrect: `The coefficient ${newA} cancels when you divide both sides by ${newA}.`,
+    explanationOnCorrect: `Dividing both sides by ${newA} undoes the coefficient ${newA}.`,
   };
 
   // ---------- Phase 4: confirm the coefficient becomes 1 ----------
@@ -408,7 +408,7 @@ export function buildSolverInstance(
       { text: coeffOneDistractors[0].text, isCorrect: false, misconceptionTag: coeffOneDistractors[0].tag },
       { text: coeffOneDistractors[1].text, isCorrect: false, misconceptionTag: coeffOneDistractors[1].tag },
     ]),
-    explanationOnCorrect: `The coefficient ${newA} divided by itself is 1, so the variable is isolated.`,
+    explanationOnCorrect: `The coefficient ${newA} divided by itself is 1, so the variable is alone.`,
   };
 
   // ---------- Phase 5: compute the final value ----------

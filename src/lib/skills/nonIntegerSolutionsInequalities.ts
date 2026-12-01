@@ -1,3 +1,4 @@
+import { flipQuestion } from "./inequalityCore";
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
 import { planLinearEquation } from "./linearGeneral";
 import { validateInstance, blockingIssues } from "../input/validateInstance";
@@ -247,7 +248,7 @@ export function buildNonIntegerSolverInstance(
   const goalConstant: SolverStep = {
     stepId: "goal_eliminate_constant",
     rowUpdates: [{ slotId: "cancel_annotation", row: cancelRow }],
-    prompt: `What undoes the ${b.num >= 0 ? "+" : "-"}${bAbsPrompt} on the side with the variable?`,
+    prompt: `What undoes ${b.num >= 0 ? "+" : "-"}${bAbsPrompt}?`,
     choices: shuffle(stepAChoices),
     explanationOnCorrect: bIsPositive
       ? `Undo addition by subtracting ${bAbsPrompt} from both sides.`
@@ -260,10 +261,10 @@ export function buildNonIntegerSolverInstance(
     // resolved symbol with the constant value still blank - matching
     // fractionalCoefficientsInequalities.ts's established pattern.
     rowUpdates: [{ slotId: "simplified", row: combinedRowSymbolOnly }],
-    prompt: "Does the inequality sign flip here?",
+    prompt: flipQuestion(),
     choices: shuffle([
-      { text: "No, the sign stays the same", isCorrect: true, misconceptionTag: null },
-      { text: "Yes, the sign flips", isCorrect: false, misconceptionTag: "flipped_when_not_needed" },
+      { text: "No, the symbol stays the same", isCorrect: true, misconceptionTag: null },
+      { text: "Yes, the symbol flips", isCorrect: false, misconceptionTag: "flipped_when_not_needed" },
     ]),
     explanationOnCorrect:
       "Adding or subtracting the same value from both sides never flips an inequality - only multiplying or dividing by a negative number does.",
@@ -281,7 +282,7 @@ export function buildNonIntegerSolverInstance(
     choices: shuffle([
       { text: "$0$", isCorrect: true, misconceptionTag: null },
       {
-        text: `$${b.num >= 0 ? "2" : "-2"}$ \u00d7 ${bAbsPrompt}`,
+        text: `$${b.num >= 0 ? "2" : "-2"}$ · ${bAbsPrompt}`,
         isCorrect: false,
         misconceptionTag: "flipped_the_operation",
       },
@@ -411,7 +412,7 @@ export function buildNonIntegerSolverInstance(
     rowUpdates: [{ slotId: "simplified", row: stepBRow }],
     prompt:
       mode === "fraction"
-        ? `What operation isolates ${variableSymbol} when its coefficient is ${coefficientKatex}?`
+        ? `What operation gets ${variableSymbol} alone when its coefficient is ${coefficientKatex}?`
         : `What undoes multiplying ${variableSymbol} by ${a}?`,
     choices: shuffle(stepBChoices),
     explanationOnCorrect: stepBExplanation,
@@ -437,27 +438,27 @@ export function buildNonIntegerSolverInstance(
     rowUpdates: [{ slotId: "final", row: finalRowSymbolOnly }],
     prompt:
       mode === "fraction"
-        ? `Does the inequality sign flip here? (multiplying both sides by ${reciprocalKatex})`
-        : `Does the inequality sign flip here? (dividing both sides by ${a})`,
+        ? flipQuestion(`multiplying both sides by ${reciprocalKatex}`)
+        : flipQuestion(`dividing both sides by ${a}`),
     choices: shuffle([
       {
-        text: willFlip ? "Yes, the sign flips" : "No, the sign stays the same",
+        text: willFlip ? "Yes, the symbol flips" : "No, the symbol stays the same",
         isCorrect: true,
         misconceptionTag: null,
       },
       {
-        text: willFlip ? "No, the sign stays the same" : "Yes, the sign flips",
+        text: willFlip ? "No, the symbol stays the same" : "Yes, the symbol flips",
         isCorrect: false,
         misconceptionTag: willFlip ? "forgot_to_flip_sign" : "flipped_when_not_needed",
       },
     ]),
     explanationOnCorrect: willFlip
       ? mode === "fraction"
-        ? `Multiplying both sides by a negative number (${reciprocalKatex}) flips the inequality sign.`
-        : `Multiplying or dividing both sides by a negative number (${a}) flips the inequality sign.`
+        ? `Multiplying both sides by a negative number (${reciprocalKatex}) flips the inequality symbol.`
+        : `Multiplying or dividing both sides by a negative number (${a}) flips the inequality symbol.`
       : mode === "fraction"
-      ? `${reciprocalKatex} is positive, so multiplying both sides by it does not flip the inequality sign.`
-      : `${a} is positive, so dividing both sides by it does not flip the inequality sign.`,
+      ? `${reciprocalKatex} is positive, so multiplying both sides by it does not flip the inequality symbol.`
+      : `${a} is positive, so dividing both sides by it does not flip the inequality symbol.`,
   };
 
   // --- Confirm the coefficient becomes 1 ---
@@ -473,8 +474,8 @@ export function buildNonIntegerSolverInstance(
   let confirmExplanation: string;
   let confirmDistractorCandidates: { text: string; tag: string }[];
   if (mode === "fraction") {
-    confirmPrompt = `What is ${coefficientKatex} \u00d7 ${reciprocalKatex}?`;
-    confirmExplanation = `${coefficientKatex} and ${reciprocalKatex} are reciprocals, so ${coefficientKatex} \u00d7 ${reciprocalKatex} equals 1, so the variable is isolated.`;
+    confirmPrompt = `What is ${coefficientKatex} · ${reciprocalKatex}?`;
+    confirmExplanation = `${coefficientKatex} and ${reciprocalKatex} are reciprocals, so ${coefficientKatex} · ${reciprocalKatex} equals 1, so the variable is alone.`;
     confirmDistractorCandidates = [
       { text: coefficientKatex, tag: "forgot_to_apply_operation" },
       { text: "$0$", tag: "confuses_division_with_subtraction_pattern" },
@@ -482,7 +483,7 @@ export function buildNonIntegerSolverInstance(
     ];
   } else {
     confirmPrompt = `What is ${a} \u00f7 ${a}?`;
-    confirmExplanation = `The coefficient ${a} divided by itself is 1, so the variable is isolated.`;
+    confirmExplanation = `The coefficient ${a} divided by itself is 1, so the variable is alone.`;
     confirmDistractorCandidates = [
       { text: coefficientKatex, tag: "forgot_to_apply_operation" },
       { text: "$0$", tag: "confuses_division_with_subtraction_pattern" },
@@ -587,15 +588,15 @@ export function buildNonIntegerSolverInstance(
       // made for oneStepInequalities.ts and
       // fractionalCoefficientsInequalities.ts.
       rowUpdates: [{ slotId: "canonicalized", row: canonicalRow }],
-      prompt: `We want ${variableSymbol} written first. Does the inequality symbol flip when you swap which side ${variableSymbol} is on?`,
+      prompt: `You want ${variableSymbol} on the left. Does the inequality symbol flip when you swap which side ${variableSymbol} is on?`,
       choices: shuffle([
         {
-          text: "Yes - the symbol flips when you swap sides",
+          text: "Yes, the symbol flips when you swap sides",
           isCorrect: true,
           misconceptionTag: null,
         },
         {
-          text: "No - the symbol stays the same",
+          text: "No, the symbol stays the same",
           isCorrect: false,
           misconceptionTag: "forgot_symbol_flips_on_side_swap",
         },

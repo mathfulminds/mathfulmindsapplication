@@ -75,7 +75,7 @@
               }
             }
           ],
-          "prompt": "We're going to use the slip and slide method. What is 3 × 6?",
+          "prompt": "Slip and slide: multiply the first and last numbers. What is 3 · 6?",
           "choices": [
             {
               "text": "18",
@@ -93,7 +93,7 @@
               "misconceptionTag": "adds_instead_of_multiplies"
             }
           ],
-          "explanationOnCorrect": "3 × 6 = 18. The 3 slips off the x² and slides onto the last number, so it becomes $x^2 + 11x + 18 = 0$."
+          "explanationOnCorrect": "3 · 6 = 18. The 3 slips off the x² and slides onto the last number, so it becomes $x^2 + 11x + 18 = 0$."
         },
         {
           "stepId": "factor_pairs",
@@ -116,7 +116,7 @@
               "misconceptionTag": "missed_a_factor_pair"
             }
           ],
-          "explanationOnCorrect": "1 × 18, 2 × 9, 3 × 6 all make 18. They're listed beside the problem.",
+          "explanationOnCorrect": "1 · 18, 2 · 9, 3 · 6 all make 18. They're listed beside the problem.",
           "sideList": {
             "title": "Factor pairs of 18",
             "items": [
@@ -234,7 +234,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "2 × 9 = 18 and 2 + 9 = 11, so x² + 11x + 18 factors as $(x + 2)(x + 9)$."
+          "explanationOnCorrect": "2 · 9 = 18 and 2 + 9 = 11, so x² + 11x + 18 factors as $(x + 2)(x + 9)$."
         },
         {
           "stepId": "slide_divide",
@@ -289,7 +289,7 @@
               }
             }
           ],
-          "prompt": "Now slide the 3 back: divide both numbers by 3. Which is right?",
+          "prompt": "Now slide the 3 back: divide both numbers by 3. Which is the correct option?",
           "choices": [
             {
               "text": "$(x + 6)(x + 27)$",
@@ -307,7 +307,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "We multiplied by 3 to slip it over, so we divide both numbers by 3 to slide it back: $(x + \\dfrac{2}{3})(x + \\dfrac{9}{3})$."
+          "explanationOnCorrect": "You multiplied by 3 to slip it over, so you divide both numbers by 3 to slide it back: $(x + \\dfrac{2}{3})(x + \\dfrac{9}{3})$."
         },
         {
           "stepId": "slide_reduce",
@@ -336,7 +336,7 @@
               }
             }
           ],
-          "prompt": "Reduce the fractions. What does it become?",
+          "prompt": "Simplify the fractions. What is the correct option?",
           "choices": [
             {
               "text": "$(x + \\dfrac{3}{2})(x + \\dfrac{3}{9})$",
@@ -383,7 +383,7 @@
               }
             }
           ],
-          "prompt": "Bottoms slide: the bottom number of a fraction that's left slides to the front of the x. What does it become?",
+          "prompt": "The bottom number of leftover fraction slides to the front of x. What does it change to?",
           "choices": [
             {
               "text": "$(x + 2)(x + 3)$",
@@ -481,7 +481,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -617,7 +617,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $3$ cancels when you divide both sides by $3$."
+          "explanationOnCorrect": "Dividing both sides by $3$ undoes the coefficient $3$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -673,7 +673,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $3$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $3$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -754,7 +754,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",
@@ -952,7 +952,7 @@
               }
             }
           ],
-          "prompt": "We're going to use the slip and slide method. What is 3 × (-16)?",
+          "prompt": "Slip and slide: multiply the first and last numbers. What is 3 · (-16)?",
           "choices": [
             {
               "text": "-48",
@@ -970,7 +970,7 @@
               "misconceptionTag": "adds_instead_of_multiplies"
             }
           ],
-          "explanationOnCorrect": "3 × (-16) = -48. The 3 slips off the x² and slides onto the last number, so it becomes $x^2 - 8x - 48 = 0$."
+          "explanationOnCorrect": "3 · (-16) = -48. The 3 slips off the x² and slides onto the last number, so it becomes $x^2 - 8x - 48 = 0$."
         },
         {
           "stepId": "factor_pairs",
@@ -993,7 +993,7 @@
               "misconceptionTag": "missed_a_factor_pair"
             }
           ],
-          "explanationOnCorrect": "1 × 48, 2 × 24, 3 × 16, 4 × 12, 6 × 8 all make 48. They're listed beside the problem.",
+          "explanationOnCorrect": "1 · 48, 2 · 24, 3 · 16, 4 · 12, 6 · 8 all make 48. They're listed beside the problem.",
           "sideList": {
             "title": "Factor pairs of 48",
             "items": [
@@ -1120,7 +1120,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "(-12) × 4 = -48 and (-12) + 4 = -8, so x² - 8x - 48 factors as $(x - 12)(x + 4)$."
+          "explanationOnCorrect": "(-12) · 4 = -48 and (-12) + 4 = -8, so x² - 8x - 48 factors as $(x - 12)(x + 4)$."
         },
         {
           "stepId": "slide_divide",
@@ -1175,7 +1175,7 @@
               }
             }
           ],
-          "prompt": "Now slide the 3 back: divide both numbers by 3. Which is right?",
+          "prompt": "Now slide the 3 back: divide both numbers by 3. Which is the correct option?",
           "choices": [
             {
               "text": "$(x - 36)(x + 12)$",
@@ -1193,7 +1193,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "We multiplied by 3 to slip it over, so we divide both numbers by 3 to slide it back: $(x - \\dfrac{12}{3})(x + \\dfrac{4}{3})$."
+          "explanationOnCorrect": "You multiplied by 3 to slip it over, so you divide both numbers by 3 to slide it back: $(x - \\dfrac{12}{3})(x + \\dfrac{4}{3})$."
         },
         {
           "stepId": "slide_reduce",
@@ -1222,7 +1222,7 @@
               }
             }
           ],
-          "prompt": "Reduce the fractions. What does it become?",
+          "prompt": "Simplify the fractions. What is the correct option?",
           "choices": [
             {
               "text": "$(x - 12)(x + 4)$",
@@ -1269,7 +1269,7 @@
               }
             }
           ],
-          "prompt": "Bottoms slide: the bottom number of a fraction that's left slides to the front of the x. What does it become?",
+          "prompt": "The bottom number of leftover fraction slides to the front of x. What does it change to?",
           "choices": [
             {
               "text": "$(x - 4)(3x + 4)$",
@@ -1367,7 +1367,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -1504,7 +1504,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",
@@ -1658,7 +1658,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $3$ cancels when you divide both sides by $3$."
+          "explanationOnCorrect": "Dividing both sides by $3$ undoes the coefficient $3$."
         },
         {
           "stepId": "confirm_coefficient_one_2",
@@ -1714,7 +1714,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $3$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $3$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value_2",
@@ -1838,7 +1838,7 @@
               }
             }
           ],
-          "prompt": "We're going to use the slip and slide method. What is 3 × 6?",
+          "prompt": "Slip and slide: multiply the first and last numbers. What is 3 · 6?",
           "choices": [
             {
               "text": "9",
@@ -1856,7 +1856,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "3 × 6 = 18. The 3 slips off the x² and slides onto the last number, so it becomes $x^2 - 19x + 18 = 0$."
+          "explanationOnCorrect": "3 · 6 = 18. The 3 slips off the x² and slides onto the last number, so it becomes $x^2 - 19x + 18 = 0$."
         },
         {
           "stepId": "factor_pairs",
@@ -1879,7 +1879,7 @@
               "misconceptionTag": "missed_a_factor_pair"
             }
           ],
-          "explanationOnCorrect": "1 × 18, 2 × 9, 3 × 6 all make 18. They're listed beside the problem.",
+          "explanationOnCorrect": "1 · 18, 2 · 9, 3 · 6 all make 18. They're listed beside the problem.",
           "sideList": {
             "title": "Factor pairs of 18",
             "items": [
@@ -1997,7 +1997,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "(-1) × (-18) = 18 and (-1) + (-18) = -19, so x² - 19x + 18 factors as $(x - 1)(x - 18)$."
+          "explanationOnCorrect": "(-1) · (-18) = 18 and (-1) + (-18) = -19, so x² - 19x + 18 factors as $(x - 1)(x - 18)$."
         },
         {
           "stepId": "slide_divide",
@@ -2052,7 +2052,7 @@
               }
             }
           ],
-          "prompt": "Now slide the 3 back: divide both numbers by 3. Which is right?",
+          "prompt": "Now slide the 3 back: divide both numbers by 3. Which is the correct option?",
           "choices": [
             {
               "text": "$(x - \\dfrac{1}{3})(x - \\dfrac{18}{3})$",
@@ -2070,7 +2070,7 @@
               "misconceptionTag": "multiplies_instead_of_divides"
             }
           ],
-          "explanationOnCorrect": "We multiplied by 3 to slip it over, so we divide both numbers by 3 to slide it back: $(x - \\dfrac{1}{3})(x - \\dfrac{18}{3})$."
+          "explanationOnCorrect": "You multiplied by 3 to slip it over, so you divide both numbers by 3 to slide it back: $(x - \\dfrac{1}{3})(x - \\dfrac{18}{3})$."
         },
         {
           "stepId": "slide_reduce",
@@ -2099,7 +2099,7 @@
               }
             }
           ],
-          "prompt": "Reduce the fractions. What does it become?",
+          "prompt": "Simplify the fractions. What is the correct option?",
           "choices": [
             {
               "text": "$(x - \\dfrac{3}{1})(x - \\dfrac{3}{18})$",
@@ -2146,7 +2146,7 @@
               }
             }
           ],
-          "prompt": "Bottoms slide: the bottom number of a fraction that's left slides to the front of the x. What does it become?",
+          "prompt": "The bottom number of leftover fraction slides to the front of x. What does it change to?",
           "choices": [
             {
               "text": "$(x - 1)(x - 6)$",
@@ -2244,7 +2244,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -2380,7 +2380,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $3$ cancels when you divide both sides by $3$."
+          "explanationOnCorrect": "Dividing both sides by $3$ undoes the coefficient $3$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -2436,7 +2436,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient $3$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $3$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -2517,7 +2517,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",

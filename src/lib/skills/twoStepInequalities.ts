@@ -1,3 +1,4 @@
+import { flipQuestion } from "./inequalityCore";
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
 import {
   BLANK,
@@ -172,7 +173,7 @@ export function buildSolverInstance(
       misconceptionTag: null,
     },
     {
-      text: `${constantIsPositive ? "Divide" : "Multiply"} both sides by ${absB}`,
+      text: `${constantIsPositive ? "Dividing" : "Multiplying"} both sides by ${absB}`,
       isCorrect: false,
       misconceptionTag: "confuses_additive_and_multiplicative_inverse",
     },
@@ -192,7 +193,7 @@ export function buildSolverInstance(
   const goalConstant: SolverStep = {
     stepId: "goal_eliminate_constant",
     rowUpdates: [{ slotId: "cancel_annotation", row: cancelRow }],
-    prompt: `What undoes the ${signedWord(b)} on the side with the variable?`,
+    prompt: `What undoes ${signedWord(b)}?`,
     choices: shuffle(stepAChoices),
     explanationOnCorrect: constantIsPositive
       ? `Undo addition by subtracting ${absB} from both sides.`
@@ -245,10 +246,10 @@ export function buildSolverInstance(
     // symbol with the constant value still blank (that's filled in by
     // combine_constant next).
     rowUpdates: [{ slotId: "simplified", row: combinedRowSymbolOnly }],
-    prompt: "Does the inequality sign flip here?",
+    prompt: flipQuestion(),
     choices: shuffle([
-      { text: "No, the sign stays the same", isCorrect: true, misconceptionTag: null },
-      { text: "Yes, the sign flips", isCorrect: false, misconceptionTag: "flipped_when_not_needed" },
+      { text: "No, the symbol stays the same", isCorrect: true, misconceptionTag: null },
+      { text: "Yes, the symbol flips", isCorrect: false, misconceptionTag: "flipped_when_not_needed" },
     ]),
     explanationOnCorrect:
       "Adding or subtracting the same value from both sides never flips an inequality.",
@@ -327,7 +328,7 @@ export function buildSolverInstance(
     // added to this same line by confirmCoefficientOne instead, same
     // reasoning as the multiply-form branch above. The multiplier is
     // placed on whichever side matches how the expression/constant
-    // already sit relative to the inequality sign.
+    // already sit relative to the inequality symbol.
     const exprIsLeftOfEquals = orientation === "expressionLeft";
     const constantIsLeftOfEquals = orientation === "expressionRight";
     const multipliedVarTermUnmarked = exprIsLeftOfEquals
@@ -407,7 +408,7 @@ export function buildSolverInstance(
   let coeffConfirmDistractorCandidates: { text: string; tag: string }[];
   if (form === "multiply") {
     coeffConfirmPrompt = `What is ${a} \u00f7 ${a}?`;
-    coeffConfirmExplanation = `The coefficient ${a} divided by itself is 1, so the variable is isolated.`;
+    coeffConfirmExplanation = `The coefficient ${a} divided by itself is 1, so the variable is alone.`;
     coeffConfirmDistractorCandidates = [
       { text: `${a}`, tag: "forgot_to_apply_operation" },
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
@@ -415,7 +416,7 @@ export function buildSolverInstance(
     ];
   } else {
     coeffConfirmPrompt = `What is ${a} multiplied by $\\dfrac{1}{${a}}$?`;
-    coeffConfirmExplanation = `${a} and $\\dfrac{1}{${a}}$ are reciprocals, so ${a} \u00d7 $\\dfrac{1}{${a}}$ equals 1, so the variable is isolated.`;
+    coeffConfirmExplanation = `${a} and $\\dfrac{1}{${a}}$ are reciprocals, so ${a} · $\\dfrac{1}{${a}}$ equals 1, so the variable is alone.`;
     coeffConfirmDistractorCandidates = [
       { text: `${a}`, tag: "forgot_to_apply_operation" },
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
@@ -449,22 +450,22 @@ export function buildSolverInstance(
     // "coefficient_confirmed" line for the first time, showing just the
     // resolved symbol with the variable position still blank.
     rowUpdates: [{ slotId: "coefficient_confirmed", row: coeffConfirmedRowSymbolOnly }],
-    prompt: `Does the inequality sign flip here? (${opWord} both sides by ${a})`,
+    prompt: flipQuestion(`${opWord} both sides by ${a}`),
     choices: shuffle([
       {
-        text: willFlip ? "Yes, the sign flips" : "No, the sign stays the same",
+        text: willFlip ? "Yes, the symbol flips" : "No, the symbol stays the same",
         isCorrect: true,
         misconceptionTag: null,
       },
       {
-        text: willFlip ? "No, the sign stays the same" : "Yes, the sign flips",
+        text: willFlip ? "No, the symbol stays the same" : "Yes, the symbol flips",
         isCorrect: false,
         misconceptionTag: willFlip ? "forgot_to_flip_sign" : "flipped_when_not_needed",
       },
     ]),
     explanationOnCorrect: willFlip
-      ? `Multiplying or dividing both sides by a negative number (${a}) flips the inequality sign.`
-      : `${a} is positive, so ${opWord} both sides by it does not flip the inequality sign.`,
+      ? `Multiplying or dividing both sides by a negative number (${a}) flips the inequality symbol.`
+      : `${a} is positive, so ${opWord} both sides by it does not flip the inequality symbol.`,
   };
 
   // --- Step C: compute the resulting value ---
@@ -477,7 +478,7 @@ export function buildSolverInstance(
     highlight: needsCanonicalize ? undefined : "success",
   };
 
-  const opSymbol = form === "multiply" ? "\u00f7" : "\u00d7";
+  const opSymbol = form === "multiply" ? "\u00f7" : "·";
   const sameSign = (newRhs >= 0) === (a >= 0);
   const stepCChoices: Choice[] = [
     { text: `${boundary}`, isCorrect: true, misconceptionTag: null },
@@ -533,20 +534,20 @@ export function buildSolverInstance(
     const canonicalize: SolverStep = {
       stepId: "canonicalize_orientation",
       rowUpdates: [{ slotId: "canonicalized", row: canonicalRow }],
-      prompt: `The goal is to get variable on the left. Do we flip the sign when we swap sides?`,
+      prompt: `You want ${variableSymbol} on the left. Does the inequality symbol flip when you swap which side ${variableSymbol} is on?`,
       choices: shuffle([
         {
-          text: "Yes - the symbol flips when you swap sides",
+          text: "Yes, the symbol flips when you swap sides",
           isCorrect: true,
           misconceptionTag: null,
         },
         {
-          text: "No - the symbol stays the same",
+          text: "No, the symbol stays the same",
           isCorrect: false,
           misconceptionTag: "forgot_symbol_flips_on_side_swap",
         },
       ]),
-      explanationOnCorrect: "We flip the inequality signs when we swap the sides of the inequality.",
+      explanationOnCorrect: "Swapping sides flips the symbol.",
     };
 
     steps.push(canonicalize);

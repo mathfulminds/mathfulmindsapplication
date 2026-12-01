@@ -75,13 +75,13 @@ export function buildAbsIneqInstance(p: AbsIneqProblem, x: string = "x"): Solver
   const steps: SolverStep[] = [];
   let curSlot = "__initial__";
 
-  // ---------- 1. get the absolute value by itself ----------
+  // ---------- 1. get the absolute value alone ----------
   if (b !== 0) {
     const cTex = renderConstant(-b, true, false);
     steps.push({
       stepId: "abs_goal_constant",
       rowUpdates: [{ slotId: "abs_annotation", row: notes(cTex, cTex) }],
-      prompt: `First, get the absolute value by itself. What undoes the ${b >= 0 ? "+" : ""}${b}?`,
+      prompt: `First, get the absolute value alone. What undoes the ${b >= 0 ? "+" : ""}${b}?`,
       choices: goalChoices(b, "both sides", "the absolute value side only"),
       explanationOnCorrect: b >= 0 ? `Undo addition by subtracting ${b} from both sides.` : `Undo subtraction by adding ${-b} to both sides.`,
     });
@@ -115,22 +115,22 @@ export function buildAbsIneqInstance(p: AbsIneqProblem, x: string = "x"): Solver
     steps.push({
       stepId: "abs_eliminate_coefficient",
       rowUpdates: [{ slotId: divSlot, row: divRow(false) }],
-      prompt: `${b === 0 ? "First, get the absolute value by itself. " : ""}What undoes multiplying ${absText} by ${a}?`,
+      prompt: `${b === 0 ? "First, get the absolute value alone. " : ""}What undoes multiplying ${absText} by ${a}?`,
       choices: divideChoices(a, "both sides", b),
-      explanationOnCorrect: `The ${a} cancels when we divide both sides by ${a}.`,
+      explanationOnCorrect: `Dividing both sides by ${a} undoes the ${a}.`,
     });
     steps.push(
       flipCheck("abs_flip_check_coefficient", "abs_isolated", line(BLANK, BLANK, BLANK, REL(s)), willFlip, `dividing both sides by ${a}`, false,
         willFlip
-          ? `Multiplying or dividing both sides by a negative number (${a}) flips the inequality sign.`
-          : `${a} is positive, so dividing both sides by it does not flip the inequality sign.`)
+          ? `Multiplying or dividing both sides by a negative number (${a}) flips the inequality symbol.`
+          : `${a} is positive, so dividing both sides by it does not flip the inequality symbol.`)
     );
     const co = coefficientOneStep(a, [
       { slotId: divSlot, row: divRow(true) },
       { slotId: "abs_isolated", row: line(absTex, BLANK, BLANK, REL(s)) },
     ]);
     co.stepId = "abs_confirm_coefficient_one";
-    co.explanationOnCorrect = `The ${a} divided by itself is 1, so the absolute value is by itself.`;
+    co.explanationOnCorrect = `The ${a} divided by itself is 1, so the absolute value is alone.`;
     steps.push(co);
     steps.push(computeStep("abs_compute_value", flat, a, [{ slotId: "abs_isolated", row: line(absTex, BLANK, `${k}`, REL(s)) }]));
   }
@@ -145,12 +145,12 @@ export function buildAbsIneqInstance(p: AbsIneqProblem, x: string = "x"): Solver
       prompt: less ? `Can an absolute value be ${s === "<" ? "less than" : "less than or equal to"} ${k}?` : `Which numbers make ${absText} ${ps(s)} ${k} true?`,
       choices: less
         ? shuffle<Choice>([
-            { text: "No - an absolute value is a distance, so it's never negative", isCorrect: true, misconceptionTag: null },
+            { text: `Absolute value is always positive, so it can't be ${s === "<" ? "less than" : "less than or equal to"} ${k}`, isCorrect: true, misconceptionTag: null },
             { text: `Yes, when ${innerText(m, n, x)} ${ps(s)} ${k}`, isCorrect: false, misconceptionTag: "thinks_absolute_value_can_be_negative" },
             { text: `Yes, when ${innerText(m, n, x)} ${ps(s)} ${-k}`, isCorrect: false, misconceptionTag: "drops_the_sign" },
           ])
         : shuffle<Choice>([
-            { text: "Every number - an absolute value is never negative, so it's always bigger", isCorrect: true, misconceptionTag: null },
+            { text: "Every number - absolute value is always positive, so it's always bigger than a negative number", isCorrect: true, misconceptionTag: null },
             { text: "No numbers - an absolute value can't be negative", isCorrect: false, misconceptionTag: "confuses_no_solution_with_all_reals" },
             { text: `Only when ${innerText(m, n, x)} ${ps(s)} ${-k}`, isCorrect: false, misconceptionTag: "drops_the_sign" },
           ]),

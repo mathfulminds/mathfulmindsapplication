@@ -44,7 +44,7 @@
               "misconceptionTag": "missed_a_factor_pair"
             }
           ],
-          "explanationOnCorrect": "1 × 18, 2 × 9, 3 × 6 all make 18. They're listed beside the problem.",
+          "explanationOnCorrect": "1 · 18, 2 · 9, 3 · 6 all make 18. They're listed beside the problem.",
           "sideList": {
             "title": "Factor pairs of 18",
             "items": [
@@ -160,7 +160,7 @@
               "misconceptionTag": "wrong_signs"
             }
           ],
-          "explanationOnCorrect": "9 × (-2) = -18 and 9 + (-2) = 7, so it factors as $(x + 9)(x - 2)$."
+          "explanationOnCorrect": "9 · (-2) = -18 and 9 + (-2) = 7, so it factors as $(x + 9)(x - 2)$."
         },
         {
           "stepId": "factor_zero_product",
@@ -240,7 +240,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -377,7 +377,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",
@@ -544,7 +544,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "1 × 12, 2 × 6, 3 × 4 all make 12. They're listed beside the problem.",
+          "explanationOnCorrect": "1 · 12, 2 · 6, 3 · 4 all make 12. They're listed beside the problem.",
           "sideList": {
             "title": "Factor pairs of 12",
             "items": [
@@ -660,7 +660,7 @@
               "misconceptionTag": "wrong_signs"
             }
           ],
-          "explanationOnCorrect": "(-4) × 3 = -12 and (-4) + 3 = -1, so it factors as $(x - 4)(x + 3)$."
+          "explanationOnCorrect": "(-4) · 3 = -12 and (-4) + 3 = -1, so it factors as $(x - 4)(x + 3)$."
         },
         {
           "stepId": "factor_zero_product",
@@ -740,7 +740,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -877,7 +877,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",
@@ -1044,7 +1044,7 @@
               "misconceptionTag": "missed_a_factor_pair"
             }
           ],
-          "explanationOnCorrect": "1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6 all make 36. They're listed beside the problem.",
+          "explanationOnCorrect": "1 · 36, 2 · 18, 3 · 12, 4 · 9, 6 · 6 all make 36. They're listed beside the problem.",
           "sideList": {
             "title": "Factor pairs of 36",
             "items": [
@@ -1169,7 +1169,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "9 × (-4) = -36 and 9 + (-4) = 5, so it factors as $(x + 9)(x - 4)$."
+          "explanationOnCorrect": "9 · (-4) = -36 and 9 + (-4) = 5, so it factors as $(x + 9)(x - 4)$."
         },
         {
           "stepId": "factor_zero_product",
@@ -1249,7 +1249,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -1386,7 +1386,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",

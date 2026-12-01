@@ -26,7 +26,7 @@
               }
             }
           ],
-          "prompt": "What undoes the -\u000313\u0004 on the side with the variable?",
+          "prompt": "What undoes -\u000313\u0004?",
           "choices": [
             {
               "text": "Subtracting \u000313\u0004 from both sides",
@@ -75,7 +75,7 @@
           "prompt": "What is -\u000313\u0004 + \u000313\u0004?",
           "choices": [
             {
-              "text": "$-2$ × \u000313\u0004",
+              "text": "$-2$ · \u000313\u0004",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
             },
@@ -206,7 +206,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient -12 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient -12 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -276,7 +276,7 @@
               }
             }
           ],
-          "prompt": "What undoes the +\u000316\u0004 on the side with the variable?",
+          "prompt": "What undoes +\u000316\u0004?",
           "choices": [
             {
               "text": "Subtracting \u000316\u0004 from both sides",
@@ -335,7 +335,7 @@
               "misconceptionTag": null
             },
             {
-              "text": "$2$ × \u000316\u0004",
+              "text": "$2$ · \u000316\u0004",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
             }
@@ -456,7 +456,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient 8 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient 8 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -526,7 +526,7 @@
               }
             }
           ],
-          "prompt": "What undoes the +\u000310\u0004 on the side with the variable?",
+          "prompt": "What undoes +\u000310\u0004?",
           "choices": [
             {
               "text": "Dividing both sides by \u000310\u0004",
@@ -575,7 +575,7 @@
           "prompt": "What is \u000310\u0004 - \u000310\u0004?",
           "choices": [
             {
-              "text": "$2$ × \u000310\u0004",
+              "text": "$2$ · \u000310\u0004",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
             },
@@ -706,7 +706,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient -2 divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient -2 divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",

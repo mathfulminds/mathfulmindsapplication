@@ -3,12 +3,13 @@
 // Same steps and layout as Variables on Both Sides (variablesBothSides.ts):
 // move the right side's variable term left, then the left side's constant
 // right, then divide - plus the inequality skills' own steps: a "Does the
-// inequality sign flip here?" check after each operation (the new line
+// inequality symbol flip here?" check after each operation (the new line
 // appears with just its symbol, as in Two-Step Inequalities), "What number
 // completes the inequality?" for the value, and graphing the answer on a
 // number line at the end. The variable always ends on the left, so the
 // answer never needs its sides swapped.
 
+import { flipQuestion } from "./inequalityCore";
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
 import { BLANK, assembleBothSides, randBool, randInt, renderConstant, renderMultiplyTerm, shuffle, divNumerator } from "./isolateVariableCore";
 import {
@@ -81,11 +82,11 @@ function flipCheck(stepId: string, rowAfter: GridRow, slotId: string, willFlip: 
   return {
     stepId,
     rowUpdates: [{ slotId, row: rowAfter }],
-    prompt: why ? `Does the inequality sign flip here? (${why})` : "Does the inequality sign flip here?",
+    prompt: flipQuestion(why),
     choices: shuffle<Choice>([
-      { text: willFlip ? "Yes, the sign flips" : "No, the sign stays the same", isCorrect: true, misconceptionTag: null },
+      { text: willFlip ? "Yes, the symbol flips" : "No, the symbol stays the same", isCorrect: true, misconceptionTag: null },
       {
-        text: willFlip ? "No, the sign stays the same" : "Yes, the sign flips",
+        text: willFlip ? "No, the symbol stays the same" : "Yes, the symbol flips",
         isCorrect: false,
         misconceptionTag: willFlip ? "forgot_to_flip_sign" : "flipped_when_not_needed",
       },
@@ -134,7 +135,7 @@ export function buildBothSidesInequalityInstance(ineq: BothSidesInequality, x: s
         misconceptionTag: "targets_wrong_term_first",
       },
     ]),
-    explanationOnCorrect: "In order to get the variable term on the left side, we have to undo the right side.",
+    explanationOnCorrect: "To get the variable term on the left side, you have to undo the right side.",
   });
 
   const afterVarRow = row(renderMultiplyTerm(newA, x), renderConstant(bLeft, true), BLANK, renderConstant(bRight));
@@ -191,7 +192,7 @@ export function buildBothSidesInequalityInstance(ineq: BothSidesInequality, x: s
       { text: `${bLeftPositive ? "Dividing" : "Multiplying"} both sides by ${op2Abs}`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
       { text: bLeftPositive ? `Adding ${op2Abs} to both sides` : `Subtracting ${op2Abs} from both sides`, isCorrect: false, misconceptionTag: "flipped_the_operation" },
     ]),
-    explanationOnCorrect: "In order to get the constant on the right side, we have to undo the left side.",
+    explanationOnCorrect: "To get the constant on the right side, you have to undo the left side.",
   });
 
   const needsDivide = newA !== 1;
@@ -246,13 +247,13 @@ export function buildBothSidesInequalityInstance(ineq: BothSidesInequality, x: s
         { text: `Multiplying both sides by ${newA}`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
         { text: `Adding ${Math.abs(newA)} to both sides`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
       ]),
-      explanationOnCorrect: `The coefficient ${newA} cancels when you divide both sides by ${newA}.`,
+      explanationOnCorrect: `Dividing both sides by ${newA} undoes the coefficient ${newA}.`,
     });
 
     const flip3 = flipCheck("sign_flip_check_coefficient", row(BLANK, BLANK, BLANK, BLANK, finalSymbol), "coefficient_confirmed", willFlip, `dividing both sides by ${newA}`);
     flip3.explanationOnCorrect = willFlip
-      ? `Multiplying or dividing both sides by a negative number (${newA}) flips the inequality sign.`
-      : `${newA} is positive, so dividing both sides by it does not flip the inequality sign.`;
+      ? `Multiplying or dividing both sides by a negative number (${newA}) flips the inequality symbol.`
+      : `${newA} is positive, so dividing both sides by it does not flip the inequality symbol.`;
     steps.push(flip3);
 
     steps.push({
@@ -267,7 +268,7 @@ export function buildBothSidesInequalityInstance(ineq: BothSidesInequality, x: s
         { text: "0", tag: "confuses_division_with_subtraction_pattern" },
         { text: `${-newA}`, tag: "sign_error" },
       ])),
-      explanationOnCorrect: `The coefficient ${newA} divided by itself is 1, so the variable is isolated.`,
+      explanationOnCorrect: `The coefficient ${newA} divided by itself is 1, so the variable is alone.`,
     });
 
     const sameSign = newRhs >= 0 === newA >= 0;

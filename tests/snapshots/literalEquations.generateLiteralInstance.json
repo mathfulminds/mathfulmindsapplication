@@ -14,7 +14,7 @@
         {
           "stepId": "identify_term",
           "rowUpdates": [],
-          "prompt": "We're solving for $x$. Which term has the $x$ in it?",
+          "prompt": "You're solving for $x$. Which term has the $x$ in it?",
           "choices": [
             {
               "text": "$2x$",
@@ -183,7 +183,7 @@
               "misconceptionTag": "confuses_inverse_operation"
             }
           ],
-          "explanationOnCorrect": "$2$ cancels when we divide both sides by $2$. The whole right side, $12 - 3y$, gets divided - not just one term."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes multiplying by $2$. The whole right side, $12 - 3y$, gets divided - not just one term."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -229,7 +229,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Anything divided by itself is 1, so $x$ is by itself."
+          "explanationOnCorrect": "Anything divided by itself is 1, so $x$ is alone."
         },
         {
           "stepId": "compute_value",
@@ -297,7 +297,7 @@
         {
           "stepId": "identify_term",
           "rowUpdates": [],
-          "prompt": "We're solving for $x$. Which term has the $x$ in it?",
+          "prompt": "You're solving for $x$. Which term has the $x$ in it?",
           "choices": [
             {
               "text": "$9$",
@@ -466,7 +466,7 @@
               "misconceptionTag": "one_side_only"
             }
           ],
-          "explanationOnCorrect": "$6$ cancels when we divide both sides by $6$. The whole right side, $9 - 3y$, gets divided - not just one term."
+          "explanationOnCorrect": "Dividing both sides by $6$ undoes multiplying by $6$. The whole right side, $9 - 3y$, gets divided - not just one term."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -512,7 +512,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "Anything divided by itself is 1, so $x$ is by itself."
+          "explanationOnCorrect": "Anything divided by itself is 1, so $x$ is alone."
         },
         {
           "stepId": "compute_value",
@@ -580,7 +580,7 @@
         {
           "stepId": "identify_term",
           "rowUpdates": [],
-          "prompt": "We're solving for $x$. Which term has the $x$ in it?",
+          "prompt": "You're solving for $x$. Which term has the $x$ in it?",
           "choices": [
             {
               "text": "$8$",
@@ -749,7 +749,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$4$ cancels when we divide both sides by $4$. The whole right side, $8 + 2y$, gets divided - not just one term."
+          "explanationOnCorrect": "Dividing both sides by $4$ undoes multiplying by $4$. The whole right side, $8 + 2y$, gets divided - not just one term."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -795,7 +795,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "Anything divided by itself is 1, so $x$ is by itself."
+          "explanationOnCorrect": "Anything divided by itself is 1, so $x$ is alone."
         },
         {
           "stepId": "compute_value",

@@ -621,7 +621,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -757,7 +757,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $3$ cancels when you divide both sides by $3$."
+          "explanationOnCorrect": "Dividing both sides by $3$ undoes the coefficient $3$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -813,7 +813,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $3$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $3$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -894,7 +894,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",
@@ -1649,7 +1649,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -1786,7 +1786,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",
@@ -1940,7 +1940,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $3$ cancels when you divide both sides by $3$."
+          "explanationOnCorrect": "Dividing both sides by $3$ undoes the coefficient $3$."
         },
         {
           "stepId": "confirm_coefficient_one_2",
@@ -1996,7 +1996,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $3$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $3$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value_2",
@@ -2666,7 +2666,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side."
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side."
         },
         {
           "stepId": "cancel_constant",
@@ -2802,7 +2802,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "The coefficient $3$ cancels when you divide both sides by $3$."
+          "explanationOnCorrect": "Dividing both sides by $3$ undoes the coefficient $3$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -2858,7 +2858,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $3$ divided by itself is 1, so the variable is isolated."
+          "explanationOnCorrect": "The coefficient $3$ divided by itself is 1, so the variable is alone."
         },
         {
           "stepId": "compute_value",
@@ -2939,7 +2939,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "In order to get the constant on the right side, we have to undo it on the left side.",
+          "explanationOnCorrect": "To get the constant on the right side, you have to undo it on the left side.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",

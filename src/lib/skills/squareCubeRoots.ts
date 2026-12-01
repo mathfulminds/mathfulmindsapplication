@@ -118,7 +118,7 @@ export function buildPowerInstance(p: PowerProblem, v: string = "x"): SolverInst
     const finalRows = steps.flatMap((st) => st.rowUpdates.map((u) => u.row as GridRow)).filter((r) => r.cells.includes(xn));
     lastCells = [...finalRows[finalRows.length - 1].cells];
     const last = steps[steps.length - 1];
-    last.explanationOnCorrect += ` Now ${$(xn)} is by itself.`;
+    last.explanationOnCorrect += ` Now ${$(xn)} is alone.`;
   }
 
   // the x^n cell and the value cell in that last line
@@ -168,7 +168,7 @@ export function buildPowerInstance(p: PowerProblem, v: string = "x"): SolverInst
             misconceptionTag: "thinks_square_can_be_negative",
           },
         ]),
-        explanationOnCorrect: `Positive × positive and negative × negative are both positive, so no real number squared gives ${$(vTex)}. There is no real solution.`,
+        explanationOnCorrect: `A positive times a positive and a negative times a negative are both positive, so no real number squared gives ${$(vTex)}. There is no real solution.`,
       });
     } else if (value.num === 0) {
       steps.push({
@@ -176,7 +176,7 @@ export function buildPowerInstance(p: PowerProblem, v: string = "x"): SolverInst
         rowUpdates: [{ slotId: "root_answer", row: line(v, "0", "success") }],
         prompt: `What is ${$(root("0"))}?`,
         choices: dedup("0", [{ text: $("\\pm 1"), tag: "arithmetic_slip" }, { text: "1", tag: "arithmetic_slip" }]),
-        explanationOnCorrect: `${$("0 \\times 0 = 0")}, and 0 is the only number that works (0 is neither positive nor negative), so ${$(`${v} = 0`)}.`,
+        explanationOnCorrect: `${$("0 \\cdot 0 = 0")}, and 0 is the only number that works (0 is neither positive nor negative), so ${$(`${v} = 0`)}.`,
       });
     } else {
       const r = fracRoot(value, 2);
@@ -193,8 +193,8 @@ export function buildPowerInstance(p: PowerProblem, v: string = "x"): SolverInst
           { text: "None", isCorrect: false, misconceptionTag: "no_roots" },
         ]),
         explanationOnCorrect: r
-          ? `${$(`\\left(${rTex}\\right)^2 = ${vTex}`)} and ${$(`\\left(-${rTex}\\right)^2 = ${vTex}`)}, so both work. That's why we write ${$("\\pm")} (plus or minus).`
-          : `A positive number squared and its negative squared give the same answer, so there are two. That's why we write ${$("\\pm")} (plus or minus).`,
+          ? `${$(`\\left(${rTex}\\right)^2 = ${vTex}`)} and ${$(`\\left(-${rTex}\\right)^2 = ${vTex}`)}, so both work. That's why you write ${$("\\pm")} (plus or minus).`
+          : `A positive number squared and its negative squared give the same answer, so there are two. That's why you write ${$("\\pm")} (plus or minus).`,
       });
       // 3. the root itself
       if (r) {
@@ -209,7 +209,7 @@ export function buildPowerInstance(p: PowerProblem, v: string = "x"): SolverInst
           rowUpdates: [{ slotId: "root_answer", row: line(v, `\\pm ${rTex}`, "success") }],
           prompt: `What is ${$(root(vTex))}?`,
           choices: dedup($(rTex), wrong),
-          explanationOnCorrect: `${$(`${r.den === 1 ? rTex : `\\left(${rTex}\\right)`} \\times ${r.den === 1 ? rTex : `\\left(${rTex}\\right)`} = ${vTex}`)}, so ${$(`${root(vTex)} = ${rTex}`)}. So ${$(`${v} = ${rTex}`)} or ${$(`${v} = -${rTex}`)}.`,
+          explanationOnCorrect: `${$(`${r.den === 1 ? rTex : `\\left(${rTex}\\right)`} \\cdot ${r.den === 1 ? rTex : `\\left(${rTex}\\right)`} = ${vTex}`)}, so ${$(`${root(vTex)} = ${rTex}`)}. So ${$(`${v} = ${rTex}`)} or ${$(`${v} = -${rTex}`)}.`,
         });
       } else {
         steps.push({
@@ -220,7 +220,7 @@ export function buildPowerInstance(p: PowerProblem, v: string = "x"): SolverInst
             { text: `No, so the answer stays as ${$(root(vTex))}`, isCorrect: true, misconceptionTag: null },
             { text: `Yes: ${$(`${root(vTex)} = ${value.den === 1 && value.num % 2 === 0 ? value.num / 2 : Math.round(Math.sqrt(value.num / value.den))}`)}`, isCorrect: false, misconceptionTag: "treats_as_perfect_square" },
           ]),
-          explanationOnCorrect: `No whole number squared is ${$(vTex)}, so we leave the answer as ${$(`${v} = \\pm${root(vTex)}`)} (about ${$(`\\pm ${(Math.sqrt(value.num / value.den)).toFixed(2)}`)}).`,
+          explanationOnCorrect: `No whole number squared is ${$(vTex)}, so the answer stays as ${$(`${v} = \\pm${root(vTex)}`)} (about ${$(`\\pm ${(Math.sqrt(value.num / value.den)).toFixed(2)}`)}).`,
         });
       }
     }
@@ -267,7 +267,7 @@ export function buildPowerInstance(p: PowerProblem, v: string = "x"): SolverInst
           { text: `No, so the answer stays as ${$(root(vTex))}`, isCorrect: true, misconceptionTag: null },
           { text: `Yes: ${$(`${root(vTex)} = ${Math.round(value.num / value.den / 3)}`)}`, isCorrect: false, misconceptionTag: "treats_as_perfect_cube" },
         ]),
-        explanationOnCorrect: `No whole number cubed is ${$(vTex)}, so we leave the answer as ${$(`${v} = ${root(vTex)}`)} (about ${$(Math.cbrt(value.num / value.den).toFixed(2))}).`,
+        explanationOnCorrect: `No whole number cubed is ${$(vTex)}, so the answer stays as ${$(`${v} = ${root(vTex)}`)} (about ${$(Math.cbrt(value.num / value.den).toFixed(2))}).`,
       });
     }
   }
