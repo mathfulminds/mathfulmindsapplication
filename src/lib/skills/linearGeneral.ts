@@ -1014,7 +1014,6 @@ export function planLinearEquation(
       steps,
       eqColumnIndex: 2,
       columnCount: 5,
-      panelRatio: "3fr 2fr",
       termAlign: "right",
       // with a calculator, the student picks how each number is written
       ...(CALCULATOR ? { switchableNumbers: true } : {}),

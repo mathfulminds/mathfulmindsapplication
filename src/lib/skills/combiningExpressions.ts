@@ -377,7 +377,6 @@ export function buildExpressionInstance(p: ExprProblem): SolverInstance {
     steps,
     eqColumnIndex: 4,
     columnCount: 9,
-    panelRatio: "minmax(0, 7fr) minmax(0, 3fr)",
     exampleLatex: sumTex(terms),
   };
 }

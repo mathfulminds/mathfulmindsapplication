@@ -616,7 +616,6 @@ export function buildSolverInstance(
     columnCount: 5,
     // ~60/40 split - a parenthetical group on the left can otherwise get
     // cut off, same reasoning as the no-parentheses skill.
-    panelRatio: "3fr 2fr",
     termAlign: "right",
   };
 }

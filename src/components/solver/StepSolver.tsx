@@ -2084,7 +2084,7 @@ function EquationGrid({
               textAlign: "center",
               color: colorFor(row.highlight),
               fontWeight: 700,
-              fontSize: 22,
+              fontSize: "calc(22px * var(--solver-fit, 1))",
               whiteSpace: "normal",
               padding: "4px 0",
             }}
@@ -2334,13 +2334,15 @@ function EquationGrid({
     } = splitByTrack(fullRows ?? [], fullSlotIds ?? []);
 
     return (
-      <div style={{ overflowX: "auto", width: "100%", paddingTop: 14, paddingBottom: 4 }}>
+      <div data-fit-box="" style={{ overflowX: "auto", width: "100%", paddingTop: 14, paddingBottom: 4 }}>
         <div ref={outerRef} style={{ position: "relative" }}>
           <AnswerBoxes containerRef={outerRef} />
           {connectorsToRender.map((rc, i) => (
             <RowConnector key={i} containerRef={outerRef} fromSlotId={rc.fromSlotId} toSlotId={rc.toSlotId} />
           ))}
-          <div style={{ display: "flex", gap: 48, flexWrap: "nowrap", alignItems: "flex-start" }}>
+          {/* The two tracks, one above the other (side by side they were
+              too wide for a phone or a small laptop). */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 28, alignItems: "flex-start" }}>
             <div
               style={{
                 display: "grid",
@@ -2348,9 +2350,10 @@ function EquationGrid({
                 columnGap: 10,
                 rowGap: 20,
                 alignItems: "center",
-                fontSize: 20,
+                fontSize: "calc(20px * var(--solver-fit, 1))",
                 flexShrink: 0,
               }}
+              data-fit-content=""
             >
               {renderSizingProbe(fullLeftRows)}
               {renderRowFlow(leftRows, leftIds)}
@@ -2362,9 +2365,10 @@ function EquationGrid({
                 columnGap: 10,
                 rowGap: 20,
                 alignItems: "center",
-                fontSize: 20,
+                fontSize: "calc(20px * var(--solver-fit, 1))",
                 flexShrink: 0,
               }}
+              data-fit-content=""
             >
               {renderSizingProbe(fullRightRows)}
               {renderRowFlow(rightRows, rightIds)}
@@ -2378,9 +2382,11 @@ function EquationGrid({
                 columnGap: 10,
                 rowGap: 20,
                 alignItems: "center",
-                fontSize: 20,
+                fontSize: "calc(20px * var(--solver-fit, 1))",
                 marginTop: 20,
+                width: "fit-content",
               }}
+              data-fit-content=""
             >
               {renderSizingProbe(fullUnassignedRows)}
               {renderRowFlow(unassignedRows, unassignedIds)}
@@ -2392,9 +2398,10 @@ function EquationGrid({
   }
 
   return (
-    <div style={{ overflowX: "auto", width: "100%", paddingTop: 14, paddingBottom: 4 }}>
+    <div data-fit-box="" style={{ overflowX: "auto", width: "100%", paddingTop: 14, paddingBottom: 4 }}>
       <div
         ref={outerRef}
+        data-fit-content=""
         style={{
           display: "grid",
           gridTemplateColumns: `repeat(${totalGridColumns(eqColumnIndex, columnCount)}, auto)`,
@@ -2402,7 +2409,7 @@ function EquationGrid({
           columnGap: 10,
           rowGap: 20,
           alignItems: "center",
-          fontSize: 20,
+          fontSize: "calc(20px * var(--solver-fit, 1))",
           position: "relative",
         }}
       >
@@ -3407,6 +3414,7 @@ function AnchoredEquation({
 
   return (
     <div
+      data-fit-box=""
       style={{
         overflowX: "auto",
         width: "100%",
@@ -3419,6 +3427,7 @@ function AnchoredEquation({
     >
       <div
         ref={gridRef}
+        data-fit-content=""
         style={{
           position: "relative",
           display: "grid",
@@ -3427,7 +3436,7 @@ function AnchoredEquation({
           columnGap: TEX_THICK_SPACE,
           rowGap: 20,
           alignItems: "center",
-          fontSize: 20,
+          fontSize: "calc(20px * var(--solver-fit, 1))",
         }}
       >
         {markSpecs.length > 0 && (
@@ -3512,7 +3521,7 @@ function AnchoredEquation({
                   overflow: "visible",
                   color: colorFor(row.highlight),
                   fontWeight: 700,
-                  fontSize: 22,
+                  fontSize: "calc(22px * var(--solver-fit, 1))",
                   whiteSpace: "nowrap",
                   padding: "4px 0",
                 }}
@@ -3668,6 +3677,9 @@ function NumberFormPopup({
   );
 }
 
+// The smallest the work is ever drawn, as a share of its normal size.
+const MIN_FIT = 0.75;
+
 export default function StepSolver({
   generate,
   skillName,
@@ -3734,17 +3746,104 @@ export default function StepSolver({
   // side of the card is always at least wide enough for both side by side
   // (some of the work is drawn past its own box, so CSS alone can't tell).
   const sideWrapRef = useRef<HTMLDivElement | null>(null);
-  const [sideNeed, setSideNeed] = useState(0);
   const [sideTop, setSideTop] = useState(0);
+  // The page layout: the card, the question pinned on top of it, and the
+  // buttons pinned at the bottom of the window.
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const pinRef = useRef<HTMLDivElement | null>(null);
+  const footRef = useRef<HTMLDivElement | null>(null);
+  // The site's own header is pinned to the top of the window, so the
+  // question pins just under it.
+  const [pinTop, setPinTop] = useState(0);
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>(".site-header");
+    const measure = () => {
+      const h = header && getComputedStyle(header).position === "sticky" ? Math.round(header.getBoundingClientRect().height) : 0;
+      setPinTop((was) => (was === h ? was : h));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+  // Work that is too wide for the page is drawn smaller - never below 75% -
+  // and at ONE size for the whole problem: every line the problem will show
+  // holds its width from the first step, so the size is known then and does
+  // not change partway through. (The grids take their type size from
+  // --solver-fit; nothing is scaled after layout, so everything that measures
+  // the work still measures real positions.)
+  const workRef = useRef<HTMLDivElement | null>(null);
+  const [fit, setFit] = useState(1);
+  const fitFor = useRef<{ instance: unknown; width: number } | null>(null);
+  useLayoutEffect(() => {
+    const work = workRef.current;
+    if (!work) return;
+    const measure = () => {
+      let ratio = Infinity;
+      // (how far the work reaches, against the room it has: the work is in
+      // a box that would scroll sideways if it were left too wide)
+      work.querySelectorAll<HTMLElement>("[data-fit-box]").forEach((box) => {
+        if (box.clientWidth > 0 && box.scrollWidth > 0) ratio = Math.min(ratio, box.clientWidth / box.scrollWidth);
+      });
+      if (!isFinite(ratio)) return;
+      const width = work.clientWidth;
+      // a new problem or a new page width starts again from full size
+      const fresh = !fitFor.current || fitFor.current.instance !== instance || fitFor.current.width !== width;
+      fitFor.current = { instance, width };
+      setFit((was) => {
+        const from = fresh ? 1 : was;
+        if (fresh && was !== 1) return 1; // (measured again at full size on the next pass)
+        if (ratio >= 1) return from;
+        // only ever smaller for the same problem at the same width
+        const next = Math.max(MIN_FIT, Math.floor(from * ratio * 100) / 100);
+        return next < from ? next : from;
+      });
+    };
+    measure();
+    // (the math fonts arrive a moment after the first drawing and change
+    // every width: the work is measured again whenever its size changes)
+    const watcher = new ResizeObserver(measure);
+    watcher.observe(work);
+    work.querySelectorAll<HTMLElement>("[data-fit-content]").forEach((c) => watcher.observe(c));
+    window.addEventListener("resize", measure);
+    return () => {
+      watcher.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  });
+  // When a newly written line is below what can be seen (under the buttons,
+  // or off the bottom of the window), the page scrolls to it, smoothly. It
+  // never scrolls otherwise. "Newly written" is whatever part of the work was
+  // not on the page before this step. The first line of a new problem counts
+  // too, when the solver is what the page opened on (on a phone the pinned
+  // question can fill the screen) - but a solver further down a page, like
+  // the demo on the homepage, never pulls the page to itself.
+  const drawnBefore = useRef<{ instance: unknown; parts: WeakSet<Element> } | null>(null);
+  useEffect(() => {
+    const card = cardRef.current;
+    const foot = footRef.current;
+    const work = workRef.current;
+    if (!card || !foot || !work || !instance) return;
+    const timer = window.setTimeout(() => {
+      const starting = drawnBefore.current?.instance !== instance;
+      if (starting) drawnBefore.current = { instance, parts: new WeakSet() };
+      const seen = drawnBefore.current!.parts;
+      let bottom = -Infinity;
+      work.querySelectorAll<HTMLElement>("[data-row-slot]").forEach((el) => {
+        if (seen.has(el)) return;
+        seen.add(el);
+        const r = el.getBoundingClientRect();
+        if (r.height > 0) bottom = Math.max(bottom, r.bottom);
+      });
+      if (starting && !(window.scrollY < 4 && card.getBoundingClientRect().top < window.innerHeight * 0.6)) return;
+      const limit = foot.getBoundingClientRect().top;
+      if (bottom > limit - 12) window.scrollBy({ top: bottom - limit + 28, behavior: "smooth" });
+    }, 90);
+    return () => window.clearTimeout(timer);
+  }, [instance, stepIndex, revealed]);
   useLayoutEffect(() => {
     const wrap = sideWrapRef.current;
     if (!wrap || wrap.children.length < 2) return;
-    const [work, list] = Array.from(wrap.children) as HTMLElement[];
-    const gap = parseFloat(getComputedStyle(wrap).columnGap) || 0;
-    const panel = wrap.closest(".step-solver-panel-left") as HTMLElement | null;
-    const pad = panel ? parseFloat(getComputedStyle(panel).paddingLeft) + parseFloat(getComputedStyle(panel).paddingRight) + 1 : 0;
-    const need = Math.ceil(work.offsetWidth + gap + list.offsetWidth + pad);
-    if (Math.abs(need - sideNeed) > 1) setSideNeed(need);
+    const work = wrap.children[0] as HTMLElement;
     // (SideList.atSlot) how far down the work that line starts - every line
     // holds its place from the first step, so this is known from the start
     const at = instance?.steps.find((st) => st.sideList?.atSlot)?.sideList?.atSlot;
@@ -3857,6 +3956,11 @@ export default function StepSolver({
   // tracks) and render exactly as before; every other skill uses the
   // anchored layout (see AnchoredEquation).
   const isSystem = isPairedRow(instance.initialRow) || !!instance.trackLayout;
+  // every line the problem will ever show, in the order the steps write them
+  const allRowsEver: { slotId: string; row: GridRow | PairedGridRow }[] = [
+    { slotId: "__initial__", row: instance.initialRow },
+    ...instance.steps.flatMap((step) => [...(step.rowUpdatesOnShow ?? []), ...step.rowUpdates]),
+  ];
   const slotVersions: Record<string, GridRow[]> = {};
   const slotOrderAll: string[] = [];
   if (!isSystem) {
@@ -4120,59 +4224,103 @@ export default function StepSolver({
           </div>
         </div>
       )}
-      {/* Below a certain width, the side-by-side math/MCQ layout leaves
-          too little room for the math panel - a 4-column inequality row
-          (constant, symbol, two expression terms) commonly needs ~190px,
-          but halving the card's width down to a phone-sized viewport can
-          leave well under half that, forcing the row into its own
-          horizontal scroll container with no visible affordance that
-          there's more content past the right edge - the rightmost term
-          (often the answer itself) ends up sitting right at that
-          silently-clipped edge. Stacking the two panels vertically below
-          this breakpoint gives the math panel the full card width
-          instead of half, which comfortably fits typical rows without
-          needing to scroll at all. `!important` is required since the
-          columns below are set via inline style, which media queries
-          can't otherwise override. */}
+      {/* One layout for every skill:
+            - pinned on top: the progress bar, the question and its choices
+              (one column). It stays in view while the work scrolls under it.
+            - the work.
+            - pinned at the bottom of the window: Previous / Start over / Next.
+          The pinned parts are `position: sticky` inside the card, so the card
+          itself must not clip (no `overflow: hidden`). */}
       <style>{`
+        .solver-card { --solver-pad: 28px; }
         @media (max-width: 640px) {
-          .step-solver-panel {
-            grid-template-columns: 1fr !important;
-          }
-          .side-list-wrap {
-            flex-wrap: wrap !important;
-          }
-          .step-solver-panel-left {
-            border-right: none !important;
-            border-bottom: 1px solid var(--line);
-          }
+          .solver-card { --solver-pad: 16px; }
+          .side-list-wrap { flex-wrap: wrap !important; }
+          .solver-foot { gap: 6px !important; }
+          .solver-foot button { padding: 8px 8px !important; font-size: 12px !important; }
         }
       `}</style>
       <div
-        className="step-solver-panel"
+        ref={cardRef}
+        className="solver-card"
         style={{
-          display: "grid",
-          // With a list beside the work (factor pairs), the work side is
-          // never narrower than the work and the list side by side - the
-          // question side gives up the room instead.
-          gridTemplateColumns: instance.panelRatio ?? (!isSystem && sideListAll ? `minmax(${sideNeed}px, 1fr) minmax(0, 1fr)` : "1fr 1fr"),
+          maxWidth: 920,
           border: "1px solid var(--line)",
           borderRadius: 16,
-          overflow: "hidden",
           background: "var(--card)",
         }}
       >
-      {/* LEFT: math */}
+      {/* PINNED ON TOP: the question. Every step's question is stacked here,
+          invisible, in the same spot as the real one - so this part is as
+          tall as the tallest question the problem will ask from the first
+          step on, and nothing under it ever moves. */}
       <div
-        className="step-solver-panel-left"
+        ref={pinRef}
+        className="solver-pin"
+        style={{
+          position: "sticky",
+          top: pinTop,
+          zIndex: 5,
+          background: "var(--card)",
+          borderBottom: "1px solid var(--line)",
+          borderRadius: "16px 16px 0 0",
+          padding: "16px var(--solver-pad) 12px",
+          display: "grid",
+          minWidth: 0,
+        }}
+      >
+        {instance.steps.map((st, si) => (
+          <div
+            key={`qprobe-${si}`}
+            aria-hidden="true"
+            style={{ gridArea: "1 / 1", visibility: "hidden", pointerEvents: "none", display: "flex", flexDirection: "column", gap: 12, minWidth: 0 }}
+          >
+            <div style={{ height: 6 }} />
+            <p style={{ margin: 0, fontSize: 16, fontWeight: 700, overflow: "visible", lineHeight: 1.8 }}>
+              <MixedText content={autoMath(st.prompt)} />
+            </p>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              {st.choices.map((choice, ci) => {
+                const isGraph = choice.text.startsWith(GRAPH_PREFIX);
+                return (
+                  <div
+                    key={ci}
+                    style={{
+                      boxSizing: "border-box",
+                      padding: isGraph ? "10px 14px" : "16px 14px 10px 14px",
+                      border: "1.5px solid transparent",
+                      fontSize: 14,
+                      lineHeight: 1.6,
+                      whiteSpace: "normal",
+                      overflowX: isGraph ? "visible" : "hidden",
+                    }}
+                  >
+                    {isGraph ? <GraphFromText text={choice.text} markerId={`probe-graph-${si}-${ci}`} /> : <MixedText content={autoMath(choice.text)} />}
+                  </div>
+                );
+              })}
+            </div>
+            <div style={{ minHeight: 22, fontSize: 13, fontWeight: 600, fontFamily: "var(--font-body)" }}>
+              ✓ <MixedText content={autoMath(st.explanationOnCorrect)} />
+            </div>
+          </div>
+        ))}
+        {currentStep && (
+          <div style={{ gridArea: "1 / 1", display: "flex", flexDirection: "column", justifyContent: "flex-start", gap: 12, minWidth: 0 }}>{renderQuestion()}</div>
+        )}
+      </div>
+
+      {/* THE WORK */}
+      <div
+        ref={workRef}
+        className="solver-work"
         onClick={handleNumberClick}
         style={{
-          padding: "32px 28px",
-          borderRight: "1px solid var(--line)",
+          ["--solver-fit" as string]: fit,
+          padding: "22px var(--solver-pad) 28px",
           display: "flex",
           flexDirection: "column",
           gap: 16,
-          minHeight: 320,
           minWidth: 0,
         }}
       >
@@ -4252,6 +4400,8 @@ export default function StepSolver({
           rowConnectors={instance.rowConnectors}
           trackLayout={instance.trackLayout}
           pairedLayout={instance.pairedLayout}
+          fullRows={allRowsEver.map((r) => r.row)}
+          fullSlotIds={allRowsEver.map((r) => r.slotId)}
         />
         ) : (
           <div ref={sideWrapRef} className={sideListAll ? "side-list-wrap" : undefined} style={sideListAll ? { display: "flex", flexWrap: "nowrap", alignItems: "flex-start", columnGap: 28, maxWidth: "100%" } : undefined}>
@@ -4287,129 +4437,28 @@ export default function StepSolver({
             <GraphFromText text={answerGraph} markerId="answer-graph" color="var(--green)" align="left" />
           </div>
         )}
-        {isSystem ? (
-          revealed &&
-          currentStep && (
-            <div
-              style={{
-                marginTop: 6,
-                fontFamily: "var(--font-body)",
-                fontSize: 13,
-                color: "var(--green)",
-                fontWeight: 600,
-              }}
-            >
-              ✓ <MixedText content={autoMath(currentStep.explanationOnCorrect)} />
-            </div>
-          )
-        ) : (
-          // Holds the room of the tallest explanation in the problem
-          // (invisible copies stacked in one grid cell, at least two lines),
-          // so an explanation appearing never makes the card taller - even
-          // one with a stacked fraction in it.
-          <div
-            style={{
-              marginTop: 6,
-              minHeight: 40,
-              display: "grid",
-              fontFamily: "var(--font-body)",
-              fontSize: 13,
-              color: "var(--green)",
-              fontWeight: 600,
-            }}
-          >
-            {instance.steps.map((st, si) => (
-              <div key={`eprobe-${si}`} aria-hidden="true" style={{ gridArea: "1 / 1", visibility: "hidden", pointerEvents: "none" }}>
-                ✓ <MixedText content={autoMath(st.explanationOnCorrect)} />
-              </div>
-            ))}
-            {revealed && currentStep && (
-              <div style={{ gridArea: "1 / 1" }}>
-                ✓ <MixedText content={autoMath(currentStep.explanationOnCorrect)} />
-              </div>
-            )}
-          </div>
-        )}
       </div>
 
-      {/* RIGHT: MCQ */}
+      {/* PINNED AT THE BOTTOM of the window: the buttons. Each keeps its
+          place whether it is showing or not. */}
       <div
+        ref={footRef}
+        className="solver-foot"
         style={{
-          padding: instance.questionPanelPadding ?? "32px 28px",
-          display: isSystem ? "flex" : "grid",
-          flexDirection: "column",
-          justifyContent: "center",
-          // the question always sits at the top of its panel, however tall
-          // the work on the left gets
-          alignItems: isSystem ? undefined : "start",
-          alignContent: isSystem ? undefined : "start",
-          gap: 14,
-          minHeight: 320,
-          minWidth: 0,
+          position: "sticky",
+          bottom: 0,
+          zIndex: 5,
+          background: "var(--card)",
+          borderTop: "1px solid var(--line)",
+          borderRadius: "0 0 16px 16px",
+          padding: "10px var(--solver-pad)",
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          gap: 10,
         }}
       >
-        {/* Non-system skills: an invisible copy of EVERY step's question,
-            stacked in the same spot as the real one - so this panel is as
-            tall as the tallest question the problem will ask (number-line
-            choices are much taller than text ones) from the first step,
-            and the card never grows mid-problem. */}
-        {!isSystem &&
-          instance.steps.map((st, si) => (
-            <div
-              key={`qprobe-${si}`}
-              aria-hidden="true"
-              style={{ gridArea: "1 / 1", visibility: "hidden", pointerEvents: "none", display: "flex", flexDirection: "column", gap: 14, minWidth: 0 }}
-            >
-              <div style={{ height: 6 }} />
-              <p style={{ margin: 0, fontSize: 16, fontWeight: 700, overflow: "visible", lineHeight: 1.8 }}>
-                <MixedText content={autoMath(st.prompt)} />
-              </p>
-              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                {st.choices.map((choice, ci) => {
-                  const isGraph = choice.text.startsWith(GRAPH_PREFIX);
-                  return (
-                    <div
-                      key={ci}
-                      style={{
-                        boxSizing: "border-box",
-                        padding: isGraph ? "10px 14px" : "16px 14px 10px 14px",
-                        border: "1.5px solid transparent",
-                        fontSize: 14,
-                        lineHeight: 1.6,
-                        whiteSpace: "normal",
-                        overflowX: isGraph ? "visible" : "hidden",
-                      }}
-                    >
-                      {isGraph ? (
-                        <GraphFromText text={choice.text} markerId={`probe-graph-${si}-${ci}`} />
-                      ) : (
-                        <MixedText content={autoMath(choice.text)} />
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-              {/* The widest the button row ever gets (on the last step), so the
-                  panel never widens - and number lines never grow - at the end. */}
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 10 }}>
-                <div style={{ padding: "9px 20px", fontSize: 14, fontWeight: 700, border: "1.5px solid transparent", whiteSpace: "nowrap" }}>
-                  ← Previous step
-                </div>
-                <div style={{ padding: "9px 20px", fontSize: 14, fontWeight: 700, border: "1.5px solid transparent", whiteSpace: "nowrap" }}>
-                  ↺ Start over
-                </div>
-                <div style={{ padding: "9px 20px", fontSize: 14, fontWeight: 700, border: "1.5px solid transparent", whiteSpace: "nowrap" }}>
-                  {finalButtonLabel}
-                </div>
-              </div>
-            </div>
-          ))}
-        {currentStep && !isSystem && (
-          <div style={{ gridArea: "1 / 1", display: "flex", flexDirection: "column", justifyContent: "flex-start", gap: 14, minWidth: 0 }}>
-            {renderQuestion()}
-          </div>
-        )}
-        {currentStep && isSystem && renderQuestion()}
+        {renderButtons()}
       </div>
     </div>
     </>
@@ -4489,86 +4538,54 @@ export default function StepSolver({
                 );
               })}
             </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 10 }}>
-              {stepIndex > 0 && (
-                <button
-                  onClick={handlePrevious}
-                  style={{
-                    alignSelf: "flex-start",
-                    background: "var(--paper)",
-                    color: "var(--ink)",
-                    border: "1.5px solid var(--line)",
-                    borderRadius: 999,
-                    padding: "9px 20px",
-                    fontSize: 14,
-                    fontWeight: 700,
-                    whiteSpace: "nowrap",
-                    cursor: "pointer",
-                  }}
-                >
-                  ← Previous step
-                </button>
-              )}
-              {/* (not on a finished problem whose last button already starts it over) */}
-              {(stepIndex > 0 || revealed) && !(revealed && isLastStep && /over/i.test(finalButtonLabel)) && (
-                <button
-                  onClick={() => setConfirmRestart(true)}
-                  style={{
-                    alignSelf: "flex-start",
-                    background: "var(--coral)",
-                    color: "#fff",
-                    border: "1.5px solid var(--coral)",
-                    borderRadius: 999,
-                    padding: "9px 20px",
-                    fontSize: 14,
-                    fontWeight: 700,
-                    whiteSpace: "nowrap",
-                    cursor: "pointer",
-                  }}
-                >
-                  ↺ Start over
-                </button>
-              )}
-              {revealed && !isLastStep && (
-                <button
-                  onClick={handleNext}
-                  style={{
-                    alignSelf: "flex-start",
-                    background: "var(--green)",
-                    color: "#fff",
-                    border: "none",
-                    borderRadius: 999,
-                    padding: "9px 20px",
-                    fontSize: 14,
-                    fontWeight: 700,
-                    whiteSpace: "nowrap",
-                    cursor: "pointer",
-                  }}
-                >
-                  Next step →
-                </button>
-              )}
-              {revealed && isLastStep && (
-                <button
-                  onClick={handleNewProblem}
-                  style={{
-                    alignSelf: "flex-start",
-                    background: "var(--blue)",
-                    color: "#fff",
-                    border: "none",
-                    borderRadius: 999,
-                    padding: "9px 20px",
-                    fontSize: 14,
-                    fontWeight: 700,
-                    whiteSpace: "nowrap",
-                    cursor: "pointer",
-                  }}
-                >
-                  {finalButtonLabel}
-                </button>
+            {/* The green explanation of the step just answered. (Phase 6
+                replaces it with the short actions beside the work.) */}
+            <div style={{ minHeight: 22, fontSize: 13, fontWeight: 600, color: "var(--green)", fontFamily: "var(--font-body)" }}>
+              {revealed && (
+                <>
+                  ✓ <MixedText content={autoMath(currentStep.explanationOnCorrect)} />
+                </>
               )}
             </div>
           </>
+    );
+  }
+
+  function renderButtons() {
+    const pill = { borderRadius: 999, padding: "9px 20px", fontSize: 14, fontWeight: 700, whiteSpace: "nowrap" as const, cursor: "pointer" };
+    const showPrevious = stepIndex > 0;
+    // (not on a finished problem whose last button already starts it over)
+    const showStartOver = (stepIndex > 0 || revealed) && !(revealed && isLastStep && /over/i.test(finalButtonLabel));
+    return (
+      <>
+        <button
+          onClick={handlePrevious}
+          tabIndex={showPrevious ? 0 : -1}
+          aria-hidden={!showPrevious}
+          style={{ ...pill, visibility: showPrevious ? "visible" : "hidden", background: "var(--paper)", color: "var(--ink)", border: "1.5px solid var(--line)" }}
+        >
+          ← Previous step
+        </button>
+        <button
+          onClick={() => setConfirmRestart(true)}
+          tabIndex={showStartOver ? 0 : -1}
+          aria-hidden={!showStartOver}
+          style={{ ...pill, visibility: showStartOver ? "visible" : "hidden", background: "var(--coral)", color: "#fff", border: "1.5px solid var(--coral)" }}
+        >
+          ↺ Start over
+        </button>
+        <span style={{ flex: 1 }} />
+        {revealed && !isLastStep && (
+          <button onClick={handleNext} style={{ ...pill, background: "var(--green)", color: "#fff", border: "1.5px solid var(--green)" }}>
+            Next step →
+          </button>
+        )}
+        {revealed && isLastStep && (
+          <button onClick={handleNewProblem} style={{ ...pill, background: "var(--blue)", color: "#fff", border: "1.5px solid var(--blue)" }}>
+            {finalButtonLabel}
+          </button>
+        )}
+      </>
     );
   }
 }

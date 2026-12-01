@@ -1074,7 +1074,6 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
     columnCount: leftCount + 1 + rightCount,
     // ~60/40 split - this skill can need noticeably more horizontal room
     // for the math side than the default 50/50 once a side has 3 terms.
-    panelRatio: "3fr 2fr",
     termAlign: "right",
   };
 }

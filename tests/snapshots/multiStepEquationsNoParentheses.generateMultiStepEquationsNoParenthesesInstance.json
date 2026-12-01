@@ -426,7 +426,6 @@
       ],
       "eqColumnIndex": 2,
       "columnCount": 6,
-      "panelRatio": "3fr 2fr",
       "termAlign": "right"
     }
   },
@@ -857,7 +856,6 @@
       ],
       "eqColumnIndex": 3,
       "columnCount": 6,
-      "panelRatio": "3fr 2fr",
       "termAlign": "right"
     }
   },
@@ -1340,7 +1338,6 @@
       ],
       "eqColumnIndex": 3,
       "columnCount": 7,
-      "panelRatio": "3fr 2fr",
       "termAlign": "right"
     }
   }

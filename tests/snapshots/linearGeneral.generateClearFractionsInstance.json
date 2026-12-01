@@ -496,7 +496,6 @@
       ],
       "eqColumnIndex": 2,
       "columnCount": 5,
-      "panelRatio": "3fr 2fr",
       "termAlign": "right",
       "exampleLatex": "1\\frac{3}{5}x + 4 = 20"
     }
@@ -998,7 +997,6 @@
       ],
       "eqColumnIndex": 2,
       "columnCount": 5,
-      "panelRatio": "3fr 2fr",
       "termAlign": "right",
       "exampleLatex": "2\\frac{2}{5}x - 8 = 4"
     }
@@ -1632,7 +1630,6 @@
       ],
       "eqColumnIndex": 2,
       "columnCount": 5,
-      "panelRatio": "3fr 2fr",
       "termAlign": "right",
       "exampleLatex": "\\frac{2}{5}x - 5 = \\frac{x}{2} - 4"
     }

@@ -57,8 +57,6 @@ export function buildSubstitutionInstanceTwoTrack(
   return {
     ...base,
     trackLayout: { leftSlotIds, rightSlotIds },
-    panelRatio: "7fr 3fr",
-    questionPanelPadding: "32px 16px",
     // The isolated equation becomes bold the moment the other variable
     // is solved - that's exactly when it becomes the next thing to work
     // on, before the student substitutes back into it.

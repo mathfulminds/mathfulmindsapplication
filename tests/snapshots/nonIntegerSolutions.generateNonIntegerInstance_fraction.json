@@ -456,7 +456,6 @@
       ],
       "eqColumnIndex": 2,
       "columnCount": 5,
-      "panelRatio": "3fr 2fr",
       "termAlign": "right",
       "exampleLatex": "-\\frac{23}{2} = -12x - 13"
     }
@@ -966,7 +965,6 @@
       ],
       "eqColumnIndex": 2,
       "columnCount": 5,
-      "panelRatio": "3fr 2fr",
       "termAlign": "right",
       "exampleLatex": "16 + 8x = \\frac{32}{11}"
     }
@@ -1428,7 +1426,6 @@
       ],
       "eqColumnIndex": 2,
       "columnCount": 5,
-      "panelRatio": "3fr 2fr",
       "termAlign": "right",
       "exampleLatex": "\\frac{86}{9} = -2x + 10"
     }

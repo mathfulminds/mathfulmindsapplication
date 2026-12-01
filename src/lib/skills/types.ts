@@ -265,22 +265,9 @@ export interface SolverInstance {
   // at all. Left unset for every skill except ones that explicitly need
   // two genuinely independent tracks of work.
   trackLayout?: { leftSlotIds: string[]; rightSlotIds: string[] };
-  // Optional: overrides the split-screen panel width ratio (a raw CSS
-  // grid-template-columns value, e.g. "3fr 2fr"). Defaults to "1fr 1fr"
-  // for every skill that doesn't set this. Exists because the two-track
-  // layout genuinely needs more horizontal room on the math side than a
-  // single equation ever does - widening the split globally would just
-  // waste space on simpler skills instead of helping anyone.
-  panelRatio?: string;
   // The problem as the student would type it, when the first line alone
   // isn't the whole problem (a long expression wraps onto more lines).
   exampleLatex?: string;
-  // Optional: overrides the right (question) panel's padding, given as
-  // a raw CSS padding value. Defaults to "32px 28px" for every skill
-  // that doesn't set this. Exists for skills where the math panel
-  // genuinely needs the extra width more than the question panel needs
-  // the extra breathing room.
-  questionPanelPadding?: string;
   // Optional: explicit total column count for this instance's grid,
   // overriding the eqColumnIndex-based inference. Needed when a row has
   // more columns than the standard formula assumes for its eqColumnIndex -

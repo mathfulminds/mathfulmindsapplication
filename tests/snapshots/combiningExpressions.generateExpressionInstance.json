@@ -462,7 +462,6 @@
       ],
       "eqColumnIndex": 4,
       "columnCount": 9,
-      "panelRatio": "minmax(0, 7fr) minmax(0, 3fr)",
       "exampleLatex": "-9x^{3} - 2x^{3} - 9x - 2x^{2} + 6x^{2} - x^{3}"
     }
   },
@@ -746,7 +745,6 @@
       ],
       "eqColumnIndex": 4,
       "columnCount": 9,
-      "panelRatio": "minmax(0, 7fr) minmax(0, 3fr)",
       "exampleLatex": "7x^{3} + 7x^{2} - 4x^{3}"
     }
   },
@@ -1259,7 +1257,6 @@
       ],
       "eqColumnIndex": 4,
       "columnCount": 9,
-      "panelRatio": "minmax(0, 7fr) minmax(0, 3fr)",
       "exampleLatex": "-8x^{2} - 10 + 7x + 9x - 6x^{2} - x - 8"
     }
   }

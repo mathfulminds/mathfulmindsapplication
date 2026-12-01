@@ -312,3 +312,28 @@ The owner said to start on the unreviewed drafts ("start wording").
 - Checked in the built-in browser for the no-scaling case only (not Safari). The one-equation-scaled cases were checked from the generated steps. To run this branch in a browser from a second folder, start Next with `--webpack` (Turbopack refuses a linked `node_modules`).
 - Noticed, not changed: page descriptions outside the skills still break the word rules, for example the elimination page says "Scale the equations so a variable cancels". The wording test only covers what the skills generate.
 - **Next: Phase 5 (layout), built to the owner's decisions of 2026-11-30 above, not the three columns in the original text.**
+
+### Phase 5 (layout): first part built 2026-11-30, NOT finished
+
+Built in `StepSolver.tsx` (one layout for every skill):
+
+- **Pinned on top** (`.solver-pin`, sticky just under the site header): progress bar, question, choices in one column. Every step's question is stacked there invisibly, so the pinned part has one height for the whole problem. The green explanation sits under the choices for now, with its room held; Phase 6 replaces it with actions beside the work.
+- **The work** (`.solver-work`) below it. The card is 920px wide at most.
+- **Pinned at the bottom of the window** (`.solver-foot`): Previous, Start over, Next step. Each keeps its place whether or not it is showing.
+- **No skill sets its own widths:** `panelRatio` and `questionPanelPadding` are gone from the types and from every skill.
+- **Systems substitution (side):** its two tracks are stacked one above the other.
+- **Shrink to fit:** the grids take their type size from `--solver-fit`. It is measured from how far the work reaches, never goes below 75% (`MIN_FIT`), only gets smaller for one problem at one page width, and is measured again when the math fonts arrive. Systems now hold the column widths of every future line from the first step (`fullRows` is passed to `EquationGrid`).
+- **Auto-scroll:** when a newly drawn part of the work is under the buttons or off the bottom, the page scrolls to it smoothly. The first line of a problem counts when the solver is what the page opened on (on a phone the pinned question nearly fills the screen); a solver further down a page (homepage demo) never pulls the page.
+- `npm test`: 325 checks pass. The only snapshot change is the two removed width settings.
+
+Checked in the built-in browser (not Safari) with a temporary script, `public/__layout_check.js` (kept out of git), which walks a whole problem and reports sideways overflow, lines that moved, the fit, and lines left under the buttons. Start the branch with `next dev --webpack` (see `.claude/launch.json`, "redesign-preview").
+
+**What the check found that is still wrong (to do before Phase 5 is done):**
+
+1. **Systems pages: lines move.** In elimination and substitution, a line that gains a fraction gets about 13px taller and pushes the lines under it down. One-equation skills hold every line's place already; the systems grid (`EquationGrid`) does not reserve heights. Substitution is the worst.
+2. **Quadratics on a phone:** the first line shifts sideways about 40px when step 1 is answered (the factor-pair list wraps under the work at that width).
+3. **Past the 75% floor** the widest problems are still too wide on a 375px phone (combining like terms in expressions; some compound inequalities), so the work scrolls sideways there. The plan says it should wrap; wrapping is not built.
+4. **A new line is sometimes left under the buttons** for a moment or for good (the check counts a few per problem on quadratics and systems). Not yet tracked down.
+5. **Height budget.** On a 1366 × 768 Chromebook the pinned part is about 290px for ordinary questions and about 430px when the choices are four number lines, which leaves about 210px of work in view on those steps. On a phone the pinned part is 340 to 510px of an 812px screen. Ask the owner whether number-line choices may sit two by two.
+6. **Browser tests (Playwright) are not added.** Installing `@playwright/test` was stopped by a permission check; the owner has to allow it. The plan's tests (every skill at 1366 × 768 and phone width: no sideways overflow, no line moves) should be ported from `public/__layout_check.js`.
+7. Not looked at yet: the homepage and waitlist demos, "Solve your own problem", the side-by-side substitution page, distribute arrows, Safari.
