@@ -20,7 +20,6 @@ import type { SolverInstance, SolverStep, Choice, GridRow, SideList } from "./ty
 import { BLANK, renderConstant, renderMultiplyTerm, shuffle } from "./isolateVariableCore";
 import type { ComparisonSymbol } from "./inequalityCore";
 import { REL, JOIN, buildTwoPart, withCorrect, dedup } from "./compoundInequalities";
-import { solveInSequence } from "./solveInSequence";
 import { factorPairs, zeroLeftText, zeroLeftLine, exprLine, EXPR_LAYOUT, withFront, type FactorOptions } from "./quadraticsFactoring";
 import { slipNumbers, quadTex, hlNum, generateSlipProblem, type SlipProblem } from "./quadraticsSlipSlide";
 
@@ -302,11 +301,7 @@ export function buildAustralianInstance(
     zp.choices = zp.choices.map((ch) => ({ ...ch, text: zeroLeftText(ch.text) }));
     zp.explanationOnCorrect = `The only way a product is 0 is if one of the factors is 0. So ${zeroLeftText(ans)}.`;
   }
-  // One under the other, each on its own lines. (With the 0 on the left -
-  // "0 = x + 4" - or if an equation can't be planned that way, they are
-  // solved side by side as before.)
-  const stacked = zl ? null : solveInSequence({ initialRow, steps }, [{ a: f1.s, b: f1.r }, { a: f2.s, b: f2.r }], x);
-  if (stacked) return stacked;
+  // (one under the other: buildTwoPart lays them out)
   return buildTwoPart(
     { kind: "twoPart", join: "or", p1: { a: f1.s, b: f1.r, sym: EQ, rhs: 0 }, p2: { a: f2.s, b: f2.r, sym: EQ, rhs: 0 } },
     x,

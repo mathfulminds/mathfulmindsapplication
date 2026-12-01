@@ -24,6 +24,7 @@
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
 import { BLANK, randBool, randInt, renderConstant, renderMultiplyTerm, shuffle, divNumerator } from "./isolateVariableCore";
 import { ComparisonSymbol, flipSymbol, isInclusive, plainSymbol, symbolDirection } from "./inequalityCore";
+import { solveInSequence, type StackPart } from "./solveInSequence";
 
 export interface InequalityPart {
   a: number; // a x + b  sym  rhs
@@ -408,7 +409,36 @@ export interface TwoPartOptions {
   lead?: { initialRow: GridRow; steps: SolverStep[]; startSlot: string };
 }
 
+// (a switch for checks: with it off, every problem is laid out side by side,
+// so the two layouts can be compared on the same problem)
+export const twoPartLayout = { oneUnderTheOther: true };
+
+// The two are solved one under the other, each on its own lines (see
+// solveInSequence.ts). When that can't be done for a problem, they are solved
+// side by side, the way buildTwoPartSideBySide lays them out.
 export function buildTwoPart(p: Extract<CompoundInequality, { kind: "twoPart" }>, x: string, opts: TwoPartOptions = {}): SolverInstance {
+  const side = buildTwoPartSideBySide(p, x, opts);
+  const allRight = !!opts.varRightAll;
+  const firstRight = !!opts.firstVarRight && !allRight;
+  const eqMode = !!opts.equation;
+  const part = (q: InequalityPart, i: number): StackPart => ({ a: q.a, b: q.b, sym: eqMode ? "=" : q.sym, rhs: q.rhs, varRight: allRight || (firstRight && i === 0) });
+  // Inequalities end with one question about both together (the graph, taken
+  // from the side-by-side work), asked under a line that states both answers.
+  const closing = eqMode ? undefined : { steps: side.steps.filter((st) => st.stepId === "graph_solution"), join: JOIN(p.join) };
+  if (!twoPartLayout.oneUnderTheOther) return side;
+  const stacked = solveInSequence({
+    x,
+    initialRow: opts.lead?.initialRow ?? (side.initialRow as GridRow),
+    leadSteps: opts.lead?.steps ?? [],
+    startSlot: opts.lead?.startSlot ?? "__initial__",
+    parts: [part(p.p1, 0), part(p.p2, 1)],
+    noun: eqMode ? "equation" : "inequality",
+    closing,
+  });
+  return stacked ?? side;
+}
+
+export function buildTwoPartSideBySide(p: Extract<CompoundInequality, { kind: "twoPart" }>, x: string, opts: TwoPartOptions = {}): SolverInstance {
   const { join } = p;
   const parts = [p.p1, p.p2];
   const allRight = !!opts.varRightAll;
