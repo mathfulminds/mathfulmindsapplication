@@ -20,6 +20,7 @@ import type { SolverInstance, SolverStep, Choice, GridRow, SideList } from "./ty
 import { BLANK, renderConstant, renderMultiplyTerm, shuffle } from "./isolateVariableCore";
 import type { ComparisonSymbol } from "./inequalityCore";
 import { REL, JOIN, buildTwoPart, withCorrect, dedup } from "./compoundInequalities";
+import { solveInSequence } from "./solveInSequence";
 import { factorPairs, zeroLeftText, zeroLeftLine, exprLine, EXPR_LAYOUT, withFront, type FactorOptions } from "./quadraticsFactoring";
 import { slipNumbers, quadTex, hlNum, generateSlipProblem, type SlipProblem } from "./quadraticsSlipSlide";
 
@@ -72,11 +73,29 @@ export function buildAustralianInstance(
   const initialRow = prelude ? prelude.initialRow : line(quadTex(a, b, c, x));
   const steps: SolverStep[] = prelude ? [...prelude.steps] : [];
 
+  // The line ax² + bx + c is on - the problem itself, or the parentheses once a
+  // common factor is out: its first number (a) and last number (c) are called
+  // out in bold blue from the first question on. They are the two numbers
+  // multiplied there, and a is the number everything gets divided by later.
+  const tri = prelude?.trinomial ?? { slotId: "__initial__", row: initialRow };
+  const leadAt = new RegExp(`(^|[(}\\s])${a}(${x}\\^2)(?! = 0)`);
+  const lastAt = /([+-]) (\d+)(\}*\)?)$/;
+  const triHl: GridRow = {
+    ...tri.row,
+    cells: tri.row.cells.map((cell) =>
+      leadAt.test(cell)
+        ? cell.replace(leadAt, (_m, open: string, rest: string) => `${open}${hlNum(a)}${rest}`).replace(lastAt, (_m, sign: string, num: string, tail: string) => `${sign} ${hlNum(Number(num))}${tail}`)
+        : cell
+    ),
+  };
+
   // ---------- 1. a times c ----------
-  const product = `${a} \\cdot ${paren(c)} = ${ac}`;
+  // (their product is bold blue in the note beside the work, too)
+  const product = `${a} \\cdot ${paren(c)} = ${hlNum(ac)}`;
   const noteOnly: SideList = { title: `Factor pairs of ${n}`, items: [], note: product };
   steps.push({
     stepId: "aus_multiply",
+    rowUpdatesOnShow: [{ slotId: tri.slotId, row: triHl }],
     rowUpdates: [],
     prompt: `Multiply the first and last numbers. What is ${$(`${a} \\cdot ${paren(c)}`)}?`,
     choices: withCorrect(`${ac}`, dedup(`${ac}`, [
@@ -84,7 +103,7 @@ export function buildAustralianInstance(
       { text: `${-ac}`, tag: "sign_error" },
       { text: `${c}`, tag: "forgot_to_multiply" },
     ], 2)),
-    explanationOnCorrect: `${$(product)}. It's written beside the problem.`,
+    explanationOnCorrect: `${$(`${a} \\cdot ${paren(c)} = ${ac}`)}. It's written beside the problem.`,
     sideList: noteOnly,
   });
 
@@ -141,12 +160,6 @@ export function buildAustralianInstance(
     // (the "=" and the 0 on this line wait too)
     return { ...row, cells: row.cells.map((cell) => (cell === W(blanksMath, "fraction") || cell === BLANK ? cell : unseen(cell))) };
   })();
-  // The line ax² + bx + c is on - the problem itself, or the parentheses once a
-  // common factor is out: its leading number is called out in bold blue from
-  // here on, since that is the number everything gets divided by.
-  const tri = prelude?.trinomial ?? { slotId: "__initial__", row: initialRow };
-  const leadAt = new RegExp(`(^|[(}\\s])${a}(${x}\\^2)(?! = 0)`);
-  const triHl: GridRow = { ...tri.row, cells: tri.row.cells.map((cell) => cell.replace(leadAt, (_m, open: string, rest: string) => `${open}${hlNum(a)}${rest}`)) };
   const seen = new Set<string>();
   const signChoices: Choice[] = [];
   for (const [u, v] of [[p, q], [-p, -q], [Math.abs(p), Math.abs(q)], [-Math.abs(p), -Math.abs(q)], [Math.abs(p), -Math.abs(q)], [-Math.abs(p), Math.abs(q)]] as [number, number][]) {
@@ -289,6 +302,11 @@ export function buildAustralianInstance(
     zp.choices = zp.choices.map((ch) => ({ ...ch, text: zeroLeftText(ch.text) }));
     zp.explanationOnCorrect = `The only way a product is 0 is if one of the factors is 0. So ${zeroLeftText(ans)}.`;
   }
+  // One under the other, each on its own lines. (With the 0 on the left -
+  // "0 = x + 4" - or if an equation can't be planned that way, they are
+  // solved side by side as before.)
+  const stacked = zl ? null : solveInSequence({ initialRow, steps }, [{ a: f1.s, b: f1.r }, { a: f2.s, b: f2.r }], x);
+  if (stacked) return stacked;
   return buildTwoPart(
     { kind: "twoPart", join: "or", p1: { a: f1.s, b: f1.r, sym: EQ, rhs: 0 }, p2: { a: f2.s, b: f2.r, sym: EQ, rhs: 0 } },
     x,

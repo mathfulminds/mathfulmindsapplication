@@ -13,6 +13,7 @@ import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
 import { BLANK, randInt, renderConstant, shuffle } from "./isolateVariableCore";
 import type { ComparisonSymbol } from "./inequalityCore";
 import { REL, JOIN, buildTwoPart, withCorrect, dedup } from "./compoundInequalities";
+import { solveInSequence } from "./solveInSequence";
 
 export interface FactorProblem {
   b: number; // x² + b x + c = 0
@@ -218,6 +219,11 @@ export function buildFactorInstance(
   }
 
   // ---------- 5. solve both ----------
+  // One under the other, each on its own lines. (With the 0 on the left -
+  // "0 = x + 4" - or if an equation can't be planned that way, they are
+  // solved side by side as before.)
+  const stacked = zl ? null : solveInSequence({ initialRow, steps }, [{ a: 1, b: p }, { a: 1, b: q }], x);
+  if (stacked) return stacked;
   return buildTwoPart(
     { kind: "twoPart", join: "or", p1: { a: 1, b: p, sym: EQ, rhs: 0 }, p2: { a: 1, b: q, sym: EQ, rhs: 0 } },
     x,
