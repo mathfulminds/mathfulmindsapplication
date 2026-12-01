@@ -11,17 +11,17 @@ Please decide: keep it this way (several wordings under one label), or should I 
 | Mistake label | Step types using it | Example question (today) | Wrong choice | Right answer | Red explanation | Uses the problem's numbers |
 |---|---|---|---|---|---|---|
 | `added_denominators` | 1 | To subtract these fractions, they need a common denominator. What is the least common denominator of 3 and 4? | 7 | 12 | 3 and 4 do not divide into 7. | yes |
-| `added_instead_of_multiplied` | 3 | What is 5/3 written with a denominator of 12? | 14/12 | 20/12 | Multiply the top by 4, the same as the bottom. Adding changes the value. | yes |
+| `added_instead_of_multiplied` | 3 | What is 5/3 written with a denominator of 12? | 14/12 | 20/12 | Multiply the top by 4, the same as the bottom. | yes |
 | `added_the_denominators` | 1 | Let's clear the fractions first. What is the least common denominator (LCD) of 5 and 2? | 7 | 10 | 5 and 2 do not divide into 7. | yes |
 | `added_the_exponents` | 2 | Now combine each set of like terms. Combine the circled terms: what is −9x³ − 2x³ − x³? | −12x^6 | −12x³ | The exponent stays the same. Only the numbers in front combine. | no |
 | `added_whole_number_to_numerator` | 1 | Let's rewrite the mixed number as an improper fraction first. What is 1 3/5 as an improper fraction? | 4/5 | 8/5 | Multiply the whole number by the denominator first: 1 · 5 + 3. | yes |
-| `adds_instead_of_multiplies` | 5 | How do you start solving this proportion? | Add across: x + 100 = 30 + 120 | Cross multiply: x · 100 = 30 · 120 | A proportion uses multiplication. Adding across does not keep the ratios equal. | no |
+| `adds_instead_of_multiplies` | 5 | How do you start solving this proportion? | Add across: x + 100 = 30 + 120 | Cross multiply: x · 100 = 30 · 120 | A proportion uses multiplication, not addition. | no |
 | `adds_instead_of_multiplies` | 5 | What is x · 100? | 100 + x | 100x | The dot means multiply, not add. | no |
 | `adds_instead_of_multiplies` | 5 | What are the factor pairs of 18? | 1 and 17, 2 and 16, 3 and 15 | 1 and 18, 2 and 9, 3 and 6 | Factor pairs multiply to 18. These add to 18. | yes |
 | `arithmetic_slip` | 28 | What is 9 − 9? | 1 | 0 | 9 − 9 is not 1. Try the arithmetic again. | yes |
 | `arithmetic_slip` | 28 | Let's clear the fraction first. Which number can every term be multiplied by so that the denominator 5 cancels? | 6 | 5 | Close, but not quite. Check each number again. | no |
 | `assumes_unique_solution_exists` | 1 | The equation simplifies to 1 = 16. What does this tell us about the solution? | One solution | No solution | 1 = 16 is false, so no value of x works. | yes |
-| `changed_only_the_denominator` | 2 | What is 5/3 written with a denominator of 12? | 5/12 | 20/12 | Changing only the bottom changes the value. Multiply the top by 4 too. | yes |
+| `changed_only_the_denominator` | 2 | What is 5/3 written with a denominator of 12? | 5/12 | 20/12 | Multiply the top by 4 too. | yes |
 | `changes_sign_on_swap` | 1 | Let's write it with r on the left. Which equation means the same thing? | −r = (A − P)/Pt | r = (A − P)/Pt | Swapping sides of an equation does not change any signs. | no |
 | `chose_harder_equation_to_substitute_into` | 1 | We know x = −2. Which equation is simpler to substitute it into? | Equation 1: 9x − 2y = −38 | Equation 2: −6x + 2y = 32 | Equation 1 works, but its numbers are harder. Pick the simpler one. | yes |
 | `chose_harder_variable_to_eliminate` | 1 | Which variable is easier to eliminate here? | x | y | x works, but it takes more multiplying. y is less work. | yes |
@@ -29,17 +29,17 @@ Please decide: keep it this way (several wordings under one label), or should I 
 | `combined_denominators` | 1 | 20/12 − 9/12 = ? What is the value of x? | x = 11/24 | x = 11/12 | The denominator stays 12. Only the numerators subtract. | yes |
 | `common_denominator_but_not_least` | 1 | Let's clear the fractions first. What is the least common denominator (LCD) of 4 and 2? | 8 | 4 | 8 works, but it is not the least. 4 and 2 both divide into 4. | yes |
 | `confuses_additive_and_multiplicative_inverse` | 14 | Let's move the constant to the right side. What undoes +20? | Dividing both sides by 20 | Subtracting 20 from both sides | The 20 is added, not multiplied. Subtracting undoes addition. | yes |
-| `confuses_additive_and_multiplicative_inverse` | 14 | Start with the first equation, 2x + 9 = 9. What undoes the +9? | Subtracting 9 from the side with x only | Subtracting 9 from both sides | Do the same thing to both sides, or the equation is no longer balanced. | no |
+| `confuses_additive_and_multiplicative_inverse` | 14 | Start with the first equation, 2x + 9 = 9. What undoes the +9? | Subtracting 9 from the side with x only | Subtracting 9 from both sides | Do the same thing to both sides. | no |
 | `confuses_additive_and_multiplicative_inverse` | 14 | What undoes multiplying x by 2? | Multiplying both sides by 2 | Dividing both sides by 2 | Multiplying by 2 again makes 4x. Dividing undoes multiplication. | yes |
 | `confuses_additive_and_multiplicative_inverse` | 14 | What undoes multiplying by 3? | Adding 3 to both sides | Dividing both sides by 3 | The 3 is multiplied, not added. Dividing undoes multiplication. | yes |
-| `confuses_additive_and_multiplicative_inverse` | 14 | What operation isolates x when its coefficient is −1/5? | Dividing both sides by −5/1 | Multiplying both sides by −5/1 | Dividing by −5/1 is the same as multiplying by −1/5. That does not make 1. | yes |
+| `confuses_additive_and_multiplicative_inverse` | 14 | What operation isolates x when its coefficient is −1/5? | Dividing both sides by −5/1 | Multiplying both sides by −5/1 | Dividing by −5/1 does not make 1. Multiply. | yes |
 | `confuses_and_with_or` | 3 | Absolute value is the distance from 0. Which two inequalities does \|2x + 9\| ≤ 9 make? | 2x + 9 ≤ 9 or 2x + 9 ≥ −9 | 2x + 9 ≤ 9 and 2x + 9 ≥ −9 | ≤ 9 means within 9 of 0. Both must be true, so it is "and". | yes |
 | `confuses_and_with_or` | 3 | Let's split −3 < x + 3 < 2 into two inequalities and solve each one. Which two inequalities is it made of? | −3 < x + 3 or x + 3 < 2 | −3 < x + 3 and x + 3 < 2 | Both parts are true at the same time, so it is "and". | no |
 | `confuses_and_with_or` | 3 | Which number line shows x ≤ 0 and x ≥ −9? | (number line: closed circle at −9, closed circle at 0, shaded outside them) | (number line: closed circle at −9, closed circle at 0, shaded between them) | "And" means both are true. "Or" means at least one is true. | no |
 | `confuses_division_with_subtraction_pattern` | 5 | What is 2 ÷ 2? | 0 | 1 | 2 − 2 is 0, but 2 ÷ 2 is 1. | yes |
 | `confuses_inverse_operation` | 1 | What undoes multiplying x by 2? | Multiplying both sides by 2 | Dividing both sides by 2 | Multiplying by 2 again makes 4x. Dividing undoes multiplication. | yes |
-| `confuses_no_solution_with_all_reals` | 1 | Which numbers make \|2x + 5\| ≥ −9 true? | No numbers − an absolute value can't be negative | Every number − an absolute value is never negative, so it's always bigger | An absolute value is 0 or more, so it is always greater than −9. Every number works. | yes |
-| `confuses_reciprocal_operation` | 1 | The C term is multiplied by 9/5. What undoes multiplying by 9/5? | Dividing both sides by 5/9 | Multiplying both sides by 5/9 | Dividing by 5/9 is the same as multiplying by 9/5. That does not make 1. | yes |
+| `confuses_no_solution_with_all_reals` | 1 | Which numbers make \|2x + 5\| ≥ −9 true? | No numbers − an absolute value can't be negative | Every number − an absolute value is never negative, so it's always bigger | An absolute value is always greater than −9. | yes |
+| `confuses_reciprocal_operation` | 1 | The C term is multiplied by 9/5. What undoes multiplying by 9/5? | Dividing both sides by 5/9 | Multiplying both sides by 5/9 | Dividing by 5/9 does not make 1. Multiply. | yes |
 | `divided_in_wrong_order` | 1 | 3600 ÷ 100 = ? What is the value of x? | x = 1/36 | x = 36 | Divide 3600 by 100, not 100 by 3600. | yes |
 | `divided_instead_of_multiplied` | 1 | 5.5 × 7 = ? What is the value of x? | x = 11/14 | x = 38.5 | The step is 5.5 · 7. You divided. | yes |
 | `divided_the_wrong_way` | 1 | 10 ÷ (−1) = ? What is the value of x? | x = −1/10 | x = −10 | Divide 10 by −1, not −1 by 10. | yes |
@@ -56,7 +56,7 @@ Please decide: keep it this way (several wordings under one label), or should I 
 | `flipped_when_not_needed` | 11 | Does the inequality sign flip here? | Yes, the sign flips | No, the sign stays the same | Adding or subtracting never flips the symbol. | no |
 | `flipped_when_not_needed` | 11 | Does the inequality sign flip here? (dividing both sides by 2) | Yes, the sign flips | No, the sign stays the same | The symbol flips only for a negative number. 2 is positive. | yes |
 | `flipped_when_not_needed` | 11 | Does the inequality sign flip here? (distributing) | Yes, the sign flips | No, the sign stays the same | Rewriting one side never flips the symbol. | no |
-| `flips_identity_and_contradiction` | 1 | The equation simplifies to 1 = 16. What does this tell us about the solution? | Infinite solutions | No solution | 1 = 16 is never true. Infinite solutions needs a true statement, like 3 = 3. | yes |
+| `flips_identity_and_contradiction` | 1 | The equation simplifies to 1 = 16. What does this tell us about the solution? | Infinite solutions | No solution | 1 = 16 is never true, so nothing works. | yes |
 | `flips_the_division` | 1 | So what does x equal? | 2/(12 − 3y) | (12 − 3y)/2 | x is 12 − 3y divided by 2, not 2 divided by it. | yes |
 | `flips_the_fraction` | 1 | Reduce the fractions. What does it become? | (x + 3/2)(x + 3/9) | (x + 2/3)(x + 3) | Reducing does not flip a fraction. 9/3 = 3. | yes |
 | `forgot_final_operation` | 5 | −18 ÷ 2 = ? What is the value of x? | −18 | −9 | You still need to divide: −18 ÷ 2. | yes |
@@ -91,9 +91,9 @@ Please decide: keep it this way (several wordings under one label), or should I 
 | `misplaced_number` | 5 | The 120 is next to the % symbol. Where should 120 go in the equation? | Top left | Top right | The percent goes on the top right, over 100. | yes |
 | `misplaced_number` | 5 | The word "of" pairs with 30. Where should 30 go in the equation? | Top left | Bottom left | The number with "of" goes on the bottom left. | no |
 | `misplaced_number` | 5 | The word "is" pairs with 18. Where should 18 go in the equation? | Top right | Top left | The number with "is" goes on the top left. | no |
-| `misplaced_number` | 5 | Since we don't know the number in our answer, what can we use? | 100 | A variable, x | 100 is already in the proportion. Use a letter for the number you don't know. | yes |
+| `misplaced_number` | 5 | Since we don't know the number in our answer, what can we use? | 100 | A variable, x | Use a letter for the number you don't know. | yes |
 | `misreads_inequality_boundary` | 1 | Which number line shows x ≤ 0 and x ≥ −9? | (number line: open circle at −9, open circle at 0, shaded between them) | (number line: closed circle at −9, closed circle at 0, shaded between them) | ≤ and ≥ include the endpoint, so the circles are closed. | no |
-| `misreads_inequality_direction` | 2 | Let's split −3 < x + 3 < 2 into two inequalities and solve each one. Which two inequalities is it made of? | −3 < x + 3 and x + 3 > 2 | −3 < x + 3 and x + 3 < 2 | The second symbol points the wrong way. Keep it as written: x + 3 < 2. | yes |
+| `misreads_inequality_direction` | 2 | Let's split −3 < x + 3 < 2 into two inequalities and solve each one. Which two inequalities is it made of? | −3 < x + 3 and x + 3 > 2 | −3 < x + 3 and x + 3 < 2 | Keep the second symbol as written: x + 3 < 2. | yes |
 | `misreads_inequality_direction` | 2 | Which number line shows x ≤ −20? | (number line: closed circle at −20, shaded to the right) | (number line: closed circle at −20, shaded to the left) | The shading goes the wrong direction. | no |
 | `misreads_inequality_graph` | 1 | Which number line shows x ≤ 0 and x ≥ −9? | (number line: open circle at −9, open circle at 0, shaded outside them) | (number line: closed circle at −9, closed circle at 0, shaded between them) | "And" means both are true, so the shading is between −9 and 0. | yes |
 | `missed_a_factor_pair` | 1 | What are the factor pairs of 18? | 1 and 18, 2 and 9 | 1 and 18, 2 and 9, 3 and 6 | 3 · 6 is 18 too. | yes |
@@ -106,7 +106,7 @@ Please decide: keep it this way (several wordings under one label), or should I 
 | `multiplied_by_coefficient_not_reciprocal` | 1 | 5 × 3/5 = ? What is the value of x? | x = 25/3 | x = 3 | Multiply by the reciprocal, 3/5, not by 5/3. | yes |
 | `multiplied_instead` | 3 | 80 ÷ 8 = ? What is the value of x? | x = 640 | x = 10 | The step is 80 ÷ 8. You multiplied. | yes |
 | `multiplied_instead_of_divided` | 1 | 3600 ÷ 100 = ? What is the value of x? | x = 360000 | x = 36 | The step is 3600 ÷ 100. You multiplied. | yes |
-| `multiplied_whole_number_by_numerator` | 1 | Let's rewrite the mixed number as an improper fraction first. What is 2 2/5 as an improper fraction? | 9/5 | 12/5 | Multiply the whole number by the denominator, not the numerator: 2 · 5 + 2. | yes |
+| `multiplied_whole_number_by_numerator` | 1 | Let's rewrite the mixed number as an improper fraction first. What is 2 2/5 as an improper fraction? | 9/5 | 12/5 | Multiply by the denominator: 2 · 5 + 2. | yes |
 | `multiplied_without_dividing_by_denominator` | 2 | Distribute the 5 to each term. What is 5 × 8/5x? | 40x | 8x | The 5 on the bottom divides out: 5 ÷ 5 = 1. | yes |
 | `multiplies_across_instead_of_cross` | 1 | How do you start solving this proportion? | Multiply straight across: x · 120 = 30 · 100 | Cross multiply: x · 100 = 30 · 120 | Multiply diagonally: top left with bottom right. | no |
 | `multiplies_by_reciprocal_of_denominator` | 1 | Let's clear the fraction first. Which number can every term be multiplied by so that the denominator 5 cancels? | 1/5 | 5 | Multiplying by 1/5 makes the denominator 25, not 1. | yes |
@@ -116,13 +116,13 @@ Please decide: keep it this way (several wordings under one label), or should I 
 | `negates_inside_only` | 1 | Absolute value is the distance from 0. Which two equations does \|2x + 9\| = 9 make? | 2x + 9 = 9 or −2x − 9 = 9 | 2x + 9 = 9 or 2x + 9 = −9 | The inside stays the same. Only the 9 changes to −9. | yes |
 | `no_roots` | 2 | How many numbers can you square to get 81? | None | Two: 9 and −9 | 9 · 9 = 81, so there are numbers that work. | yes |
 | `not_a_factor_of_every_term` | 1 | Before factoring, check for a GCF. What is the greatest number that goes into 3, 30, and 27? | 6 | 3 | 6 does not divide into 3 or 27. | yes |
-| `one_side_only` | 3 | What undoes multiplying x by 2? | Dividing only the x side by 2 | Dividing both sides by 2 | Do the same thing to both sides, or the equation is no longer balanced. | no |
+| `one_side_only` | 3 | What undoes multiplying x by 2? | Dividing only the x side by 2 | Dividing both sides by 2 | Do the same thing to both sides. | no |
 | `picks_wrong_term` | 1 | We're solving for x. Which term has the x in it? | 12 | 2x | 12 has no x in it. | yes |
 | `sign_error` | 50 | What is −9 − 9? | 18 | −18 | Check the sign: −9 − 9 is −18. | yes |
 | `sign_error` | 50 | −18 ÷ 2 = ? What is the value of x? | 9 | −9 | Dividing numbers with different signs gives you a negative answer. | no |
 | `sign_error` | 50 | What is the solution to the system? | (2, −10) | (−2, 10) | Check the signs of x and y. | yes |
 | `sign_error` | 50 | Nothing combines, but let's write each side with the x term first. What does the equation become? | −88x + 176 = 32 | 88x + 176 = 32 | Each term keeps its own sign when it moves. | no |
-| `squares_instead_of_root` | 1 | What is √(64)? | 4096 | 8 | That is 64 squared. A square root asks what number times itself is 64. | yes |
+| `squares_instead_of_root` | 1 | What is √(64)? | 4096 | 8 | That is 64 squared. What times itself is 64? | yes |
 | `substituted_into_same_equation` | 1 | We know x = 1 − 9y. What should we substitute this into? | Equation 2, in place of x | Equation 1, in place of x | x = 1 − 9y came from Equation 2. Putting it back there gives 0 = 0. | yes |
 | `substituted_into_wrong_equation` | 1 | We know y = −1. What should we substitute this into? | Equation 1 (the one we just solved) | The isolated equation (x = ...) | Equation 1 has two variables. x = 1 − 9y gives x right away. | yes |
 | `substituted_wrong_variable` | 1 | We know x = 1 − 9y. What should we substitute this into? | Equation 1, in place of y | Equation 1, in place of x | The expression equals x, so it replaces x, not y. | yes |

@@ -235,3 +235,22 @@ This is student data. Do not send it anywhere outside the existing database.
   - Reasons stay short for now ("Adding 7 undoes −7."). The owner was unsure about a longer version ("…because they are opposites and equal 0") and may revisit it.
   - The drafts in `docs/review/` and the by-skill workbook were rebuilt with these on 2026-11-23.
 - Layout of `solver-review-by-skill.xlsx` changed 2026-11-23 at the owner's request: each step is a block read top to bottom (column A = label, column B = content, hidden column C = `status|code|n` and `text|code|n` beside the two yellow cells). To read the owner's answers, pair column C with column B.
+
+### Owner decisions, 2026-11-30: the new page layout (replaces Phase 5's three columns)
+
+Settled with the owner on two clickable models. Where this differs from Phases 5 to 7 above, this wins.
+
+- **Pinned on top:** the progress bar, the question, and the choices in one column. It stays in view while the work scrolls.
+- **Work area below:** the work on the left, with the factor-pair list inside the work beside its line. The short action sits on the right of its line, with Why? at the end of the action. On phones the action goes under its line.
+- **Spacing:** the same gap between lines of work. A fraction line may be taller; the gap does not change.
+- **Buttons:** Previous, Start over and Next step are pinned at the bottom of the screen.
+- **Wrong answer:** the choice is crossed out and the red explanation shows inside the pinned area with the button "I understand why this option is wrong". After the click the red explanation disappears. Clicking the crossed-out choice shows it again. (This replaces "stays on screen" and the "Understood" label in Phase 7.)
+- One reason for the change, in the owner's words: the problem should always start in the same spot, in every skill.
+
+### Wording drafted for the owner, 2026-11-30
+
+- The owner does not want to finish the Phase 2 review now and asked for the remaining wording to be drafted, "shorter rather than longer", to look at later. An action must fit on one line beside the work (about 35 characters).
+- `docs/review/short-wording-drafts.md` lists what changed: my own drafted actions over one line were shortened in `2b-actions-and-reasons.md`; the longest red explanations were shortened in `2c-red-explanations.md`; first drafts were added for the step types built since the review (Australian method, factoring trinomials, common factors).
+- **The owner's settled or approved wordings were not changed**, even where they are longer than one line. A shorter option for each is listed in that file for the owner to accept or refuse.
+- The two review workbooks (`.xlsx`) were not rebuilt and still show the older drafts.
+- The owner has not yet said that building (Phase 3 onward) may start on these unreviewed drafts. Ask first.
