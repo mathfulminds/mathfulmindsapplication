@@ -38,9 +38,6 @@ export interface Prelude {
   trinomial?: { slotId: string; row: GridRow };
   // the 0 ended up on the left ("0 = x² + x - 12"), and stays there
   zeroLeft?: boolean;
-  // where a line of the work is written, when it isn't the usual place (the
-  // quadratic's lines sit to the right of another equation's work)
-  line?: (term: string) => GridRow;
 }
 
 const EQ = "=" as unknown as ComparisonSymbol;

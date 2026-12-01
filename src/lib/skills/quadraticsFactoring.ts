@@ -101,7 +101,7 @@ export function buildFactorInstance(
   x: string = "x",
   // steps that get it ready first; zeroLeft: its 0 is on the left
   // ("0 = x² + x - 12"), and stays there on every line
-  prelude?: { initialRow: GridRow; steps: SolverStep[]; zeroLeft?: boolean; line?: (term: string) => GridRow },
+  prelude?: { initialRow: GridRow; steps: SolverStep[]; zeroLeft?: boolean },
   opts?: FactorOptions
 ): SolverInstance {
   const fo = !!opts?.factorOnly;
@@ -118,7 +118,7 @@ export function buildFactorInstance(
   const chosen = pairs.findIndex(([d, e]) => (d === Math.abs(p) && e === Math.abs(q)) || (d === Math.abs(q) && e === Math.abs(p)));
   const e = 4;
 
-  const line = (term: string, highlight?: GridRow["highlight"]): GridRow => fo ? exprLine(term, highlight) : prelude?.line ? prelude.line(term) : ({
+  const line = (term: string, highlight?: GridRow["highlight"]): GridRow => fo ? exprLine(term, highlight) : ({
     ...(zl ? zeroLeftLine("0", term) : { cells: [term, BLANK, REL(EQ), "0", BLANK, BLANK, BLANK, BLANK, BLANK], spanNext: [0], noWidthCols: [0, 3] }),
     ...(highlight ? { highlight } : {}),
   });

@@ -3127,9 +3127,7 @@ function AnchoredEquation({
     // Lined-up columns (compound inequalities): on the right side, a term
     // in the column just before an inequality sign hugs that sign.
     const connectorCol = (col: number | undefined) => col !== undefined && versions.some((v) => isConnector(v.cells[col]));
-    const alignFor = (c: number, width = 1, r?: GridRow): "left" | "right" => {
-      // (GridRow.alignRight: this line asks for that cell at the right end of its column)
-      if (r?.alignRight?.includes(c)) return "right";
+    const alignFor = (c: number, width = 1): "left" | "right" => {
       if (!alignColumns) return align;
       const at = cols.indexOf(c);
       if (connectorCol(cols[at + width])) return "right"; // a sign right after it
@@ -3181,7 +3179,7 @@ function AnchoredEquation({
                 overflow: "hidden",
                 visibility: "hidden",
                 whiteSpace: "nowrap",
-                ...(alignFor(c, spans(v, c) ? 2 : 1, v) === "right" ? { justifySelf: "end", display: "flex", justifyContent: "flex-end" } : { justifySelf: "start" }),
+                ...(alignFor(c, spans(v, c) ? 2 : 1) === "right" ? { justifySelf: "end", display: "flex", justifyContent: "flex-end" } : { justifySelf: "start" }),
               }}
             >
               <Cell math={startsTerm(v.cells, c, cols) ? naturalSign(texSpacing(v.cells[c] ?? "")) : spaceJoiningSign(texSpacing(v.cells[c] ?? ""))} color="var(--ink)" align={align} />
@@ -3362,7 +3360,7 @@ function AnchoredEquation({
                   // number after a sign extends to the right; a term before
                   // one ends where its column(s) end and extends to the left
                   ...(row.noWidthCols?.includes(c)
-                    ? alignFor(c, wide ? 2 : 1, row) === "right"
+                    ? alignFor(c, wide ? 2 : 1) === "right"
                       ? { width: 0, overflow: "visible", justifySelf: "end", display: "flex", justifyContent: "flex-end", whiteSpace: "nowrap" as const }
                       : { width: 0, overflow: "visible", justifySelf: "start", whiteSpace: "nowrap" as const }
                     : {}),
@@ -3372,7 +3370,7 @@ function AnchoredEquation({
                   math={topify(startsTerm(row.cells, c, cols) ? naturalSign(text) : spaceJoiningSign(text), slotId, c)}
                   // a second inequality sign, or "or"/"and": same color as the anchor sign
                   color={isConnector(row.cells[c]) ? "var(--ink-soft)" : row.successCols?.includes(c) ? "var(--green)" : color}
-                  align={alignFor(c, wide ? 2 : 1, row)}
+                  align={alignFor(c, wide ? 2 : 1)}
                 />
               </div>
             );

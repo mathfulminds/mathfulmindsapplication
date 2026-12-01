@@ -17,7 +17,7 @@
 import type { SolverInstance, SolverStep, GridRow } from "./types";
 import { BLANK } from "./isolateVariableCore";
 import type { ComparisonSymbol } from "./inequalityCore";
-import { REL, JOIN, withCorrect, dedup } from "./compoundInequalities";
+import { REL, withCorrect, dedup, divideChoices } from "./compoundInequalities";
 import { buildFactorInstance, factorNumbers, exprLine } from "./quadraticsFactoring";
 import { buildSlipInstance, slipNumbers, generateSlipProblem } from "./quadraticsSlipSlide";
 import { buildAustralianInstance } from "./quadraticsAustralian";
@@ -197,39 +197,25 @@ export function buildPolyEquationInstance(t: Trinomial, x: string = "x", method:
   const innerTex = polyTex(inner, x);
   const xk = pow(x, k);
   const gx = `${g > 1 ? g : ""}${xk}`;
-
-  // The layout: one column of work on each side of an "or".
-  //   right of it: the problem, then the quadratic and everything done to it;
-  //   left of it:  the factor that came out, "2x = 0", solved in two lines.
-  // So "2x = 0  or  2x² + 7x + 3 = 0" is one line, and "x = 0" sits beside
-  // the quadratic's next line. (Cells 0-3 are the left equation, 4 the "or",
-  // 5-8 the right one.)
-  type Left = [string, string, string, string];
-  const NONE: Left = [BLANK, BLANK, BLANK, BLANK];
-  const row = (left: Left, or: boolean, term: string, extra?: Partial<GridRow>): GridRow => ({
-    cells: [...left, or ? JOIN("or") : BLANK, term, BLANK, term === BLANK ? BLANK : REL(EQ), term === BLANK ? BLANK : "0"],
-    // (each side is written across its two columns, so it ends right at its "=")
-    spanNext: [0, 5],
-    ...extra,
-  });
-  const rightLine = (term: string): GridRow => row(NONE, false, term);
-  const gcfRow = (shown: number) => rightLine(`${gx}(${partialTex(inner, shown, x)})`);
+  // One column, every "=" lined up:
+  //   4x³ + 14x² + 6x = 0
+  //   2x(2x² + 7x + 3) = 0
+  //   2x = 0              <- the factor that came out, solved first
+  //   x = 0
+  //   2x² + 7x + 3 = 0    <- then the quadratic, by the chosen method
+  const line = (left: string, right: string = "0", extra?: Partial<GridRow>): GridRow => ({ cells: [left, BLANK, REL(EQ), right, BLANK, BLANK, BLANK, BLANK, BLANK], spanNext: [0], noWidthCols: [0, 3], ...extra });
+  const gcfRow = (shown: number) => line(`${gx}(${partialTex(inner, shown, x)})`);
 
   const { steps } = gcfSteps(t, x, gcfRow, `So it is ${$(`${gx}(${innerTex}) = 0`)}.`);
 
   // ---------- two factors multiply to 0 ----------
-  // (the factor's own cell is wrapped in braces so that nothing later mistakes
-  // a "2x²" there for the quadratic's leading term)
-  const answerLeft: Left = [x, BLANK, REL(EQ), "0"];
-  const answerLook = { successCols: [0, 2, 3], boxCols: [[0, 2, 3]] };
+  const answerRow: GridRow = line(x, "0", { highlight: "success", boxCols: [[0, 2, 3]] });
   // (a factor of just "x" is already its own answer: x = 0)
   const solvedAtOnce = g === 1 && k === 1;
-  const pair = (left: Left, extra?: Partial<GridRow>) => row(left, true, innerTex, extra);
-  const firstPair = solvedAtOnce ? pair(answerLeft, answerLook) : pair([`{${gx}}`, BLANK, REL(EQ), "0"]);
   const both = `${$(`${gx} = 0`)} or ${$(`${innerTex} = 0`)}`;
   steps.push({
     stepId: "factor_zero_product_gcf",
-    rowUpdates: [{ slotId: "inner_equation", row: firstPair }],
+    rowUpdates: [solvedAtOnce ? { slotId: "gcf_root", row: answerRow } : { slotId: "gcf_factor", row: line(gx) }],
     prompt: `If two factors multiply to 0, one of them has to be 0. Which two equations does ${$(`${gx}(${innerTex}) = 0`)} make?`,
     choices: withCorrect(both, [
       { text: `${$(`${innerTex} = 0`)} only`, tag: "divides_away_the_x" },
@@ -238,29 +224,20 @@ export function buildPolyEquationInstance(t: Trinomial, x: string = "x", method:
     explanationOnCorrect: `The only way a product is 0 is if one of the factors is 0. So ${both}.${solvedAtOnce ? " The first one is already an answer." : ""}`,
   });
 
-  // ---------- the left equation: "2x = 0" down to "x = 0" ----------
-  // The line under it is the quadratic's next line; the answer is written on
-  // its left side (the quadratic's builder fills in the right side later).
-  const nextSlot = inner.a === 1 ? "factored" : method === "australian" ? "aus_setup" : "slipped";
-  const answerRow: GridRow = row(answerLeft, false, BLANK, answerLook);
-  let lastPair = firstPair;
+  // ---------- the first equation: "2x = 0" down to "x = 0" ----------
   if (g > 1) {
-    const divided = pair([`\\dfrac{${gx}}{${g}}`, BLANK, REL(EQ), `\\dfrac{0}{${g}}`], { baseline: true });
+    // (drawn the way every other skill divides both sides: the fractions,
+    // then the two numbers crossed out)
     steps.push({
       stepId: "eliminate_coefficient",
-      rowUpdates: [{ slotId: "inner_equation", row: divided }],
+      rowUpdates: [{ slotId: "gcf_factor", row: line(`\\dfrac{${gx}}{${g}}`, `\\dfrac{0}{${g}}`) }],
       prompt: `Start with ${$(`${gx} = 0`)}. What undoes multiplying ${$(xk)} by ${g}?`,
-      choices: withCorrect(`Dividing both sides by ${g}`, [
-        { text: `Multiplying both sides by ${g}`, tag: "confuses_inverse_operation" },
-        { text: `Subtracting ${g} from both sides`, tag: "confuses_additive_and_multiplicative_inverse" },
-      ]),
+      choices: divideChoices(g, "both sides", 0),
       explanationOnCorrect: `Dividing by ${g} undoes multiplying by ${g}.`,
     });
-    // (both numbers crossed out: bold on top so the X finds it)
-    const crossed = pair([`CROSSFRAC:\\dfrac{\\mathbf{${g}}${xk}}{\\mathbf{${g}}}`, BLANK, REL(EQ), `\\dfrac{0}{${g}}`], { baseline: true });
     steps.push({
       stepId: "confirm_coefficient_one",
-      rowUpdates: [{ slotId: "inner_equation", row: crossed }],
+      rowUpdates: [{ slotId: "gcf_factor", row: line(`MARKEDFRACTION:${g}\u0006${xk}\u0005${g}`, `\\dfrac{0}{${g}}`) }],
       prompt: `What is ${$(`${g} \\div ${g}`)}?`,
       choices: withCorrect("1", [
         { text: "0", tag: "confuses_division_with_subtraction_pattern" },
@@ -268,10 +245,10 @@ export function buildPolyEquationInstance(t: Trinomial, x: string = "x", method:
       ]),
       explanationOnCorrect: `A number divided by itself is 1, so ${$(xk)} is alone.`,
     });
-    lastPair = crossed;
     steps.push({
       stepId: "compute_value",
-      rowUpdates: k === 1 ? [{ slotId: nextSlot, row: answerRow }] : [],
+      // (a power of x still to undo: "x² = 0" is written before the answer)
+      rowUpdates: [k === 1 ? { slotId: "gcf_root", row: answerRow } : { slotId: "gcf_power", row: line(xk) }],
       prompt: `What is ${$(`0 \\div ${g}`)}?`,
       choices: withCorrect("0", [
         { text: `${g}`, tag: "forgot_to_apply_operation" },
@@ -283,7 +260,7 @@ export function buildPolyEquationInstance(t: Trinomial, x: string = "x", method:
   if (k > 1) {
     steps.push({
       stepId: "zero_power_root",
-      rowUpdates: [{ slotId: nextSlot, row: answerRow }],
+      rowUpdates: [{ slotId: "gcf_root", row: answerRow }],
       prompt: `${$(`${xk} = 0`)}. What is ${$(x)}?`,
       choices: withCorrect($(`${x} = 0`), dedup($(`${x} = 0`), [
         { text: $(`${x} = 1`), tag: "thinks_one_makes_zero" },
@@ -294,34 +271,25 @@ export function buildPolyEquationInstance(t: Trinomial, x: string = "x", method:
     });
   }
 
-  // ---------- the quadratic, by the chosen method ----------
-  const prelude: Prelude = { initialRow: rightLine(original), steps, trinomial: { slotId: "inner_equation", row: lastPair }, line: rightLine };
+  // ---------- then the quadratic, by the chosen method ----------
+  const quadratic: GridRow = line(innerTex);
+  const prelude: Prelude = { initialRow: line(original), steps, trinomial: { slotId: "inner_equation", row: quadratic } };
   const firstOwn = steps.length;
   const built = inner.a === 1 ? buildFactorInstance({ b: inner.b, c: inner.c }, x, prelude) : (method === "australian" ? buildAustralianInstance : buildSlipInstance)(inner, x, prelude);
-  // The answer on the left stays there on every version of the line it shares
-  // with the quadratic's work; and the factor pairs start level with the
-  // quadratic, not with the top of the problem.
-  const keepAnswer = (u: { slotId: string; row: GridRow | SolverInstance["initialRow"] }) => {
-    const r = u.row as GridRow;
-    if (!Array.isArray(r.cells)) return u;
-    // (the right-hand column is as wide as the quadratic's longest line: on the
-    // lines that split it into two equations, "x" stays right against its "+ 3")
-    const placed = { ...r, alignRight: [5] };
-    if (solvedAtOnce || u.slotId !== nextSlot) return { ...u, row: placed };
-    return { ...u, row: { ...placed, cells: [...answerLeft, ...r.cells.slice(4)], ...answerLook } };
-  };
   const inst: SolverInstance = {
     ...built,
-    steps: built.steps.map((st, i) =>
-      i < firstOwn
-        ? st
-        : {
-            ...st,
-            rowUpdates: st.rowUpdates.map(keepAnswer),
-            ...(st.rowUpdatesOnShow ? { rowUpdatesOnShow: st.rowUpdatesOnShow.map(keepAnswer) } : {}),
-            ...(st.sideList ? { sideList: { ...st.sideList, atSlot: "inner_equation" } } : {}),
-          }
-    ),
+    steps: built.steps.map((st, i) => {
+      if (i < firstOwn) return st;
+      // The quadratic's own line is written as its first question is asked
+      // (unless that question already writes it, with a number called out)...
+      const shows = i === firstOwn && !(st.rowUpdatesOnShow ?? []).some((u) => u.slotId === "inner_equation");
+      return {
+        ...st,
+        ...(shows ? { rowUpdatesOnShow: [{ slotId: "inner_equation", row: quadratic }, ...(st.rowUpdatesOnShow ?? [])] } : {}),
+        // ...and the factor pairs start level with it, not with the top of the problem.
+        ...(st.sideList ? { sideList: { ...st.sideList, atSlot: "inner_equation" } } : {}),
+      };
+    }),
   };
   return { ...inst, exampleLatex: `${original} = 0` };
 }
