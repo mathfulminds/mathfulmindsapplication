@@ -127,7 +127,7 @@ export function buildAbsInstance(p: AbsProblem, x: string = "x"): SolverInstance
       rowUpdates: [{ slotId: "abs_answer", row: { cells: [], caption: "No solution", highlight: "success" } }],
       prompt: `Can an absolute value equal ${k}?`,
       choices: shuffle<Choice>([
-        { text: `Absolute value is always positive, so it can't equal ${k}`, isCorrect: true, misconceptionTag: null },
+        { text: `Absolute value is never negative, so it can't equal ${k}`, isCorrect: true, misconceptionTag: null },
         { text: `Yes, ${innerText(m, n, x)} = ${k}`, isCorrect: false, misconceptionTag: "thinks_absolute_value_can_be_negative" },
         { text: `Yes, ${innerText(m, n, x)} = ${-k}`, isCorrect: false, misconceptionTag: "drops_the_sign" },
       ]),

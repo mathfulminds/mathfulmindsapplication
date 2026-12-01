@@ -296,4 +296,19 @@ The owner said to start on the unreviewed drafts ("start wording").
 - **New test:** `tests/wording.test.ts` runs every generator 200 times and fails on any of the rules above, or on math left as plain text. `npm test`: 320 checks pass. "Let's" is allowed (the owner uses it); "a number divided by itself" is allowed (the owner's wording).
 - **Not done in this phase, on purpose:** the shorter questions drafted in `2d-long-questions.md` were not applied, because the owner has not looked at them and wrote that harder topics need longer questions. Explanations were only corrected word by word; they are replaced by actions and reasons in Phase 6.
 - **Not checked in a browser.** The redesign branch has not been run in Safari or the built-in browser yet.
-- **Next: Phase 4 (elimination: no multiply-by-1 questions).**
+- Phase 4 followed the same day; see its report below.
+
+### Owner's answers after Phase 3, 2026-11-30
+
+- "The bottom number of **the** leftover fraction slides to the front of x. What does it change to?" (add "the").
+- The absolute value choices say "Absolute value is **never negative**", not "always positive": "Absolute value is never negative, so it can't equal −9", "…so it can't be less than −1", "Every number - absolute value is never negative, so it's always bigger than a negative number".
+- Leaving the shorter questions of `2d-long-questions.md` unapplied: agreed.
+
+### Phase 4 report, 2026-11-30 (elimination)
+
+- In `systemsElimination.ts`, an equation that would be multiplied by 1 gets no scaling questions: no "What should you multiply Equation 1 by?" and no "What is 1 · 4x?". It is used as written. When only Equation 2 is scaled, Equation 1 is written above Equation 2's scaled line from the start, so the two lines being added or subtracted sit one above the other.
+- When neither equation needs scaling, the question after choosing the variable is "Should you add or subtract the two equations…", and the combined line appears right under the problem (the two equations are not written out a second time).
+- **Test added:** `tests/elimination.test.ts` (500 seeded problems of each kind, plus four typed systems): no multiply-by-1 question; a scaled equation gets all four questions in order; with no scaling, adding or subtracting comes next. `npm test`: 325 checks pass.
+- Checked in the built-in browser for the no-scaling case only (not Safari). The one-equation-scaled cases were checked from the generated steps. To run this branch in a browser from a second folder, start Next with `--webpack` (Turbopack refuses a linked `node_modules`).
+- Noticed, not changed: page descriptions outside the skills still break the word rules, for example the elimination page says "Scale the equations so a variable cancels". The wording test only covers what the skills generate.
+- **Next: Phase 5 (layout), built to the owner's decisions of 2026-11-30 above, not the three columns in the original text.**

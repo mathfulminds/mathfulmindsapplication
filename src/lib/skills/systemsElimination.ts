@@ -329,10 +329,7 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
       ],
       prompt: `What should you multiply Equation ${eqNum} by to eliminate ${eliminateVar}?`,
       choices: multiplierChoices(m, mAlt),
-      explanationOnCorrect:
-        m === 1
-          ? `The Equation ${eqNum} already has a matching ${eliminateVar} coefficient, so no scaling is needed, but multiplying both sides by 1 keeps the equation balanced.`
-          : `Multiplying both sides of Equation ${eqNum} by ${m} will make its ${eliminateVar} coefficient match the other equation's.`,
+      explanationOnCorrect: `Multiplying both sides of Equation ${eqNum} by ${m} will make its ${eliminateVar} coefficient match the other equation's.`,
       distributeVisual: {
         coefficient: `(\\textcolor{${BLUE_HEX}}{${m}})`,
         term1: renderMultiplyTerm(a, "x"),
@@ -416,20 +413,30 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
   const scaledEq1Final = equationRow(m1 * a1, m1 * b1, m1 * c1);
   const scaledEq2Final = equationRow(m2 * a2, m2 * b2, m2 * d2);
 
-  const eq1Result = buildScaleSteps(1, m1, m2, a1, b1, c1, eq2Row, eq2Row, false, true, "scale");
-  const eq2Result = buildScaleSteps(2, m2, m1, a2, b2, d2, eq1Result.annotatedInitialRow, scaledEq1Final, true, false, "scale");
-  const eq1ScaleSteps = eq1Result.steps;
-  const eq2ScaleSteps = eq2Result.steps;
+  // An equation that would be multiplied by 1 gets no scaling questions at
+  // all (no "What should you multiply Equation 1 by?", no "What is 1 · 4x?"):
+  // it is used as it is written. When Equation 1 is the one left alone, it is
+  // written above Equation 2's scaled line from the start, so the two that
+  // get added or subtracted sit one above the other.
+  const eq1Result = m1 !== 1 ? buildScaleSteps(1, m1, m2, a1, b1, c1, eq2Row, eq2Row, false, true, "scale") : null;
+  const eq2Result = m2 !== 1 ? buildScaleSteps(2, m2, m1, a2, b2, d2, eq1Result?.annotatedInitialRow ?? eq1Row, scaledEq1Final, true, false, "scale") : null;
+  const eq1ScaleSteps = eq1Result?.steps ?? [];
+  const eq2ScaleSteps = eq2Result?.steps ?? [];
+  const anyScaling = m1 !== 1 || m2 !== 1;
 
   // --- Step 10: add or subtract ---
   const addOrSubtract: SolverStep = {
     stepId: "add_or_subtract",
-    rowUpdates: [
-      {
-        slotId: "scale",
-        row: { eq1: scaledEq1Final, eq2: scaledEq2Final, eq1Highlight: "phase-blue", eq2Highlight: "phase-blue" },
-      },
-    ],
+    // (when neither equation was scaled, the two being added or subtracted
+    // are the problem's own lines: nothing is written out again)
+    rowUpdates: anyScaling
+      ? [
+          {
+            slotId: "scale",
+            row: { eq1: scaledEq1Final, eq2: scaledEq2Final, eq1Highlight: "phase-blue", eq2Highlight: "phase-blue" },
+          },
+        ]
+      : [],
     prompt: `Should you add or subtract the two equations to eliminate ${eliminateVar}?`,
     choices: shuffle([
       {

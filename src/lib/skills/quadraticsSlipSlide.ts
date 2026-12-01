@@ -245,7 +245,7 @@ export function buildSlipInstance(
   steps.push({
     stepId: "bottoms_up",
     rowUpdates: [{ slotId: "bottoms_up", row: line(W(bottoms, "product"), fo ? "success" : undefined) }],
-    prompt: "The bottom number of leftover fraction slides to the front of x. What does it change to?",
+    prompt: "The bottom number of the leftover fraction slides to the front of x. What does it change to?",
     choices: withCorrect($(bottoms), dedup($(bottoms), [
       { text: $(bad1), tag: "drops_the_denominator" },
       {

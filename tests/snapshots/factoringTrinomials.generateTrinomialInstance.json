@@ -525,7 +525,7 @@
               }
             }
           ],
-          "prompt": "The bottom number of leftover fraction slides to the front of x. What does it change to?",
+          "prompt": "The bottom number of the leftover fraction slides to the front of x. What does it change to?",
           "choices": [
             {
               "text": "$(x + 2)(x + 3)$",
@@ -1086,7 +1086,7 @@
               }
             }
           ],
-          "prompt": "The bottom number of leftover fraction slides to the front of x. What does it change to?",
+          "prompt": "The bottom number of the leftover fraction slides to the front of x. What does it change to?",
           "choices": [
             {
               "text": "$(x - 4)(3x + 4)$",
@@ -1466,7 +1466,7 @@
               }
             }
           ],
-          "prompt": "The bottom number of leftover fraction slides to the front of x. What does it change to?",
+          "prompt": "The bottom number of the leftover fraction slides to the front of x. What does it change to?",
           "choices": [
             {
               "text": "$(3x - 1)(x - 6)$",

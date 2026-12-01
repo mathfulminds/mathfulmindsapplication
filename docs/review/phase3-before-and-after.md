@@ -34,7 +34,7 @@ The same rules were applied in every skill: "you" not "we", "undo" not "cancel",
 | We're going to use the slip and slide method. What is 3 × 6? | Slip and slide: multiply the first and last numbers. What is 3 · 6? | factoringTrinomials |
 | Substitute y = -8 into Equation 2. What is -4 × -8? | Substitute y = -8 into Equation 2. What is -4 · -8? | systemsElimination |
 | A minus sign in front of parentheses means multiply by -1. What is -1 × 3x? | The "−" in front of the parentheses means multiply by −1. What is -1 · 3x? | distributeNegative |
-| Bottoms slide: the bottom number of a fraction that's left slides to the front of the x. What does it become? | The bottom number of leftover fraction slides to the front of x. What does it change to? | factoringTrinomials |
+| Bottoms slide: the bottom number of a fraction that's left slides to the front of the x. What does it become? | The bottom number of the leftover fraction slides to the front of x. What does it change to? | factoringTrinomials |
 | The equation simplifies to 1 = 16. What does this tell us about the solution? | The equation simplifies to 1 = 16. What does this tell you about the solution? | variablesBothSidesInfiniteOrNoSolutions |
 | To clear the parentheses, we need to distribute the -4. What is -4 × 1? | To clear the parentheses, use the distributive property. What is -4 · 1? | systemsSubstitution |
 | What do we divide both sides by to isolate x? | What do you divide on both sides to get x alone? | systemsSubstitution |

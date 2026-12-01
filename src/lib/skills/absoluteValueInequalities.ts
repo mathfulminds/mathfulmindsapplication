@@ -145,12 +145,12 @@ export function buildAbsIneqInstance(p: AbsIneqProblem, x: string = "x"): Solver
       prompt: less ? `Can an absolute value be ${s === "<" ? "less than" : "less than or equal to"} ${k}?` : `Which numbers make ${absText} ${ps(s)} ${k} true?`,
       choices: less
         ? shuffle<Choice>([
-            { text: `Absolute value is always positive, so it can't be ${s === "<" ? "less than" : "less than or equal to"} ${k}`, isCorrect: true, misconceptionTag: null },
+            { text: `Absolute value is never negative, so it can't be ${s === "<" ? "less than" : "less than or equal to"} ${k}`, isCorrect: true, misconceptionTag: null },
             { text: `Yes, when ${innerText(m, n, x)} ${ps(s)} ${k}`, isCorrect: false, misconceptionTag: "thinks_absolute_value_can_be_negative" },
             { text: `Yes, when ${innerText(m, n, x)} ${ps(s)} ${-k}`, isCorrect: false, misconceptionTag: "drops_the_sign" },
           ])
         : shuffle<Choice>([
-            { text: "Every number - absolute value is always positive, so it's always bigger than a negative number", isCorrect: true, misconceptionTag: null },
+            { text: "Every number - absolute value is never negative, so it's always bigger than a negative number", isCorrect: true, misconceptionTag: null },
             { text: "No numbers - an absolute value can't be negative", isCorrect: false, misconceptionTag: "confuses_no_solution_with_all_reals" },
             { text: `Only when ${innerText(m, n, x)} ${ps(s)} ${-k}`, isCorrect: false, misconceptionTag: "drops_the_sign" },
           ]),
