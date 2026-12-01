@@ -265,3 +265,14 @@ Settled with the owner on two clickable models. Where this differs from Phases 5
   4. `multiply_by_reciprocal` and `confirm_coefficient_one` were given the same kind of action ("Multiply 5/3*3/5 to get x alone."). The first is the choice step ("What undoes multiplying by 3/5?"), the second is the calculation. Confirm which step it belongs to.
 - Red explanation placement, owner's answer 2026-11-30: "Do whatever you think is best." Decision: the red card lies over the remaining (locked) choices inside the pinned area, so the pinned area never changes height.
 - The owner intends building to start after these questions.
+
+### Owner's answers, 2026-11-30 (these replace earlier wordings where they differ)
+
+- Opposites: the action is **"Opposites combine to 0."** (no "The"). This replaces the 2026-11-23 wording.
+- **Every command action ends in a period** ("Add 25 to both sides."). This replaces the no-period examples in Phase 2b.
+- Flip check, question: **"Does the inequality symbol flip when you multiply both sides by 9?"** Action: "Symbol stays the same." Reason: "Multiplying by a positive number never flips the symbol."
+- Swapping sides, question: "We want x on the left. Does the inequality symbol flip when you swap which side x is on?" Correct choice: "Yes, the symbol flips when you swap sides." Action: "Flip the symbol." Reason: "Swapping sides flips the symbol: 5 < x becomes x > 5." (The question starts with "We"; the owner's rule is "you", never "we". Ask before changing it.)
+- Graph, reason: "≤ and ≥ use a closed circle. < and > use an open circle. When x is written first, the symbol and the arrow on the graph point in the same direction."
+- Reciprocal: the choice step keeps "Multiply both sides by the reciprocal, 5/3." The calculation after it gets the action "Multiply 9 · 1/9 to get x alone." with the reason "A number times its reciprocal is 1, so x is alone."
+- Carried into `2b-actions-and-reasons.md`. **Derived by Claude Code from these, for the owner to confirm:** the other flip checks follow the same pattern (action "Symbol stays the same." or "Flip the symbol.", with the old one-line rule as the reason); the divide version of "coefficient becomes 1" reads "Divide 2 by 2 to get x alone." with the reason "A number divided by itself is 1, so x is alone."
+- `short-wording-drafts.md` was written before these answers; where the two differ, `2b-actions-and-reasons.md` is current.
