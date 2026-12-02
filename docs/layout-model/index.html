@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout model: side by side</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="katex.min.css">
+<script src="katex.min.js"></script>
+<style>
+  :root {
+    --ink: #1c2b45; --ink-soft: #52607a; --paper: #f5f6f8; --card: #ffffff; --line: #e3e6eb;
+    --blue: #2e6fa3; --coral: #e2574c; --green: #4c9a6a; --gold: #e8b93b;
+    --font-display: 'Baloo 2', system-ui, sans-serif; --font-body: 'Nunito', system-ui, sans-serif;
+    --work: 55fr; --act: 20fr; --mcq: 25fr; --left: 75fr;
+    --header: 66px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); }
+  button { font-family: inherit; }
+  .site-header { position: sticky; top: 0; z-index: 20; height: var(--header); background: var(--card); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 36px; font-weight: 700; font-size: 14px; }
+  .site-header .logo { font-family: var(--font-display); font-size: 18px; color: var(--blue); margin-right: 40px; }
+  .page { max-width: 1300px; margin: 0 auto; padding: 28px 24px 80px; }
+  .controls { border: 2px dashed #b9c0cc; border-radius: 12px; padding: 10px 14px; margin-bottom: 22px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font-size: 13px; color: var(--ink-soft); }
+  .controls b { color: var(--ink); }
+  .controls button { border: 1.5px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; color: var(--ink); cursor: pointer; }
+  .controls button.on { border-color: var(--blue); background: rgba(46,111,163,.1); color: var(--blue); }
+  h1 { font-family: var(--font-display); font-weight: 700; font-size: 30px; margin: 0 0 6px; }
+  .lede { color: var(--ink-soft); font-size: 15px; margin: 0 0 24px; }
+
+  /* ---- the card: work + actions on the left, multiple choice on the right */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; display: grid; grid-template-columns: minmax(0, var(--left)) minmax(0, var(--mcq)); }
+  .left { padding: 26px 0 30px 28px; min-width: 0; }
+  .label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 14px; }
+  .row { display: grid; grid-template-columns: minmax(0, var(--work)) minmax(0, var(--act)); align-items: center; padding: 8px 0; min-height: 52px; }
+  body.near .row { grid-template-columns: var(--near, 420px) minmax(0, 1fr); }
+  body.near .acts { max-width: 300px; }
+  .math { font-size: 20px; display: grid; grid-template-columns: 210px 30px auto auto; align-items: center; justify-content: start; position: relative; width: max-content; }
+  .math > .l { justify-self: end; } .math > .m { justify-self: center; } .math > .r { justify-self: start; }
+  /* every version of a line sits in the same spot; only the current one shows */
+  .stack { display: inline-grid; align-items: center; }
+  .math > .l.stack { justify-items: end; } .math > .m.stack { justify-items: center; } .math > .r.stack { justify-items: start; }
+  .stack > .ver { grid-area: 1 / 1; visibility: hidden; white-space: nowrap; }
+  .stack > .ver.cur { visibility: visible; }
+  /* a red X over a term, drawn on top of it so the term keeps its size */
+  .xo { position: relative; display: inline-block; }
+  .xo::before, .xo::after { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; border-top: 2px solid var(--coral); }
+  .xo::before { transform: rotate(22deg); } .xo::after { transform: rotate(-22deg); }
+  .fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; }
+  .fr > .t { padding: 0 4px 1px; border-bottom: 1.5px solid var(--ink); }
+  .fr > .b { padding-top: 1px; }
+  .fr.ghost > .t { border-bottom-color: transparent; }
+  .fr.ghost > .b { visibility: hidden; }
+  .math.boxed .ver.cur { color: var(--green); }
+  .math.boxed::after { content: ""; position: absolute; top: -6px; bottom: -6px; left: var(--bx, 150px); width: var(--bw, 150px); border: 2px solid var(--ink); border-radius: 6px; pointer-events: none; }
+  /* the factor pairs: a list beside the first line, the size of the work, that takes no room from the lines */
+  .pairs { position: absolute; left: calc(100% + 34px); top: -2px; display: flex; flex-direction: column; gap: 4px; font-size: 19px; color: var(--ink); white-space: nowrap; }
+  /* (bold drawn with a shadow, so the chosen pair keeps its exact size) */
+  .pairs .pick { color: var(--green); text-shadow: 0.35px 0 0 currentColor, -0.35px 0 0 currentColor, 0 0.3px 0 currentColor; }
+  /* an equation in the question or a choice is never split across two lines */
+  .q .katex, .choice .katex, .red .katex { display: inline-block; white-space: nowrap; }
+  .acts { font-size: 13px; line-height: 1.45; color: var(--ink-soft); padding: 0 18px 0 16px; border-left: 2px solid transparent; position: relative; min-width: 0; }
+  .acts.has { border-left-color: var(--line); }
+  .acts .a { white-space: nowrap; position: relative; }
+  .why { position: relative; display: inline-flex; align-items: center; gap: 5px; }
+  .why.new { border-color: var(--gold); background: rgba(232,185,59,.14); color: #8a6410; }
+  .why .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(232,185,59,.7); animation: whyPulse 1.6s ease-out 3; }
+  .why .cnt { font-size: 10.5px; font-weight: 700; }
+  .why .off { visibility: hidden; animation: none; }
+  @keyframes whyPulse { 0% { box-shadow: 0 0 0 0 rgba(232,185,59,.7); } 100% { box-shadow: 0 0 0 7px rgba(232,185,59,0); } }
+  .pop ul { margin: 0; padding-left: 18px; }
+  .pop li + li { margin-top: 5px; }
+  .why { position: relative; display: inline-flex; align-items: center; gap: 5px; }
+  .why.new { border-color: var(--gold); background: rgba(232,185,59,.14); color: #8a6410; }
+  .why .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(232,185,59,.7); animation: whyPulse 1.6s ease-out 3; }
+  .why .cnt { font-size: 10.5px; font-weight: 700; }
+  .why .off { visibility: hidden; animation: none; }
+  @keyframes whyPulse { 0% { box-shadow: 0 0 0 0 rgba(232,185,59,.7); } 100% { box-shadow: 0 0 0 7px rgba(232,185,59,0); } }
+  .pop ul { margin: 0; padding-left: 18px; }
+  .pop li + li { margin-top: 5px; }
+  .why { position: relative; display: inline-flex; align-items: center; gap: 5px; }
+  .why.new { border-color: var(--gold); background: rgba(232,185,59,.14); color: #8a6410; }
+  .why .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(232,185,59,.7); animation: whyPulse 1.6s ease-out 3; }
+  .why .cnt { font-size: 10.5px; font-weight: 700; }
+  @keyframes whyPulse { 0% { box-shadow: 0 0 0 0 rgba(232,185,59,.7); } 100% { box-shadow: 0 0 0 7px rgba(232,185,59,0); } }
+  .pop ul { margin: 0; padding-left: 18px; }
+  .pop li + li { margin-top: 5px; }
+  .why { position: relative; display: inline-flex; align-items: center; gap: 5px; }
+  .why.new { border-color: var(--gold); background: rgba(232,185,59,.14); color: #8a6410; }
+  .why .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(232,185,59,.7); animation: whyPulse 1.6s ease-out 3; }
+  .why .cnt { font-size: 10.5px; font-weight: 700; }
+  @keyframes whyPulse { 0% { box-shadow: 0 0 0 0 rgba(232,185,59,.7); } 100% { box-shadow: 0 0 0 7px rgba(232,185,59,0); } }
+  .pop ul { margin: 0; padding-left: 18px; }
+  .pop li + li { margin-top: 5px; }
+  .acts .a .t { white-space: nowrap; }
+  .acts { margin-left: -36px; padding-right: 22px !important; }
+  .acts .a { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; row-gap: 4px; white-space: normal !important; }
+  .acts .a .why { margin-left: 0 !important; }
+  .left { padding-right: 0; overflow: visible; }
+  .acts { margin-left: -36px; padding-right: 22px !important; }
+  .acts .a { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; row-gap: 4px; white-space: normal !important; }
+  .acts .a .why { margin-left: 0 !important; }
+  .left { padding-right: 0; overflow: visible; }
+  .acts { margin-left: -36px; padding-right: 22px !important; }
+  .acts .a { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; row-gap: 4px; white-space: normal !important; }
+  .acts .a .why { margin-left: 0 !important; }
+  .left { padding-right: 0; overflow: visible; }
+  .why { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; font-size: 11.5px; font-weight: 700; padding: 1px 9px; margin-left: 6px; color: var(--blue); cursor: pointer; white-space: nowrap; }
+  .pop { position: absolute; right: 6px; top: calc(100% + 4px); z-index: 6; width: max-content; max-width: 320px; white-space: normal; background: var(--card); border: 1.5px solid var(--blue); border-radius: 10px; padding: 9px 12px; font-size: 13px; line-height: 1.5; color: var(--ink); box-shadow: 0 6px 18px rgba(28,43,69,.12); }
+
+  .mcq { border-left: 1px solid var(--line); padding: 26px 24px 26px; min-width: 0; }
+  .mcq-in { position: sticky; top: calc(var(--header) + 18px); display: flex; flex-direction: column; gap: 12px; }
+  .bar { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .bar > div { height: 100%; background: var(--green); border-radius: 999px; transition: width .3s; }
+  .q { font-size: 16px; font-weight: 700; line-height: 1.6; margin: 0; }
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice { width: 100%; text-align: left; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--paper); font-size: 14px; color: var(--ink); line-height: 1.5; cursor: pointer; }
+  .choice.ok { border-color: var(--green); background: rgba(75,155,110,.08); }
+  .choice.no { border-color: var(--coral); background: rgba(225,90,76,.08); text-decoration: line-through; text-decoration-color: var(--coral); }
+  .choice.locked { opacity: .5; cursor: default; }
+  .red { border: 1.5px solid var(--coral); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; color: #b23a31; background: rgba(225,90,76,.05); }
+  .red button { margin-top: 8px; border: 1.5px solid var(--green); background: var(--card); color: var(--green); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .pill { border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); }
+  .pill.over { background: var(--coral); border-color: var(--coral); color: #fff; }
+  .pill.next { background: var(--green); border-color: var(--green); color: #fff; }
+  .pill.new { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .foot { display: none; }
+
+  /* ---- phones and narrow windows: question pinned on top, buttons pinned at the bottom */
+  @media (max-width: 900px) {
+    .site-header span { display: none; }
+    .page { padding: 18px 12px 0; }
+    .card { display: flex; flex-direction: column; }
+    .mcq { order: -1; border-left: 0; border-bottom: 1px solid var(--line); position: sticky; top: var(--header); z-index: 5; background: var(--card); border-radius: 16px 16px 0 0; padding: 14px 16px 12px; }
+    .mcq-in { position: static; gap: 10px; }
+    .mcq .buttons { display: none; }
+    .left { padding: 18px 16px 24px; }
+    .row, body.near .row { grid-template-columns: 1fr; padding: 8px 0; }
+    .math { grid-template-columns: 120px 26px auto auto; font-size: 19px; }
+    .pairs { font-size: 17px; left: calc(100% + 18px); }
+    .acts { border-left: 0; padding: 4px 0 0 8px !important; margin-left: 0; }
+    /* the red explanation lies over the choices, so the pinned area never grows */
+    .mcq-in { position: relative !important; top: 0 !important; }
+    #red { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; }
+    #red .red { background: #fff8f7; box-shadow: 0 6px 18px rgba(28,43,69,.14); }
+    .foot { display: flex; position: sticky; bottom: 0; z-index: 5; background: var(--card); border-top: 1px solid var(--line); border-radius: 0 0 16px 16px; padding: 10px 14px; gap: 6px; }
+    .foot .pill { padding: 8px 10px; font-size: 12.5px; }
+    .foot .sp { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="site-header"><b class="logo">Mathful Minds</b><span>Skills</span><span>Students</span><span>Parents</span><span>Teachers / Schools</span><span>About Us</span><span>History</span></div>
+<div class="page">
+  <div class="controls">
+    <b>Model controls (not part of the site):</b>
+    <span>Columns
+      <button data-split="55,20,25" class="on">55 / 20 / 25</button>
+      <button data-split="50,20,30">50 / 20 / 30</button>
+    </span>
+    <span>Problem
+      <button data-prob="two" class="on">Two-step equation</button>
+      <button data-prob="quad">Quadratic by factoring</button>
+    </span>
+    <span>Actions
+      <button data-near="0" class="on">In their own column</button>
+      <button data-near="1">Right next to the work</button>
+    </span>
+    <span id="size"></span>
+  </div>
+  <h1 id="title"></h1>
+  <p class="lede" id="lede"></p>
+  <div class="card">
+    <div class="left">
+      <div class="label" id="label"></div>
+      <div id="rows"></div>
+    </div>
+    <div class="mcq"><div class="mcq-in">
+      <div class="bar"><div id="bar"></div></div>
+      <p class="q" id="q"></p>
+      <div class="choices" id="choices"></div>
+      <div id="red"></div>
+      <div class="buttons" id="buttons"></div>
+    </div></div>
+    <div class="foot" id="foot"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var T = function (s) { return katex.renderToString(s, { throwOnError: false }); };
+  // text with $math$ in it
+  var mixed = function (s) { return s.replace(/\$([^$]+)\$/g, function (_, m) { return T(m); }); };
+  // A piece of a line: TeX, a list of pieces, {x: piece} (crossed out with a
+  // red X, without changing its size), or {f: [top, bottom]} (a fraction).
+  // Every piece keeps its size whether it is crossed out or not, so nothing
+  // beside it moves.
+  function piece(p) {
+    if (typeof p === "string") return p === "" ? "" : T(p);
+    if (Array.isArray(p)) return p.map(piece).join("");
+    if (p.x !== undefined) return '<span class="xo">' + piece(p.x) + "</span>";
+    if (p.f) return '<span class="fr' + (p.g ? " ghost" : "") + '"><span class="t">' + piece(p.f[0]) + '</span><span class="b">' + piece(p.f[1]) + "</span></span>";
+    return "";
+  }
+  var x = function (p) { return { x: p }; };
+  var frac = function (a, b) { return { f: [a, b] }; };
+  // the same fraction before the division is written: only the top shows, exactly where it will stay
+  var top = function (a, b) { return { f: [a, b], g: true }; };
+
+  var PROBLEMS = {
+    two: {
+      title: "Solving two-step equations", label: "Two-step equations",
+      lede: "The goal is to get the variable alone by adding, subtracting, multiplying, or dividing.",
+      lines: 4,
+      first: { 1: [["3x", "{}+ 5"], "=", "20"] },
+      // act: [line, the line's short action (or null), a sentence added to that line's Why? (or null)]
+      steps: [
+        { q: "What undoes $+5$?", c: ["Subtracting $5$ from both sides", "Adding $5$ to both sides", "Dividing both sides by $5$"], r: ["", "Adding $5$ makes $+10$, not $0$.", "The $5$ is added, not multiplied. Subtracting undoes addition."],
+          set: { 2: ["-5", "", "-5"] }, act: [2, "Subtract 5 from both sides.", "Subtracting 5 undoes +5."] },
+        { q: "What is $5 - 5$?", c: ["$0$", "$10$", "$5$"], r: ["", "$5 - 5$ is $0$. You added.", "$5 - 5$ leaves nothing: $0$."],
+          set: { 1: [["3x", x("{}+ 5")], "=", "20"], 2: [x("-5"), "", "-5"] }, act: [2, null, "Opposites combine to 0."] },
+        { q: "What is $20 - 5$?", c: ["$15$", "$25$", "$5$"], r: ["", "You subtract $5$, not add it.", "$20 - 5$ is $15$."],
+          set: { 3: [top(["3", "x"], "3"), top("=", "\\phantom{3}"), top("15", "3")] }, act: [2, null, "Combine, and bring down the rest of the equation."] },
+        // (the division is written on the SAME line, under the numbers that are already there)
+        { q: "What undoes multiplying $x$ by $3$?", c: ["Dividing both sides by $3$", "Multiplying both sides by $3$", "Subtracting $3$ from both sides"], r: ["", "Multiplying by $3$ again makes $9x$. Dividing undoes multiplication.", "The $3$ is multiplied, not added. Dividing undoes multiplication."],
+          set: { 3: [frac(["3", "x"], "3"), top("=", "\\phantom{3}"), frac("15", "3")] }, act: [3, "Divide both sides by 3.", "Dividing undoes multiplication."] },
+        { q: "What is $3 \\div 3$?", c: ["$1$", "$0$", "$3$"], r: ["", "A number divided by itself is $1$, not $0$.", "$3 \\div 3$ is $1$."],
+          set: { 3: [frac([x("3"), "x"], x("3")), top("=", "\\phantom{3}"), frac("15", "3")] }, act: [3, null, "A number divided by itself is 1, so x is alone."] },
+        { q: "What is $15 \\div 3$?", c: ["$5$", "$12$", "$45$"], r: ["", "You divide by $3$, not subtract it.", "You divide by $3$, not multiply."],
+          set: { 4: ["x", "=", "5"] }, box: 4, act: [3, null, "15 ÷ 3 = 5."] }
+      ]
+    },
+    quad: {
+      title: "Solving quadratics by factoring", label: "Quadratics by factoring",
+      lede: "Factor the quadratic, set each factor equal to 0, and solve the two equations one under the other.",
+      lines: 8,
+      pairs: ["1 \\cdot 6", "2 \\cdot 3"], pick: 1,
+      first: { 1: ["x^2 + 5x + 6", "=", "0"] },
+      steps: [
+        { q: "What are the factor pairs of $6$?", c: ["$1$ and $6$, $2$ and $3$", "$1$ and $5$, $2$ and $4$", "$1$ and $6$"], r: ["", "Factor pairs multiply to $6$. These add to $6$.", "$2 \\cdot 3$ is $6$ too."],
+          pairs: 1, act: [1, "List the factor pairs of 6.", "The two numbers have to multiply to 6."] },
+        { q: "Which pair multiplies to $6$ and adds to $5$?", c: ["$2$ and $3$", "$1$ and $6$"], r: ["", "$1$ and $6$ add to $7$, not $5$."],
+          pairs: 2, set: { 2: ["(x \\phantom{{}+2})(x \\phantom{{}+3})", "=", "0"] }, act: [2, "Factor.", "2 and 3 multiply to 6 and add to 5, the number in front of x."] },
+        { q: "Which signs multiply to $6$ and add to $5$?", c: ["$+2$ and $+3$", "$-2$ and $-3$", "$+2$ and $-3$", "$-2$ and $+3$"], r: ["", "$(-2) + (-3)$ is $-5$, not $5$.", "$2 \\cdot (-3)$ is $-6$, not $6$.", "$(-2) \\cdot 3$ is $-6$, not $6$."],
+          set: { 2: ["(x + 2)(x + 3)", "=", "0"] }, act: [2, null, "Both are positive: 2 · 3 = 6 and 2 + 3 = 5."] },
+        { q: "Which two equations does $(x + 2)(x + 3) = 0$ make?", c: ["$x + 2 = 0$ or $x + 3 = 0$", "$x = 2$ or $x = 3$", "$x + 2 = 0$ only"], r: ["", "$x + 2 = 0$ gives $x = -2$, not $2$. Write the equations first.", "$x + 3$ can be $0$ too. You need both equations."],
+          set: { 3: [["x", "{}+ 2"], "=", "0"] }, act: [3, "Set each factor equal to 0.", "A product is 0 only when one of its factors is 0."] },
+        { q: "Start with the first equation, $x + 2 = 0$. What undoes $+2$?", c: ["Subtracting $2$ from both sides", "Adding $2$ to both sides", "Dividing both sides by $2$"], r: ["", "Adding $2$ makes $+4$, not $0$.", "The $2$ is added, not multiplied. Subtracting undoes addition."],
+          set: { 4: ["-2", "", "-2"] }, act: [4, "Subtract 2 from both sides.", "Subtracting 2 undoes +2."] },
+        { q: "What is $2 - 2$?", c: ["$0$", "$4$", "$2$"], r: ["", "$2 - 2$ is $0$. You added.", "$2 - 2$ leaves nothing: $0$."],
+          set: { 3: [["x", x("{}+ 2")], "=", "0"], 4: [x("-2"), "", "-2"] }, act: [4, null, "Opposites combine to 0."] },
+        { q: "What is $0 - 2$?", c: ["$-2$", "$2$", "$0$"], r: ["", "Check the sign: $0 - 2$ is $-2$.", "You still need to subtract $2$."],
+          set: { 5: ["x", "=", "-2"] }, box: 5, act: [4, null, "Combine, and bring down the rest of the equation."] },
+        { q: "Now the second equation, $x + 3 = 0$. What undoes $+3$?", c: ["Subtracting $3$ from both sides", "Adding $3$ to both sides", "Dividing both sides by $3$"], r: ["", "Adding $3$ makes $+6$, not $0$.", "The $3$ is added, not multiplied. Subtracting undoes addition."],
+          show: { 6: [["x", "{}+ 3"], "=", "0"] }, set: { 7: ["-3", "", "-3"] }, act: [7, "Subtract 3 from both sides.", "Subtracting 3 undoes +3."] },
+        { q: "What is $3 - 3$?", c: ["$0$", "$6$", "$3$"], r: ["", "$3 - 3$ is $0$. You added.", "$3 - 3$ leaves nothing: $0$."],
+          set: { 6: [["x", x("{}+ 3")], "=", "0"], 7: [x("-3"), "", "-3"] }, act: [7, null, "Opposites combine to 0."] },
+        { q: "What is $0 - 3$?", c: ["$-3$", "$3$", "$0$"], r: ["", "Check the sign: $0 - 3$ is $-3$.", "You still need to subtract $3$."],
+          set: { 8: ["x", "=", "-3"] }, box: 8, act: [7, null, "Combine, and bring down the rest of the equation."] }
+      ]
+    }
+  };
+
+  var P, i, done, order, open, wrong, pending;
+  // how many of each line's reasons the student has already seen (opened Why? on)
+  var seen = {};
+  var $ = function (id) { return document.getElementById(id); };
+  function shuffle(n) { var a = []; for (var k = 0; k < n; k++) a.push(k); a.sort(function (p, q) { return ((p * 5 + i * 3 + 1) % n) - ((q * 5 + i * 3 + 1) % n); }); return a; }
+  // Every version each line will ever have, and every action it will ever get,
+  // in order. All of them are on the page from the first step (invisible until
+  // their turn), so each line and each action has its room from the start and
+  // nothing moves when one appears.
+  function plan() {
+    var versions = {}, acts = {}, n;
+    for (n in P.first) versions[n] = [{ at: -1, v: P.first[n] }];
+    P.steps.forEach(function (s, k) {
+      for (n in (s.show || {})) (versions[n] = versions[n] || []).push({ at: k - 0.5, v: s.show[n] });
+      for (n in (s.set || {})) (versions[n] = versions[n] || []).push({ at: k, v: s.set[n] });
+      var mine = (acts[s.act[0]] = acts[s.act[0]] || { t: null, at: k, why: [] });
+      if (s.act[1] && !mine.t) { mine.t = s.act[1]; mine.at = k; }
+      if (s.act[2]) mine.why.push({ k: k, w: s.act[2] });
+    });
+    return { versions: versions, acts: acts };
+  }
+  // how far the student is: steps before `now` are answered; a step's "show" lines count once its question is asked
+  function reached(at) { return at < 0 || (Number.isInteger(at) ? (at < i || (at === i && done)) : at - 0.5 <= i - 0 && Math.ceil(at) <= i); }
+  function buttonsHtml(phone) {
+    var h = "";
+    h += '<button class="pill" data-b="back" style="visibility:' + (i > 0 ? "visible" : "hidden") + '">' + (phone ? "← Back" : "← Previous step") + "</button>";
+    h += '<button class="pill over" data-b="over" style="visibility:' + (i > 0 || done ? "visible" : "hidden") + '">↺ Start over</button>';
+    if (phone) h += '<span class="sp"></span>';
+    if (done && i < P.steps.length - 1) h += '<button class="pill next" data-b="next">' + (phone ? "Next →" : "Next step →") + "</button>";
+    if (done && i === P.steps.length - 1) h += '<button class="pill new" data-b="new">' + (phone ? "New problem →" : "Try a new problem →") + "</button>";
+    return h;
+  }
+  function draw(scroll) {
+    var pl = plan(), h = "", last = 1, boxes = {}, pairsShown = 0;
+    P.steps.forEach(function (s, k) { if (k < i || (k === i && done)) { if (s.box) boxes[s.box] = true; if (s.pairs) pairsShown = s.pairs; } });
+    for (var n = 1; n <= P.lines; n++) {
+      var vs = pl.versions[n] || [], cur = -1;
+      vs.forEach(function (v, k) { if (reached(v.at)) cur = k; });
+      if (cur >= 0) last = n;
+      // the three parts of the line; every version sits in the same spot, only the current one shows
+      var cell = function (idx, cls) {
+        return '<span class="' + cls + ' stack">' + vs.map(function (v, k) { return '<span class="ver' + (k === cur ? " cur" : "") + '">' + piece(v.v[idx]) + "</span>"; }).join("") + "</span>";
+      };
+      var pairs = "";
+      if (n === 1 && P.pairs) pairs = '<span class="pairs" style="visibility:' + (pairsShown ? "visible" : "hidden") + '">' + P.pairs.map(function (p, k) { return '<span class="' + (pairsShown === 2 && k === P.pick ? "pick" : "") + '">' + T(p) + "</span>"; }).join("") + "</span>";
+      var earned = function (k) { return k < i || (k === i && done); };
+      var mine = pl.acts[n], acts = "", any = false;
+      if (mine && mine.t) {
+        any = earned(mine.at);
+        if (any) last = Math.max(last, n);
+        var reasons = mine.why.filter(function (w) { return earned(w.k); }).map(function (w) { return w.w; });
+        var fresh = Math.max(0, reasons.length - (seen[n] || 0));
+        var showing = open === String(n) && any && reasons.length;
+        acts = '<div class="a" style="visibility:' + (any ? "visible" : "hidden") + '"><span class="t">' + mine.t + "</span>" +
+          '<button class="why' + (fresh ? " new" : "") + '" data-why="' + n + '" style="visibility:' + (any && reasons.length ? "visible" : "hidden") + '">Why?<span class="dot' + (fresh ? "" : " off") + '"' + (fresh ? ' aria-label="' + fresh + ' new"' : ' aria-hidden="true"') + '></span><span class="cnt' + (fresh ? "" : " off") + '"' + (fresh ? "" : ' aria-hidden="true"') + '>' + (fresh || 1) + " new</span></button>" +
+          (showing ? '<div class="pop"><ul>' + reasons.map(function (r, k) { return '<li class="' + (k >= (seen[n] || 0) - (seen["_open" + n] || 0) ? "" : "") + '">' + r + "</li>"; }).join("") + "</ul></div>" : "") + "</div>";
+      }
+      h += '<div class="row" id="line' + n + '"><div class="math' + (boxes[n] ? " boxed" : "") + '">' + cell(0, "l") + cell(1, "m") + cell(2, "r") + pairs + '</div><div class="acts' + (any ? " has" : "") + '">' + acts + "</div></div>";
+    }
+    $("rows").innerHTML = h;
+    // the answer's box goes around the whole answer
+    Array.prototype.forEach.call(document.querySelectorAll(".math.boxed"), function (m) {
+      var a = m.querySelector(".l .cur").getBoundingClientRect(), b = m.querySelector(".r .cur").getBoundingClientRect(), base = m.getBoundingClientRect();
+      m.style.setProperty("--bx", (a.left - base.left - 10) + "px"); m.style.setProperty("--bw", (b.right - a.left + 20) + "px");
+    });
+    // "right next to the work": the actions start just past the widest line
+    var widest = 0;
+    Array.prototype.forEach.call(document.querySelectorAll(".math"), function (m) { var r = (m.querySelector(".pairs") || m.querySelector(".r")).getBoundingClientRect(); widest = Math.max(widest, r.right - m.getBoundingClientRect().left); });
+    document.documentElement.style.setProperty("--near", Math.ceil(widest + 44) + "px");
+    var s = P.steps[i], w = wrong[i] || {};
+    $("q").innerHTML = mixed(s.q);
+    $("bar").style.width = (100 * (i + (done ? 1 : 0.15)) / P.steps.length) + "%";
+    var box = $("choices"); box.innerHTML = "";
+    order.forEach(function (ci) {
+      var b = document.createElement("button");
+      b.className = "choice" + (done && ci === 0 ? " ok" : "") + (w[ci] ? " no" : "") + (pending !== null && pending !== ci ? " locked" : "");
+      b.innerHTML = mixed(s.c[ci]);
+      b.onclick = function () {
+        if (done) return;
+        if (w[ci]) { pending = pending === ci ? null : (pending === null ? ci : pending); draw(false); return; }
+        if (pending !== null) return;
+        if (ci === 0) { done = true; open = null; draw(true); } else { (wrong[i] = wrong[i] || {})[ci] = true; pending = ci; draw(false); }
+      };
+      box.appendChild(b);
+    });
+    $("red").innerHTML = pending !== null ? '<div class="red">' + mixed(s.r[pending]) + '<br><button id="got">✓ I understand why this option is wrong</button></div>' : "";
+    if (pending !== null) $("got").onclick = function () { pending = null; draw(false); };
+    $("buttons").innerHTML = buttonsHtml(false);
+    $("foot").innerHTML = buttonsHtml(true);
+    holdPinHeight();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-b]"), function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute("data-b");
+        if (k === "next") go(i + 1);
+        else if (k === "back") { i = i - 1; done = true; open = null; pending = null; order = shuffle(P.steps[i].c.length); draw(true); }
+        else { wrong = {}; seen = {}; window.scrollTo({ top: 0, behavior: "smooth" }); go(0); }
+      };
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-why]"), function (b) { b.onclick = function (e) { e.stopPropagation(); var id = b.getAttribute("data-why"); open = open === id ? null : id; if (open) seen[id] = b.closest(".acts") ? countEarned(+id) : 0; draw(false); }; });
+    if (scroll) {
+      var el = $("line" + last);
+      if (el) {
+        var r = el.getBoundingClientRect(), foot = $("foot");
+        var limit = getComputedStyle(foot).display === "none" ? window.innerHeight : foot.getBoundingClientRect().top;
+        if (r.bottom > limit - 12) window.scrollBy({ top: r.bottom - limit + 28, behavior: "smooth" });
+      }
+    }
+  }
+  // On a phone the question area is pinned on top, so it keeps one height for
+  // the whole problem: the tallest of its questions, measured once for each
+  // problem and window width.
+  var pinFor = null;
+  function holdPinHeight() {
+    var box = document.querySelector(".mcq-in");
+    if (window.innerWidth > 900) { box.style.minHeight = ""; pinFor = null; return; }
+    var key = P.title + "|" + box.clientWidth;
+    if (pinFor === key) return;
+    pinFor = key;
+    var probe = document.createElement("div");
+    probe.className = "mcq-in";
+    probe.style.cssText = "position:absolute;visibility:hidden;left:-9999px;top:0;width:" + box.clientWidth + "px";
+    document.body.appendChild(probe);
+    var tallest = 0;
+    P.steps.forEach(function (s) {
+      probe.innerHTML = '<div class="bar"><div></div></div><p class="q">' + mixed(s.q) + '</p><div class="choices">' + s.c.map(function (c) { return '<button class="choice">' + mixed(c) + "</button>"; }).join("") + "</div>";
+      tallest = Math.max(tallest, probe.offsetHeight);
+    });
+    probe.remove();
+    box.style.minHeight = tallest + "px";
+  }
+  function go(n) { i = n; done = false; open = null; pending = null; order = shuffle(P.steps[i].c.length); draw(true); }
+  // how many reasons a line has earned so far
+  function countEarned(n) {
+    var c = 0;
+    P.steps.forEach(function (s, k) { if (s.act[0] === n && s.act[2] && (k < i || (k === i && done))) c++; });
+    return c;
+  }
+  function load(key) { P = PROBLEMS[key]; wrong = {}; seen = {}; $("title").textContent = P.title; $("lede").textContent = P.lede; $("label").textContent = P.label; go(0); }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-split]"), function (b) {
+    b.onclick = function () {
+      var v = b.getAttribute("data-split").split(",");
+      var root = document.documentElement.style; root.setProperty("--work", v[0] + "fr"); root.setProperty("--act", v[1] + "fr"); root.setProperty("--mcq", v[2] + "fr"); root.setProperty("--left", (+v[0] + +v[1]) + "fr");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-split]"), function (o) { o.classList.toggle("on", o === b); });
+      draw(false);
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-near]"), function (b) {
+    b.onclick = function () { document.body.classList.toggle("near", b.getAttribute("data-near") === "1"); Array.prototype.forEach.call(document.querySelectorAll("[data-near]"), function (o) { o.classList.toggle("on", o === b); }); draw(false); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-prob]"), function (b) {
+    b.onclick = function () { Array.prototype.forEach.call(document.querySelectorAll("[data-prob]"), function (o) { o.classList.toggle("on", o === b); }); load(b.getAttribute("data-prob")); };
+  });
+  document.addEventListener("click", function () { if (open) { open = null; draw(false); } });
+  window.addEventListener("resize", function () { pinFor = null; });
+  function size() { $("size").textContent = "Window: " + window.innerWidth + " × " + window.innerHeight + (window.innerWidth <= 900 ? " (phone layout)" : " (computer layout)"); }
+  window.addEventListener("resize", function () { size(); draw(false); }); size();
+  // for checking the model: where every visible piece of work is
+  window.__modelPositions = function () {
+    var out = {};
+    Array.prototype.forEach.call(document.querySelectorAll(".row"), function (row) {
+      Array.prototype.forEach.call(row.querySelectorAll(".ver.cur .katex, .ver.cur .fr > span > .katex"), function (el, k) {
+        var r = el.getBoundingClientRect();
+        out[row.id + ":" + el.textContent + ":" + k] = [Math.round(r.left), Math.round(r.top + window.scrollY)];
+      });
+    });
+    return out;
+  };
+  load("two");
+})();
+</script>
+</body>
+</html>

@@ -340,7 +340,7 @@ Checked in the built-in browser (not Safari) with a temporary script, `public/__
 
 ### Owner decisions, 2026-12-02: the layout to build (replaces "pinned on top" for computers)
 
-The owner tried the question-on-top layout built on 2026-11-30 (commit `5004434`) and did not like it, even for simple skills. Settled instead on a full-size model, `public/__model/index.html` (kept out of git; served by the "redesign-preview" dev server at http://localhost:3100/__model/index.html). Build to the model.
+The owner tried the question-on-top layout built on 2026-11-30 (commit `5004434`) and did not like it, even for simple skills. Settled instead on a full-size model, saved in `docs/layout-model/` (see its README for how to open it). Build to the model.
 
 **Computers (wider than 900px): three columns, 55 / 20 / 25.**
 - Work 55%, actions 20% (in their own column), multiple choice 25% (progress bar, question, choices, then Previous / Start over / Next step under the choices). The multiple-choice column stays in view while a long problem scrolls.
@@ -364,4 +364,4 @@ The owner tried the question-on-top layout built on 2026-11-30 (commit `5004434`
 - The Why? box is as wide as its text needs (up to 320px) and wraps inside; it never covers the multiple choice. If an action and its Why? do not fit on one line, Why? goes under the action.
 - The factor pairs are listed beside the first line, the same size as the work, and take no room from the lines.
 
-**Before calling Phase 5 done:** run the movement check (every piece of every line measured after every click, including wrong picks and opening Why?) and the spill-over check on every skill at 1366 px and 375 px wide. The checks used on the model are `public/__model/movecheck.js` and `public/__model/check.js`.
+**Before calling Phase 5 done:** run the movement check (every piece of every line measured after every click, including wrong picks and opening Why?) and the spill-over check on every skill at 1366 px and 375 px wide. The checks used on the model are in `docs/layout-model/` (`movecheck.js`, `check.js`).
