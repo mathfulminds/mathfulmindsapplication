@@ -337,3 +337,31 @@ Checked in the built-in browser (not Safari) with a temporary script, `public/__
 5. **Height budget.** On a 1366 × 768 Chromebook the pinned part is about 290px for ordinary questions and about 430px when the choices are four number lines, which leaves about 210px of work in view on those steps. On a phone the pinned part is 340 to 510px of an 812px screen. Ask the owner whether number-line choices may sit two by two.
 6. **Browser tests (Playwright) are not added.** Installing `@playwright/test` was stopped by a permission check; the owner has to allow it. The plan's tests (every skill at 1366 × 768 and phone width: no sideways overflow, no line moves) should be ported from `public/__layout_check.js`.
 7. Not looked at yet: the homepage and waitlist demos, "Solve your own problem", the side-by-side substitution page, distribute arrows, Safari.
+
+### Owner decisions, 2026-12-02: the layout to build (replaces "pinned on top" for computers)
+
+The owner tried the question-on-top layout built on 2026-11-30 (commit `5004434`) and did not like it, even for simple skills. Settled instead on a full-size model, `public/__model/index.html` (kept out of git; served by the "redesign-preview" dev server at http://localhost:3100/__model/index.html). Build to the model.
+
+**Computers (wider than 900px): three columns, 55 / 20 / 25.**
+- Work 55%, actions 20% (in their own column), multiple choice 25% (progress bar, question, choices, then Previous / Start over / Next step under the choices). The multiple-choice column stays in view while a long problem scrolls.
+- The red explanation for a wrong pick appears under the choices, with "✓ I understand why this option is wrong"; it disappears after the click, and clicking the crossed-out choice shows it again.
+
+**Phones (900px and narrower):** the multiple choice is pinned on top and keeps the height of the tallest question in the problem; the red explanation lies over the choices (the pinned area never grows); the actions sit under their line; the buttons are pinned at the bottom with short labels ("← Back", "↺ Start over", "Next →", "New problem →"). The owner does not want an App Store app; the website on a phone browser is the phone version.
+
+**Nothing in the work ever moves, not even slightly.** The owner checks this closely. Rules that make it so (each one fixed a real movement in the model):
+- Every line, every version of a line, and every action holds its room from the first step (invisible until its turn).
+- **Division is written on the same line, never as a new line**, exactly as the live site does it: `3x = 15` sits where the top of the fraction will be from the start; the bar and the 3s appear under it; **the "=" stays on the line with 3x and 15 and is never part of the fraction**; the bar sits tight under the numbers. (The live site already does this; keep its way.)
+- A red X is drawn on top of a term and never changes the term's size.
+- The Why? button always keeps room for its "N new" count, so it is the same size whether "new" shows or not.
+- Bold that marks something (the chosen factor pair) is drawn without changing size.
+- Lines are not re-centered against a taller action cell.
+- An equation in a question, choice or red explanation is never split across two lines.
+
+**Actions and Why?**
+- Each line gets ONE short command action, ending in a period: Distribute. / Add … / Subtract … / Multiply … / Divide … / Combine like terms. Other skills add a few: list the factor pairs, factor, set each factor equal to 0, take the square root, swap sides (flip the symbol), graph, substitute, add or subtract the equations, cross multiply. About 15 actions for the whole site.
+- Everything else is a reason inside that line's **Why?**, as **bullet points**, one per reason. A reason is added when its question is answered (so "Opposites combine to 0." is not shown before "What is 5 − 5?" is answered). Example for "Subtract 5 from both sides.": • Subtracting 5 undoes +5. • Opposites combine to 0. • Combine, and bring down the rest of the equation.
+- When a line's Why? has a reason the student has not opened yet, the button turns gold with a dot that pulses a few times and a count ("Why? 1 new"). Opening Why? clears it. Start over clears everything.
+- The Why? box is as wide as its text needs (up to 320px) and wraps inside; it never covers the multiple choice. If an action and its Why? do not fit on one line, Why? goes under the action.
+- The factor pairs are listed beside the first line, the same size as the work, and take no room from the lines.
+
+**Before calling Phase 5 done:** run the movement check (every piece of every line measured after every click, including wrong picks and opening Why?) and the spill-over check on every skill at 1366 px and 375 px wide. The checks used on the model are `public/__model/movecheck.js` and `public/__model/check.js`.
