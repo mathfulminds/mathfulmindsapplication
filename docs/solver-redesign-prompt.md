@@ -322,7 +322,7 @@ Built in `StepSolver.tsx` (one layout for every skill):
 - **Pinned at the bottom of the window** (`.solver-foot`): Previous, Start over, Next step. Each keeps its place whether or not it is showing.
 - **No skill sets its own widths:** `panelRatio` and `questionPanelPadding` are gone from the types and from every skill.
 - **Systems substitution (side):** its two tracks are stacked one above the other.
-- **Shrink to fit:** the grids take their type size from `--solver-fit`. It is measured from how far the work reaches, never goes below 75% (`MIN_FIT`), only gets smaller for one problem at one page width, and is measured again when the math fonts arrive. Systems now hold the column widths of every future line from the first step (`fullRows` is passed to `EquationGrid`).
+- **Shrink to fit:** the grids take their type size from `--solver-fit`. It is measured from how far the work reaches, never goes below 70% (`MIN_FIT`; the owner chose 70% so the longest problems fit on phones), only gets smaller for one problem at one page width, and is measured again when the math fonts arrive. Systems now hold the column widths of every future line from the first step (`fullRows` is passed to `EquationGrid`).
 - **Auto-scroll:** when a newly drawn part of the work is under the buttons or off the bottom, the page scrolls to it smoothly. The first line of a problem counts when the solver is what the page opened on (on a phone the pinned question nearly fills the screen); a solver further down a page (homepage demo) never pulls the page.
 - `npm test`: 325 checks pass. The only snapshot change is the two removed width settings.
 

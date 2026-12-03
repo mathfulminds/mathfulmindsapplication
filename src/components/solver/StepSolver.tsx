@@ -3796,7 +3796,7 @@ function NumberFormPopup({
 }
 
 // The smallest the work is ever drawn, as a share of its normal size.
-const MIN_FIT = 0.75;
+const MIN_FIT = 0.7;
 
 export default function StepSolver({
   generate,
@@ -3883,7 +3883,7 @@ export default function StepSolver({
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, []);
-  // Work that is too wide for the page is drawn smaller - never below 75% -
+  // Work that is too wide for the page is drawn smaller - never below 70% -
   // and at ONE size for the whole problem: every line the problem will show
   // holds its width from the first step, so the size is known then and does
   // not change partway through. (The grids take their type size from
