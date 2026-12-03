@@ -1385,10 +1385,16 @@ function diamondShape(w: number, h: number) {
 }
 
 const TERMRUN_PREFIX = "TERMRUN:";
-type TermRunLayout = { m: number[]; trail: number; scale: number };
+type TermRunLayout = { m: number[]; trail: number[]; scale: number; b: number[]; gap: number };
 // (the work's lines are rebuilt on every step, so a finished layout is
 // remembered here - a rebuilt line starts already in place)
 const termRunCache = new Map<string, TermRunLayout>();
+// An expression's terms, each spaced just far enough from the next for the
+// shape drawn around it. On a phone (a narrow solver) a long expression is
+// split onto as many lines as it needs - each line as full as it can be,
+// the terms in their order, a term's sign staying with it - with room
+// between the lines for the shapes. The split depends only on the terms and
+// the width, so it is the same on every step and nothing moves.
 function TermRun({ payload }: { payload: string }) {
   const { t, s } = JSON.parse(payload) as { t: string[]; s: string[] };
   const ref = useRef<HTMLSpanElement | null>(null);
@@ -1397,7 +1403,7 @@ function TermRun({ payload }: { payload: string }) {
     const el = ref.current;
     if (!el) return;
     const cur = lay?.scale ?? 1;
-    const kids = Array.from(el.children) as HTMLElement[];
+    const kids = Array.from(el.querySelectorAll<HTMLElement>("[data-term]"));
     // each term's own glyphs (the tagged spans), unscaled
     const boxes = kids.map((k) => {
       const bs = Array.from(k.querySelectorAll<HTMLElement>("span"))
@@ -1409,7 +1415,15 @@ function TermRun({ payload }: { payload: string }) {
     });
     if (boxes.some((b) => !b)) return;
     const bx = boxes as { l: number; r: number; t: number; b: number }[];
-    const H = (Math.max(...bx.map((b) => b.b)) - Math.min(...bx.map((b) => b.t))) / cur;
+    // the height of a line of terms (the tallest line, when there are several)
+    const lineOf = kids.map((k) => k.parentElement);
+    const H =
+      Math.max(
+        ...Array.from(new Set(lineOf)).map((ln) => {
+          const own = bx.filter((_b, i) => lineOf[i] === ln);
+          return Math.max(...own.map((b) => b.b)) - Math.min(...own.map((b) => b.t));
+        })
+      ) / cur;
     const P = 3;
     const hb = H / 2 + P;
     const ext = bx.map((b, i) => {
@@ -1434,26 +1448,63 @@ function TermRun({ payload }: { payload: string }) {
     // (glyph edges sit a little inside each piece; measured, not assumed)
     const inset = bx.map((b, i) => ({ l: (b.l - kids[i].getBoundingClientRect().left) / cur, r: (kids[i].getBoundingClientRect().right - b.r) / cur }));
     const GAP = 6;
+    const lead = (i: number) => ext[i] + 2 - inset[i].l; // room before a term that starts a line
+    const tail = (i: number) => ext[i] + 2 - inset[i].r; // room after a term that ends one
     // the same small gap between every pair of shapes (outline to outline)
-    const m = ext.map((e, i) => (i === 0 ? e + 2 - inset[0].l : ext[i - 1] + e + GAP - inset[i - 1].r - inset[i].l));
-    const trail = ext[ext.length - 1] + 2 - inset[inset.length - 1].r;
-    const natural = kids.reduce((sum, k) => sum + k.getBoundingClientRect().width / cur, 0) + m.reduce((a, b) => a + b, 0) + trail;
-    // fit the space the work has (the card's work side, less its padding)
+    const between = (i: number) => ext[i - 1] + ext[i] + GAP - inset[i - 1].r - inset[i].l;
+    const widths = kids.map((k) => k.getBoundingClientRect().width / cur);
+    // where each new line starts (a narrow solver only)
+    const breaks: number[] = [];
+    const wrap = el.closest(".solver-wrap") as HTMLElement | null;
+    const box = el.closest("[data-fit-box]") as HTMLElement | null;
+    if (wrap && box && wrap.clientWidth <= 819) {
+      const right = box.getBoundingClientRect().left + box.clientWidth - parseFloat(getComputedStyle(box).paddingRight);
+      const avail = (right - el.getBoundingClientRect().left) / cur - 2;
+      let used = 0;
+      widths.forEach((w, i) => {
+        if (i > 0 && used + between(i) + w + tail(i) > avail) {
+          breaks.push(i);
+          used = lead(i) + w;
+        } else used += (i === 0 ? lead(i) : between(i)) + w;
+      });
+    }
+    const starts = new Set([0, ...breaks]);
+    const m = widths.map((_w, i) => (starts.has(i) ? lead(i) : between(i)));
+    const ends = [...breaks.map((k) => k - 1), widths.length - 1];
+    const trail = ends.map((i) => tail(i));
+    // room between lines for the shapes: the most any shape reaches above
+    // its line, plus the most any reaches below
+    const reach = s.map((sh) =>
+      sh === "circle" ? [hb * 1.05 - H / 2, hb * 1.05 - H / 2]
+      : sh === "box" ? [P, P]
+      : sh === "triangle" ? [1.4 * H, 2]
+      : sh === "diamond" ? [diamondShape(0, H).H - H / 2, diamondShape(0, H).H - H / 2]
+      : sh === "line" ? [0, 5 + 3 * 3.5 + 2]
+      : [0, 0]
+    );
+    const gap = breaks.length ? Math.max(...reach.map((r) => r[0])) + Math.max(...reach.map((r) => r[1])) + 8 : 0;
     const panel = el.closest(".step-solver-panel-left") as HTMLElement | null;
-    const avail = panel ? panel.clientWidth - 56 - 40 : Infinity;
-    const scale = Math.min(1, Math.max(0.45, avail / natural));
-    const next = { m: m.map((v) => Math.round(v * 10) / 10), trail: Math.round(trail * 10) / 10, scale: Math.round(scale * 100) / 100 };
+    const natural = widths.reduce((sum, w) => sum + w, 0) + m.reduce((x, y) => x + y, 0) + trail.reduce((x, y) => x + y, 0);
+    const availOld = panel ? panel.clientWidth - 56 - 40 : Infinity;
+    const scale = Math.min(1, Math.max(0.45, availOld / natural));
+    const r1 = (v: number) => Math.round(v * 10) / 10;
+    const next = { m: m.map(r1), trail: trail.map(r1), scale: Math.round(scale * 100) / 100, b: breaks, gap: Math.ceil(gap) };
     // (only a real change: measuring at a smaller size rounds a little
     // differently, and chasing that would never settle)
     const differs =
       !lay ||
       Math.abs(next.scale - lay.scale) > 0.015 ||
-      Math.abs(next.trail - lay.trail) > 1 ||
+      next.b.join() !== lay.b.join() ||
+      Math.abs(next.gap - lay.gap) > 1 ||
+      next.trail.length !== lay.trail.length ||
+      next.trail.some((v, i) => Math.abs(v - (lay.trail[i] ?? 0)) > 1) ||
       next.m.some((v, i) => Math.abs(v - (lay.m[i] ?? 0)) > 1);
+    // (while a new layout is on its way, the work's size isn't measured)
     if (differs) {
+      el.setAttribute("data-termrun-pending", "");
       termRunCache.set(payload, next);
       setLay(next);
-    }
+    } else el.removeAttribute("data-termrun-pending");
   });
   // once the terms move into place, the marks drawn over them are measured
   // again (AnchoredEquation listens for this)
@@ -1465,11 +1516,17 @@ function TermRun({ payload }: { payload: string }) {
     }
   }, [lay]);
   const sc = lay?.scale ?? 1;
+  const starts = [0, ...(lay?.b ?? [])];
+  const lines = starts.map((st, k) => t.map((_x, i) => i).slice(st, starts[k + 1] ?? t.length));
   return (
-    <span ref={ref} style={{ display: "inline-flex", alignItems: "baseline", fontSize: `${sc}em`, paddingRight: (lay?.trail ?? 0) * sc }}>
-      {t.map((tex, i) => (
-        <span key={i} style={{ marginLeft: (lay?.m[i] ?? 8) * sc }}>
-          <InlineMath math={tex} />
+    <span ref={ref} style={{ display: "inline-flex", flexDirection: "column", alignItems: "flex-start", rowGap: (lay?.gap ?? 0) * sc, fontSize: `${sc}em` }}>
+      {lines.map((idx, k) => (
+        <span key={k} style={{ display: "inline-flex", alignItems: "baseline", paddingRight: (lay?.trail[k] ?? 0) * sc }}>
+          {idx.map((i) => (
+            <span key={i} data-term="" style={{ marginLeft: (lay?.m[i] ?? 8) * sc }}>
+              <InlineMath math={t[i]} />
+            </span>
+          ))}
         </span>
       ))}
     </span>
@@ -3128,14 +3185,20 @@ function AnchoredEquation({
       // every shape is the same height: the line's own top and bottom
       const lineTop = Math.min(...found.map((r) => r.t));
       const lineBottom = Math.max(...found.map((r) => r.b));
-      const cy = (lineTop + lineBottom) / 2;
       const P = 3;
-      const hb = (lineBottom - lineTop) / 2 + P;
       let hi = lineTop;
       let lo = lineBottom;
+      // (an expression split onto several lines: every shape is the height
+      // of its own line, centered on it)
+      const sameLine = (r: { t: number; b: number }) => found.filter((o) => o.t < r.b && o.b > r.t);
       rects.forEach((r, t) => {
         const kind = spec.kinds[t];
         if (!r || kind < 0) return;
+        const own = sameLine(r);
+        const lt = Math.min(...own.map((o) => o.t));
+        const lb = Math.max(...own.map((o) => o.b));
+        const cy = (lt + lb) / 2;
+        const hb = (lb - lt) / 2 + P;
         const color = spec.colors[kind];
         const cx = (r.l + r.r) / 2;
         const ha = (r.r - r.l) / 2 + P;
@@ -3144,7 +3207,7 @@ function AnchoredEquation({
           // (in this mode, "degrees" is each kind's number of lines)
           const n = spec.degrees[kind];
           for (let j = 0; j < n; j++) {
-            const y = lineBottom + 5 + j * 3.5;
+            const y = lb + 5 + j * 3.5;
             d += `M ${f(r.l)} ${f(y)} H ${f(r.r)} `;
             lo = Math.max(lo, y + 2);
           }
@@ -3163,13 +3226,13 @@ function AnchoredEquation({
           lo = Math.max(lo, y1);
         } else if (kind === 2) {
           // apex up; the term fits inside with room to spare
-          const tri = triangleShape(r.r - r.l, lineBottom - lineTop);
-          const baseY = lineBottom + tri.below, apexY = lineTop - tri.above, half = tri.half;
+          const tri = triangleShape(r.r - r.l, lb - lt);
+          const baseY = lb + tri.below, apexY = lt - tri.above, half = tri.half;
           d = `M ${f(cx)} ${f(apexY)} L ${f(cx + half)} ${f(baseY)} L ${f(cx - half)} ${f(baseY)} Z`;
           hi = Math.min(hi, apexY);
           lo = Math.max(lo, baseY);
         } else {
-          const { W, H } = diamondShape(r.r - r.l, lineBottom - lineTop);
+          const { W, H } = diamondShape(r.r - r.l, lb - lt);
           d = `M ${f(cx)} ${f(cy - H)} L ${f(cx + W)} ${f(cy)} L ${f(cx)} ${f(cy + H)} L ${f(cx - W)} ${f(cy)} Z`;
           hi = Math.min(hi, cy - H);
           lo = Math.max(lo, cy + H);
@@ -3903,6 +3966,8 @@ export default function StepSolver({
         if (box.clientWidth > 0 && box.scrollWidth > 0) ratio = Math.min(ratio, box.clientWidth / box.scrollWidth);
       });
       if (!isFinite(ratio)) return;
+      // (an expression still placing its terms is measured once it has)
+      if (work.querySelector("[data-termrun-pending]")) return;
       const width = work.clientWidth;
       // a new problem or a new page width starts again from full size
       const fresh = !fitFor.current || fitFor.current.instance !== instance || fitFor.current.width !== width;
@@ -3927,9 +3992,11 @@ export default function StepSolver({
     watcher.observe(work);
     work.querySelectorAll<HTMLElement>("[data-fit-content]").forEach((c) => watcher.observe(c));
     window.addEventListener("resize", measure);
+    window.addEventListener("termrun-layout", measure);
     return () => {
       watcher.disconnect();
       window.removeEventListener("resize", measure);
+      window.removeEventListener("termrun-layout", measure);
     };
   });
   // The actions and Why? reasons of each line (see lineNotes), where each
