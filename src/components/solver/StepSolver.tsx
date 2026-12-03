@@ -2722,6 +2722,8 @@ function AnchoredEquation({
       const left = grid.getBoundingClientRect().left;
       let min = 0;
       grid.querySelectorAll<HTMLElement>(".katex, [data-caption]").forEach((el) => {
+        // (a copy that only holds a line's height sits nowhere in particular sideways)
+        if (el.closest("[data-height-only]")) return;
         const r = el.getBoundingClientRect();
         if (r.width > 0) min = Math.min(min, r.left - left);
       });
@@ -3247,10 +3249,15 @@ function AnchoredEquation({
     const align = side === "left" ? "right" : "left";
     // Only real equation lines size the columns - an annotation line under
     // them never widens them (that would open gaps in the line above).
-    const versions = groupSlots[group]
+    const versionsWithSlot = groupSlots[group]
       .filter((id) => !isAnnotationSlot(id))
-      .flatMap((id) => slotVersions[id] ?? [])
-      .filter((r) => r.caption === undefined);
+      .flatMap((id) => (slotVersions[id] ?? []).map((r) => ({ r, id })))
+      .filter(({ r }) => r.caption === undefined);
+    const versions = versionsWithSlot.map(({ r }) => r);
+    // (each copy is drawn the way its line will really be drawn - a line
+    // that later gets a fraction keeps room under each number - so it's as
+    // wide as the real line will be)
+    const versionSlot = versionsWithSlot.map(({ id }) => id);
     const isAnnotation = !!slotId && isAnnotationSlot(slotId);
     // Lined-up columns (compound inequalities): on the right side, a term
     // in the column just before an inequality sign hugs that sign.
@@ -3296,8 +3303,8 @@ function AnchoredEquation({
             // the second of its two columns instead, so that on the lines
             // below, "2x" and the "- 2" after it stay right together)
             wideInSecond(v, cols[i - 1]) ? (
-              <div key={`p-${vi}-${c}`} aria-hidden="true" style={{ gridRow: 1, gridColumn: i + 1, height: 0, overflow: "hidden", visibility: "hidden", whiteSpace: "nowrap" }}>
-                <Cell math={startsTerm(v.cells, cols[i - 1], cols) ? naturalSign(texSpacing(v.cells[cols[i - 1]] ?? "")) : spaceJoiningSign(texSpacing(v.cells[cols[i - 1]] ?? ""))} color="var(--ink)" align={align} />
+              <div key={`p-${vi}-${c}`} aria-hidden="true" style={{ gridRow: 1, gridColumn: i + 1, height: 0, overflow: "hidden", visibility: "hidden", whiteSpace: "nowrap", minWidth: "max-content" }}>
+                <Cell math={topify(startsTerm(v.cells, cols[i - 1], cols) ? naturalSign(texSpacing(v.cells[cols[i - 1]] ?? "")) : spaceJoiningSign(texSpacing(v.cells[cols[i - 1]] ?? "")), versionSlot[vi], cols[i - 1])} color="var(--ink)" align={align} />
               </div>
             ) : null
           ) : wideInSecond(v, c) ? null : v.noWidthCols?.includes(c) ? (
@@ -3320,7 +3327,7 @@ function AnchoredEquation({
                 ...(alignFor(c, spans(v, c) ? 2 : 1) === "right" ? { justifySelf: "end", display: "flex", justifyContent: "flex-end" } : { justifySelf: "start" }),
               }}
             >
-              <Cell math={startsTerm(v.cells, c, cols) ? naturalSign(texSpacing(v.cells[c] ?? "")) : spaceJoiningSign(texSpacing(v.cells[c] ?? ""))} color="var(--ink)" align={align} />
+              <Cell math={topify(startsTerm(v.cells, c, cols) ? naturalSign(texSpacing(v.cells[c] ?? "")) : spaceJoiningSign(texSpacing(v.cells[c] ?? "")), versionSlot[vi], c)} color="var(--ink)" align={align} />
             </div>
           ) : (
             <div
@@ -3330,10 +3337,10 @@ function AnchoredEquation({
               // column only: all of its width goes to the term's column, so
               // the next column (a "+ 1") stays tight and a lone "x" above
               // or below still sits right against it.
-              style={{ gridRow: 1, gridColumn: i + 1, height: 0, overflow: "hidden", visibility: "hidden", whiteSpace: "nowrap" }}
+              style={{ gridRow: 1, gridColumn: i + 1, height: 0, overflow: "hidden", visibility: "hidden", whiteSpace: "nowrap", minWidth: "max-content" }}
             >
               <Cell
-                math={startsTerm(v.cells, c, cols) ? naturalSign(texSpacing(v.cells[c] ?? "")) : spaceJoiningSign(texSpacing(v.cells[c] ?? ""))}
+                math={topify(startsTerm(v.cells, c, cols) ? naturalSign(texSpacing(v.cells[c] ?? "")) : spaceJoiningSign(texSpacing(v.cells[c] ?? "")), versionSlot[vi], c)}
                 color="var(--ink)"
                 align={align}
               />
@@ -3351,6 +3358,7 @@ function AnchoredEquation({
               <div
                 key={`h-${vi}-${c}`}
                 aria-hidden="true"
+                data-height-only=""
                 style={{ gridRow: 1, gridColumn: i + 1, width: 0, overflow: "hidden", visibility: "hidden", paddingTop: padTop || undefined, paddingBottom: padBottom || undefined }}
               >
                 <Cell math={topify(texSpacing(v.cells[c] ?? ""), slotId, c)} color="var(--ink)" align={align} />
@@ -3414,7 +3422,7 @@ function AnchoredEquation({
                       <div aria-hidden="true" style={{ height: 0, overflow: "hidden", visibility: "hidden", whiteSpace: "nowrap" }}>
                         <Cell math={texSpacing(ref)} color="var(--ink)" align="left" />
                       </div>
-                      <div aria-hidden="true" style={{ width: 0, overflow: "hidden", visibility: "hidden", whiteSpace: "nowrap" }}>
+                      <div aria-hidden="true" data-height-only="" style={{ width: 0, overflow: "hidden", visibility: "hidden", whiteSpace: "nowrap" }}>
                         <Cell math={tightSign(texSpacing(row.cells[c] ?? ""))} color={row.successCols?.includes(c) ? "var(--green)" : color} align="right" />
                       </div>
                       <div style={{ position: "absolute", right: 0, top: 0, whiteSpace: "nowrap" }}>
@@ -3443,7 +3451,7 @@ function AnchoredEquation({
                         <Cell math={naturalSign(texSpacing(numberAbove))} color="var(--ink)" align="left" />
                       </div>
                       {/* (holds the line's height; takes no width) */}
-                      <div aria-hidden="true" style={{ width: 0, overflow: "hidden", visibility: "hidden", whiteSpace: "nowrap" }}>
+                      <div aria-hidden="true" data-height-only="" style={{ width: 0, overflow: "hidden", visibility: "hidden", whiteSpace: "nowrap" }}>
                         {noteCell}
                       </div>
                       {/* as wide as the number above plus room for a sign in
@@ -3586,14 +3594,17 @@ function AnchoredEquation({
           />
         ))}
         {/* Probe: one invisible copy of each group's two sides, so the
-            space on each side of "=" is the widest it will ever be. */}
+            space on each side of "=" is the widest it will ever be.
+            (minWidth: max-content - a clipped box may otherwise be squeezed
+            when the work is close to the width of the page, and the work
+            would then measure as fitting when it doesn't.) */}
         {groups.map((g) => (
-          <div key={`pl-${g}`} aria-hidden="true" style={{ gridRow: 1, gridColumn: 1, height: 0, overflow: "hidden", visibility: "hidden" }}>
+          <div key={`pl-${g}`} aria-hidden="true" style={{ gridRow: 1, gridColumn: 1, height: 0, overflow: "hidden", visibility: "hidden", minWidth: "max-content" }}>
             <SideBlock group={g} side="left" probeOnly />
           </div>
         ))}
         {groups.map((g) => (
-          <div key={`pr-${g}`} aria-hidden="true" style={{ gridRow: 1, gridColumn: 3, height: 0, overflow: "hidden", visibility: "hidden" }}>
+          <div key={`pr-${g}`} aria-hidden="true" style={{ gridRow: 1, gridColumn: 3, height: 0, overflow: "hidden", visibility: "hidden", minWidth: "max-content" }}>
             <SideBlock group={g} side="right" probeOnly />
           </div>
         ))}
@@ -3895,6 +3906,10 @@ export default function StepSolver({
       const width = work.clientWidth;
       // a new problem or a new page width starts again from full size
       const fresh = !fitFor.current || fitFor.current.instance !== instance || fitFor.current.width !== width;
+      // once the student has picked an answer the size is settled for this
+      // problem: a moment mid-redraw that measures wide must not shrink the
+      // work they are looking at
+      if (!fresh && (selected !== null || furthestStepIndex > 0)) return;
       fitFor.current = { instance, width };
       setFit((was) => {
         const from = fresh ? 1 : was;
