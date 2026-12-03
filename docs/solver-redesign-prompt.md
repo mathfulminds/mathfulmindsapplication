@@ -365,3 +365,12 @@ The owner tried the question-on-top layout built on 2026-11-30 (commit `5004434`
 - The factor pairs are listed beside the first line, the same size as the work, and take no room from the lines.
 
 **Before calling Phase 5 done:** run the movement check (every piece of every line measured after every click, including wrong picks and opening Why?) and the spill-over check on every skill at 1366 px and 375 px wide. The checks used on the model are in `docs/layout-model/` (`movecheck.js`, `check.js`).
+
+### Phase 5 build, 2026-12-02 (side-by-side layout): built, waiting for the owner
+
+- Built in `StepSolver.tsx` to the approved model: three columns on computers (work 55 / actions 20 / multiple choice 25, the multiple choice sticky with Previous / Start over / Next under the choices); the phone layout (question pinned on top, buttons pinned at the bottom, each action under its line) switches by the solver's own width (a container query, under 820px), so demos in narrow spots use it too. The green explanation under the choices is gone.
+- Actions and Why?: `src/lib/display/lineNotes.ts` works out one short action per line (operation choices turned into commands, plus a short table for decisions) and turns each step's `explanationOnCorrect` into a Why? bullet, until the owner's reviewed wording replaces it. Gold "N new" marker; the button keeps its size.
+- Systems (`EquationGrid`) now hold every future line's height and width from the first step (an offscreen height probe; the bold line's width; the distribute-arrow headroom), and a line's pieces sit at the top of its room, so a number that gains a bar stays put.
+- Checked with `public/__layout_check.js` (kept out of git) in the built-in browser, not Safari: every practice page at 1366 x 768 (both quadratics methods) - nothing moved, nothing reached the multiple choice, no new line left out of view. At 375 wide: two-step, quadratics, both systems, compound and one-step inequalities pass, except **quadratics (9-13px) and combining like terms in expressions (25px) are still too wide at the 75% floor**; wrapping past the floor is not built - ask the owner.
+- `npm test`: 325 pass. Lint: same 8 errors as before.
+- The Mac's disk was 99% full (2.4 GB free) on 2026-12-02; the session ended during the last re-check.

@@ -7,6 +7,7 @@ import { InlineMath as KatexInlineMath } from "react-katex";
 import "katex/dist/katex.min.css";
 import { autoMath } from "@/lib/display/autoMath";
 import { signChoices } from "@/lib/display/signChoices";
+import { lineNotes } from "@/lib/display/lineNotes";
 import { applyNumberForms, firstSwitchableNumber, formsOfNumber, lastSwitchableTag } from "@/lib/display/numberForms";
 import type { NumberForm } from "@/lib/display/numberForms";
 import type { DistributeVisual, GridRow, PairedGridRow, SolverInstance, SolverStep, SideList } from "@/lib/skills/types";
@@ -1954,6 +1955,7 @@ function EquationGrid({
   fullRows,
   fullSlotIds,
   boldSlotId,
+  everBoldSlotId,
   eqColumnIndex,
   columnCount,
   distributeAnnotations,
@@ -1970,6 +1972,8 @@ function EquationGrid({
   fullRows?: (GridRow | PairedGridRow)[];
   fullSlotIds?: string[];
   boldSlotId?: string | null;
+  // the line that turns bold partway through (its bold width is held from the start)
+  everBoldSlotId?: string | null;
   eqColumnIndex: number;
   columnCount?: number;
   distributeAnnotations?: ComputedAnnotation[];
@@ -2017,9 +2021,10 @@ function EquationGrid({
   // keeps them from adding any vertical space of their own, even when
   // their content (e.g. a stacked fraction) is taller than row 1's own
   // actual content.
-  function renderSizingProbe(flowFullRows: (GridRow | PairedGridRow)[] | undefined) {
+  function renderSizingProbe(flowFullRows: (GridRow | PairedGridRow)[] | undefined, flowFullIds?: string[]) {
     if (!flowFullRows) return null;
     return flowFullRows.flatMap((row, rowIndex) => {
+      const willBold = !!everBoldSlotId && flowFullIds?.[rowIndex] === everBoldSlotId;
       if (isPairedRow(row)) {
         // A paired row's two equations (eq1/eq2) share the SAME column
         // structure as every regular row in this same flow (that's what
@@ -2039,7 +2044,7 @@ function EquationGrid({
               whiteSpace: "nowrap",
             }}
           >
-            <Cell math={cellValue} color="var(--ink)" align={termAlign} />
+            <Cell math={willBold ? boldWrapCell(cellValue) : cellValue} color="var(--ink)" align={termAlign} />
           </div>
         ));
       }
@@ -2057,7 +2062,7 @@ function EquationGrid({
             whiteSpace: "nowrap",
           }}
         >
-          <Cell math={cellValue} color="var(--ink)" align={termAlign} />
+          <Cell math={willBold ? boldWrapCell(cellValue) : cellValue} color="var(--ink)" align={termAlign} />
         </div>
       ));
     });
@@ -2070,7 +2075,8 @@ function EquationGrid({
   // logic, since each track needs its own genuinely separate grid
   // (its own column-width calculation), not just a visual split of one
   // shared grid.
-  function renderRowFlow(flowRows: (GridRow | PairedGridRow)[], flowSlotIds: string[]) {
+  // (probing: drawing the height probe's copies, which carry no slot or box names)
+  function renderRowFlow(flowRows: (GridRow | PairedGridRow)[], flowSlotIds: string[], indexBase = 0, probing = false) {
     return flowRows.flatMap((row, rowIndex) => {
       const slotId = flowSlotIds[rowIndex];
 
@@ -2078,7 +2084,7 @@ function EquationGrid({
         return [
           <div
             key={`${rowIndex}-caption`}
-            data-row-slot={slotId}
+            data-row-slot={probing ? undefined : slotId}
             style={{
               gridColumn: `1 / span ${totalGridColumns(eqColumnIndex, columnCount)}`,
               textAlign: "center",
@@ -2125,8 +2131,8 @@ function EquationGrid({
             return (
               <div
                 key={`${rowKey}-${colIndex}`}
-                data-row-slot={slotIdForRow}
-                data-box-key={boxKey}
+                data-row-slot={probing ? undefined : slotIdForRow}
+                data-box-key={probing ? undefined : boxKey}
                 style={{
                   textAlign: "center",
                   color: "var(--ink-soft)",
@@ -2140,7 +2146,7 @@ function EquationGrid({
             );
           }
           return (
-            <div key={`${rowKey}-${colIndex}`} data-row-slot={slotIdForRow} data-box-key={boxKey} style={style}>
+            <div key={`${rowKey}-${colIndex}`} data-row-slot={probing ? undefined : slotIdForRow} data-box-key={probing ? undefined : boxKey} style={style}>
               <Cell math={displayValue} color={color} align={alignFor(colIndex)} />
             </div>
           );
@@ -2188,7 +2194,7 @@ function EquationGrid({
             return (
               <div
                 key={`${rowKey}-${colIndex}`}
-                data-row-slot={slotIdForRow}
+                data-row-slot={probing ? undefined : slotIdForRow}
                 style={{ gridColumn: `${colIndex + 1} / span 2`, ...style }}
               >
                 <DistributeDiagram
@@ -2214,13 +2220,13 @@ function EquationGrid({
           // instead of the two falling out of alignment with each other.
           const paddedStyle = { paddingTop: anyArcsShown ? 34 : 0, ...style };
           return colIndex === eqColumnIndex ? (
-            <div key={`${rowKey}-${colIndex}`} data-row-slot={slotIdForRow} style={paddedStyle}>
+            <div key={`${rowKey}-${colIndex}`} data-row-slot={probing ? undefined : slotIdForRow} style={paddedStyle}>
               <div style={{ textAlign: "center", color: "var(--ink-soft)", fontSize: 18, whiteSpace: "nowrap" }}>
                 {cellValue.length > 0 ? <InlineMath math={cellValue} /> : null}
               </div>
             </div>
           ) : (
-            <div key={`${rowKey}-${colIndex}`} data-row-slot={slotIdForRow} style={paddedStyle}>
+            <div key={`${rowKey}-${colIndex}`} data-row-slot={probing ? undefined : slotIdForRow} style={paddedStyle}>
               <Cell math={cellValue} color={color} align={alignFor(colIndex)} />
             </div>
           );
@@ -2231,12 +2237,12 @@ function EquationGrid({
         const eq1Ann = eq1Annotation?.targetSlotId === slotId ? eq1Annotation : undefined;
         const eq2Ann = eq2Annotation?.targetSlotId === slotId ? eq2Annotation : undefined;
 
-        if (rowIndex === 0 && pairedLayout === "sideBySide") {
+        if (indexBase + rowIndex === 0 && pairedLayout === "sideBySide") {
           function miniGrid(cells: readonly string[], color: string, key: string) {
             return (
               <div
                 key={key}
-                data-row-slot={slotId}
+                data-row-slot={probing ? undefined : slotId}
                 style={{ display: "grid", gridTemplateColumns: `repeat(${cells.length}, auto)`, columnGap: 10, alignItems: "center" }}
               >
                 {cells.map((cellValue, colIndex) =>
@@ -2281,6 +2287,94 @@ function EquationGrid({
       const matchingAnnotations = (distributeAnnotations ?? []).filter((a) => a.targetSlotId === slotId);
       return renderCellsOrArrow(row.cells, `${rowIndex}`, color, matchingAnnotations, slotId, row.marginBottom, !!arcReserveKeys?.has(`${slotId}|`), row.highlight === "success" || isSolvedValue(row.cells) ? `${slotId}` : undefined);
     });
+  }
+
+  // Every version of every line, drawn invisibly off to the side, each in its
+  // own little grid, and measured: each line of the work then holds the
+  // height of its tallest version from the first step (gridTemplateRows), so
+  // a line that changes - gains a fraction, the multiplier marks - changes in
+  // place and never pushes the lines under it down. (The same idea as the
+  // width probe above, for heights.)
+  const heightProbeRef = useRef<HTMLDivElement | null>(null);
+  const [reservedHeights, setReservedHeights] = useState<Record<string, number[]>>({});
+  const heldFor = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    const probe = heightProbeRef.current;
+    if (!probe) return;
+    const measure = () => {
+      const next: Record<string, number[]> = {};
+      probe.querySelectorAll<HTMLElement>("[data-probe-key]").forEach((grid) => {
+        const key = grid.dataset.probeKey!;
+        const tracks = getComputedStyle(grid).gridTemplateRows.split(" ").map(parseFloat).filter((n) => !isNaN(n));
+        const was = next[key] ?? [];
+        next[key] = tracks.map((t, k) => Math.max(Math.ceil(t * 10) / 10, was[k] ?? 0)).concat(was.slice(tracks.length));
+      });
+      // (for one problem a held height only ever grows: a line drawn a little
+      // shorter at some moment - say while its arrows show - never pulls the
+      // lines under it up)
+      const problemKey = (fullSlotIds ?? []).join("|");
+      const same = heldFor.current === problemKey;
+      heldFor.current = problemKey;
+      setReservedHeights((prev) => {
+        const merged: Record<string, number[]> = { ...next };
+        if (same) for (const k of Object.keys(prev)) merged[k] = (next[k] ?? []).map((h, i) => Math.max(h, prev[k][i] ?? 0)).concat(prev[k].slice((next[k] ?? []).length));
+        return JSON.stringify(prev) === JSON.stringify(merged) ? prev : merged;
+      });
+    };
+    measure();
+    // (the math fonts arrive a moment after the first drawing)
+    const watcher = new ResizeObserver(measure);
+    probe.querySelectorAll<HTMLElement>("[data-probe-key]").forEach((grid) => watcher.observe(grid));
+    return () => watcher.disconnect();
+  });
+  function renderHeightProbe(flows: { name: string; rows: (GridRow | PairedGridRow)[]; ids: string[] }[]) {
+    const out = (
+      <div
+        ref={heightProbeRef}
+        data-height-probe=""
+        aria-hidden="true"
+        style={{ position: "absolute", left: -100000, top: 0, visibility: "hidden", pointerEvents: "none" }}
+      >
+        {flows.flatMap((f) =>
+          f.rows.map((row, i) => (
+            <div
+              key={`${f.name}-${i}`}
+              data-probe-key={`${f.name}|${f.ids[i]}`}
+              style={{
+                display: "grid",
+                gridTemplateColumns: `repeat(${totalGridColumns(eqColumnIndex, columnCount)}, auto)`,
+                width: "max-content",
+                columnGap: 10,
+                rowGap: "var(--line-gap, 20px)",
+                alignItems: "start",
+                fontSize: "calc(20px * var(--solver-fit, 1))",
+              }}
+            >
+              {renderRowFlow([row], [f.ids[i]], f.ids[i] === "__initial__" ? 0 : 1, true)}
+            </div>
+          ))
+        )}
+      </div>
+    );
+    return out;
+  }
+  // each shown line's height, held from the first step (a pair of equations is two grid rows).
+  // The grid's first row is the width probe's (zero height): the lines start on the second.
+  // Every line the flow will EVER show gets its track from the first step (in
+  // the order the lines appear), so a new line fills room that was already
+  // there and pushes nothing down - not even a second track stacked under it.
+  function heldRows(flow: string, allRows: (GridRow | PairedGridRow)[], allIds: string[], hasWidthProbe = true): string {
+    const firstSeen = new Map<string, GridRow | PairedGridRow>();
+    allIds.forEach((id, i) => {
+      if (!firstSeen.has(id)) firstSeen.set(id, allRows[i]);
+    });
+    return (hasWidthProbe ? "auto " : "") + [...firstSeen.entries()]
+      .map(([id, row], i) => {
+        const held = reservedHeights[`${flow}|${id}`] ?? [];
+        const tracks = isPairedRow(row) && !(pairedLayout === "sideBySide" && i === 0) ? 2 : 1;
+        return Array.from({ length: tracks }, (_, k) => (held[k] ? `minmax(${held[k]}px, auto)` : "auto")).join(" ");
+      })
+      .join(" ");
   }
 
   const connectorsToRender = (rowConnectors ?? []).filter((rc) => slotIds.includes(rc.fromSlotId) && slotIds.includes(rc.toSlotId));
@@ -2329,13 +2423,21 @@ function EquationGrid({
     // split fed into its own sizing probe below, not one shared set.
     const {
       left: fullLeftRows,
+      leftI: fullLeftIds,
       right: fullRightRows,
+      rightI: fullRightIds,
       rest: fullUnassignedRows,
+      restI: fullUnassignedIds,
     } = splitByTrack(fullRows ?? [], fullSlotIds ?? []);
 
     return (
       <div data-fit-box="" style={{ overflowX: "auto", width: "100%", paddingTop: 14, paddingBottom: 4 }}>
         <div ref={outerRef} style={{ position: "relative" }}>
+          {renderHeightProbe([
+            { name: "left", rows: fullLeftRows, ids: fullLeftIds },
+            { name: "right", rows: fullRightRows, ids: fullRightIds },
+            { name: "rest", rows: fullUnassignedRows, ids: fullUnassignedIds },
+          ])}
           <AnswerBoxes containerRef={outerRef} />
           {connectorsToRender.map((rc, i) => (
             <RowConnector key={i} containerRef={outerRef} fromSlotId={rc.fromSlotId} toSlotId={rc.toSlotId} />
@@ -2348,14 +2450,15 @@ function EquationGrid({
                 display: "grid",
                 gridTemplateColumns: `repeat(${totalGridColumns(eqColumnIndex, columnCount)}, auto)`,
                 columnGap: 10,
-                rowGap: 20,
-                alignItems: "center",
+                rowGap: "var(--line-gap, 20px)",
+                alignItems: "start",
                 fontSize: "calc(20px * var(--solver-fit, 1))",
                 flexShrink: 0,
+                gridTemplateRows: heldRows("left", fullLeftRows, fullLeftIds, fullLeftRows.length > 0),
               }}
               data-fit-content=""
             >
-              {renderSizingProbe(fullLeftRows)}
+              {renderSizingProbe(fullLeftRows, fullLeftIds)}
               {renderRowFlow(leftRows, leftIds)}
             </div>
             <div
@@ -2363,14 +2466,15 @@ function EquationGrid({
                 display: "grid",
                 gridTemplateColumns: `repeat(${totalGridColumns(eqColumnIndex, columnCount)}, auto)`,
                 columnGap: 10,
-                rowGap: 20,
-                alignItems: "center",
+                rowGap: "var(--line-gap, 20px)",
+                alignItems: "start",
                 fontSize: "calc(20px * var(--solver-fit, 1))",
                 flexShrink: 0,
+                gridTemplateRows: heldRows("right", fullRightRows, fullRightIds, fullRightRows.length > 0),
               }}
               data-fit-content=""
             >
-              {renderSizingProbe(fullRightRows)}
+              {renderSizingProbe(fullRightRows, fullRightIds)}
               {renderRowFlow(rightRows, rightIds)}
             </div>
           </div>
@@ -2380,15 +2484,16 @@ function EquationGrid({
                 display: "grid",
                 gridTemplateColumns: `repeat(${totalGridColumns(eqColumnIndex, columnCount)}, auto)`,
                 columnGap: 10,
-                rowGap: 20,
-                alignItems: "center",
+                rowGap: "var(--line-gap, 20px)",
+                alignItems: "start",
                 fontSize: "calc(20px * var(--solver-fit, 1))",
                 marginTop: 20,
                 width: "fit-content",
+                gridTemplateRows: heldRows("rest", fullUnassignedRows, fullUnassignedIds, fullUnassignedRows.length > 0),
               }}
               data-fit-content=""
             >
-              {renderSizingProbe(fullUnassignedRows)}
+              {renderSizingProbe(fullUnassignedRows, fullUnassignedIds)}
               {renderRowFlow(unassignedRows, unassignedIds)}
             </div>
           )}
@@ -2405,15 +2510,17 @@ function EquationGrid({
         style={{
           display: "grid",
           gridTemplateColumns: `repeat(${totalGridColumns(eqColumnIndex, columnCount)}, auto)`,
+          gridTemplateRows: heldRows("all", fullRows ?? [], fullSlotIds ?? [], (fullRows ?? []).length > 0),
           width: "fit-content",
           columnGap: 10,
-          rowGap: 20,
-          alignItems: "center",
+          rowGap: "var(--line-gap, 20px)",
+          alignItems: "start",
           fontSize: "calc(20px * var(--solver-fit, 1))",
           position: "relative",
         }}
       >
-        {renderSizingProbe(fullRows)}
+        {renderSizingProbe(fullRows, fullSlotIds)}
+        {renderHeightProbe([{ name: "all", rows: fullRows ?? [], ids: fullSlotIds ?? [] }])}
         <AnswerBoxes containerRef={outerRef} />
         {connectorsToRender.map((rc, i) => (
           <RowConnector key={i} containerRef={outerRef} fromSlotId={rc.fromSlotId} toSlotId={rc.toSlotId} />
@@ -3434,7 +3541,7 @@ function AnchoredEquation({
           gridTemplateColumns: "auto auto auto",
           width: "fit-content",
           columnGap: TEX_THICK_SPACE,
-          rowGap: 20,
+          rowGap: "var(--line-gap, 20px)",
           alignItems: "center",
           fontSize: "calc(20px * var(--solver-fit, 1))",
         }}
@@ -3810,6 +3917,60 @@ export default function StepSolver({
       window.removeEventListener("resize", measure);
     };
   });
+  // The actions and Why? reasons of each line (see lineNotes), where each
+  // line is, and which Why? is open / how many of its reasons were seen.
+  const leftRef = useRef<HTMLDivElement | null>(null);
+  const actsColRef = useRef<HTMLDivElement | null>(null);
+  const notes = useMemo(() => (instance ? lineNotes(instance) : []), [instance]);
+  const [noteSpots, setNoteSpots] = useState<{ narrow: boolean; left: number; width: number; lines: Record<string, { top: number; bottom: number }> }>({ narrow: false, left: 0, width: 0, lines: {} });
+  const [openWhy, setOpenWhy] = useState<string | null>(null);
+  const [seenWhy, setSeenWhy] = useState<{ of: unknown; n: Record<string, number> }>({ of: null, n: {} });
+  const seen = seenWhy.of === instance ? seenWhy.n : {};
+  const [, setNoteTick] = useState(0);
+  useLayoutEffect(() => {
+    const left = leftRef.current;
+    const work = workRef.current;
+    const col = actsColRef.current;
+    if (!left || !work || !col) return;
+    const base = left.getBoundingClientRect();
+    const narrow = getComputedStyle(col).display === "none";
+    const pad = parseFloat(getComputedStyle(work).paddingLeft) || 0;
+    const lines: Record<string, { top: number; bottom: number }> = {};
+    for (const n of notes) {
+      let els = Array.from(work.querySelectorAll<HTMLElement>(`[data-line="${CSS.escape(n.slotId)}"]`));
+      if (!els.length) els = Array.from(work.querySelectorAll<HTMLElement>(`[data-row-slot="${CSS.escape(n.slotId)}"]`));
+      let top = Infinity, bottom = -Infinity;
+      for (const el of els) {
+        if (el.closest("[data-height-probe]")) continue;
+        const r = el.getBoundingClientRect();
+        if (r.height <= 0) continue;
+        top = Math.min(top, r.top - base.top);
+        bottom = Math.max(bottom, r.bottom - base.top);
+      }
+      if (isFinite(top)) lines[n.slotId] = { top: Math.round(top * 10) / 10, bottom: Math.round(bottom * 10) / 10 };
+    }
+    const next = narrow
+      ? { narrow, left: pad, width: Math.max(0, left.clientWidth - 2 * pad), lines }
+      : // (the actions start a little to the left of their column, as in the approved model)
+        { narrow, left: col.offsetLeft - 34, width: Math.max(0, col.clientWidth + 34 - 14), lines };
+    if (JSON.stringify(next) !== JSON.stringify(noteSpots)) setNoteSpots(next);
+  });
+  useEffect(() => {
+    // (the math fonts arrive a moment after the first drawing, and the page
+    // width can change: the lines are measured again)
+    const work = workRef.current;
+    if (!work) return;
+    const watcher = new ResizeObserver(() => setNoteTick((t) => t + 1));
+    watcher.observe(work);
+    return () => watcher.disconnect();
+  }, [instance]);
+  useEffect(() => {
+    // a click anywhere else closes an open Why?
+    if (!openWhy) return;
+    const close = () => setOpenWhy(null);
+    document.addEventListener("click", close);
+    return () => document.removeEventListener("click", close);
+  }, [openWhy]);
   // When a newly written line is below what can be seen (under the buttons,
   // or off the bottom of the window), the page scrolls to it, smoothly. It
   // never scrolls otherwise. "Newly written" is whatever part of the work was
@@ -3835,7 +3996,7 @@ export default function StepSolver({
         if (r.height > 0) bottom = Math.max(bottom, r.bottom);
       });
       if (starting && !(window.scrollY < 4 && card.getBoundingClientRect().top < window.innerHeight * 0.6)) return;
-      const limit = foot.getBoundingClientRect().top;
+      const limit = getComputedStyle(foot).display === "none" ? window.innerHeight : foot.getBoundingClientRect().top;
       if (bottom > limit - 12) window.scrollBy({ top: bottom - limit + 28, behavior: "smooth" });
     }, 90);
     return () => window.clearTimeout(timer);
@@ -4144,6 +4305,8 @@ export default function StepSolver({
   // Start over: the same problem again from its first question, with
   // nothing answered. Asked for first, since the work so far is wiped.
   function handleStartOver() {
+    setOpenWhy(null);
+    setSeenWhy({ of: null, n: {} });
     setConfirmRestart(false);
     setFormPopup(null);
     setStepIndex(0);
@@ -4155,6 +4318,7 @@ export default function StepSolver({
   }
 
   function handleNewProblem() {
+    setOpenWhy(null);
     setInstance(signChoices(generate()));
     setStepIndex(0);
     setSelected(null);
@@ -4224,92 +4388,43 @@ export default function StepSolver({
           </div>
         </div>
       )}
-      {/* One layout for every skill:
-            - pinned on top: the progress bar, the question and its choices
-              (one column). It stays in view while the work scrolls under it.
-            - the work.
-            - pinned at the bottom of the window: Previous / Start over / Next.
-          The pinned parts are `position: sticky` inside the card, so the card
-          itself must not clip (no `overflow: hidden`). */}
+      {/* One layout for every skill. On a computer: the work, the short
+          action beside each line, and the multiple choice, in three columns
+          (55 / 20 / 25). On a phone (or wherever the solver is narrow): the
+          multiple choice pinned on top, the work under it with each action
+          under its line, and the buttons pinned at the bottom of the window.
+          The solver measures its own width (a container query), so a solver
+          in a narrow spot on a wide screen - a demo - lays itself out the
+          phone way. The pinned parts are `position: sticky`, so nothing
+          around them may clip (no `overflow: hidden`). */}
       <style>{`
-        .solver-card { --solver-pad: 28px; }
-        @media (max-width: 640px) {
-          .solver-card { --solver-pad: 16px; }
+        @keyframes whyPulse { 0% { box-shadow: 0 0 0 0 rgba(232,185,59,.7); } 100% { box-shadow: 0 0 0 7px rgba(232,185,59,0); } }
+        .why-dot { animation: whyPulse 1.6s ease-out 3; }
+        .solver-wrap { container-type: inline-size; container-name: solver; }
+        .solver-card {
+          --solver-pad: 28px; --pin-gap: 16px; --line-gap: 20px;
+          display: grid; grid-template-columns: minmax(0, 75fr) minmax(0, 25fr);
+          border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+        }
+        .solver-left { grid-column: 1; grid-row: 1; position: relative; display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 20fr); min-width: 0; }
+        .solver-pin { grid-column: 2; grid-row: 1; align-self: start; border-left: 1px solid var(--line); padding: 24px 22px; }
+        .solver-foot { display: none !important; }
+        .solver-note-text { white-space: nowrap; }
+        @container solver (max-width: 819px) {
+          .solver-card { display: flex; flex-direction: column; --solver-pad: 12px; --pin-gap: 0px; --line-gap: 52px; }
+          .solver-pin { order: -1; border-left: 0; border-bottom: 1px solid var(--line); border-radius: 16px 16px 0 0; padding: 14px 16px 12px; }
+          .solver-left { display: block; }
+          .solver-acts-col { display: none; }
+          .solver-pin-buttons { display: none !important; }
+          .solver-foot { display: flex !important; gap: 6px !important; }
+          .solver-foot button { padding: 8px 10px !important; font-size: 12.5px !important; }
           .side-list-wrap { flex-wrap: wrap !important; }
-          .solver-foot { gap: 6px !important; }
-          .solver-foot button { padding: 8px 8px !important; font-size: 12px !important; }
+          .solver-note-text { white-space: normal; }
         }
       `}</style>
-      <div
-        ref={cardRef}
-        className="solver-card"
-        style={{
-          maxWidth: 920,
-          border: "1px solid var(--line)",
-          borderRadius: 16,
-          background: "var(--card)",
-        }}
-      >
-      {/* PINNED ON TOP: the question. Every step's question is stacked here,
-          invisible, in the same spot as the real one - so this part is as
-          tall as the tallest question the problem will ask from the first
-          step on, and nothing under it ever moves. */}
-      <div
-        ref={pinRef}
-        className="solver-pin"
-        style={{
-          position: "sticky",
-          top: pinTop,
-          zIndex: 5,
-          background: "var(--card)",
-          borderBottom: "1px solid var(--line)",
-          borderRadius: "16px 16px 0 0",
-          padding: "16px var(--solver-pad) 12px",
-          display: "grid",
-          minWidth: 0,
-        }}
-      >
-        {instance.steps.map((st, si) => (
-          <div
-            key={`qprobe-${si}`}
-            aria-hidden="true"
-            style={{ gridArea: "1 / 1", visibility: "hidden", pointerEvents: "none", display: "flex", flexDirection: "column", gap: 12, minWidth: 0 }}
-          >
-            <div style={{ height: 6 }} />
-            <p style={{ margin: 0, fontSize: 16, fontWeight: 700, overflow: "visible", lineHeight: 1.8 }}>
-              <MixedText content={autoMath(st.prompt)} />
-            </p>
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              {st.choices.map((choice, ci) => {
-                const isGraph = choice.text.startsWith(GRAPH_PREFIX);
-                return (
-                  <div
-                    key={ci}
-                    style={{
-                      boxSizing: "border-box",
-                      padding: isGraph ? "10px 14px" : "16px 14px 10px 14px",
-                      border: "1.5px solid transparent",
-                      fontSize: 14,
-                      lineHeight: 1.6,
-                      whiteSpace: "normal",
-                      overflowX: isGraph ? "visible" : "hidden",
-                    }}
-                  >
-                    {isGraph ? <GraphFromText text={choice.text} markerId={`probe-graph-${si}-${ci}`} /> : <MixedText content={autoMath(choice.text)} />}
-                  </div>
-                );
-              })}
-            </div>
-            <div style={{ minHeight: 22, fontSize: 13, fontWeight: 600, fontFamily: "var(--font-body)" }}>
-              ✓ <MixedText content={autoMath(st.explanationOnCorrect)} />
-            </div>
-          </div>
-        ))}
-        {currentStep && (
-          <div style={{ gridArea: "1 / 1", display: "flex", flexDirection: "column", justifyContent: "flex-start", gap: 12, minWidth: 0 }}>{renderQuestion()}</div>
-        )}
-      </div>
-
+      <div className="solver-wrap" style={{ ["--pin-top" as string]: `${pinTop}px` }}>
+      <div ref={cardRef} className="solver-card">
+      <div ref={leftRef} className="solver-left">
       {/* THE WORK */}
       <div
         ref={workRef}
@@ -4317,7 +4432,8 @@ export default function StepSolver({
         onClick={handleNumberClick}
         style={{
           ["--solver-fit" as string]: fit,
-          padding: "22px var(--solver-pad) 28px",
+          gridColumn: 1,
+          padding: "24px var(--solver-pad) 28px",
           display: "flex",
           flexDirection: "column",
           gap: 16,
@@ -4390,6 +4506,8 @@ export default function StepSolver({
         <EquationGrid
           rows={visibleRows}
           boldSlotId={boldActiveSlotId}
+          everBoldSlotId={instance.boldAfter?.slotId ?? null}
+          arcReserveKeys={arcReserveKeys}
           slotIds={slotOrder}
           eqColumnIndex={instance.eqColumnIndex}
           columnCount={instance.columnCount}
@@ -4439,8 +4557,75 @@ export default function StepSolver({
         )}
       </div>
 
-      {/* PINNED AT THE BOTTOM of the window: the buttons. Each keeps its
-          place whether it is showing or not. */}
+      {/* the actions column: its room, on computers (each action is drawn
+          by renderNotes at the height of its line) */}
+      <div ref={actsColRef} className="solver-acts-col" aria-hidden="true" style={{ gridColumn: 2 }} />
+      {renderNotes()}
+      </div>
+
+      {/* THE MULTIPLE CHOICE: a column on the right on computers, pinned on
+          top on phones. Every step's question is stacked here, invisible, in
+          the same spot as the real one - so this part is as tall as the
+          tallest question the problem will ask from the first step on, and
+          nothing under it (on a phone) or beside it ever moves. */}
+      <div
+        ref={pinRef}
+        className="solver-pin"
+        style={{
+          position: "sticky",
+          top: "calc(var(--pin-top, 0px) + var(--pin-gap, 0px))",
+          zIndex: 5,
+          background: "var(--card)",
+          display: "grid",
+          alignContent: "start",
+          minWidth: 0,
+        }}
+      >
+        {instance.steps.map((st, si) => (
+          <div
+            key={`qprobe-${si}`}
+            aria-hidden="true"
+            style={{ gridArea: "1 / 1", visibility: "hidden", pointerEvents: "none", display: "flex", flexDirection: "column", gap: 12, minWidth: 0 }}
+          >
+            <div style={{ height: 6 }} />
+            <p style={{ margin: 0, fontSize: 16, fontWeight: 700, overflow: "visible", lineHeight: 1.8 }}>
+              <MixedText content={autoMath(st.prompt)} />
+            </p>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              {st.choices.map((choice, ci) => {
+                const isGraph = choice.text.startsWith(GRAPH_PREFIX);
+                return (
+                  <div
+                    key={ci}
+                    style={{
+                      boxSizing: "border-box",
+                      padding: isGraph ? "10px 14px" : "16px 14px 10px 14px",
+                      border: "1.5px solid transparent",
+                      fontSize: 14,
+                      lineHeight: 1.6,
+                      whiteSpace: "normal",
+                      overflowX: isGraph ? "visible" : "hidden",
+                    }}
+                  >
+                    {isGraph ? <GraphFromText text={choice.text} markerId={`probe-graph-${si}-${ci}`} /> : <MixedText content={autoMath(choice.text)} />}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+        {currentStep && (
+          <div style={{ gridArea: "1 / 1", display: "flex", flexDirection: "column", justifyContent: "flex-start", gap: 12, minWidth: 0 }}>{renderQuestion()}</div>
+        )}
+        {/* (computers) the buttons, under the choices */}
+        <div className="solver-pin-buttons" style={{ gridRow: 2, gridColumn: 1, display: "flex", flexWrap: "wrap", gap: 8, marginTop: 16 }}>
+          {renderButtons(false)}
+        </div>
+      </div>
+
+
+      {/* PINNED AT THE BOTTOM of the window (phones): the buttons. Each keeps
+          its place whether it is showing or not. */}
       <div
         ref={footRef}
         className="solver-foot"
@@ -4452,14 +4637,13 @@ export default function StepSolver({
           borderTop: "1px solid var(--line)",
           borderRadius: "0 0 16px 16px",
           padding: "10px var(--solver-pad)",
-          display: "flex",
           flexWrap: "wrap",
           alignItems: "center",
-          gap: 10,
         }}
       >
-        {renderButtons()}
+        {renderButtons(true)}
       </div>
+    </div>
     </div>
     </>
   );
@@ -4538,21 +4722,137 @@ export default function StepSolver({
                 );
               })}
             </div>
-            {/* The green explanation of the step just answered. (Phase 6
-                replaces it with the short actions beside the work.) */}
-            <div style={{ minHeight: 22, fontSize: 13, fontWeight: 600, color: "var(--green)", fontFamily: "var(--font-body)" }}>
-              {revealed && (
-                <>
-                  ✓ <MixedText content={autoMath(currentStep.explanationOnCorrect)} />
-                </>
-              )}
-            </div>
           </>
     );
   }
 
-  function renderButtons() {
-    const pill = { borderRadius: 999, padding: "9px 20px", fontSize: 14, fontWeight: 700, whiteSpace: "nowrap" as const, cursor: "pointer" };
+  // Each line's short action, and its Why? with the reasons earned so far as
+  // bullet points. They are drawn on top of the page at the height of their
+  // line (measured in noteSpots), so they never take room from the work and
+  // nothing in the work moves when one appears.
+  function renderNotes() {
+    const earned = (k: number) => k < stepIndex || (k === stepIndex && revealed);
+    return (
+      <div aria-live="polite" style={{ position: "absolute", left: 0, top: 0, width: 0, height: 0, zIndex: 4 }}>
+        {notes.map((n) => {
+          const spot = noteSpots.lines[n.slotId];
+          if (!spot) return null;
+          const reasons = n.reasons.filter((r) => earned(r.step));
+          const actionOn = n.action !== null && earned(n.actionStep);
+          const shown = actionOn || (n.action === null && reasons.length > 0);
+          if (!shown) return null;
+          const seenCount = seen[n.slotId] ?? 0;
+          const fresh = Math.max(0, reasons.length - seenCount);
+          const isOpen = openWhy === n.slotId && reasons.length > 0;
+          const narrow = noteSpots.narrow;
+          return (
+            <div
+              key={n.slotId}
+              data-note={n.slotId}
+              style={{
+                position: "absolute",
+                left: noteSpots.left,
+                width: noteSpots.width,
+                top: narrow ? spot.bottom + 6 : (spot.top + spot.bottom) / 2,
+                transform: narrow ? undefined : "translateY(-50%)",
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                columnGap: 6,
+                rowGap: 4,
+                fontFamily: "var(--font-body)",
+                fontSize: 13,
+                lineHeight: 1.45,
+                color: "var(--ink-soft)",
+                borderLeft: narrow ? undefined : "2px solid var(--line)",
+                paddingLeft: narrow ? 0 : 10,
+              }}
+            >
+              {n.action && (
+                <span className="solver-note-text">
+                  <MixedText content={autoMath(n.action)} />
+                </span>
+              )}
+              <button
+                type="button"
+                data-why={n.slotId}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (openWhy === n.slotId) setOpenWhy(null);
+                  else {
+                    setOpenWhy(n.slotId);
+                    setSeenWhy({ of: instance, n: { ...seen, [n.slotId]: reasons.length } });
+                  }
+                }}
+                style={{
+                  visibility: reasons.length ? "visible" : "hidden",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                  border: `1px solid ${fresh ? "var(--gold)" : "var(--line)"}`,
+                  background: fresh ? "rgba(232,185,59,0.14)" : "var(--paper)",
+                  color: fresh ? "#8a6410" : "var(--blue)",
+                  borderRadius: 999,
+                  padding: "1px 9px",
+                  fontSize: 11.5,
+                  fontWeight: 700,
+                  fontFamily: "var(--font-body)",
+                  whiteSpace: "nowrap",
+                  cursor: "pointer",
+                }}
+              >
+                Why?
+                {/* (the "N new" part keeps its room when hidden, so the button never changes size) */}
+                <span
+                  className={fresh ? "why-dot" : undefined}
+                  aria-hidden="true"
+                  style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--gold)", visibility: fresh ? "visible" : "hidden" }}
+                />
+                <span style={{ fontSize: 10.5, visibility: fresh ? "visible" : "hidden" }} aria-hidden={!fresh}>
+                  {fresh || 1} new
+                </span>
+              </button>
+              {isOpen && (
+                <div
+                  role="dialog"
+                  aria-label="Why"
+                  onClick={(e) => e.stopPropagation()}
+                  style={{
+                    position: "absolute",
+                    top: "calc(100% + 6px)",
+                    ...(narrow ? { left: 0 } : { right: 0 }),
+                    zIndex: 30,
+                    width: "max-content",
+                    maxWidth: narrow ? "calc(100cqw - 32px)" : 320,
+                    background: "var(--card)",
+                    border: "1.5px solid var(--blue)",
+                    borderRadius: 10,
+                    padding: "9px 12px",
+                    color: "var(--ink)",
+                    fontSize: 13,
+                    lineHeight: 1.5,
+                    whiteSpace: "normal",
+                    boxShadow: "0 6px 18px rgba(28,43,69,0.12)",
+                  }}
+                >
+                  <ul style={{ margin: 0, paddingLeft: 18, listStyle: "disc" }}>
+                    {reasons.map((r, i) => (
+                      <li key={i} style={{ marginTop: i ? 5 : 0 }}>
+                        <MixedText content={autoMath(r.text)} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+
+  function renderButtons(phone: boolean) {
+    const pill = { borderRadius: 999, padding: phone ? "9px 20px" : "9px 16px", fontSize: 14, fontWeight: 700, whiteSpace: "nowrap" as const, cursor: "pointer" };
     const showPrevious = stepIndex > 0;
     // (not on a finished problem whose last button already starts it over)
     const showStartOver = (stepIndex > 0 || revealed) && !(revealed && isLastStep && /over/i.test(finalButtonLabel));
@@ -4564,7 +4864,7 @@ export default function StepSolver({
           aria-hidden={!showPrevious}
           style={{ ...pill, visibility: showPrevious ? "visible" : "hidden", background: "var(--paper)", color: "var(--ink)", border: "1.5px solid var(--line)" }}
         >
-          ← Previous step
+          {phone ? "← Back" : "← Previous step"}
         </button>
         <button
           onClick={() => setConfirmRestart(true)}
@@ -4574,15 +4874,15 @@ export default function StepSolver({
         >
           ↺ Start over
         </button>
-        <span style={{ flex: 1 }} />
+        {phone && <span style={{ flex: 1 }} />}
         {revealed && !isLastStep && (
           <button onClick={handleNext} style={{ ...pill, background: "var(--green)", color: "#fff", border: "1.5px solid var(--green)" }}>
-            Next step →
+            {phone ? "Next →" : "Next step →"}
           </button>
         )}
         {revealed && isLastStep && (
           <button onClick={handleNewProblem} style={{ ...pill, background: "var(--blue)", color: "#fff", border: "1.5px solid var(--blue)" }}>
-            {finalButtonLabel}
+            {phone ? "New problem →" : finalButtonLabel}
           </button>
         )}
       </>
