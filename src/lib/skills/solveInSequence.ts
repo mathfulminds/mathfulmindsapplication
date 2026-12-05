@@ -115,7 +115,24 @@ export function solveInSequence(input: StackInput): SolverInstance | null {
   };
   const placed = (row: GridRow | PairedGridRow) => shifted(row, anchor - 2);
   const leadShift = anchor - leadAnchor;
-  const lead = (row: GridRow | PairedGridRow) => (leadShift ? shifted(row, leadShift) : row);
+  // A "SPILL:" cell (a sign and number drawn from the start of the sign
+  // column, "-3 < x + 2 ≤ 5") is only drawn that way in the sign column.
+  // Anywhere else it is written as an ordinary sign with its number in the
+  // empty column after it.
+  const unspill = (row: GridRow | PairedGridRow): GridRow | PairedGridRow => {
+    const r = row as GridRow;
+    if (!Array.isArray(r.cells)) return row;
+    const i = r.cells.findIndex((c) => (c ?? "").startsWith("SPILL:"));
+    if (i < 0 || i === anchor) return row;
+    const after = r.cells[i + 1];
+    if (i + 1 >= COLUMNS || (after !== undefined && after !== BLANK && after !== "")) return row;
+    const [sym, rest = ""] = r.cells[i].slice("SPILL:".length).split("\u0005");
+    const cells = [...r.cells];
+    cells[i] = `\\mkern1mu${sym}\\mkern1mu`;
+    cells[i + 1] = rest;
+    return { ...r, cells };
+  };
+  const lead = (row: GridRow | PairedGridRow) => unspill(leadShift ? shifted(row, leadShift) : row);
   // (a lead step that draws arrows or marks names columns: those can't be moved)
   if (leadShift && leadSteps.some((st) => Object.keys(st).some((k) => !PLAIN_STEP.has(k) && k !== "sideList"))) return null;
   const slotFor = (i: number, slotId: string) => `part${i + 1}_${slotId === "__initial__" ? "line" : slotId}`;

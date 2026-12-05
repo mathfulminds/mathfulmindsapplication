@@ -2080,11 +2080,11 @@ function EquationGrid({
   // actual content.
   function renderSizingProbe(flowFullRows: (GridRow | PairedGridRow)[] | undefined, flowFullIds?: string[]) {
     if (!flowFullRows) return null;
-    // (each candidate drawn exactly as the line draws it: the = column at its
-    // own fixed size, so a bold = at the end fits the room held for it)
+    // (each candidate drawn exactly as the line draws it: the = column the way
+    // the line draws it, so a bold = at the end fits the room held for it)
     const probeCell = (math: string, col: number) =>
       col === eqColumnIndex ? (
-        <div style={{ textAlign: "center", fontSize: 18, whiteSpace: "nowrap" }}>{math.length > 0 ? <InlineMath math={math} /> : null}</div>
+        <div style={{ textAlign: "center", lineHeight: 1.8, whiteSpace: "nowrap" }}>{math.length > 0 ? <InlineMath math={math} /> : null}</div>
       ) : (
         <Cell math={math} color="var(--ink)" align={termAlign} />
       );
@@ -2201,7 +2201,7 @@ function EquationGrid({
                 style={{
                   textAlign: "center",
                   color: "var(--ink-soft)",
-                  fontSize: 18,
+                  lineHeight: 1.8,
                   whiteSpace: "nowrap",
                   ...style,
                 }}
@@ -2286,7 +2286,7 @@ function EquationGrid({
           const paddedStyle = { paddingTop: anyArcsShown ? 34 : 0, ...style };
           return colIndex === eqColumnIndex ? (
             <div key={`${rowKey}-${colIndex}`} data-row-slot={probing ? undefined : slotIdForRow} style={paddedStyle}>
-              <div style={{ textAlign: "center", color: "var(--ink-soft)", fontSize: 18, whiteSpace: "nowrap" }}>
+              <div style={{ textAlign: "center", color: "var(--ink-soft)", lineHeight: 1.8, whiteSpace: "nowrap" }}>
                 {cellValue.length > 0 ? <InlineMath math={cellValue} /> : null}
               </div>
             </div>
@@ -2312,7 +2312,7 @@ function EquationGrid({
               >
                 {cells.map((cellValue, colIndex) =>
                   colIndex === eqColumnIndex ? (
-                    <div key={colIndex} style={{ textAlign: "center", color: "var(--ink-soft)", fontSize: 18, whiteSpace: "nowrap" }}>
+                    <div key={colIndex} style={{ textAlign: "center", color: "var(--ink-soft)", lineHeight: 1.8, whiteSpace: "nowrap" }}>
                       {cellValue.length > 0 ? <InlineMath math={cellValue} /> : null}
                     </div>
                   ) : (
