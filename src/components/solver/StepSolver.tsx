@@ -3861,16 +3861,55 @@ function NumberFormPopup({
 // The smallest the work is ever drawn, as a share of its normal size.
 const MIN_FIT = 0.7;
 
+// On a computer every problem starts in the same spot: the card starts
+// CARD_START below the top of the page's own column (however much the page
+// writes above it), and the middle of the first line of work is LINE_START
+// below the top of the card (however much room its arrows need above it).
+// Each is the most any practice page needs, so the space is only ever added.
+const CARD_START = 214;
+const LINE_START = 182;
+
+// The middle of a line of work, top to bottom: the middle of its = or
+// inequality sign (or else its first + or -, or else its first symbol),
+// so a fraction or a power in the line doesn't change it.
+function lineMiddle(work: HTMLElement, slotId: string): number | null {
+  const id = CSS.escape(slotId);
+  const parts = Array.from(work.querySelectorAll<HTMLElement>(`[data-row-slot="${id}"], [data-line="${id}"]`)).filter(
+    (el) => !el.closest("[data-height-probe], [data-height-only]")
+  );
+  const shown = (g: HTMLElement) => {
+    if (getComputedStyle(g).visibility === "hidden") return false;
+    for (let e: HTMLElement | null = g; e && e !== work; e = e.parentElement) {
+      if (getComputedStyle(e).overflow === "hidden" && e.getBoundingClientRect().height < 1) return false;
+    }
+    return true;
+  };
+  for (const kind of [".mrel", ".mbin", ".mord"]) {
+    for (const part of parts) {
+      for (const g of Array.from(part.querySelectorAll<HTMLElement>(kind))) {
+        if (g.closest(".mfrac, .msupsub")) continue;
+        const r = g.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0 && shown(g)) return (r.top + r.bottom) / 2;
+      }
+    }
+  }
+  return null;
+}
+
 export default function StepSolver({
   generate,
   skillName,
   finalButtonLabel = "Try a new problem →",
   celebrateOnComplete = true,
+  sameStart = true,
 }: {
   generate: () => SolverInstance;
   skillName: string;
   finalButtonLabel?: string;
   celebrateOnComplete?: boolean;
+  // (the practice pages start every problem in the same spot; the demos and
+  // "solve your own problem" sit in pages of their own and do not)
+  sameStart?: boolean;
 }) {
   // Start as null - don't generate a random instance during server-side
   // render, since Math.random() would produce a DIFFERENT equation on the
@@ -4002,6 +4041,11 @@ export default function StepSolver({
   // The actions and Why? reasons of each line (see lineNotes), where each
   // line is, and which Why? is open / how many of its reasons were seen.
   const leftRef = useRef<HTMLDivElement | null>(null);
+  // Every problem starts in the same spot (CARD_START, LINE_START): the
+  // space added above the card and above the first line. Like the size, it
+  // is settled before the student's first pick and never changes after.
+  const [startGap, setStartGap] = useState({ card: 0, line: 0 });
+  const startFor = useRef<{ instance: unknown; width: number } | null>(null);
   const actsColRef = useRef<HTMLDivElement | null>(null);
   const notes = useMemo(() => (instance ? lineNotes(instance) : []), [instance]);
   const [noteSpots, setNoteSpots] = useState<{ narrow: boolean; left: number; width: number; lines: Record<string, { top: number; bottom: number }> }>({ narrow: false, left: 0, width: 0, lines: {} });
@@ -4036,6 +4080,31 @@ export default function StepSolver({
       : // (the actions start a little to the left of their column, as in the approved model)
         { narrow, left: col.offsetLeft - 34, width: Math.max(0, col.clientWidth + 34 - 14), lines };
     if (JSON.stringify(next) !== JSON.stringify(noteSpots)) setNoteSpots(next);
+  });
+  useLayoutEffect(() => {
+    const card = cardRef.current;
+    const work = workRef.current;
+    const col = actsColRef.current;
+    const wrap = card?.parentElement;
+    const page = wrap?.parentElement;
+    if (!sameStart || !instance || !card || !work || !col || !wrap || !page) return;
+    if (work.querySelector("[data-termrun-pending]")) return;
+    const width = work.clientWidth;
+    const fresh = !startFor.current || startFor.current.instance !== instance || startFor.current.width !== width;
+    if (!fresh && (selected !== null || furthestStepIndex > 0)) return;
+    startFor.current = { instance, width };
+    let next = { card: 0, line: 0 };
+    // (on a phone the question sits above the work, so there is no one spot)
+    if (getComputedStyle(col).display !== "none") {
+      const middle = lineMiddle(work, "__initial__");
+      if (middle === null) return;
+      const cardTop = card.getBoundingClientRect().top;
+      const cardNatural = cardTop - page.getBoundingClientRect().top - startGap.card;
+      const lineNatural = middle - cardTop - startGap.line;
+      const tenth = (v: number) => Math.max(0, Math.round(v * 10) / 10);
+      next = { card: tenth(CARD_START - cardNatural), line: tenth(LINE_START - lineNatural) };
+    }
+    if (Math.abs(next.card - startGap.card) > 0.15 || Math.abs(next.line - startGap.line) > 0.15) setStartGap(next);
   });
   useEffect(() => {
     // (the math fonts arrive a moment after the first drawing, and the page
@@ -4504,7 +4573,7 @@ export default function StepSolver({
           .solver-note-text { white-space: normal; }
         }
       `}</style>
-      <div className="solver-wrap" style={{ ["--pin-top" as string]: `${pinTop}px` }}>
+      <div className="solver-wrap" style={{ ["--pin-top" as string]: `${pinTop}px`, marginTop: startGap.card || undefined }}>
       <div ref={cardRef} className="solver-card">
       <div ref={leftRef} className="solver-left">
       {/* THE WORK */}
@@ -4567,6 +4636,9 @@ export default function StepSolver({
             </button>
           </div>
         )}
+        {/* (the room that starts the first line in the same spot as every
+            other problem's; the -16 cancels the column's own gap) */}
+        <div aria-hidden="true" style={{ height: startGap.line, marginTop: -16, flexShrink: 0 }} />
         {formPopup && (
           <NumberFormPopup
             title={instance.switchableNumbers ? "How do you want numbers written?" : "How do you want the answer written?"}
@@ -4837,6 +4909,8 @@ export default function StepSolver({
                 width: noteSpots.width,
                 top: narrow ? spot.bottom + 6 : (spot.top + spot.bottom) / 2,
                 transform: narrow ? undefined : "translateY(-50%)",
+                // (an open Why? sits in front of the actions and Why?s below it)
+                zIndex: openWhy === n.slotId ? 2 : undefined,
                 display: "flex",
                 flexWrap: "wrap",
                 alignItems: "center",

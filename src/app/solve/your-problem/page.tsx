@@ -450,6 +450,7 @@ export default function YourProblemPage() {
             key={`${solved.id}-${option.id}`}
             generate={() => option.instance}
             skillName={option.skill.name}
+            sameStart={false}
             finalButtonLabel="Start this problem over ↺"
           />
         </section>
