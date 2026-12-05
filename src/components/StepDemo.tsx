@@ -17,7 +17,6 @@ export default function StepDemo() {
     <StepSolver
       generate={generateHomepageDemo}
       skillName="Solving two-step equations"
-      sameStart={false}
       finalButtonLabel="Try the problem again →"
       celebrateOnComplete
     />
