@@ -2080,6 +2080,14 @@ function EquationGrid({
   // actual content.
   function renderSizingProbe(flowFullRows: (GridRow | PairedGridRow)[] | undefined, flowFullIds?: string[]) {
     if (!flowFullRows) return null;
+    // (each candidate drawn exactly as the line draws it: the = column at its
+    // own fixed size, so a bold = at the end fits the room held for it)
+    const probeCell = (math: string, col: number) =>
+      col === eqColumnIndex ? (
+        <div style={{ textAlign: "center", fontSize: 18, whiteSpace: "nowrap" }}>{math.length > 0 ? <InlineMath math={math} /> : null}</div>
+      ) : (
+        <Cell math={math} color="var(--ink)" align={termAlign} />
+      );
     return flowFullRows.flatMap((row, rowIndex) => {
       const willBold = !!everBoldSlotId && flowFullIds?.[rowIndex] === everBoldSlotId;
       if (isPairedRow(row)) {
@@ -2101,7 +2109,7 @@ function EquationGrid({
               whiteSpace: "nowrap",
             }}
           >
-            <Cell math={willBold ? boldWrapCell(cellValue) : cellValue} color="var(--ink)" align={termAlign} />
+            {probeCell(willBold ? boldWrapCell(cellValue) : cellValue, cellIdx % row.eq1.length)}
           </div>
         ));
       }
@@ -2119,7 +2127,7 @@ function EquationGrid({
             whiteSpace: "nowrap",
           }}
         >
-          <Cell math={willBold ? boldWrapCell(cellValue) : cellValue} color="var(--ink)" align={termAlign} />
+          {probeCell(willBold ? boldWrapCell(cellValue) : cellValue, colIndex)}
         </div>
       ));
     });
@@ -2511,6 +2519,10 @@ function EquationGrid({
                 alignItems: "start",
                 fontSize: "calc(20px * var(--solver-fit, 1))",
                 flexShrink: 0,
+                // (never narrower than its lines: squeezed, a long line
+                // would wrap partway through the problem instead of the
+                // work being drawn smaller from the start)
+                width: "max-content",
                 gridTemplateRows: heldRows("left", fullLeftRows, fullLeftIds, fullLeftRows.length > 0),
               }}
               data-fit-content=""
@@ -2527,6 +2539,10 @@ function EquationGrid({
                 alignItems: "start",
                 fontSize: "calc(20px * var(--solver-fit, 1))",
                 flexShrink: 0,
+                // (never narrower than its lines: squeezed, a long line
+                // would wrap partway through the problem instead of the
+                // work being drawn smaller from the start)
+                width: "max-content",
                 gridTemplateRows: heldRows("right", fullRightRows, fullRightIds, fullRightRows.length > 0),
               }}
               data-fit-content=""
@@ -2545,7 +2561,7 @@ function EquationGrid({
                 alignItems: "start",
                 fontSize: "calc(20px * var(--solver-fit, 1))",
                 marginTop: 20,
-                width: "fit-content",
+                width: "max-content",
                 gridTemplateRows: heldRows("rest", fullUnassignedRows, fullUnassignedIds, fullUnassignedRows.length > 0),
               }}
               data-fit-content=""
@@ -2568,7 +2584,7 @@ function EquationGrid({
           display: "grid",
           gridTemplateColumns: `repeat(${totalGridColumns(eqColumnIndex, columnCount)}, auto)`,
           gridTemplateRows: heldRows("all", fullRows ?? [], fullSlotIds ?? [], (fullRows ?? []).length > 0),
-          width: "fit-content",
+          width: "max-content",
           columnGap: 10,
           rowGap: "var(--line-gap, 20px)",
           alignItems: "start",
@@ -3972,6 +3988,7 @@ export default function StepSolver({
   const cardRef = useRef<HTMLDivElement | null>(null);
   const pinRef = useRef<HTMLDivElement | null>(null);
   const footRef = useRef<HTMLDivElement | null>(null);
+  const whyRoomRef = useRef<HTMLDivElement | null>(null);
   // The site's own header is pinned to the top of the window, so the
   // question pins just under it.
   const [pinTop, setPinTop] = useState(0);
@@ -4122,6 +4139,50 @@ export default function StepSolver({
     document.addEventListener("click", close);
     return () => document.removeEventListener("click", close);
   }, [openWhy]);
+  useEffect(() => {
+    // On a phone, an open Why? that would be under the buttons pinned at the
+    // bottom (or the question pinned on top) is brought into view: the page
+    // scrolls, smoothly, just enough. The work itself never moves.
+    const foot = footRef.current;
+    const pin = pinRef.current;
+    const left = leftRef.current;
+    if (!openWhy || !foot || !pin || !left || getComputedStyle(foot).display === "none") return;
+    const box = left.querySelector<HTMLElement>(`[data-note="${CSS.escape(openWhy)}"] [role=dialog]`);
+    if (!box) return;
+    const top = pin.getBoundingClientRect().bottom + 8;
+    // (the buttons stay pinned at the bottom of the window as long as there
+    // is card under them - near the end of the page they ride up with it)
+    const card = cardRef.current;
+    const footH = foot.getBoundingClientRect().height;
+    const bottom = window.innerHeight - footH - 8;
+    // a box taller than the space between the two is cut to fit, and its
+    // text scrolls inside it (it is drawn over the work, so nothing moves)
+    if (box.getBoundingClientRect().height > bottom - top && bottom - top > 60) {
+      box.style.maxHeight = `${Math.floor(bottom - top)}px`;
+      box.style.overflowY = "auto";
+    }
+    const r = box.getBoundingClientRect();
+    let by = 0;
+    if (r.bottom > bottom) by = r.bottom - bottom;
+    if (r.top - by < top) by = r.top - top;
+    if (Math.abs(by) <= 1) return;
+    // Near the end of the page there may not be enough page left to scroll,
+    // or the buttons would ride up over the box: room is added under the
+    // work, and the page scrolls at once (in the same frame, so the buttons
+    // don't drop and come back).
+    const room = whyRoomRef.current;
+    const pageLeft = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+    const cardBelow = card ? card.getBoundingClientRect().bottom - window.innerHeight : Infinity;
+    const add = Math.ceil(Math.max(0, by - pageLeft, by - cardBelow));
+    if (room && by > 0 && add > 0) {
+      room.style.height = `${(parseFloat(room.style.height) || 0) + add}px`;
+      window.scrollBy({ top: by, behavior: "instant" });
+    } else window.scrollBy({ top: by, behavior: "smooth" });
+  }, [openWhy]);
+  useEffect(() => {
+    // a new problem starts without the extra room
+    if (whyRoomRef.current) whyRoomRef.current.style.height = "";
+  }, [instance]);
   // When a newly written line is below what can be seen (under the buttons,
   // or off the bottom of the window), the page scrolls to it, smoothly. It
   // never scrolls otherwise. "Newly written" is whatever part of the work was
@@ -4560,6 +4621,7 @@ export default function StepSolver({
         .solver-left { grid-column: 1; grid-row: 1; position: relative; display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 20fr); min-width: 0; }
         .solver-pin { grid-column: 2; grid-row: 1; align-self: start; border-left: 1px solid var(--line); padding: 24px 22px; }
         .solver-foot { display: none !important; }
+        .solver-why-room { display: none; }
         .solver-note-text { white-space: nowrap; }
         @container solver (max-width: 819px) {
           .solver-card { display: flex; flex-direction: column; --solver-pad: 12px; --pin-gap: 0px; --line-gap: 52px; }
@@ -4568,6 +4630,7 @@ export default function StepSolver({
           .solver-acts-col { display: none; }
           .solver-pin-buttons { display: none !important; }
           .solver-foot { display: flex !important; gap: 6px !important; }
+          .solver-why-room { display: block; }
           .solver-foot button { padding: 8px 10px !important; font-size: 12.5px !important; }
           .side-list-wrap { flex-wrap: wrap !important; }
           .solver-note-text { white-space: normal; }
@@ -4715,6 +4778,10 @@ export default function StepSolver({
           by renderNotes at the height of its line) */}
       <div ref={actsColRef} className="solver-acts-col" aria-hidden="true" style={{ gridColumn: 2 }} />
       {renderNotes()}
+      {/* (phones) room under the work that an open Why? can be scrolled up
+          into, when it is near the end of the page - see the effect that
+          brings an open Why? into view. It only ever grows, so nothing moves. */}
+      <div ref={whyRoomRef} className="solver-why-room" aria-hidden="true" />
       </div>
 
       {/* THE MULTIPLE CHOICE: a column on the right on computers, pinned on
