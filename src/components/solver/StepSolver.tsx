@@ -2786,7 +2786,8 @@ function AnchoredEquation({
   // anything else. Every line is already laid out (hidden ones too), so
   // measure how far the work reaches past the left edge and leave that
   // much room - from the first step, so nothing is ever cut off and
-  // nothing moves.
+  // nothing moves. (Kept at full size and drawn at the work's size, so when
+  // the work is drawn smaller the room shrinks with it, at the same moment.)
   const [overhang, setOverhang] = useState(0);
   useLayoutEffect(() => {
     const grid = gridRef.current;
@@ -2800,7 +2801,11 @@ function AnchoredEquation({
         const r = el.getBoundingClientRect();
         if (r.width > 0) min = Math.min(min, r.left - left);
       });
-      setOverhang(min < 0 ? Math.ceil(-min) + 2 : 0);
+      const fit = parseFloat(getComputedStyle(grid).getPropertyValue("--solver-fit")) || 1;
+      const next = min < 0 ? Math.ceil(-min / fit) + 2 : 0;
+      // (measured at full size - every problem is drawn at full size first;
+      // measured again smaller it would round a little differently)
+      setOverhang((was) => (fit < 1 && was > 0 ? was : Math.abs(next - was) > 1 ? next : was));
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -3615,7 +3620,10 @@ function AnchoredEquation({
         paddingTop: 14,
         // room for an answer's box at the bottom and at either side (the same from the first step)
         paddingBottom: hasBoxes ? BOX_PAD_Y + 8 : 4,
-        paddingLeft: Math.max(crossLoops ? 18 : 0, hasBoxes ? BOX_PAD_X + 4 + overhang : overhang) || undefined,
+        paddingLeft:
+          crossLoops || hasBoxes || overhang
+            ? `max(${crossLoops ? 18 : 0}px, ${hasBoxes ? BOX_PAD_X + 4 : 0}px + ${overhang}px * var(--solver-fit, 1))`
+            : undefined,
         paddingRight: hasBoxes ? BOX_PAD_X + 4 : undefined,
       }}
     >
