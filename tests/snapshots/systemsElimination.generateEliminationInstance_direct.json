@@ -64,8 +64,7 @@
                   "\\phantom{0}",
                   "=",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -100,8 +99,7 @@
                   "\\phantom{0}",
                   "=",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -136,8 +134,7 @@
                   "\\phantom{0}",
                   "=",
                   "-6"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -168,12 +165,11 @@
               "slotId": "remaining___initial__",
               "row": {
                 "cells": [
-                  "\\dfrac{3x}{3}",
                   "\\phantom{0}",
+                  "\\dfrac{3x}{3}",
                   "=",
                   "\\dfrac{-6}{3}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -204,21 +200,20 @@
               "slotId": "remaining___initial__",
               "row": {
                 "cells": [
-                  "MARKEDFRACTION:3\u0006x\u00053",
                   "\\phantom{0}",
+                  "MARKEDFRACTION:3\u0006x\u00053",
                   "=",
                   "\\dfrac{-6}{3}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             },
             {
               "slotId": "remaining_coefficient_confirmed",
               "row": {
                 "cells": [
-                  "x",
                   "\\phantom{0}",
-                  "=",
+                  "\\boldsymbol{x}",
+                  "\\boldsymbol{=}",
                   "\\phantom{0}"
                 ],
                 "highlight": "phase-blue"
@@ -252,10 +247,10 @@
               "slotId": "remaining_coefficient_confirmed",
               "row": {
                 "cells": [
-                  "x",
                   "\\phantom{0}",
-                  "=",
-                  "-2"
+                  "\\boldsymbol{x}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{-2}"
                 ],
                 "highlight": "phase-blue"
               }
@@ -289,23 +284,21 @@
               "row": {
                 "cells": [
                   "-6x",
-                  "+\\hspace{0.5em}2y",
+                  "LEFTALIGN:+\\hspace{0.5em}2y",
                   "=",
                   "32"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             },
             {
               "slotId": "substituted",
               "row": {
                 "cells": [
-                  "-6(\\textcolor{#3f6fa8}{-2})",
-                  "+\\hspace{0.5em}2y",
+                  "-6(\\boldsymbol{\\textcolor{#2e6fa3}{-2}})",
+                  "LEFTALIGN:+\\hspace{0.5em}2y",
                   "=",
                   "32"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -332,11 +325,10 @@
               "row": {
                 "cells": [
                   "12",
-                  "+\\hspace{0.5em}2y",
+                  "LEFTALIGN:+\\hspace{0.5em}2y",
                   "=",
                   "32"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -371,8 +363,7 @@
                   "\\phantom{0}",
                   "",
                   "-12"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -404,11 +395,10 @@
               "row": {
                 "cells": [
                   "MARKEDTERM:12",
-                  "+\\hspace{0.5em}2y",
+                  "LEFTALIGN:+\\hspace{0.5em}2y",
                   "=",
                   "32"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             },
             {
@@ -419,8 +409,7 @@
                   "\\phantom{0}",
                   "",
                   "-12"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -455,8 +444,7 @@
                   "2y",
                   "=",
                   "20"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -491,8 +479,7 @@
                   "\\dfrac{2y}{2}",
                   "=",
                   "\\dfrac{20}{2}"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -527,8 +514,7 @@
                   "MARKEDFRACTION:2\u0006y\u00052",
                   "=",
                   "\\dfrac{20}{2}"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             },
             {
@@ -536,11 +522,11 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "y",
-                  "=",
+                  "\\boldsymbol{y}",
+                  "\\boldsymbol{=}",
                   "\\phantom{0}"
                 ],
-                "highlight": "phase-green"
+                "highlight": "phase-red"
               }
             }
           ],
@@ -572,11 +558,11 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "y",
-                  "=",
-                  "10"
+                  "\\boldsymbol{y}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{10}"
                 ],
-                "highlight": "success"
+                "highlight": "phase-red"
               }
             }
           ],
@@ -694,8 +680,7 @@
                   "\\phantom{0}",
                   "=",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -730,8 +715,7 @@
                   "\\phantom{0}",
                   "=",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -766,8 +750,7 @@
                   "\\phantom{0}",
                   "=",
                   "-18"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -798,12 +781,11 @@
               "slotId": "remaining___initial__",
               "row": {
                 "cells": [
-                  "\\dfrac{-3x}{-3}",
                   "\\phantom{0}",
+                  "\\dfrac{-3x}{-3}",
                   "=",
                   "\\dfrac{-18}{-3}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -834,21 +816,20 @@
               "slotId": "remaining___initial__",
               "row": {
                 "cells": [
-                  "MARKEDFRACTION:-3\u0006x\u0005-3",
                   "\\phantom{0}",
+                  "MARKEDFRACTION:-3\u0006x\u0005-3",
                   "=",
                   "\\dfrac{-18}{-3}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             },
             {
               "slotId": "remaining_coefficient_confirmed",
               "row": {
                 "cells": [
-                  "x",
                   "\\phantom{0}",
-                  "=",
+                  "\\boldsymbol{x}",
+                  "\\boldsymbol{=}",
                   "\\phantom{0}"
                 ],
                 "highlight": "phase-blue"
@@ -882,10 +863,10 @@
               "slotId": "remaining_coefficient_confirmed",
               "row": {
                 "cells": [
-                  "x",
                   "\\phantom{0}",
-                  "=",
-                  "6"
+                  "\\boldsymbol{x}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{6}"
                 ],
                 "highlight": "phase-blue"
               }
@@ -919,23 +900,21 @@
               "row": {
                 "cells": [
                   "5x",
-                  "-\\hspace{0.5em}3y",
+                  "LEFTALIGN:-\\hspace{0.5em}3y",
                   "=",
                   "54"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             },
             {
               "slotId": "substituted",
               "row": {
                 "cells": [
-                  "5(\\textcolor{#3f6fa8}{6})",
-                  "-\\hspace{0.5em}3y",
+                  "5(\\boldsymbol{\\textcolor{#2e6fa3}{6}})",
+                  "LEFTALIGN:-\\hspace{0.5em}3y",
                   "=",
                   "54"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -962,11 +941,10 @@
               "row": {
                 "cells": [
                   "30",
-                  "-\\hspace{0.5em}3y",
+                  "LEFTALIGN:-\\hspace{0.5em}3y",
                   "=",
                   "54"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -1001,8 +979,7 @@
                   "\\phantom{0}",
                   "",
                   "-30"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -1034,11 +1011,10 @@
               "row": {
                 "cells": [
                   "MARKEDTERM:30",
-                  "-\\hspace{0.5em}3y",
+                  "LEFTALIGN:-\\hspace{0.5em}3y",
                   "=",
                   "54"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             },
             {
@@ -1049,8 +1025,7 @@
                   "\\phantom{0}",
                   "",
                   "-30"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -1085,8 +1060,7 @@
                   "-3y",
                   "=",
                   "24"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -1121,8 +1095,7 @@
                   "\\dfrac{-3y}{-3}",
                   "=",
                   "\\dfrac{24}{-3}"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -1157,8 +1130,7 @@
                   "MARKEDFRACTION:-3\u0006y\u0005-3",
                   "=",
                   "\\dfrac{24}{-3}"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             },
             {
@@ -1166,11 +1138,11 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "y",
-                  "=",
+                  "\\boldsymbol{y}",
+                  "\\boldsymbol{=}",
                   "\\phantom{0}"
                 ],
-                "highlight": "phase-green"
+                "highlight": "phase-red"
               }
             }
           ],
@@ -1202,11 +1174,11 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "y",
-                  "=",
-                  "-8"
+                  "\\boldsymbol{y}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{-8}"
                 ],
-                "highlight": "success"
+                "highlight": "phase-red"
               }
             }
           ],
@@ -1324,8 +1296,7 @@
                   "\\phantom{0}",
                   "=",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1360,8 +1331,7 @@
                   "\\phantom{0}",
                   "=",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1396,8 +1366,7 @@
                   "\\phantom{0}",
                   "=",
                   "-10"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1428,12 +1397,11 @@
               "slotId": "remaining___initial__",
               "row": {
                 "cells": [
-                  "\\dfrac{2x}{2}",
                   "\\phantom{0}",
+                  "\\dfrac{2x}{2}",
                   "=",
                   "\\dfrac{-10}{2}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1464,21 +1432,20 @@
               "slotId": "remaining___initial__",
               "row": {
                 "cells": [
-                  "MARKEDFRACTION:2\u0006x\u00052",
                   "\\phantom{0}",
+                  "MARKEDFRACTION:2\u0006x\u00052",
                   "=",
                   "\\dfrac{-10}{2}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             },
             {
               "slotId": "remaining_coefficient_confirmed",
               "row": {
                 "cells": [
-                  "x",
                   "\\phantom{0}",
-                  "=",
+                  "\\boldsymbol{x}",
+                  "\\boldsymbol{=}",
                   "\\phantom{0}"
                 ],
                 "highlight": "phase-blue"
@@ -1512,10 +1479,10 @@
               "slotId": "remaining_coefficient_confirmed",
               "row": {
                 "cells": [
-                  "x",
                   "\\phantom{0}",
-                  "=",
-                  "-5"
+                  "\\boldsymbol{x}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{-5}"
                 ],
                 "highlight": "phase-blue"
               }
@@ -1549,23 +1516,21 @@
               "row": {
                 "cells": [
                   "5x",
-                  "+\\hspace{0.5em}2y",
+                  "LEFTALIGN:+\\hspace{0.5em}2y",
                   "=",
                   "-23"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             },
             {
               "slotId": "substituted",
               "row": {
                 "cells": [
-                  "5(\\textcolor{#3f6fa8}{-5})",
-                  "+\\hspace{0.5em}2y",
+                  "5(\\boldsymbol{\\textcolor{#2e6fa3}{-5}})",
+                  "LEFTALIGN:+\\hspace{0.5em}2y",
                   "=",
                   "-23"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -1592,11 +1557,10 @@
               "row": {
                 "cells": [
                   "-25",
-                  "+\\hspace{0.5em}2y",
+                  "LEFTALIGN:+\\hspace{0.5em}2y",
                   "=",
                   "-23"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -1631,8 +1595,7 @@
                   "\\phantom{0}",
                   "",
                   "+25"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -1664,11 +1627,10 @@
               "row": {
                 "cells": [
                   "MARKEDTERM:-25",
-                  "+\\hspace{0.5em}2y",
+                  "LEFTALIGN:+\\hspace{0.5em}2y",
                   "=",
                   "-23"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             },
             {
@@ -1679,8 +1641,7 @@
                   "\\phantom{0}",
                   "",
                   "+25"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -1715,8 +1676,7 @@
                   "2y",
                   "=",
                   "2"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -1751,8 +1711,7 @@
                   "\\dfrac{2y}{2}",
                   "=",
                   "\\dfrac{2}{2}"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -1787,8 +1746,7 @@
                   "MARKEDFRACTION:2\u0006y\u00052",
                   "=",
                   "\\dfrac{2}{2}"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             },
             {
@@ -1796,11 +1754,11 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "y",
-                  "=",
+                  "\\boldsymbol{y}",
+                  "\\boldsymbol{=}",
                   "\\phantom{0}"
                 ],
-                "highlight": "phase-green"
+                "highlight": "phase-red"
               }
             }
           ],
@@ -1832,11 +1790,11 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "y",
-                  "=",
-                  "1"
+                  "\\boldsymbol{y}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{1}"
                 ],
-                "highlight": "success"
+                "highlight": "phase-red"
               }
             }
           ],

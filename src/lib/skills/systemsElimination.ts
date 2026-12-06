@@ -237,6 +237,33 @@ function termAnswerText(coef: number, symbol: string): string {
   return coef === 0 ? "$0$" : `$${renderMultiplyTerm(coef, symbol)}$`;
 }
 
+// How each line of the work is finally drawn:
+//  - every line in black, except the two answers: the first variable found
+//    in bold blue (and its value, put back in, in the same bold blue) and
+//    the second in bold red;
+//  - a side that is one term ("4x", "4x/4", "x") sits right against the
+//    equals sign, wherever its variable's column is;
+//  - after the value is put back in, a term that follows another one
+//    ("+ 3y", "+ 3(1)", "+ 3") starts right after it.
+const FIRST_ANSWER_SLOT = "remaining_coefficient_confirmed";
+const SECOND_ANSWER_SLOT = "unknown_coefficient_confirmed";
+const LONE_TERM_SLOTS = new Set(["remaining___initial__", FIRST_ANSWER_SLOT, "unknown_simplified", SECOND_ANSWER_SLOT]);
+const SUBSTITUTION_SLOTS = new Set(["chosen_equation", "substituted", "substituted_simplified", "unknown___initial__", "unknown_cancel_annotation"]);
+const isBlank = (c: string) => c === BLANK || c === "";
+const bold = (c: string) => (isBlank(c) ? c : `\\boldsymbol{${c}}`);
+
+function finishRow(slotId: string, row: GridRow | PairedGridRow): GridRow | PairedGridRow {
+  if (!("cells" in row)) {
+    return { eq1: row.eq1, eq2: row.eq2 };
+  }
+  let cells = [...row.cells];
+  if (LONE_TERM_SLOTS.has(slotId) && !isBlank(cells[0]) && isBlank(cells[1])) cells = [cells[1], cells[0], ...cells.slice(2)];
+  if (SUBSTITUTION_SLOTS.has(slotId) && !isBlank(cells[1])) cells[1] = `LEFTALIGN:${cells[1]}`;
+  if (slotId === FIRST_ANSWER_SLOT) return { ...row, cells: cells.map(bold), highlight: "phase-blue" };
+  if (slotId === SECOND_ANSWER_SLOT) return { ...row, cells: cells.map(bold), highlight: "phase-red" };
+  return { ...row, cells, highlight: undefined };
+}
+
 export function buildEliminationSolverInstance(inst: EliminationInstance): SolverInstance {
   const { a1, b1, c1, a2, b2, d2, eliminateVar, m1, m2, operation, x0, y0 } = inst;
 
@@ -286,6 +313,8 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
   // everything after it in the same group - \textcolor scopes it to just
   // its argument, confirmed with a real render before using it here).
   const BLUE_HEX = "#3f6fa8";
+  // (the first answer's own blue, var(--blue))
+  const SOLVED_BLUE = "#2e6fa3";
 
   // The permanent annotated form: "(m)(ax" / "+by)" / "c(m)" - same
   // column-split alignment technique the parentheses skill uses, so
@@ -667,7 +696,7 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
   // substitution phase's color) and the newly-inserted number should
   // stand out the same way the scaling phase's multiplier does.
   function substitutedTermDisplay(coef: number, value: number, forceSign: boolean): string {
-    const valueStr = `(\\textcolor{${BLUE_HEX}}{${value}})`;
+    const valueStr = `(\\boldsymbol{\\textcolor{${SOLVED_BLUE}}{${value}}})`;
     const absCoef = Math.abs(coef);
     const core = absCoef === 1 ? valueStr : `${absCoef}${valueStr}`;
     if (!forceSign) return coef < 0 ? `-${core}` : core;
@@ -751,9 +780,7 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
     explanationOnCorrect: `The solution is $x = ${x0}$, $y = ${y0}$.`,
   };
 
-  return {
-    initialRow,
-    steps: [
+  const allSteps: SolverStep[] = [
       chooseVariable,
       ...eq1ScaleSteps,
       ...eq2ScaleSteps,
@@ -766,7 +793,11 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
       substituteStep,
       ...solveForUnknownSteps,
       finalAnswer,
-    ],
+  ];
+
+  return {
+    initialRow,
+    steps: allSteps.map((step) => ({ ...step, rowUpdates: step.rowUpdates.map((u) => ({ ...u, row: finishRow(u.slotId, u.row) })) })),
     eqColumnIndex: 2,
     termAlign: "right",
     // (putting the value back in is a new one-variable equation: it lines

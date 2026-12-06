@@ -102,9 +102,7 @@
                   "\\phantom{0}",
                   "=",
                   "\\phantom{0}"
-                ],
-                "eq1Highlight": "phase-blue",
-                "eq2Highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -145,9 +143,7 @@
                   "-\\hspace{0.5em}12y",
                   "=",
                   "\\phantom{0}"
-                ],
-                "eq1Highlight": "phase-blue",
-                "eq2Highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -188,9 +184,7 @@
                   "-\\hspace{0.5em}12y",
                   "=",
                   "78"
-                ],
-                "eq1Highlight": "phase-blue",
-                "eq2Highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -231,9 +225,7 @@
                   "-\\hspace{0.5em}12y",
                   "=",
                   "78"
-                ],
-                "eq1Highlight": "phase-blue",
-                "eq2Highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -263,8 +255,7 @@
                   "\\phantom{0}",
                   "=",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -299,8 +290,7 @@
                   "-18y",
                   "=",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -335,8 +325,7 @@
                   "-18y",
                   "=",
                   "144"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -371,8 +360,7 @@
                   "\\dfrac{-18y}{-18}",
                   "=",
                   "\\dfrac{144}{-18}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -407,8 +395,7 @@
                   "MARKEDFRACTION:-18\u0006y\u0005-18",
                   "=",
                   "\\dfrac{144}{-18}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             },
             {
@@ -416,8 +403,8 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "y",
-                  "=",
+                  "\\boldsymbol{y}",
+                  "\\boldsymbol{=}",
                   "\\phantom{0}"
                 ],
                 "highlight": "phase-blue"
@@ -452,9 +439,9 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "y",
-                  "=",
-                  "-8"
+                  "\\boldsymbol{y}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{-8}"
                 ],
                 "highlight": "phase-blue"
               }
@@ -488,11 +475,10 @@
               "row": {
                 "cells": [
                   "6x",
-                  "-\\hspace{0.5em}4y",
+                  "LEFTALIGN:-\\hspace{0.5em}4y",
                   "=",
                   "26"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             },
             {
@@ -500,11 +486,10 @@
               "row": {
                 "cells": [
                   "6x",
-                  "-\\hspace{0.5em}4(\\textcolor{#3f6fa8}{-8})",
+                  "LEFTALIGN:-\\hspace{0.5em}4(\\boldsymbol{\\textcolor{#2e6fa3}{-8}})",
                   "=",
                   "26"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -531,11 +516,10 @@
               "row": {
                 "cells": [
                   "6x",
-                  "+\\hspace{0.5em}32",
+                  "LEFTALIGN:+\\hspace{0.5em}32",
                   "=",
                   "26"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -567,11 +551,10 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "-32",
+                  "LEFTALIGN:-32",
                   "",
                   "-32"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -603,11 +586,10 @@
               "row": {
                 "cells": [
                   "6x",
-                  "MARKEDTERM:+\\hspace{0.5em}32",
+                  "LEFTALIGN:MARKEDTERM:+\\hspace{0.5em}32",
                   "=",
                   "26"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             },
             {
@@ -615,11 +597,10 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "MARKEDTERM:-32",
+                  "LEFTALIGN:MARKEDTERM:-32",
                   "",
                   "-32"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -650,12 +631,11 @@
               "slotId": "unknown_simplified",
               "row": {
                 "cells": [
-                  "6x",
                   "\\phantom{0}",
+                  "6x",
                   "=",
                   "-6"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -686,12 +666,11 @@
               "slotId": "unknown_simplified",
               "row": {
                 "cells": [
-                  "\\dfrac{6x}{6}",
                   "\\phantom{0}",
+                  "\\dfrac{6x}{6}",
                   "=",
                   "\\dfrac{-6}{6}"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -722,24 +701,23 @@
               "slotId": "unknown_simplified",
               "row": {
                 "cells": [
-                  "MARKEDFRACTION:6\u0006x\u00056",
                   "\\phantom{0}",
+                  "MARKEDFRACTION:6\u0006x\u00056",
                   "=",
                   "\\dfrac{-6}{6}"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             },
             {
               "slotId": "unknown_coefficient_confirmed",
               "row": {
                 "cells": [
-                  "x",
                   "\\phantom{0}",
-                  "=",
+                  "\\boldsymbol{x}",
+                  "\\boldsymbol{=}",
                   "\\phantom{0}"
                 ],
-                "highlight": "phase-green"
+                "highlight": "phase-red"
               }
             }
           ],
@@ -770,12 +748,12 @@
               "slotId": "unknown_coefficient_confirmed",
               "row": {
                 "cells": [
-                  "x",
                   "\\phantom{0}",
-                  "=",
-                  "-1"
+                  "\\boldsymbol{x}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{-1}"
                 ],
-                "highlight": "success"
+                "highlight": "phase-red"
               }
             }
           ],
@@ -925,8 +903,7 @@
                   "\\phantom{0}",
                   "=",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -961,8 +938,7 @@
                   "+\\hspace{0.5em}25y",
                   "=",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -997,8 +973,7 @@
                   "+\\hspace{0.5em}25y",
                   "=",
                   "-330"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1089,9 +1064,7 @@
                   "\\phantom{0}",
                   "=",
                   "\\phantom{0}"
-                ],
-                "eq1Highlight": "phase-blue",
-                "eq2Highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1132,9 +1105,7 @@
                   "+\\hspace{0.5em}16y",
                   "=",
                   "\\phantom{0}"
-                ],
-                "eq1Highlight": "phase-blue",
-                "eq2Highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1175,9 +1146,7 @@
                   "+\\hspace{0.5em}16y",
                   "=",
                   "-276"
-                ],
-                "eq1Highlight": "phase-blue",
-                "eq2Highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1218,9 +1187,7 @@
                   "+\\hspace{0.5em}16y",
                   "=",
                   "-276"
-                ],
-                "eq1Highlight": "phase-blue",
-                "eq2Highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1250,8 +1217,7 @@
                   "\\phantom{0}",
                   "=",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1286,8 +1252,7 @@
                   "9y",
                   "=",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1322,8 +1287,7 @@
                   "9y",
                   "=",
                   "-54"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1358,8 +1322,7 @@
                   "\\dfrac{9y}{9}",
                   "=",
                   "\\dfrac{-54}{9}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1394,8 +1357,7 @@
                   "MARKEDFRACTION:9\u0006y\u00059",
                   "=",
                   "\\dfrac{-54}{9}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             },
             {
@@ -1403,8 +1365,8 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "y",
-                  "=",
+                  "\\boldsymbol{y}",
+                  "\\boldsymbol{=}",
                   "\\phantom{0}"
                 ],
                 "highlight": "phase-blue"
@@ -1439,9 +1401,9 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "y",
-                  "=",
-                  "-6"
+                  "\\boldsymbol{y}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{-6}"
                 ],
                 "highlight": "phase-blue"
               }
@@ -1475,11 +1437,10 @@
               "row": {
                 "cells": [
                   "-6x",
-                  "+\\hspace{0.5em}5y",
+                  "LEFTALIGN:+\\hspace{0.5em}5y",
                   "=",
                   "-66"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             },
             {
@@ -1487,11 +1448,10 @@
               "row": {
                 "cells": [
                   "-6x",
-                  "+\\hspace{0.5em}5(\\textcolor{#3f6fa8}{-6})",
+                  "LEFTALIGN:+\\hspace{0.5em}5(\\boldsymbol{\\textcolor{#2e6fa3}{-6}})",
                   "=",
                   "-66"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -1518,11 +1478,10 @@
               "row": {
                 "cells": [
                   "-6x",
-                  "-\\hspace{0.5em}30",
+                  "LEFTALIGN:-\\hspace{0.5em}30",
                   "=",
                   "-66"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -1554,11 +1513,10 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "+30",
+                  "LEFTALIGN:+30",
                   "",
                   "+30"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -1590,11 +1548,10 @@
               "row": {
                 "cells": [
                   "-6x",
-                  "MARKEDTERM:-\\hspace{0.5em}30",
+                  "LEFTALIGN:MARKEDTERM:-\\hspace{0.5em}30",
                   "=",
                   "-66"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             },
             {
@@ -1602,11 +1559,10 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "MARKEDTERM:+30",
+                  "LEFTALIGN:MARKEDTERM:+30",
                   "",
                   "+30"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -1637,12 +1593,11 @@
               "slotId": "unknown_simplified",
               "row": {
                 "cells": [
-                  "-6x",
                   "\\phantom{0}",
+                  "-6x",
                   "=",
                   "-36"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -1673,12 +1628,11 @@
               "slotId": "unknown_simplified",
               "row": {
                 "cells": [
-                  "\\dfrac{-6x}{-6}",
                   "\\phantom{0}",
+                  "\\dfrac{-6x}{-6}",
                   "=",
                   "\\dfrac{-36}{-6}"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -1709,24 +1663,23 @@
               "slotId": "unknown_simplified",
               "row": {
                 "cells": [
-                  "MARKEDFRACTION:-6\u0006x\u0005-6",
                   "\\phantom{0}",
+                  "MARKEDFRACTION:-6\u0006x\u0005-6",
                   "=",
                   "\\dfrac{-36}{-6}"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             },
             {
               "slotId": "unknown_coefficient_confirmed",
               "row": {
                 "cells": [
-                  "x",
                   "\\phantom{0}",
-                  "=",
+                  "\\boldsymbol{x}",
+                  "\\boldsymbol{=}",
                   "\\phantom{0}"
                 ],
-                "highlight": "phase-green"
+                "highlight": "phase-red"
               }
             }
           ],
@@ -1757,12 +1710,12 @@
               "slotId": "unknown_coefficient_confirmed",
               "row": {
                 "cells": [
-                  "x",
                   "\\phantom{0}",
-                  "=",
-                  "6"
+                  "\\boldsymbol{x}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{6}"
                 ],
-                "highlight": "success"
+                "highlight": "phase-red"
               }
             }
           ],
@@ -1912,8 +1865,7 @@
                   "\\phantom{0}",
                   "=",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1948,8 +1900,7 @@
                   "+\\hspace{0.5em}20y",
                   "=",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1984,8 +1935,7 @@
                   "+\\hspace{0.5em}20y",
                   "=",
                   "-36"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -2076,9 +2026,7 @@
                   "\\phantom{0}",
                   "=",
                   "\\phantom{0}"
-                ],
-                "eq1Highlight": "phase-blue",
-                "eq2Highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -2119,9 +2067,7 @@
                   "-\\hspace{0.5em}9y",
                   "=",
                   "\\phantom{0}"
-                ],
-                "eq1Highlight": "phase-blue",
-                "eq2Highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -2162,9 +2108,7 @@
                   "-\\hspace{0.5em}9y",
                   "=",
                   "-63"
-                ],
-                "eq1Highlight": "phase-blue",
-                "eq2Highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -2205,9 +2149,7 @@
                   "-\\hspace{0.5em}9y",
                   "=",
                   "-63"
-                ],
-                "eq1Highlight": "phase-blue",
-                "eq2Highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -2237,8 +2179,7 @@
                   "\\phantom{0}",
                   "=",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -2273,8 +2214,7 @@
                   "11y",
                   "=",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -2309,8 +2249,7 @@
                   "11y",
                   "=",
                   "-99"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -2345,8 +2284,7 @@
                   "\\dfrac{11y}{11}",
                   "=",
                   "\\dfrac{-99}{11}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -2381,8 +2319,7 @@
                   "MARKEDFRACTION:11\u0006y\u000511",
                   "=",
                   "\\dfrac{-99}{11}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             },
             {
@@ -2390,8 +2327,8 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "y",
-                  "=",
+                  "\\boldsymbol{y}",
+                  "\\boldsymbol{=}",
                   "\\phantom{0}"
                 ],
                 "highlight": "phase-blue"
@@ -2426,9 +2363,9 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "y",
-                  "=",
-                  "-9"
+                  "\\boldsymbol{y}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{-9}"
                 ],
                 "highlight": "phase-blue"
               }
@@ -2462,11 +2399,10 @@
               "row": {
                 "cells": [
                   "8x",
-                  "-\\hspace{0.5em}3y",
+                  "LEFTALIGN:-\\hspace{0.5em}3y",
                   "=",
                   "-21"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             },
             {
@@ -2474,11 +2410,10 @@
               "row": {
                 "cells": [
                   "8x",
-                  "-\\hspace{0.5em}3(\\textcolor{#3f6fa8}{-9})",
+                  "LEFTALIGN:-\\hspace{0.5em}3(\\boldsymbol{\\textcolor{#2e6fa3}{-9}})",
                   "=",
                   "-21"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -2505,11 +2440,10 @@
               "row": {
                 "cells": [
                   "8x",
-                  "+\\hspace{0.5em}27",
+                  "LEFTALIGN:+\\hspace{0.5em}27",
                   "=",
                   "-21"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -2541,11 +2475,10 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "-27",
+                  "LEFTALIGN:-27",
                   "",
                   "-27"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -2577,11 +2510,10 @@
               "row": {
                 "cells": [
                   "8x",
-                  "MARKEDTERM:+\\hspace{0.5em}27",
+                  "LEFTALIGN:MARKEDTERM:+\\hspace{0.5em}27",
                   "=",
                   "-21"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             },
             {
@@ -2589,11 +2521,10 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "MARKEDTERM:-27",
+                  "LEFTALIGN:MARKEDTERM:-27",
                   "",
                   "-27"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -2624,12 +2555,11 @@
               "slotId": "unknown_simplified",
               "row": {
                 "cells": [
-                  "8x",
                   "\\phantom{0}",
+                  "8x",
                   "=",
                   "-48"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -2660,12 +2590,11 @@
               "slotId": "unknown_simplified",
               "row": {
                 "cells": [
-                  "\\dfrac{8x}{8}",
                   "\\phantom{0}",
+                  "\\dfrac{8x}{8}",
                   "=",
                   "\\dfrac{-48}{8}"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             }
           ],
@@ -2696,24 +2625,23 @@
               "slotId": "unknown_simplified",
               "row": {
                 "cells": [
-                  "MARKEDFRACTION:8\u0006x\u00058",
                   "\\phantom{0}",
+                  "MARKEDFRACTION:8\u0006x\u00058",
                   "=",
                   "\\dfrac{-48}{8}"
-                ],
-                "highlight": "phase-green"
+                ]
               }
             },
             {
               "slotId": "unknown_coefficient_confirmed",
               "row": {
                 "cells": [
-                  "x",
                   "\\phantom{0}",
-                  "=",
+                  "\\boldsymbol{x}",
+                  "\\boldsymbol{=}",
                   "\\phantom{0}"
                 ],
-                "highlight": "phase-green"
+                "highlight": "phase-red"
               }
             }
           ],
@@ -2744,12 +2672,12 @@
               "slotId": "unknown_coefficient_confirmed",
               "row": {
                 "cells": [
-                  "x",
                   "\\phantom{0}",
-                  "=",
-                  "-6"
+                  "\\boldsymbol{x}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{-6}"
                 ],
-                "highlight": "success"
+                "highlight": "phase-red"
               }
             }
           ],

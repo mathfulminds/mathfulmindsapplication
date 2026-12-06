@@ -1967,7 +1967,9 @@ function totalGridColumns(eqColumnIndex: number, columnCountOverride?: number): 
 
 // "x = -6": a variable worked out to a number (an answer in a system).
 function isSolvedValue(cells: readonly string[]): boolean {
-  const parts = cells.filter((c) => !isBlankCell(c)).map((c) => c.replace(/\\hspace\{[^}]*\}/g, "").replace(/\s+/g, ""));
+  const parts = cells
+    .filter((c) => !isBlankCell(c))
+    .map((c) => c.replace(/^\\boldsymbol\{(.*)\}$/, "$1").replace(/\\hspace\{[^}]*\}/g, "").replace(/\s+/g, ""));
   return parts.length === 3 && /^[a-z]$/.test(parts[0]) && parts[1] === "=" && /^[+-]?(\d+(\.\d+)?|\\[dt]?frac\{\d+\}\{\d+\})$/.test(parts[2]);
 }
 
@@ -2048,7 +2050,9 @@ function EquationGrid({
 }) {
   const outerRef = useRef<HTMLDivElement | null>(null);
 
-  function alignFor(_colIndex: number): "center" | "right" | "left" {
+  // (a right-aligned grid's right side starts right at its equals sign)
+  function alignFor(colIndex: number): "center" | "right" | "left" {
+    if (termAlign === "right" && colIndex > eqColumnIndex) return "left";
     return termAlign ?? "center";
   }
 
@@ -2195,12 +2199,14 @@ function EquationGrid({
               ? { ...(marginBottom !== undefined ? { marginBottom } : {}), ...(padTop ? { paddingTop: padTop } : {}) }
               : undefined;
           const displayValue = isBold ? boldWrap(cellValue) : cellValue;
+          // (an empty cell's invisible placeholder is no part of the boxed answer)
+          const cellBoxKey = isBlankCell(cellValue) ? undefined : boxKey;
           if (colIndex === eqColumnIndex) {
             return (
               <div
                 key={`${rowKey}-${colIndex}`}
                 data-row-slot={probing ? undefined : slotIdForRow}
-                data-box-key={probing ? undefined : boxKey}
+                data-box-key={probing ? undefined : cellBoxKey}
                 style={{
                   textAlign: "center",
                   color: "var(--ink-soft)",
@@ -2214,7 +2220,7 @@ function EquationGrid({
             );
           }
           return (
-            <div key={`${rowKey}-${colIndex}`} data-row-slot={probing ? undefined : slotIdForRow} data-box-key={probing ? undefined : boxKey} style={style}>
+            <div key={`${rowKey}-${colIndex}`} data-row-slot={probing ? undefined : slotIdForRow} data-box-key={probing ? undefined : cellBoxKey} style={style}>
               <Cell math={displayValue} color={color} align={alignFor(colIndex)} />
             </div>
           );
