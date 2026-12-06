@@ -574,6 +574,9 @@ function renderTextWithEmbeddedNumbers(text: string): ReactNode {
 const STACKEDFRACTION_PREFIX = "STACKEDFRACTION:";
 const STACK_SEPARATOR = "\u0005";
 const MARKEDTERM_PREFIX = "MARKEDTERM:";
+// "MARKEDTAIL:<head>\u0005<tail>": a side written in one piece whose last
+// term is crossed out ("6x - 45", the 45 crossed) - head, then the crossed tail.
+const MARKEDTAIL_PREFIX = "MARKEDTAIL:";
 const MARKEDFRACTION_PREFIX = "MARKEDFRACTION:";
 const MARKEDPARENFRACTION_PREFIX = "MARKEDPARENFRACTION:";
 const COEF_VAR_SEPARATOR = "\u0006";
@@ -697,7 +700,9 @@ function renderMarkedParenMultReversed(content: string, color: string): ReactNod
 // term or a fraction's numerator/denominator has been canceled out,
 // matching the handwritten convention of striking through a canceled
 // value rather than just showing an annotation below it.
-function XMark({ children }: { children: ReactNode; size?: "normal" | "large" }) {
+// (reachLeft/reachRight: how far the X reaches past each side - less on a
+// side where another piece of the same term sits right against it)
+function XMark({ children, reachLeft = 4, reachRight = 4 }: { children: ReactNode; size?: "normal" | "large"; reachLeft?: number; reachRight?: number }) {
   // The old "normal"/"large" split assumed constant-cancellation marks
   // always wrap WIDER content (a whole term like "+17") than
   // coefficient-cancellation marks (just "-11" alone) - but that breaks
@@ -709,7 +714,6 @@ function XMark({ children }: { children: ReactNode; size?: "normal" | "large" })
   // inconsistent results between two marks on the very same screen. A
   // single, fixed, more generous reach is simpler and renders
   // predictably regardless of the content's own width.
-  const inset = -4;
   const thickness = 2.5;
   return (
     <span style={{ position: "relative", display: "inline-block" }}>
@@ -718,8 +722,8 @@ function XMark({ children }: { children: ReactNode; size?: "normal" | "large" })
         <span
           style={{
             position: "absolute",
-            left: inset,
-            right: inset,
+            left: -reachLeft,
+            right: -reachRight,
             top: "50%",
             height: thickness,
             background: "var(--coral)",
@@ -729,8 +733,8 @@ function XMark({ children }: { children: ReactNode; size?: "normal" | "large" })
         <span
           style={{
             position: "absolute",
-            left: inset,
-            right: inset,
+            left: -reachLeft,
+            right: -reachRight,
             top: "50%",
             height: thickness,
             background: "var(--coral)",
@@ -749,6 +753,21 @@ function XMark({ children }: { children: ReactNode; size?: "normal" | "large" })
 // without ever touching the variable next to it. The denominator gets
 // its own x-mark too, since that's the same coefficient value doing
 // the dividing.
+// The same height and depth for every piece of a numerator ("-4", "y",
+// "-4y"): a numerator that is later split into its crossed-out number and
+// its variable is centered the same way whole or split, so nothing in it
+// shifts (a "y" hangs below the line; "-4" alone doesn't).
+const PIECE_STRUT = "\\rule[-0.1944em]{0pt}{0.9444em}";
+// (drawn as its own piece beside the math, so KaTeX never spaces it like a
+// term: after a lone "=" it would add the space that goes before a term)
+function StrutMath({ math }: { math: string }) {
+  return (
+    <span style={{ display: "inline-block" }}>
+      <InlineMath math={math} />
+      <InlineMath math={PIECE_STRUT} />
+    </span>
+  );
+}
 function renderMarkedFraction(content: string, color: string): ReactNode {
   const sepIdx = content.indexOf(STACK_SEPARATOR);
   if (sepIdx === -1) return renderTextWithEmbeddedNumbers(content);
@@ -772,18 +791,20 @@ function renderMarkedFraction(content: string, color: string): ReactNode {
     >
       <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", height: "1.2em", paddingBottom: "0.1em", lineHeight: 1.15 }}>
         {coefficient ? (
-          <XMark size="large">
-            <InlineMath math={coefficient} />
+          <XMark size="large" reachRight={variable.length > 0 ? 1 : 4}>
+            <StrutMath math={coefficient} />
           </XMark>
         ) : null}
         {variable.length > 0 ? (
-          <span style={{ marginLeft: coefficient ? 4 : 0, marginRight: afterPart ? 4 : 0 }}>
-            <InlineMath math={variable} />
+          // (no gap of its own: the line reads "-4y" crossed or not, and
+          // nothing in it shifts when the marks appear)
+          <span>
+            <StrutMath math={variable} />
           </span>
         ) : null}
         {afterPart ? (
-          <XMark size="large">
-            <InlineMath math={afterPart} />
+          <XMark size="large" reachLeft={1}>
+            <StrutMath math={afterPart} />
           </XMark>
         ) : null}
       </span>
@@ -1284,7 +1305,7 @@ function renderStackTop(content: string, color: string): ReactNode {
             <InlineMath math={num.slice(MARKEDTERM_PREFIX.length)} />
           </XMark>
         ) : (
-          <InlineMath math={num} />
+          <StrutMath math={num} />
         )}
       </span>
       <span style={{ borderTop: `0.06em solid ${color}`, alignSelf: "stretch", visibility: shown ? "visible" : "hidden" }} />
@@ -1590,6 +1611,13 @@ function Cell({ math, color, align = "center" }: { math: string; color: string; 
         renderMarkedParenMult(math_.slice(MARKEDPARENMULT_PREFIX.length), color)
       ) : isParenMult ? (
         renderParenMult(math_.slice(PARENMULT_PREFIX.length), color)
+      ) : math_.startsWith(MARKEDTAIL_PREFIX) ? (
+        <>
+          <InlineMath math={`${math_.slice(MARKEDTAIL_PREFIX.length).split("\u0005")[0]}\\:`} />
+          <XMark>
+            <InlineMath math={math_.slice(MARKEDTAIL_PREFIX.length).split("\u0005")[1] ?? ""} />
+          </XMark>
+        </>
       ) : isMarkedTerm ? (
         <XMark>
           {math_.slice(MARKEDTERM_PREFIX.length).startsWith(PLAINTEXT_PREFIX) ? (
@@ -2008,6 +2036,45 @@ function AnswerBoxes({ containerRef }: { containerRef: { current: HTMLDivElement
   );
 }
 
+// A line of the systems grid that later gets divided in place ("-13y = 117"
+// becoming "-13y/-13 = 117/-13") is drawn as stacks from the start, the
+// denominators held invisibly underneath (the same drawing the other skills'
+// lines use), so when the bars and denominators appear the numbers and "="
+// stay exactly where they were. Returns, for each such line, the
+// denominator each column will get.
+function gridStackPlan(rows: (GridRow | PairedGridRow)[], ids: string[], e: number): Map<string, Record<number, string>> {
+  const versions = new Map<string, GridRow[]>();
+  rows.forEach((r, i) => {
+    if (isPairedRow(r) || r.caption !== undefined || !ids[i]) return;
+    versions.set(ids[i], [...(versions.get(ids[i]) ?? []), r]);
+  });
+  const isDivision = (c: string) => /^\\dfrac\{[^{}]*\}\{[^{}]*\}$/.test(c) || c.startsWith("MARKEDFRACTION:");
+  const plan = new Map<string, Record<number, string>>();
+  for (const [id, vs] of versions) {
+    const first = vs.findIndex((r) => r.cells.some(isDivision));
+    if (first < 1) continue;
+    const flat = vs[first - 1];
+    if (vs.slice(0, first).some((r) => r.cells.some((c) => /^[A-Z]+:/.test(c ?? "")))) continue;
+    const ok = vs.slice(first).every((d) => d.cells.every((c, i) => i === e || (isBlankCell(flat.cells[i]) ? isBlankCell(c) : isDivision(c ?? ""))));
+    if (!ok) continue;
+    const den: Record<number, string> = {};
+    vs[first].cells.forEach((c, i) => {
+      const m = c.match(/^\\dfrac\{(.*)\}\{(.*)\}$/);
+      if (m) den[i] = m[2];
+      else if (c.startsWith("MARKEDFRACTION:")) den[i] = c.slice(c.indexOf(STACK_SEPARATOR) + 1);
+    });
+    plan.set(id, den);
+  }
+  return plan;
+}
+function gridStackCell(c: string, den: Record<number, string> | undefined, col: number, e: number): string {
+  if (!den || isBlankCell(c) || c.startsWith("MARKEDFRACTION:")) return c;
+  if (col === e) return `${STACKTOP_PREFIX}0${STACK_SEPARATOR}${c}${STACK_SEPARATOR}0`;
+  const m = c.match(/^\\dfrac\{(.*)\}\{(.*)\}$/);
+  if (m) return `${STACKTOP_PREFIX}1${STACK_SEPARATOR}${m[1]}${STACK_SEPARATOR}${m[2]}`;
+  return `${STACKTOP_PREFIX}0${STACK_SEPARATOR}${c}${STACK_SEPARATOR}${den[col] ?? "0"}`;
+}
+
 function EquationGrid({
   rows,
   slotIds,
@@ -2049,6 +2116,7 @@ function EquationGrid({
   arcReserveKeys?: Set<string>;
 }) {
   const outerRef = useRef<HTMLDivElement | null>(null);
+  const stackPlan = gridStackPlan(fullRows ?? [], fullSlotIds ?? [], eqColumnIndex);
 
   // (a right-aligned grid's right side starts right at its equals sign)
   function alignFor(colIndex: number): "center" | "right" | "left" {
@@ -2090,10 +2158,12 @@ function EquationGrid({
     // (each candidate drawn exactly as the line draws it: the = column the way
     // the line draws it, so a bold = at the end fits the room held for it)
     const probeCell = (math: string, col: number) =>
-      col === eqColumnIndex ? (
+      col === eqColumnIndex && math.startsWith(STACKTOP_PREFIX) ? (
+        <Cell math={math} color="var(--ink-soft)" align="center" />
+      ) : col === eqColumnIndex ? (
         <div style={{ textAlign: "center", lineHeight: 1.8, whiteSpace: "nowrap" }}>{math.length > 0 ? <InlineMath math={math} /> : null}</div>
       ) : (
-        <Cell math={math} color="var(--ink)" align={termAlign} />
+        <Cell math={texSpacing(math)} color="var(--ink)" align={termAlign} />
       );
     return flowFullRows.flatMap((row, rowIndex) => {
       const willBold = !!everBoldSlotId && flowFullIds?.[rowIndex] === everBoldSlotId;
@@ -2134,7 +2204,7 @@ function EquationGrid({
             whiteSpace: "nowrap",
           }}
         >
-          {probeCell(willBold ? boldWrapCell(cellValue) : cellValue, colIndex)}
+          {probeCell(gridStackCell(texSpacing(willBold ? boldWrapCell(cellValue) : cellValue), stackPlan.get(flowFullIds?.[rowIndex] ?? ""), colIndex, eqColumnIndex), colIndex)}
         </div>
       ));
     });
@@ -2198,9 +2268,16 @@ function EquationGrid({
             marginBottom !== undefined || padTop
               ? { ...(marginBottom !== undefined ? { marginBottom } : {}), ...(padTop ? { paddingTop: padTop } : {}) }
               : undefined;
-          const displayValue = isBold ? boldWrap(cellValue) : cellValue;
+          const displayValue = gridStackCell(texSpacing(isBold ? boldWrap(cellValue) : cellValue), slotIdForRow ? stackPlan.get(slotIdForRow) : undefined, colIndex, eqColumnIndex);
           // (an empty cell's invisible placeholder is no part of the boxed answer)
           const cellBoxKey = isBlankCell(cellValue) ? undefined : boxKey;
+          if (colIndex === eqColumnIndex && displayValue.startsWith(STACKTOP_PREFIX)) {
+            return (
+              <div key={`${rowKey}-${colIndex}`} data-row-slot={probing ? undefined : slotIdForRow} data-box-key={probing ? undefined : cellBoxKey} style={style}>
+                <Cell math={displayValue} color="var(--ink-soft)" align="center" />
+              </div>
+            );
+          }
           if (colIndex === eqColumnIndex) {
             return (
               <div
@@ -2273,8 +2350,8 @@ function EquationGrid({
               >
                 <DistributeDiagram
                   coefficient={annotation.coefficient}
-                  term1={annotation.term1}
-                  term2={annotation.term2}
+                  term1={texSpacing(annotation.term1)}
+                  term2={texSpacing(annotation.term2)}
                   arcsShown={annotation.ownArcs ?? annotation.arcsShown}
                   chain={annotation.chain}
                   prefix={annotation.prefix}
@@ -2301,7 +2378,7 @@ function EquationGrid({
             </div>
           ) : (
             <div key={`${rowKey}-${colIndex}`} data-row-slot={probing ? undefined : slotIdForRow} style={paddedStyle}>
-              <Cell math={cellValue} color={color} align={alignFor(colIndex)} />
+              <Cell math={texSpacing(cellValue)} color={color} align={alignFor(colIndex)} />
             </div>
           );
         });
@@ -2317,7 +2394,7 @@ function EquationGrid({
               <div
                 key={key}
                 data-row-slot={probing ? undefined : slotId}
-                style={{ display: "grid", gridTemplateColumns: `repeat(${cells.length}, auto)`, columnGap: 10, alignItems: "center" }}
+                style={{ display: "grid", gridTemplateColumns: `repeat(${cells.length}, auto)`, columnGap: GRID_GAP, alignItems: "center" }}
               >
                 {cells.map((cellValue, colIndex) =>
                   colIndex === eqColumnIndex ? (
@@ -2325,7 +2402,7 @@ function EquationGrid({
                       {cellValue.length > 0 ? <InlineMath math={cellValue} /> : null}
                     </div>
                   ) : (
-                    <Cell key={colIndex} math={cellValue} color={color} align={termAlign} />
+                    <Cell key={colIndex} math={texSpacing(cellValue)} color={color} align={termAlign} />
                   )
                 )}
               </div>
@@ -2418,7 +2495,7 @@ function EquationGrid({
                 display: "grid",
                 gridTemplateColumns: `repeat(${totalGridColumns(eqColumnIndex, columnCount)}, auto)`,
                 width: "max-content",
-                columnGap: 10,
+                columnGap: GRID_GAP,
                 rowGap: "var(--line-gap, 20px)",
                 alignItems: "start",
                 fontSize: "calc(20px * var(--solver-fit, 1))",
@@ -2523,7 +2600,7 @@ function EquationGrid({
               style={{
                 display: "grid",
                 gridTemplateColumns: `repeat(${totalGridColumns(eqColumnIndex, columnCount)}, auto)`,
-                columnGap: 10,
+                columnGap: GRID_GAP,
                 rowGap: "var(--line-gap, 20px)",
                 alignItems: "start",
                 fontSize: "calc(20px * var(--solver-fit, 1))",
@@ -2543,7 +2620,7 @@ function EquationGrid({
               style={{
                 display: "grid",
                 gridTemplateColumns: `repeat(${totalGridColumns(eqColumnIndex, columnCount)}, auto)`,
-                columnGap: 10,
+                columnGap: GRID_GAP,
                 rowGap: "var(--line-gap, 20px)",
                 alignItems: "start",
                 fontSize: "calc(20px * var(--solver-fit, 1))",
@@ -2565,7 +2642,7 @@ function EquationGrid({
               style={{
                 display: "grid",
                 gridTemplateColumns: `repeat(${totalGridColumns(eqColumnIndex, columnCount)}, auto)`,
-                columnGap: 10,
+                columnGap: GRID_GAP,
                 rowGap: "var(--line-gap, 20px)",
                 alignItems: "start",
                 fontSize: "calc(20px * var(--solver-fit, 1))",
@@ -2609,7 +2686,7 @@ function EquationGrid({
     gridTemplateColumns: `repeat(${totalGridColumns(eqColumnIndex, columnCount)}, auto)`,
     gridTemplateRows: heldRows(flow, full.rows, full.ids, full.rows.length > 0),
     width: "max-content",
-    columnGap: 10,
+    columnGap: GRID_GAP,
     rowGap: "var(--line-gap, 20px)",
     alignItems: "start",
     fontSize: "calc(20px * var(--solver-fit, 1))",
@@ -2683,6 +2760,8 @@ function EquationGrid({
 const MATH_EM = 20 * 1.21;
 const TEX_MED_SPACE = (MATH_EM * 4) / 18;
 const TEX_THICK_SPACE = (MATH_EM * 5) / 18;
+// (the systems grid: TeX's medium space between columns, at the grid's size)
+const GRID_GAP = `calc(${TEX_MED_SPACE}px * var(--solver-fit, 1))`;
 
 // A relation sign or "or"/"and" that isn't in the anchor column
 // (compound inequalities write these as \mkern1mu< or \;\text{or}\;).

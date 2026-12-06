@@ -241,24 +241,31 @@ function termAnswerText(coef: number, symbol: string): string {
 //  - every line in black, except the two answers: the first variable found
 //    in bold blue (and its value, put back in, in the same bold blue) and
 //    the second in bold red;
-//  - a side that is one term ("4x", "4x/4", "x") sits right against the
-//    equals sign, wherever its variable's column is;
-//  - after the value is put back in, a term that follows another one
-//    ("+ 3y", "+ 3(1)", "+ 3") starts right after it.
+//  - a side that is one term ("4x", "x") sits right against the equals sign,
+//    wherever its variable's column is;
+//  - after the value is put back in, when x is the one left to find, the
+//    term after "6x" changes size ("+ 5y", "+ 5(-9)", "- 45"), so each left
+//    side is written in one piece ("6x + 5y") right against the equals sign
+//    instead of in columns that would leave a gap inside it.
 const FIRST_ANSWER_SLOT = "remaining_coefficient_confirmed";
 const SECOND_ANSWER_SLOT = "unknown_coefficient_confirmed";
-const LONE_TERM_SLOTS = new Set(["remaining___initial__", FIRST_ANSWER_SLOT, "unknown_simplified", SECOND_ANSWER_SLOT]);
-const SUBSTITUTION_SLOTS = new Set(["chosen_equation", "substituted", "substituted_simplified", "unknown___initial__", "unknown_cancel_annotation"]);
+const LONE_TERM_SLOTS = new Set(["combine", FIRST_ANSWER_SLOT, "unknown_simplified", SECOND_ANSWER_SLOT]);
+const SUBSTITUTION_SLOTS = new Set(["chosen_equation", "substituted", "substituted_simplified"]);
 const isBlank = (c: string) => c === BLANK || c === "";
 const bold = (c: string) => (isBlank(c) ? c : `\\boldsymbol{${c}}`);
+const SIGN_GAP_RE = /^([+-])\\hspace\{0\.5em\}/;
 
-function finishRow(slotId: string, row: GridRow | PairedGridRow): GridRow | PairedGridRow {
-  if (!("cells" in row)) {
-    return { eq1: row.eq1, eq2: row.eq2 };
-  }
+function finishRow(slotId: string, row: GridRow | PairedGridRow, oneSideInOnePiece: boolean): GridRow | PairedGridRow {
+  if (!("cells" in row)) return { eq1: row.eq1, eq2: row.eq2 };
   let cells = [...row.cells];
   if (LONE_TERM_SLOTS.has(slotId) && !isBlank(cells[0]) && isBlank(cells[1])) cells = [cells[1], cells[0], ...cells.slice(2)];
-  if (SUBSTITUTION_SLOTS.has(slotId) && !isBlank(cells[1])) cells[1] = `LEFTALIGN:${cells[1]}`;
+  if (oneSideInOnePiece && SUBSTITUTION_SLOTS.has(slotId) && !isBlank(cells[0]) && !isBlank(cells[1])) {
+    const tail = cells[1].startsWith("MARKEDTERM:") ? cells[1].slice("MARKEDTERM:".length) : null;
+    cells[1] = tail !== null
+      ? `MARKEDTAIL:${cells[0]}\u0005${tail.replace(SIGN_GAP_RE, "$1\\:")}`
+      : `${cells[0]} ${cells[1].replace(SIGN_GAP_RE, "$1 ")}`;
+    cells[0] = BLANK;
+  }
   if (slotId === FIRST_ANSWER_SLOT) return { ...row, cells: cells.map(bold), highlight: "phase-blue" };
   if (slotId === SECOND_ANSWER_SLOT) return { ...row, cells: cells.map(bold), highlight: "phase-red" };
   return { ...row, cells, highlight: undefined };
@@ -630,7 +637,7 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
     ...step,
     rowUpdates: step.rowUpdates.map((u) => ({
       ...u,
-      slotId: u.slotId === "simplified" ? "combine" : `remaining_${u.slotId}`,
+      slotId: u.slotId === "simplified" || u.slotId === "__initial__" ? "combine" : `remaining_${u.slotId}`,
       row: "cells" in u.row ? { ...u.row, highlight: "phase-blue" as const } : u.row,
     })),
   }));
@@ -766,7 +773,9 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
     ...step,
     rowUpdates: step.rowUpdates.map((u) => ({
       ...u,
-      slotId: `unknown_${u.slotId}`,
+      // (the two-step solve's own first line is the line just written,
+      // "4x + 3 = -21": its numbers are crossed out right there)
+      slotId: u.slotId === "__initial__" ? "substituted_simplified" : `unknown_${u.slotId}`,
       row: "cells" in u.row ? { ...u.row, highlight: (u.row.highlight ?? "phase-green") as GridRow["highlight"] } : u.row,
     })),
   }));
@@ -797,7 +806,7 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
 
   return {
     initialRow,
-    steps: allSteps.map((step) => ({ ...step, rowUpdates: step.rowUpdates.map((u) => ({ ...u, row: finishRow(u.slotId, u.row) })) })),
+    steps: allSteps.map((step) => ({ ...step, rowUpdates: step.rowUpdates.map((u) => ({ ...u, row: finishRow(u.slotId, u.row, unknownVar === "x") })) })),
     eqColumnIndex: 2,
     termAlign: "right",
     // (putting the value back in is a new one-variable equation: it lines

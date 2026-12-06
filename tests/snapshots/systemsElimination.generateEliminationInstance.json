@@ -353,7 +353,7 @@
           "stepId": "eliminate_coefficient",
           "rowUpdates": [
             {
-              "slotId": "remaining___initial__",
+              "slotId": "combine",
               "row": {
                 "cells": [
                   "\\phantom{0}",
@@ -388,7 +388,7 @@
           "stepId": "confirm_coefficient_one",
           "rowUpdates": [
             {
-              "slotId": "remaining___initial__",
+              "slotId": "combine",
               "row": {
                 "cells": [
                   "\\phantom{0}",
@@ -474,8 +474,8 @@
               "slotId": "chosen_equation",
               "row": {
                 "cells": [
-                  "6x",
-                  "LEFTALIGN:-\\hspace{0.5em}4y",
+                  "\\phantom{0}",
+                  "6x - 4y",
                   "=",
                   "26"
                 ]
@@ -485,8 +485,8 @@
               "slotId": "substituted",
               "row": {
                 "cells": [
-                  "6x",
-                  "LEFTALIGN:-\\hspace{0.5em}4(\\boldsymbol{\\textcolor{#2e6fa3}{-8}})",
+                  "\\phantom{0}",
+                  "6x - 4(\\boldsymbol{\\textcolor{#2e6fa3}{-8}})",
                   "=",
                   "26"
                 ]
@@ -515,8 +515,8 @@
               "slotId": "substituted_simplified",
               "row": {
                 "cells": [
-                  "6x",
-                  "LEFTALIGN:+\\hspace{0.5em}32",
+                  "\\phantom{0}",
+                  "6x + 32",
                   "=",
                   "26"
                 ]
@@ -551,7 +551,7 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "LEFTALIGN:-32",
+                  "-32",
                   "",
                   "-32"
                 ]
@@ -582,11 +582,11 @@
           "stepId": "cancel_constant",
           "rowUpdates": [
             {
-              "slotId": "unknown___initial__",
+              "slotId": "substituted_simplified",
               "row": {
                 "cells": [
-                  "6x",
-                  "LEFTALIGN:MARKEDTERM:+\\hspace{0.5em}32",
+                  "\\phantom{0}",
+                  "MARKEDTAIL:6x\u0005+\\:32",
                   "=",
                   "26"
                 ]
@@ -597,7 +597,7 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "LEFTALIGN:MARKEDTERM:-32",
+                  "MARKEDTERM:-32",
                   "",
                   "-32"
                 ]
@@ -1315,7 +1315,7 @@
           "stepId": "eliminate_coefficient",
           "rowUpdates": [
             {
-              "slotId": "remaining___initial__",
+              "slotId": "combine",
               "row": {
                 "cells": [
                   "\\phantom{0}",
@@ -1350,7 +1350,7 @@
           "stepId": "confirm_coefficient_one",
           "rowUpdates": [
             {
-              "slotId": "remaining___initial__",
+              "slotId": "combine",
               "row": {
                 "cells": [
                   "\\phantom{0}",
@@ -1436,8 +1436,8 @@
               "slotId": "chosen_equation",
               "row": {
                 "cells": [
-                  "-6x",
-                  "LEFTALIGN:+\\hspace{0.5em}5y",
+                  "\\phantom{0}",
+                  "-6x + 5y",
                   "=",
                   "-66"
                 ]
@@ -1447,8 +1447,8 @@
               "slotId": "substituted",
               "row": {
                 "cells": [
-                  "-6x",
-                  "LEFTALIGN:+\\hspace{0.5em}5(\\boldsymbol{\\textcolor{#2e6fa3}{-6}})",
+                  "\\phantom{0}",
+                  "-6x + 5(\\boldsymbol{\\textcolor{#2e6fa3}{-6}})",
                   "=",
                   "-66"
                 ]
@@ -1477,8 +1477,8 @@
               "slotId": "substituted_simplified",
               "row": {
                 "cells": [
-                  "-6x",
-                  "LEFTALIGN:-\\hspace{0.5em}30",
+                  "\\phantom{0}",
+                  "-6x - 30",
                   "=",
                   "-66"
                 ]
@@ -1513,7 +1513,7 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "LEFTALIGN:+30",
+                  "+30",
                   "",
                   "+30"
                 ]
@@ -1544,11 +1544,11 @@
           "stepId": "cancel_constant",
           "rowUpdates": [
             {
-              "slotId": "unknown___initial__",
+              "slotId": "substituted_simplified",
               "row": {
                 "cells": [
-                  "-6x",
-                  "LEFTALIGN:MARKEDTERM:-\\hspace{0.5em}30",
+                  "\\phantom{0}",
+                  "MARKEDTAIL:-6x\u0005-\\:30",
                   "=",
                   "-66"
                 ]
@@ -1559,7 +1559,7 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "LEFTALIGN:MARKEDTERM:+30",
+                  "MARKEDTERM:+30",
                   "",
                   "+30"
                 ]
@@ -2277,7 +2277,7 @@
           "stepId": "eliminate_coefficient",
           "rowUpdates": [
             {
-              "slotId": "remaining___initial__",
+              "slotId": "combine",
               "row": {
                 "cells": [
                   "\\phantom{0}",
@@ -2312,7 +2312,7 @@
           "stepId": "confirm_coefficient_one",
           "rowUpdates": [
             {
-              "slotId": "remaining___initial__",
+              "slotId": "combine",
               "row": {
                 "cells": [
                   "\\phantom{0}",
@@ -2398,8 +2398,8 @@
               "slotId": "chosen_equation",
               "row": {
                 "cells": [
-                  "8x",
-                  "LEFTALIGN:-\\hspace{0.5em}3y",
+                  "\\phantom{0}",
+                  "8x - 3y",
                   "=",
                   "-21"
                 ]
@@ -2409,8 +2409,8 @@
               "slotId": "substituted",
               "row": {
                 "cells": [
-                  "8x",
-                  "LEFTALIGN:-\\hspace{0.5em}3(\\boldsymbol{\\textcolor{#2e6fa3}{-9}})",
+                  "\\phantom{0}",
+                  "8x - 3(\\boldsymbol{\\textcolor{#2e6fa3}{-9}})",
                   "=",
                   "-21"
                 ]
@@ -2439,8 +2439,8 @@
               "slotId": "substituted_simplified",
               "row": {
                 "cells": [
-                  "8x",
-                  "LEFTALIGN:+\\hspace{0.5em}27",
+                  "\\phantom{0}",
+                  "8x + 27",
                   "=",
                   "-21"
                 ]
@@ -2475,7 +2475,7 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "LEFTALIGN:-27",
+                  "-27",
                   "",
                   "-27"
                 ]
@@ -2506,11 +2506,11 @@
           "stepId": "cancel_constant",
           "rowUpdates": [
             {
-              "slotId": "unknown___initial__",
+              "slotId": "substituted_simplified",
               "row": {
                 "cells": [
-                  "8x",
-                  "LEFTALIGN:MARKEDTERM:+\\hspace{0.5em}27",
+                  "\\phantom{0}",
+                  "MARKEDTAIL:8x\u0005+\\:27",
                   "=",
                   "-21"
                 ]
@@ -2521,7 +2521,7 @@
               "row": {
                 "cells": [
                   "\\phantom{0}",
-                  "LEFTALIGN:MARKEDTERM:-27",
+                  "MARKEDTERM:-27",
                   "",
                   "-27"
                 ]
