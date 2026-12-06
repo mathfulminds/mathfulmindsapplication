@@ -2022,6 +2022,7 @@ function EquationGrid({
   rowConnectors,
   pairedLayout,
   trackLayout,
+  newColumnsFrom,
   arcReserveKeys,
 }: {
   rows: (GridRow | PairedGridRow)[];
@@ -2040,6 +2041,8 @@ function EquationGrid({
   rowConnectors?: { fromSlotId: string; toSlotId: string }[];
   pairedLayout?: "sideBySide";
   trackLayout?: { leftSlotIds: string[]; rightSlotIds: string[] };
+  // (see SolverInstance.newColumnsFrom)
+  newColumnsFrom?: string;
   // "slotId|equation" for every row that will ever carry distribute arrows.
   arcReserveKeys?: Set<string>;
 }) {
@@ -2575,22 +2578,68 @@ function EquationGrid({
     );
   }
 
+  // From newColumnsFrom on, the lines are a grid of their own under the
+  // first one (its own column widths), at the same distance as any line.
+  const allIds = fullSlotIds ?? [];
+  const cut = newColumnsFrom ? allIds.indexOf(newColumnsFrom) : -1;
+  const laterSet = new Set(cut > 0 ? allIds.slice(cut).filter((id) => !allIds.slice(0, cut).includes(id)) : []);
+  const pick = (rs: (GridRow | PairedGridRow)[], ids: string[], later: boolean) => {
+    const outRows: (GridRow | PairedGridRow)[] = [];
+    const outIds: string[] = [];
+    rs.forEach((r, i) => {
+      if (laterSet.has(ids[i]) === later) {
+        outRows.push(r);
+        outIds.push(ids[i]);
+      }
+    });
+    return { rows: outRows, ids: outIds };
+  };
+  const firstFull = pick(fullRows ?? [], allIds, false);
+  const laterFull = pick(fullRows ?? [], allIds, true);
+  const firstShown = pick(rows, slotIds, false);
+  const laterShown = pick(rows, slotIds, true);
+  const gridStyle = (flow: string, full: { rows: (GridRow | PairedGridRow)[]; ids: string[] }): React.CSSProperties => ({
+    display: "grid",
+    gridTemplateColumns: `repeat(${totalGridColumns(eqColumnIndex, columnCount)}, auto)`,
+    gridTemplateRows: heldRows(flow, full.rows, full.ids, full.rows.length > 0),
+    width: "max-content",
+    columnGap: 10,
+    rowGap: "var(--line-gap, 20px)",
+    alignItems: "start",
+    fontSize: "calc(20px * var(--solver-fit, 1))",
+  });
+
+  if (laterSet.size > 0) {
+    return (
+      <div data-fit-box="" style={{ overflowX: "auto", width: "100%", paddingTop: 14, paddingBottom: 4 }}>
+        <div ref={outerRef} style={{ position: "relative", width: "max-content" }}>
+          {renderHeightProbe([
+            { name: "all", rows: firstFull.rows, ids: firstFull.ids },
+            { name: "later", rows: laterFull.rows, ids: laterFull.ids },
+          ])}
+          <AnswerBoxes containerRef={outerRef} />
+          {connectorsToRender.map((rc, i) => (
+            <RowConnector key={i} containerRef={outerRef} fromSlotId={rc.fromSlotId} toSlotId={rc.toSlotId} />
+          ))}
+          <div data-fit-content="" style={gridStyle("all", firstFull)}>
+            {renderSizingProbe(firstFull.rows, firstFull.ids)}
+            {renderRowFlow(firstShown.rows, firstShown.ids)}
+          </div>
+          <div data-fit-content="" style={{ ...gridStyle("later", laterFull), marginTop: "var(--line-gap, 20px)" }}>
+            {renderSizingProbe(laterFull.rows, laterFull.ids)}
+            {renderRowFlow(laterShown.rows, laterShown.ids, firstFull.ids.length)}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div data-fit-box="" style={{ overflowX: "auto", width: "100%", paddingTop: 14, paddingBottom: 4 }}>
       <div
         ref={outerRef}
         data-fit-content=""
-        style={{
-          display: "grid",
-          gridTemplateColumns: `repeat(${totalGridColumns(eqColumnIndex, columnCount)}, auto)`,
-          gridTemplateRows: heldRows("all", fullRows ?? [], fullSlotIds ?? [], (fullRows ?? []).length > 0),
-          width: "max-content",
-          columnGap: 10,
-          rowGap: "var(--line-gap, 20px)",
-          alignItems: "start",
-          fontSize: "calc(20px * var(--solver-fit, 1))",
-          position: "relative",
-        }}
+        style={{ ...gridStyle("all", { rows: fullRows ?? [], ids: allIds }), position: "relative" }}
       >
         {renderSizingProbe(fullRows, fullSlotIds)}
         {renderHeightProbe([{ name: "all", rows: fullRows ?? [], ids: fullSlotIds ?? [] }])}
@@ -4670,6 +4719,7 @@ export default function StepSolver({
           termAlign={instance.termAlign}
           rowConnectors={instance.rowConnectors}
           trackLayout={instance.trackLayout}
+          newColumnsFrom={instance.newColumnsFrom}
           pairedLayout={instance.pairedLayout}
           fullRows={allRowsEver.map((r) => r.row)}
           fullSlotIds={allRowsEver.map((r) => r.slotId)}

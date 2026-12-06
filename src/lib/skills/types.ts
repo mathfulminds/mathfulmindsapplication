@@ -265,6 +265,13 @@ export interface SolverInstance {
   // at all. Left unset for every skill except ones that explicitly need
   // two genuinely independent tracks of work.
   trackLayout?: { leftSlotIds: string[]; rightSlotIds: string[] };
+  // Optional (systems of equations without trackLayout): the slotId of the
+  // line that starts a new piece of work with columns of its own - e.g. the
+  // equation a found value is put back into. That line and every line that
+  // first appears after it line up only with each other, written under the
+  // lines above, so their widths (a "-8(-4)") never stretch the system's
+  // own columns apart.
+  newColumnsFrom?: string;
   // The problem as the student would type it, when the first line alone
   // isn't the whole problem (a long expression wraps onto more lines).
   exampleLatex?: string;

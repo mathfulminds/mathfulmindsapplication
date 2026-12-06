@@ -824,7 +824,8 @@
         }
       ],
       "eqColumnIndex": 2,
-      "termAlign": "right"
+      "termAlign": "right",
+      "newColumnsFrom": "chosen_equation"
     }
   },
   {
@@ -1810,7 +1811,8 @@
         }
       ],
       "eqColumnIndex": 2,
-      "termAlign": "right"
+      "termAlign": "right",
+      "newColumnsFrom": "chosen_equation"
     }
   },
   {
@@ -2796,7 +2798,8 @@
         }
       ],
       "eqColumnIndex": 2,
-      "termAlign": "right"
+      "termAlign": "right",
+      "newColumnsFrom": "chosen_equation"
     }
   }
 ]

@@ -769,6 +769,9 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
     ],
     eqColumnIndex: 2,
     termAlign: "right",
+    // (putting the value back in is a new one-variable equation: it lines
+    // up with itself, not with the system's columns)
+    newColumnsFrom: "chosen_equation",
   };
 }
 
