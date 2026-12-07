@@ -438,18 +438,21 @@ function RaysNumberLineGraph({
 // every item hold their room from the start, and only what `list` has so far
 // is drawn - so the list grows in place and never moves the work.
 // (`pitch`: each item takes exactly this much room, top to top, so the items
-// read across from the lines of the work beside them - SideList.itemsLevel)
+// read across from the lines of the work beside them - SideList.itemsLevel.
+// Such a list is drawn at the work's size: when the two together are too
+// wide, both are drawn smaller - see --solver-fit.)
 function SideListPanel({ list, full, shown, top = 0, pitch }: { list: SideList; full: SideList; shown: boolean; top?: number; pitch?: number }) {
   const hide = (visible: boolean) => (visible ? undefined : ("hidden" as const));
+  const sized = (px: number) => (full.itemsLevel ? `calc(${px}px * var(--solver-fit, 1))` : px);
   return (
     // (`top`: pushed down to start level with a line further down the work)
-    <div aria-hidden={!shown} style={{ visibility: shown ? "visible" : "hidden", flex: "none", paddingTop: 14, marginTop: top || undefined, fontSize: 20, color: "var(--ink)" }}>
+    <div aria-hidden={!shown} style={{ visibility: shown ? "visible" : "hidden", flex: "none", paddingTop: 14, marginTop: top || undefined, fontSize: sized(20), color: "var(--ink)" }}>
       {full.note !== undefined && (
         <div style={{ whiteSpace: "nowrap", padding: "1px 8px", lineHeight: 1.7, marginBottom: 10, visibility: hide(list.note !== undefined) }}>
           <InlineMath math={list.note ?? full.note} />
         </div>
       )}
-      <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 0.3, color: "var(--ink-soft)", marginBottom: 6, whiteSpace: "nowrap", visibility: hide(list.items.length > 0) }}>{full.title}</div>
+      <div style={{ fontSize: sized(13), fontWeight: 700, letterSpacing: 0.3, color: "var(--ink-soft)", marginBottom: 6, whiteSpace: "nowrap", visibility: hide(list.items.length > 0) }}>{full.title}</div>
       {full.items.map((it, i) => {
         const marked = list.marked === i;
         return (
@@ -459,7 +462,7 @@ function SideListPanel({ list, full, shown, top = 0, pitch }: { list: SideList; 
             style={{
               visibility: hide(i < list.items.length),
               whiteSpace: "nowrap",
-              padding: "1px 8px",
+              padding: full.itemsLevel ? "1px calc(8px * var(--solver-fit, 1))" : "1px 8px",
               margin: pitch ? 0 : "2px 0",
               lineHeight: 1.7,
               ...(pitch ? { height: pitch, display: "flex", alignItems: "center", boxSizing: "border-box" as const } : {}),
@@ -1821,6 +1824,18 @@ function DistributeDiagram({
     const a2 = `M ${m.coefX} ${m.y - arcGap} Q ${mid2} ${m.y - arcGap - height2} ${m.term2X} ${m.y - arcGap}`;
     return [a1, a2];
   };
+  // Each arrow's head, drawn where its arc lands and turned along it. (Not an
+  // SVG marker: a marker is found by its id, and the hidden copy of the work
+  // used for measuring has one with the same id - Safari then draws none.)
+  const head = (m: { coefX: number; term1X: number; term2X: number; y: number }, which: 1 | 2) => {
+    const to = which === 1 ? m.term1X : m.term2X;
+    const dist = Math.abs(to - m.coefX);
+    const h1 = 8 + Math.abs(m.term1X - m.coefX) * 0.22;
+    const height = which === 1 ? h1 : Math.max(h1 + 16, 8 + dist * 0.22);
+    const mid = (m.coefX + to) / 2;
+    const angle = (Math.atan2(height, to - mid) * 180) / Math.PI;
+    return <polygon points="0,0 -6.5,-2.8 -6.5,2.8" fill="var(--ink-soft)" transform={`translate(${to} ${m.y - arcGap}) rotate(${angle})`} />;
+  };
 
   return (
     <div
@@ -1835,25 +1850,22 @@ function DistributeDiagram({
         <svg
           style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", overflow: "visible", pointerEvents: "none" }}
         >
-          <defs>
-            <marker id="distribute-diagram-head" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto">
-              <path d="M0,0 L5,2.5 L0,5 Z" fill="var(--ink-soft)" />
-            </marker>
-          </defs>
           {groups.map((g, i) => {
             const m = measured[i];
             if (!m) return null;
             const [a1, a2] = arcs(m);
             return (
               <g key={i}>
-                {g.arcsShown >= 1 && <path d={a1} stroke="var(--ink-soft)" strokeWidth={1.3} fill="none" markerEnd="url(#distribute-diagram-head)" />}
-                {g.arcsShown >= 2 && <path d={a2} stroke="var(--ink-soft)" strokeWidth={1.3} fill="none" markerEnd="url(#distribute-diagram-head)" />}
+                {g.arcsShown >= 1 && <path d={a1} stroke="var(--ink-soft)" strokeWidth={1.3} fill="none" />}
+                {g.arcsShown >= 1 && head(m, 1)}
+                {g.arcsShown >= 2 && <path d={a2} stroke="var(--ink-soft)" strokeWidth={1.3} fill="none" />}
+                {g.arcsShown >= 2 && head(m, 2)}
               </g>
             );
           })}
         </svg>
       )}
-      <div style={{ display: "flex", alignItems: "baseline", fontSize: 20 }}>
+      <div style={{ display: "flex", alignItems: "baseline", fontSize: "calc(20px * var(--solver-fit, 1))" }}>
         {prefix && (
           <span style={{ marginRight: ownsRightSpace(prefix) ? 0 : 4, color: prefixColor }}>
             <InlineMath math={prefix} />
@@ -4283,12 +4295,13 @@ export default function StepSolver({
       // the distance from that line to the next line of the work: the second
       // equation of the pair when that line is a pair (so lines written later
       // never change it)
-      const centers = (sel: string) => [...new Set(Array.from(work.querySelectorAll<HTMLElement>(sel)).filter((el) => el.textContent?.trim()).map((el) => { const r = el.getBoundingClientRect(); return Math.round(r.top + r.height / 2); }))].sort((a, b) => a - b);
+      // (not rounded: a rounded measure flips by a pixel as the page scrolls)
+      const centers = (sel: string) => Array.from(work.querySelectorAll<HTMLElement>(sel)).filter((el) => el.textContent?.trim()).map((el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; }).sort((a, b) => a - b);
       const pair = centers(`[data-row-slot="${CSS.escape(at ?? "")}"]`);
       const mids = pair.length > 1 ? pair : centers("[data-row-slot]");
-      const here = Math.round(t.top + t.height / 2);
+      const here = t.top + t.height / 2;
       const next = mids.find((m) => m > here + 4);
-      if (next !== undefined && (sidePitch === undefined || Math.abs(next - here - sidePitch) > 0.5)) pitch = next - here;
+      if (next !== undefined && (sidePitch === undefined || Math.abs(next - here - sidePitch) > 1)) pitch = Math.round((next - here) * 10) / 10;
     }
     if (Math.abs(down - sideTop) > 1 || pitch !== sidePitch) setSidePlace({ top: Math.abs(down - sideTop) > 1 ? down : sideTop, pitch });
   });
@@ -4373,7 +4386,7 @@ export default function StepSolver({
   // been answered. Its room is held from the first step.
   const sideListAll = instance.steps.find((st) => st.sideList)?.sideList;
   // (the fullest version: the most items, and the note if any step has one)
-  const sideLists = instance.steps.flatMap((st) => (st.sideList ? [st.sideList] : []));
+  const sideLists = instance.steps.flatMap((st) => [st.sideListOnShow, st.sideList].filter((l): l is SideList => !!l));
   const sideListFull: SideList | undefined = sideListAll && {
     ...sideLists.reduce((best, l) => (l.items.length > best.items.length ? l : best), sideListAll),
     note: sideLists.find((l) => l.note !== undefined)?.note,
@@ -4381,6 +4394,7 @@ export default function StepSolver({
   };
   let sideListShown: SideList | undefined;
   instance.steps.forEach((st, i) => {
+    if (st.sideListOnShow && stepIndex >= i) sideListShown = st.sideListOnShow;
     if (st.sideList && (stepIndex > i || (stepIndex === i && revealed))) sideListShown = st.sideList;
   });
 
@@ -4783,7 +4797,13 @@ export default function StepSolver({
             <MixedText content={instance.problemText} />
           </div>
         )}
-        <div ref={sideWrapRef} className={sideListAll ? "side-list-wrap" : undefined} style={sideListAll ? { display: "flex", flexWrap: "nowrap", alignItems: "flex-start", columnGap: 28, maxWidth: "100%" } : undefined}>
+        {/* (a list read across from the work is measured with it: data-fit-box) */}
+        <div
+          ref={sideWrapRef}
+          className={sideListAll ? "side-list-wrap" : undefined}
+          data-fit-box={sideListFull?.itemsLevel ? "" : undefined}
+          style={sideListAll ? { display: "flex", flexWrap: "nowrap", alignItems: "flex-start", columnGap: sideListFull?.itemsLevel ? "calc(28px * var(--solver-fit, 1))" : 28, maxWidth: "100%" } : undefined}
+        >
           {/* The work never shrinks to make room for the list beside it
               (squeezed columns would stretch again when a wide answer
               appears), and the list always stays to the right of the work

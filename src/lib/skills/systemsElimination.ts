@@ -525,28 +525,48 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
     return isSecond && coef < 0 ? `(${term})` : term;
   }
 
-  // The work for each part, written to the right once the student picks add
-  // or subtract: "2x - 2x = 0", "7y - 8y = -y", "-27 - (-28) = 1". Each
-  // result is written in as its own question is answered (until then it
-  // holds its room, unseen, so the list never moves).
+  // The work for each part, written to the right: "2x - 2x = 0", "7y - 8y =
+  // -y", "-27 - (-28) = 1" - the x part green, the y part purple, the numbers
+  // orange, and the same parts of the two equations in the same colors. Each
+  // part is written (and colored in the equations) when its question is
+  // asked, and its result once that question is answered. (A result not
+  // written yet holds its room unseen, so nothing in the list moves.)
+  const PART_COLORS = ["#3f9a62", "#8a55c4", "#e07a1f"];
+  const paint = (i: number, tex: string) => `\\textcolor{${PART_COLORS[i]}}{${tex}}`;
   const sideWork = [
     `${combinePromptTerm(sA1, "x", false)} ${opWord} ${combinePromptTerm(sA2, "x", true)}`,
     `${combinePromptTerm(sB1, "y", false)} ${opWord} ${combinePromptTerm(sB2, "y", true)}`,
     `${sC1} ${opWord} ${sD2 < 0 ? `(${sD2})` : sD2}`,
   ];
   const sideResults = [combA === 0 ? "0" : renderMultiplyTerm(combA, "x"), combB === 0 ? "0" : renderMultiplyTerm(combB, "y"), `${combRHS}`];
-  const sideList = (answered: number): SideList => ({
+  // `asked` parts written, the first `answered` of them with their result
+  const sideList = (asked: number, answered: number): SideList => ({
     title: operation === "add" ? "Add each part" : "Subtract each part",
-    items: sideWork.map((w, i) => (i < answered ? `${w} = ${sideResults[i]}` : `${w} \\textcolor{transparent}{= ${sideResults[i]}}`)),
+    items: sideWork
+      .slice(0, asked)
+      .map((w, i) => paint(i, i < answered ? `${w} = ${sideResults[i]}` : `${w} \\textcolor{transparent}{= ${sideResults[i]}}`)),
     atSlot: anyScaling ? "scale" : "__initial__",
     itemsLevel: true,
   });
-  addOrSubtract.sideList = sideList(0);
+  // The two equations being added or subtracted, their first `parts` parts in
+  // color. (The sign goes with its term; "+ 5y" keeps the same gap after the
+  // sign that the grid gives any term's sign.)
+  const paintEquation = (a: number, b: number, rhs: number, parts: number): [string, string, string, string] => {
+    const [x, y, eq, r] = equationRow(a, b, rhs);
+    return [parts >= 1 ? paint(0, x) : x, parts >= 2 ? paint(1, y.replace(/^([+-])\\hspace\{0\.5em\}/, "$1\\:")) : y, eq, parts >= 3 ? paint(2, r) : r];
+  };
+  const equationsSlot = anyScaling ? "scale" : "__initial__";
+  const paintEquations = (parts: number) => ({
+    slotId: equationsSlot,
+    row: { eq1: paintEquation(sA1, sB1, sC1, parts), eq2: paintEquation(sA2, sB2, sD2, parts) },
+  });
 
   const combineXTerms: SolverStep = {
     stepId: "combine_xterms",
+    rowUpdatesOnShow: [paintEquations(1)],
+    sideListOnShow: sideList(1, 0),
     rowUpdates: [{ slotId: "combine", row: combineRow(true, false, false) }],
-    sideList: sideList(1),
+    sideList: sideList(1, 1),
     prompt: `What is $${combinePromptTerm(sA1, "x", false)} ${opWord} ${combinePromptTerm(sA2, "x", true)}$?`,
     choices: buildChoices(termAnswerText(combA, "x"), [
       { text: termAnswerText(-combA, "x"), tag: "sign_error" },
@@ -562,8 +582,10 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
 
   const combineYTerms: SolverStep = {
     stepId: "combine_yterms",
+    rowUpdatesOnShow: [paintEquations(2)],
+    sideListOnShow: sideList(2, 1),
     rowUpdates: [{ slotId: "combine", row: combineRow(true, true, false) }],
-    sideList: sideList(2),
+    sideList: sideList(2, 2),
     prompt: `What is $${combinePromptTerm(sB1, "y", false)} ${opWord} ${combinePromptTerm(sB2, "y", true)}$?`,
     choices: buildChoices(termAnswerText(combB, "y"), [
       { text: termAnswerText(-combB, "y"), tag: "sign_error" },
@@ -623,8 +645,10 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
 
   const combineRHS: SolverStep = {
     stepId: "combine_rhs",
+    rowUpdatesOnShow: [paintEquations(3)],
+    sideListOnShow: sideList(3, 2),
     rowUpdates: [{ slotId: "combine", row: combineRow(true, true, true) }],
-    sideList: sideList(3),
+    sideList: sideList(3, 3),
     prompt: `What is $${sC1} ${opWord} ${sD2 < 0 ? `(${sD2})` : sD2}$?`,
     choices: buildChoices(`${combRHS}`, [
       { text: `${-combRHS}`, tag: "sign_error" },

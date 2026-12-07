@@ -131,6 +131,10 @@ export interface SolverStep {
   // (once it's answered) - the factor pairs of c when factoring a
   // quadratic. A later step can repeat it with one item marked (boxed).
   sideList?: SideList;
+  // Optional: the list as it stands as soon as this question is asked (before
+  // it's answered) - the part the question is about, written without its
+  // result. `sideList` then replaces it once the question is answered.
+  sideListOnShow?: SideList;
   // Optional: row changes made as soon as this question is asked (before
   // it's answered) - a number the question is about, highlighted.
   rowUpdatesOnShow?: RowUpdate[];

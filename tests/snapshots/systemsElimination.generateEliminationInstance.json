@@ -242,20 +242,37 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The x terms have opposite signs, so adding makes 0.",
-          "sideList": {
-            "title": "Add each part",
-            "items": [
-              "-18x + 18x \\textcolor{transparent}{= 0}",
-              "-6y + (-12y) \\textcolor{transparent}{= -18y}",
-              "66 + 78 \\textcolor{transparent}{= 144}"
-            ],
-            "atSlot": "scale",
-            "itemsLevel": true
-          }
+          "explanationOnCorrect": "The x terms have opposite signs, so adding makes 0."
         },
         {
           "stepId": "combine_xterms",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "\\textcolor{#3f9a62}{-18x}",
+                  "-\\hspace{0.5em}6y",
+                  "=",
+                  "66"
+                ],
+                "eq2": [
+                  "\\textcolor{#3f9a62}{18x}",
+                  "-\\hspace{0.5em}12y",
+                  "=",
+                  "78"
+                ]
+              }
+            }
+          ],
+          "sideListOnShow": {
+            "title": "Add each part",
+            "items": [
+              "\\textcolor{#3f9a62}{-18x + 18x \\textcolor{transparent}{= 0}}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "rowUpdates": [
             {
               "slotId": "combine",
@@ -272,9 +289,7 @@
           "sideList": {
             "title": "Add each part",
             "items": [
-              "-18x + 18x = 0",
-              "-6y + (-12y) \\textcolor{transparent}{= -18y}",
-              "66 + 78 \\textcolor{transparent}{= 144}"
+              "\\textcolor{#3f9a62}{-18x + 18x = 0}"
             ],
             "atSlot": "scale",
             "itemsLevel": true
@@ -301,6 +316,34 @@
         },
         {
           "stepId": "combine_yterms",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "\\textcolor{#3f9a62}{-18x}",
+                  "\\textcolor{#8a55c4}{-\\:6y}",
+                  "=",
+                  "66"
+                ],
+                "eq2": [
+                  "\\textcolor{#3f9a62}{18x}",
+                  "\\textcolor{#8a55c4}{-\\:12y}",
+                  "=",
+                  "78"
+                ]
+              }
+            }
+          ],
+          "sideListOnShow": {
+            "title": "Add each part",
+            "items": [
+              "\\textcolor{#3f9a62}{-18x + 18x = 0}",
+              "\\textcolor{#8a55c4}{-6y + (-12y) \\textcolor{transparent}{= -18y}}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "rowUpdates": [
             {
               "slotId": "combine",
@@ -317,9 +360,8 @@
           "sideList": {
             "title": "Add each part",
             "items": [
-              "-18x + 18x = 0",
-              "-6y + (-12y) = -18y",
-              "66 + 78 \\textcolor{transparent}{= 144}"
+              "\\textcolor{#3f9a62}{-18x + 18x = 0}",
+              "\\textcolor{#8a55c4}{-6y + (-12y) = -18y}"
             ],
             "atSlot": "scale",
             "itemsLevel": true
@@ -346,6 +388,35 @@
         },
         {
           "stepId": "combine_rhs",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "\\textcolor{#3f9a62}{-18x}",
+                  "\\textcolor{#8a55c4}{-\\:6y}",
+                  "=",
+                  "\\textcolor{#e07a1f}{66}"
+                ],
+                "eq2": [
+                  "\\textcolor{#3f9a62}{18x}",
+                  "\\textcolor{#8a55c4}{-\\:12y}",
+                  "=",
+                  "\\textcolor{#e07a1f}{78}"
+                ]
+              }
+            }
+          ],
+          "sideListOnShow": {
+            "title": "Add each part",
+            "items": [
+              "\\textcolor{#3f9a62}{-18x + 18x = 0}",
+              "\\textcolor{#8a55c4}{-6y + (-12y) = -18y}",
+              "\\textcolor{#e07a1f}{66 + 78 \\textcolor{transparent}{= 144}}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "rowUpdates": [
             {
               "slotId": "combine",
@@ -362,9 +433,9 @@
           "sideList": {
             "title": "Add each part",
             "items": [
-              "-18x + 18x = 0",
-              "-6y + (-12y) = -18y",
-              "66 + 78 = 144"
+              "\\textcolor{#3f9a62}{-18x + 18x = 0}",
+              "\\textcolor{#8a55c4}{-6y + (-12y) = -18y}",
+              "\\textcolor{#e07a1f}{66 + 78 = 144}"
             ],
             "atSlot": "scale",
             "itemsLevel": true
@@ -1244,20 +1315,37 @@
               "misconceptionTag": "wrong_add_subtract_choice"
             }
           ],
-          "explanationOnCorrect": "The x terms have the same sign, so subtracting makes 0.",
-          "sideList": {
-            "title": "Subtract each part",
-            "items": [
-              "-30x - (-30x) \\textcolor{transparent}{= 0}",
-              "25y - 16y \\textcolor{transparent}{= 9y}",
-              "-330 - (-276) \\textcolor{transparent}{= -54}"
-            ],
-            "atSlot": "scale",
-            "itemsLevel": true
-          }
+          "explanationOnCorrect": "The x terms have the same sign, so subtracting makes 0."
         },
         {
           "stepId": "combine_xterms",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "\\textcolor{#3f9a62}{-30x}",
+                  "+\\hspace{0.5em}25y",
+                  "=",
+                  "-330"
+                ],
+                "eq2": [
+                  "\\textcolor{#3f9a62}{-30x}",
+                  "+\\hspace{0.5em}16y",
+                  "=",
+                  "-276"
+                ]
+              }
+            }
+          ],
+          "sideListOnShow": {
+            "title": "Subtract each part",
+            "items": [
+              "\\textcolor{#3f9a62}{-30x - (-30x) \\textcolor{transparent}{= 0}}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "rowUpdates": [
             {
               "slotId": "combine",
@@ -1274,9 +1362,7 @@
           "sideList": {
             "title": "Subtract each part",
             "items": [
-              "-30x - (-30x) = 0",
-              "25y - 16y \\textcolor{transparent}{= 9y}",
-              "-330 - (-276) \\textcolor{transparent}{= -54}"
+              "\\textcolor{#3f9a62}{-30x - (-30x) = 0}"
             ],
             "atSlot": "scale",
             "itemsLevel": true
@@ -1303,6 +1389,34 @@
         },
         {
           "stepId": "combine_yterms",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "\\textcolor{#3f9a62}{-30x}",
+                  "\\textcolor{#8a55c4}{+\\:25y}",
+                  "=",
+                  "-330"
+                ],
+                "eq2": [
+                  "\\textcolor{#3f9a62}{-30x}",
+                  "\\textcolor{#8a55c4}{+\\:16y}",
+                  "=",
+                  "-276"
+                ]
+              }
+            }
+          ],
+          "sideListOnShow": {
+            "title": "Subtract each part",
+            "items": [
+              "\\textcolor{#3f9a62}{-30x - (-30x) = 0}",
+              "\\textcolor{#8a55c4}{25y - 16y \\textcolor{transparent}{= 9y}}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "rowUpdates": [
             {
               "slotId": "combine",
@@ -1319,9 +1433,8 @@
           "sideList": {
             "title": "Subtract each part",
             "items": [
-              "-30x - (-30x) = 0",
-              "25y - 16y = 9y",
-              "-330 - (-276) \\textcolor{transparent}{= -54}"
+              "\\textcolor{#3f9a62}{-30x - (-30x) = 0}",
+              "\\textcolor{#8a55c4}{25y - 16y = 9y}"
             ],
             "atSlot": "scale",
             "itemsLevel": true
@@ -1348,6 +1461,35 @@
         },
         {
           "stepId": "combine_rhs",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "\\textcolor{#3f9a62}{-30x}",
+                  "\\textcolor{#8a55c4}{+\\:25y}",
+                  "=",
+                  "\\textcolor{#e07a1f}{-330}"
+                ],
+                "eq2": [
+                  "\\textcolor{#3f9a62}{-30x}",
+                  "\\textcolor{#8a55c4}{+\\:16y}",
+                  "=",
+                  "\\textcolor{#e07a1f}{-276}"
+                ]
+              }
+            }
+          ],
+          "sideListOnShow": {
+            "title": "Subtract each part",
+            "items": [
+              "\\textcolor{#3f9a62}{-30x - (-30x) = 0}",
+              "\\textcolor{#8a55c4}{25y - 16y = 9y}",
+              "\\textcolor{#e07a1f}{-330 - (-276) \\textcolor{transparent}{= -54}}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "rowUpdates": [
             {
               "slotId": "combine",
@@ -1364,9 +1506,9 @@
           "sideList": {
             "title": "Subtract each part",
             "items": [
-              "-30x - (-30x) = 0",
-              "25y - 16y = 9y",
-              "-330 - (-276) = -54"
+              "\\textcolor{#3f9a62}{-30x - (-30x) = 0}",
+              "\\textcolor{#8a55c4}{25y - 16y = 9y}",
+              "\\textcolor{#e07a1f}{-330 - (-276) = -54}"
             ],
             "atSlot": "scale",
             "itemsLevel": true
@@ -2246,20 +2388,37 @@
               "misconceptionTag": "wrong_add_subtract_choice"
             }
           ],
-          "explanationOnCorrect": "The x terms have opposite signs, so adding makes 0.",
-          "sideList": {
-            "title": "Add each part",
-            "items": [
-              "-24x + 24x \\textcolor{transparent}{= 0}",
-              "20y + (-9y) \\textcolor{transparent}{= 11y}",
-              "-36 + (-63) \\textcolor{transparent}{= -99}"
-            ],
-            "atSlot": "scale",
-            "itemsLevel": true
-          }
+          "explanationOnCorrect": "The x terms have opposite signs, so adding makes 0."
         },
         {
           "stepId": "combine_xterms",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "\\textcolor{#3f9a62}{-24x}",
+                  "+\\hspace{0.5em}20y",
+                  "=",
+                  "-36"
+                ],
+                "eq2": [
+                  "\\textcolor{#3f9a62}{24x}",
+                  "-\\hspace{0.5em}9y",
+                  "=",
+                  "-63"
+                ]
+              }
+            }
+          ],
+          "sideListOnShow": {
+            "title": "Add each part",
+            "items": [
+              "\\textcolor{#3f9a62}{-24x + 24x \\textcolor{transparent}{= 0}}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "rowUpdates": [
             {
               "slotId": "combine",
@@ -2276,9 +2435,7 @@
           "sideList": {
             "title": "Add each part",
             "items": [
-              "-24x + 24x = 0",
-              "20y + (-9y) \\textcolor{transparent}{= 11y}",
-              "-36 + (-63) \\textcolor{transparent}{= -99}"
+              "\\textcolor{#3f9a62}{-24x + 24x = 0}"
             ],
             "atSlot": "scale",
             "itemsLevel": true
@@ -2305,6 +2462,34 @@
         },
         {
           "stepId": "combine_yterms",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "\\textcolor{#3f9a62}{-24x}",
+                  "\\textcolor{#8a55c4}{+\\:20y}",
+                  "=",
+                  "-36"
+                ],
+                "eq2": [
+                  "\\textcolor{#3f9a62}{24x}",
+                  "\\textcolor{#8a55c4}{-\\:9y}",
+                  "=",
+                  "-63"
+                ]
+              }
+            }
+          ],
+          "sideListOnShow": {
+            "title": "Add each part",
+            "items": [
+              "\\textcolor{#3f9a62}{-24x + 24x = 0}",
+              "\\textcolor{#8a55c4}{20y + (-9y) \\textcolor{transparent}{= 11y}}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "rowUpdates": [
             {
               "slotId": "combine",
@@ -2321,9 +2506,8 @@
           "sideList": {
             "title": "Add each part",
             "items": [
-              "-24x + 24x = 0",
-              "20y + (-9y) = 11y",
-              "-36 + (-63) \\textcolor{transparent}{= -99}"
+              "\\textcolor{#3f9a62}{-24x + 24x = 0}",
+              "\\textcolor{#8a55c4}{20y + (-9y) = 11y}"
             ],
             "atSlot": "scale",
             "itemsLevel": true
@@ -2350,6 +2534,35 @@
         },
         {
           "stepId": "combine_rhs",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "scale",
+              "row": {
+                "eq1": [
+                  "\\textcolor{#3f9a62}{-24x}",
+                  "\\textcolor{#8a55c4}{+\\:20y}",
+                  "=",
+                  "\\textcolor{#e07a1f}{-36}"
+                ],
+                "eq2": [
+                  "\\textcolor{#3f9a62}{24x}",
+                  "\\textcolor{#8a55c4}{-\\:9y}",
+                  "=",
+                  "\\textcolor{#e07a1f}{-63}"
+                ]
+              }
+            }
+          ],
+          "sideListOnShow": {
+            "title": "Add each part",
+            "items": [
+              "\\textcolor{#3f9a62}{-24x + 24x = 0}",
+              "\\textcolor{#8a55c4}{20y + (-9y) = 11y}",
+              "\\textcolor{#e07a1f}{-36 + (-63) \\textcolor{transparent}{= -99}}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "rowUpdates": [
             {
               "slotId": "combine",
@@ -2366,9 +2579,9 @@
           "sideList": {
             "title": "Add each part",
             "items": [
-              "-24x + 24x = 0",
-              "20y + (-9y) = 11y",
-              "-36 + (-63) = -99"
+              "\\textcolor{#3f9a62}{-24x + 24x = 0}",
+              "\\textcolor{#8a55c4}{20y + (-9y) = 11y}",
+              "\\textcolor{#e07a1f}{-36 + (-63) = -99}"
             ],
             "atSlot": "scale",
             "itemsLevel": true
