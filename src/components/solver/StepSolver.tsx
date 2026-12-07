@@ -831,65 +831,16 @@ function renderMarkedFraction(content: string, color: string): ReactNode {
 // "L|R" (which side the outer multiplier is on) + coef/var separator +
 // outer + coef/var separator + numerator + stack separator +
 // denominator.
-function renderMarkedParenFraction(content: string, color: string): ReactNode {
-  const firstSep = content.indexOf(COEF_VAR_SEPARATOR);
-  if (firstSep === -1) return renderTextWithEmbeddedNumbers(content);
-  const side = content.slice(0, firstSep);
-  const rest = content.slice(firstSep + 1);
-  const secondSep = rest.indexOf(COEF_VAR_SEPARATOR);
-  if (secondSep === -1) return renderTextWithEmbeddedNumbers(rest);
-  const outer = rest.slice(0, secondSep);
-  const fracContent = rest.slice(secondSep + 1);
+function renderMarkedParenFraction(content: string): ReactNode {
+  const [side = "L", outer = "", fracContent = ""] = content.split(COEF_VAR_SEPARATOR);
   const stackSep = fracContent.indexOf(STACK_SEPARATOR);
   if (stackSep === -1) return renderTextWithEmbeddedNumbers(fracContent);
   const numerator = fracContent.slice(0, stackSep);
   const denominator = fracContent.slice(stackSep + 1);
-
-  const outerMark = (
-    <span>
-      (
-      <XMark size="large">
-        <InlineMath math={outer} />
-      </XMark>
-      )
-    </span>
-  );
-  const fraction = (
-    <span
-      style={{
-        display: "inline-flex",
-        flexDirection: "column",
-        alignItems: "center",
-        verticalAlign: "middle",
-      }}
-    >
-      <span style={{ paddingBottom: "0.15em" }}>
-        <InlineMath math={numerator} />
-      </span>
-      <span style={{ borderTop: `0.06em solid ${color}`, alignSelf: "stretch" }} />
-      <span style={{ paddingTop: "0.15em" }}>
-        <XMark size="large">
-          <InlineMath math={denominator} />
-        </XMark>
-      </span>
-    </span>
-  );
-
-  return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: "2px" }}>
-      {side === "L" ? (
-        <>
-          {outerMark}
-          {fraction}
-        </>
-      ) : (
-        <>
-          {fraction}
-          {outerMark}
-        </>
-      )}
-    </span>
-  );
+  // The very same math as the line before it, "(a)\dfrac{x}{a}", with the
+  // two numbers crossed where they already sit - so nothing in it moves.
+  const frac = `\\dfrac{${numerator}}{${denominator}}`;
+  return <CrossedMath math={side === "L" ? `(${outer})${frac}` : `${frac}(${outer})`} cross={["outside", "bottom"]} />;
 }
 
 // Builds a fraction-bar LAYOUT ourselves (two stacked rows, divider in
@@ -1052,12 +1003,18 @@ function renderMarkedCoef(content: string): ReactNode {
 type CrossTarget = "outside" | "bottom" | "topBold";
 function crossTargets(root: HTMLElement, which: CrossTarget): HTMLElement[] {
   const digits = Array.from(root.querySelectorAll<HTMLElement>(".katex-html .mord")).filter((el) => el.childElementCount === 0 && /^\d+$/.test(el.textContent ?? ""));
+  // (a negative number is crossed out whole, minus sign and all)
+  const withSign = (els: HTMLElement[]) =>
+    els.flatMap((el) => {
+      const before = el.previousElementSibling as HTMLElement | null;
+      return before && before.childElementCount === 0 && before.textContent === "\u2212" ? [before, el] : [el];
+    });
   const inFraction = (el: HTMLElement) => !!el.closest(".mfrac");
-  if (which === "outside") return digits.filter((el) => !inFraction(el));
+  if (which === "outside") return withSign(digits.filter((el) => !inFraction(el)));
   const inside = digits.filter(inFraction);
   const lowest = Math.max(...inside.map((el) => el.getBoundingClientRect().top));
   if (which === "topBold") return inside.filter((el) => el.getBoundingClientRect().top <= lowest - 2 && el.classList.contains("mathbf"));
-  return inside.filter((el) => el.getBoundingClientRect().top > lowest - 2);
+  return withSign(inside.filter((el) => el.getBoundingClientRect().top > lowest - 2));
 }
 // the vertical middle of the digits themselves in a run of text
 let inkCanvas: CanvasRenderingContext2D | null | undefined;
@@ -1092,7 +1049,7 @@ function CrossedMath({ math, cross }: { math: string; cross: CrossTarget[] }) {
           const rects = els.map((el) => el.getBoundingClientRect());
           const left = Math.min(...rects.map((b) => b.left));
           const right = Math.max(...rects.map((b) => b.right));
-          return { x: round((left + right) / 2 - box.left), y: round(inkCenterY(els[0]) - box.top), w: round(right - left) };
+          return { x: round((left + right) / 2 - box.left), y: round(inkCenterY(els[els.length - 1]) - box.top), w: round(right - left) };
         });
       setMarks((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
     };
@@ -1604,7 +1561,7 @@ function Cell({ math, color, align = "center" }: { math: string; color: string; 
       ) : math_.startsWith(MARKEDTIMES_PREFIX) ? (
         renderMarkedTimes(math_.slice(MARKEDTIMES_PREFIX.length))
       ) : isMarkedParenFraction ? (
-        renderMarkedParenFraction(math_.slice(MARKEDPARENFRACTION_PREFIX.length), color)
+        renderMarkedParenFraction(math_.slice(MARKEDPARENFRACTION_PREFIX.length))
       ) : isMarkedParenMultReversed ? (
         renderMarkedParenMultReversed(math_.slice(MARKEDPARENMULT_REVERSED_PREFIX.length), color)
       ) : isMarkedParenMult ? (
