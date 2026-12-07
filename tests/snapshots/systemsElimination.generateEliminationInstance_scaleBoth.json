@@ -397,7 +397,17 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The y terms have the same sign, so subtracting makes 0."
+          "explanationOnCorrect": "The y terms have the same sign, so subtracting makes 0.",
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "-6x - 21x \\textcolor{transparent}{= -27x}",
+              "-18y - (-18y) \\textcolor{transparent}{= 0}",
+              "-42 - 228 \\textcolor{transparent}{= -270}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          }
         },
         {
           "stepId": "combine_xterms",
@@ -414,6 +424,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "-6x - 21x = -27x",
+              "-18y - (-18y) \\textcolor{transparent}{= 0}",
+              "-42 - 228 \\textcolor{transparent}{= -270}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $-6x - 21x$?",
           "choices": [
             {
@@ -449,6 +469,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "-6x - 21x = -27x",
+              "-18y - (-18y) = 0",
+              "-42 - 228 \\textcolor{transparent}{= -270}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $-18y - (-18y)$?",
           "choices": [
             {
@@ -484,6 +514,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "-6x - 21x = -27x",
+              "-18y - (-18y) = 0",
+              "-42 - 228 = -270"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $-42 - 228$?",
           "choices": [
             {
@@ -1359,7 +1399,17 @@
               "misconceptionTag": "wrong_add_subtract_choice"
             }
           ],
-          "explanationOnCorrect": "The x terms have opposite signs, so adding makes 0."
+          "explanationOnCorrect": "The x terms have opposite signs, so adding makes 0.",
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "30x + (-30x) \\textcolor{transparent}{= 0}",
+              "30y + 21y \\textcolor{transparent}{= 51y}",
+              "0 + (-510) \\textcolor{transparent}{= -510}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          }
         },
         {
           "stepId": "combine_xterms",
@@ -1376,6 +1426,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "30x + (-30x) = 0",
+              "30y + 21y \\textcolor{transparent}{= 51y}",
+              "0 + (-510) \\textcolor{transparent}{= -510}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $30x + (-30x)$?",
           "choices": [
             {
@@ -1411,6 +1471,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "30x + (-30x) = 0",
+              "30y + 21y = 51y",
+              "0 + (-510) \\textcolor{transparent}{= -510}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $30y + 21y$?",
           "choices": [
             {
@@ -1446,6 +1516,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "30x + (-30x) = 0",
+              "30y + 21y = 51y",
+              "0 + (-510) = -510"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $0 + (-510)$?",
           "choices": [
             {
@@ -2321,7 +2401,17 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The y terms have opposite signs, so adding makes 0."
+          "explanationOnCorrect": "The y terms have opposite signs, so adding makes 0.",
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "10x + 6x \\textcolor{transparent}{= 16x}",
+              "18y + (-18y) \\textcolor{transparent}{= 0}",
+              "-98 + 114 \\textcolor{transparent}{= 16}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          }
         },
         {
           "stepId": "combine_xterms",
@@ -2338,6 +2428,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "10x + 6x = 16x",
+              "18y + (-18y) \\textcolor{transparent}{= 0}",
+              "-98 + 114 \\textcolor{transparent}{= 16}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $10x + 6x$?",
           "choices": [
             {
@@ -2373,6 +2473,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "10x + 6x = 16x",
+              "18y + (-18y) = 0",
+              "-98 + 114 \\textcolor{transparent}{= 16}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $18y + (-18y)$?",
           "choices": [
             {
@@ -2408,6 +2518,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "10x + 6x = 16x",
+              "18y + (-18y) = 0",
+              "-98 + 114 = 16"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $-98 + 114$?",
           "choices": [
             {

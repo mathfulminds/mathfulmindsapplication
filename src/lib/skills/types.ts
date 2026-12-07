@@ -147,6 +147,9 @@ export interface SideList {
   // Optional: the line of the work the list starts level with (its slotId),
   // when the factoring doesn't start on the first line. Default: the top.
   atSlot?: string;
+  // Optional: the first item (not the title) sits level with atSlot's line,
+  // so the items read across from the lines of the work beside them.
+  itemsLevel?: boolean;
 }
 
 export interface DistributeVisual {

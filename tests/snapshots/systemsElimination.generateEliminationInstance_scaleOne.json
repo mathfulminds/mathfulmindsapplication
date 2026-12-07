@@ -242,7 +242,17 @@
               "misconceptionTag": "wrong_add_subtract_choice"
             }
           ],
-          "explanationOnCorrect": "The y terms have the same sign, so subtracting makes 0."
+          "explanationOnCorrect": "The y terms have the same sign, so subtracting makes 0.",
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "-3x - 14x \\textcolor{transparent}{= -17x}",
+              "-8y - (-8y) \\textcolor{transparent}{= 0}",
+              "-22 - 148 \\textcolor{transparent}{= -170}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          }
         },
         {
           "stepId": "combine_xterms",
@@ -259,6 +269,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "-3x - 14x = -17x",
+              "-8y - (-8y) \\textcolor{transparent}{= 0}",
+              "-22 - 148 \\textcolor{transparent}{= -170}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $-3x - 14x$?",
           "choices": [
             {
@@ -294,6 +314,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "-3x - 14x = -17x",
+              "-8y - (-8y) = 0",
+              "-22 - 148 \\textcolor{transparent}{= -170}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $-8y - (-8y)$?",
           "choices": [
             {
@@ -329,6 +359,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "-3x - 14x = -17x",
+              "-8y - (-8y) = 0",
+              "-22 - 148 = -170"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $-22 - 148$?",
           "choices": [
             {
@@ -1049,7 +1089,17 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The y terms have the same sign, so subtracting makes 0."
+          "explanationOnCorrect": "The y terms have the same sign, so subtracting makes 0.",
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "6x - (-8x) \\textcolor{transparent}{= 14x}",
+              "-6y - (-6y) \\textcolor{transparent}{= 0}",
+              "-84 - 28 \\textcolor{transparent}{= -112}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          }
         },
         {
           "stepId": "combine_xterms",
@@ -1066,6 +1116,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "6x - (-8x) = 14x",
+              "-6y - (-6y) \\textcolor{transparent}{= 0}",
+              "-84 - 28 \\textcolor{transparent}{= -112}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $6x - (-8x)$?",
           "choices": [
             {
@@ -1101,6 +1161,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "6x - (-8x) = 14x",
+              "-6y - (-6y) = 0",
+              "-84 - 28 \\textcolor{transparent}{= -112}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $-6y - (-6y)$?",
           "choices": [
             {
@@ -1136,6 +1206,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "6x - (-8x) = 14x",
+              "-6y - (-6y) = 0",
+              "-84 - 28 = -112"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $-84 - 28$?",
           "choices": [
             {
@@ -1856,7 +1936,17 @@
               "misconceptionTag": "wrong_add_subtract_choice"
             }
           ],
-          "explanationOnCorrect": "The y terms have opposite signs, so adding makes 0."
+          "explanationOnCorrect": "The y terms have opposite signs, so adding makes 0.",
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "5x + 4x \\textcolor{transparent}{= 9x}",
+              "8y + (-8y) \\textcolor{transparent}{= 0}",
+              "-43 + 52 \\textcolor{transparent}{= 9}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          }
         },
         {
           "stepId": "combine_xterms",
@@ -1873,6 +1963,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "5x + 4x = 9x",
+              "8y + (-8y) \\textcolor{transparent}{= 0}",
+              "-43 + 52 \\textcolor{transparent}{= 9}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $5x + 4x$?",
           "choices": [
             {
@@ -1908,6 +2008,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "5x + 4x = 9x",
+              "8y + (-8y) = 0",
+              "-43 + 52 \\textcolor{transparent}{= 9}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $8y + (-8y)$?",
           "choices": [
             {
@@ -1943,6 +2053,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "5x + 4x = 9x",
+              "8y + (-8y) = 0",
+              "-43 + 52 = 9"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $-43 + 52$?",
           "choices": [
             {

@@ -242,7 +242,17 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The x terms have opposite signs, so adding makes 0."
+          "explanationOnCorrect": "The x terms have opposite signs, so adding makes 0.",
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "-18x + 18x \\textcolor{transparent}{= 0}",
+              "-6y + (-12y) \\textcolor{transparent}{= -18y}",
+              "66 + 78 \\textcolor{transparent}{= 144}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          }
         },
         {
           "stepId": "combine_xterms",
@@ -259,6 +269,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "-18x + 18x = 0",
+              "-6y + (-12y) \\textcolor{transparent}{= -18y}",
+              "66 + 78 \\textcolor{transparent}{= 144}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $-18x + 18x$?",
           "choices": [
             {
@@ -294,6 +314,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "-18x + 18x = 0",
+              "-6y + (-12y) = -18y",
+              "66 + 78 \\textcolor{transparent}{= 144}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $-6y + (-12y)$?",
           "choices": [
             {
@@ -329,6 +359,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "-18x + 18x = 0",
+              "-6y + (-12y) = -18y",
+              "66 + 78 = 144"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $66 + 78$?",
           "choices": [
             {
@@ -1204,7 +1244,17 @@
               "misconceptionTag": "wrong_add_subtract_choice"
             }
           ],
-          "explanationOnCorrect": "The x terms have the same sign, so subtracting makes 0."
+          "explanationOnCorrect": "The x terms have the same sign, so subtracting makes 0.",
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "-30x - (-30x) \\textcolor{transparent}{= 0}",
+              "25y - 16y \\textcolor{transparent}{= 9y}",
+              "-330 - (-276) \\textcolor{transparent}{= -54}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          }
         },
         {
           "stepId": "combine_xterms",
@@ -1221,6 +1271,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "-30x - (-30x) = 0",
+              "25y - 16y \\textcolor{transparent}{= 9y}",
+              "-330 - (-276) \\textcolor{transparent}{= -54}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $-30x - (-30x)$?",
           "choices": [
             {
@@ -1256,6 +1316,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "-30x - (-30x) = 0",
+              "25y - 16y = 9y",
+              "-330 - (-276) \\textcolor{transparent}{= -54}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $25y - 16y$?",
           "choices": [
             {
@@ -1291,6 +1361,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "-30x - (-30x) = 0",
+              "25y - 16y = 9y",
+              "-330 - (-276) = -54"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $-330 - (-276)$?",
           "choices": [
             {
@@ -2166,7 +2246,17 @@
               "misconceptionTag": "wrong_add_subtract_choice"
             }
           ],
-          "explanationOnCorrect": "The x terms have opposite signs, so adding makes 0."
+          "explanationOnCorrect": "The x terms have opposite signs, so adding makes 0.",
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "-24x + 24x \\textcolor{transparent}{= 0}",
+              "20y + (-9y) \\textcolor{transparent}{= 11y}",
+              "-36 + (-63) \\textcolor{transparent}{= -99}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          }
         },
         {
           "stepId": "combine_xterms",
@@ -2183,6 +2273,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "-24x + 24x = 0",
+              "20y + (-9y) \\textcolor{transparent}{= 11y}",
+              "-36 + (-63) \\textcolor{transparent}{= -99}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $-24x + 24x$?",
           "choices": [
             {
@@ -2218,6 +2318,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "-24x + 24x = 0",
+              "20y + (-9y) = 11y",
+              "-36 + (-63) \\textcolor{transparent}{= -99}"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $20y + (-9y)$?",
           "choices": [
             {
@@ -2253,6 +2363,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "-24x + 24x = 0",
+              "20y + (-9y) = 11y",
+              "-36 + (-63) = -99"
+            ],
+            "atSlot": "scale",
+            "itemsLevel": true
+          },
           "prompt": "What is $-36 + (-63)$?",
           "choices": [
             {

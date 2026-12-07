@@ -51,7 +51,17 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The y terms have opposite signs, so adding makes 0."
+          "explanationOnCorrect": "The y terms have opposite signs, so adding makes 0.",
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "9x + (-6x) \\textcolor{transparent}{= 3x}",
+              "-2y + 2y \\textcolor{transparent}{= 0}",
+              "-38 + 32 \\textcolor{transparent}{= -6}"
+            ],
+            "atSlot": "__initial__",
+            "itemsLevel": true
+          }
         },
         {
           "stepId": "combine_xterms",
@@ -68,6 +78,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "9x + (-6x) = 3x",
+              "-2y + 2y \\textcolor{transparent}{= 0}",
+              "-38 + 32 \\textcolor{transparent}{= -6}"
+            ],
+            "atSlot": "__initial__",
+            "itemsLevel": true
+          },
           "prompt": "What is $9x + (-6x)$?",
           "choices": [
             {
@@ -103,6 +123,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "9x + (-6x) = 3x",
+              "-2y + 2y = 0",
+              "-38 + 32 \\textcolor{transparent}{= -6}"
+            ],
+            "atSlot": "__initial__",
+            "itemsLevel": true
+          },
           "prompt": "What is $-2y + 2y$?",
           "choices": [
             {
@@ -138,6 +168,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "9x + (-6x) = 3x",
+              "-2y + 2y = 0",
+              "-38 + 32 = -6"
+            ],
+            "atSlot": "__initial__",
+            "itemsLevel": true
+          },
           "prompt": "What is $-38 + 32$?",
           "choices": [
             {
@@ -667,7 +707,17 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The y terms have opposite signs, so adding makes 0."
+          "explanationOnCorrect": "The y terms have opposite signs, so adding makes 0.",
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "-8x + 5x \\textcolor{transparent}{= -3x}",
+              "3y + (-3y) \\textcolor{transparent}{= 0}",
+              "-72 + 54 \\textcolor{transparent}{= -18}"
+            ],
+            "atSlot": "__initial__",
+            "itemsLevel": true
+          }
         },
         {
           "stepId": "combine_xterms",
@@ -684,6 +734,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "-8x + 5x = -3x",
+              "3y + (-3y) \\textcolor{transparent}{= 0}",
+              "-72 + 54 \\textcolor{transparent}{= -18}"
+            ],
+            "atSlot": "__initial__",
+            "itemsLevel": true
+          },
           "prompt": "What is $-8x + 5x$?",
           "choices": [
             {
@@ -719,6 +779,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "-8x + 5x = -3x",
+              "3y + (-3y) = 0",
+              "-72 + 54 \\textcolor{transparent}{= -18}"
+            ],
+            "atSlot": "__initial__",
+            "itemsLevel": true
+          },
           "prompt": "What is $3y + (-3y)$?",
           "choices": [
             {
@@ -754,6 +824,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Add each part",
+            "items": [
+              "-8x + 5x = -3x",
+              "3y + (-3y) = 0",
+              "-72 + 54 = -18"
+            ],
+            "atSlot": "__initial__",
+            "itemsLevel": true
+          },
           "prompt": "What is $-72 + 54$?",
           "choices": [
             {
@@ -1283,7 +1363,17 @@
               "misconceptionTag": "wrong_add_subtract_choice"
             }
           ],
-          "explanationOnCorrect": "The y terms have the same sign, so subtracting makes 0."
+          "explanationOnCorrect": "The y terms have the same sign, so subtracting makes 0.",
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "7x - 5x \\textcolor{transparent}{= 2x}",
+              "2y - 2y \\textcolor{transparent}{= 0}",
+              "-33 - (-23) \\textcolor{transparent}{= -10}"
+            ],
+            "atSlot": "__initial__",
+            "itemsLevel": true
+          }
         },
         {
           "stepId": "combine_xterms",
@@ -1300,6 +1390,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "7x - 5x = 2x",
+              "2y - 2y \\textcolor{transparent}{= 0}",
+              "-33 - (-23) \\textcolor{transparent}{= -10}"
+            ],
+            "atSlot": "__initial__",
+            "itemsLevel": true
+          },
           "prompt": "What is $7x - 5x$?",
           "choices": [
             {
@@ -1335,6 +1435,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "7x - 5x = 2x",
+              "2y - 2y = 0",
+              "-33 - (-23) \\textcolor{transparent}{= -10}"
+            ],
+            "atSlot": "__initial__",
+            "itemsLevel": true
+          },
           "prompt": "What is $2y - 2y$?",
           "choices": [
             {
@@ -1370,6 +1480,16 @@
               }
             }
           ],
+          "sideList": {
+            "title": "Subtract each part",
+            "items": [
+              "7x - 5x = 2x",
+              "2y - 2y = 0",
+              "-33 - (-23) = -10"
+            ],
+            "atSlot": "__initial__",
+            "itemsLevel": true
+          },
           "prompt": "What is $-33 - (-23)$?",
           "choices": [
             {

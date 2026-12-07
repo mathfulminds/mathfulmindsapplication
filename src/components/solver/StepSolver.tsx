@@ -437,7 +437,9 @@ function RaysNumberLineGraph({
 // `full` is the fullest version the list will reach: its note, title and
 // every item hold their room from the start, and only what `list` has so far
 // is drawn - so the list grows in place and never moves the work.
-function SideListPanel({ list, full, shown, top = 0 }: { list: SideList; full: SideList; shown: boolean; top?: number }) {
+// (`pitch`: each item takes exactly this much room, top to top, so the items
+// read across from the lines of the work beside them - SideList.itemsLevel)
+function SideListPanel({ list, full, shown, top = 0, pitch }: { list: SideList; full: SideList; shown: boolean; top?: number; pitch?: number }) {
   const hide = (visible: boolean) => (visible ? undefined : ("hidden" as const));
   return (
     // (`top`: pushed down to start level with a line further down the work)
@@ -453,12 +455,14 @@ function SideListPanel({ list, full, shown, top = 0 }: { list: SideList; full: S
         return (
           <div
             key={i}
+            data-side-item=""
             style={{
               visibility: hide(i < list.items.length),
               whiteSpace: "nowrap",
               padding: "1px 8px",
-              margin: "2px 0",
+              margin: pitch ? 0 : "2px 0",
               lineHeight: 1.7,
+              ...(pitch ? { height: pitch, display: "flex", alignItems: "center", boxSizing: "border-box" as const } : {}),
               color: marked ? "var(--green)" : "var(--ink)",
               // an outline doesn't take up space, so marking one never moves the list
               outline: marked ? "1.5px solid var(--ink)" : "none",
@@ -466,7 +470,7 @@ function SideListPanel({ list, full, shown, top = 0 }: { list: SideList; full: S
               width: "fit-content",
             }}
           >
-            <InlineMath math={it} />
+            <InlineMath math={list.items[i] ?? it} />
           </div>
         );
       })}
@@ -2037,6 +2041,7 @@ function EquationGrid({
   slotIds,
   fullRows,
   fullSlotIds,
+  sideRoom,
   boldSlotId,
   everBoldSlotId,
   eqColumnIndex,
@@ -2055,6 +2060,9 @@ function EquationGrid({
   slotIds: string[];
   fullRows?: (GridRow | PairedGridRow)[];
   fullSlotIds?: string[];
+  // A list sits beside the work (SideList): the work is only as wide as it
+  // is, so an answer's box at its right edge needs room of its own.
+  sideRoom?: boolean;
   boldSlotId?: string | null;
   // the line that turns bold partway through (its bold width is held from the start)
   everBoldSlotId?: string | null;
@@ -2072,6 +2080,7 @@ function EquationGrid({
   // "slotId|equation" for every row that will ever carry distribute arrows.
   arcReserveKeys?: Set<string>;
 }) {
+  const fitBoxStyle: React.CSSProperties = { overflowX: "auto", width: "100%", paddingTop: 14, paddingBottom: 4, paddingRight: sideRoom ? BOX_PAD_X + 4 : undefined };
   const outerRef = useRef<HTMLDivElement | null>(null);
   const stackPlan = gridStackPlan(fullRows ?? [], fullSlotIds ?? [], eqColumnIndex);
 
@@ -2539,7 +2548,7 @@ function EquationGrid({
     } = splitByTrack(fullRows ?? [], fullSlotIds ?? []);
 
     return (
-      <div data-fit-box="" style={{ overflowX: "auto", width: "100%", paddingTop: 14, paddingBottom: 4 }}>
+      <div data-fit-box="" style={fitBoxStyle}>
         <div ref={outerRef} style={{ position: "relative" }}>
           {renderHeightProbe([
             { name: "left", rows: fullLeftRows, ids: fullLeftIds },
@@ -2651,7 +2660,7 @@ function EquationGrid({
 
   if (laterSet.size > 0) {
     return (
-      <div data-fit-box="" style={{ overflowX: "auto", width: "100%", paddingTop: 14, paddingBottom: 4 }}>
+      <div data-fit-box="" style={fitBoxStyle}>
         <div ref={outerRef} style={{ position: "relative", width: "max-content" }}>
           {renderHeightProbe([
             { name: "all", rows: firstFull.rows, ids: firstFull.ids },
@@ -2675,7 +2684,7 @@ function EquationGrid({
   }
 
   return (
-    <div data-fit-box="" style={{ overflowX: "auto", width: "100%", paddingTop: 14, paddingBottom: 4 }}>
+    <div data-fit-box="" style={fitBoxStyle}>
       <div
         ref={outerRef}
         data-fit-content=""
@@ -4042,7 +4051,10 @@ export default function StepSolver({
   // side of the card is always at least wide enough for both side by side
   // (some of the work is drawn past its own box, so CSS alone can't tell).
   const sideWrapRef = useRef<HTMLDivElement | null>(null);
-  const [sideTop, setSideTop] = useState(0);
+  // (where the list beside the work starts, and the room each item takes)
+  const [sidePlace, setSidePlace] = useState<{ top: number; pitch?: number }>({ top: 0 });
+  const sideTop = sidePlace.top;
+  const sidePitch = sidePlace.pitch;
   // The page layout: the card, the question pinned on top of it, and the
   // buttons pinned at the bottom of the window.
   const cardRef = useRef<HTMLDivElement | null>(null);
@@ -4250,10 +4262,35 @@ export default function StepSolver({
     // (SideList.atSlot) how far down the work that line starts - every line
     // holds its place from the first step, so this is known from the start
     const at = instance?.steps.find((st) => st.sideList?.atSlot)?.sideList?.atSlot;
-    const first = work.querySelector<HTMLElement>("[data-line]");
-    const target = at ? work.querySelector<HTMLElement>(`[data-line="${CSS.escape(at)}"]`) : null;
-    const down = first && target ? Math.max(0, Math.round(target.getBoundingClientRect().top - first.getBoundingClientRect().top)) : 0;
-    if (Math.abs(down - sideTop) > 1) setSideTop(down);
+    // (a system's lines are marked by data-row-slot instead of data-line)
+    const first = work.querySelector<HTMLElement>("[data-line], [data-row-slot]");
+    const target = at ? work.querySelector<HTMLElement>(`[data-line="${CSS.escape(at)}"], [data-row-slot="${CSS.escape(at)}"]`) : null;
+    let down = first && target ? Math.max(0, Math.round(target.getBoundingClientRect().top - first.getBoundingClientRect().top)) : 0;
+    // (SideList.itemsLevel) the first item's middle level with that line's
+    const panel = wrap.children[1] as HTMLElement;
+    const item = panel.querySelector<HTMLElement>("[data-side-item]");
+    const itemsLevel = !!instance?.steps.some((st) => st.sideList?.itemsLevel);
+    // (on a phone the list goes below the work: nothing beside it to line up with)
+    const below = panel.getBoundingClientRect().left < work.getBoundingClientRect().right - 1;
+    let pitch = sidePitch;
+    if (itemsLevel && below) {
+      down = 0;
+      pitch = undefined;
+    } else if (itemsLevel && target && first && item) {
+      const t = target.getBoundingClientRect();
+      const it = item.getBoundingClientRect();
+      down = Math.round(sideTop + (t.top + t.height / 2) - (it.top + it.height / 2));
+      // the distance from that line to the next line of the work: the second
+      // equation of the pair when that line is a pair (so lines written later
+      // never change it)
+      const centers = (sel: string) => [...new Set(Array.from(work.querySelectorAll<HTMLElement>(sel)).filter((el) => el.textContent?.trim()).map((el) => { const r = el.getBoundingClientRect(); return Math.round(r.top + r.height / 2); }))].sort((a, b) => a - b);
+      const pair = centers(`[data-row-slot="${CSS.escape(at ?? "")}"]`);
+      const mids = pair.length > 1 ? pair : centers("[data-row-slot]");
+      const here = Math.round(t.top + t.height / 2);
+      const next = mids.find((m) => m > here + 4);
+      if (next !== undefined && (sidePitch === undefined || Math.abs(next - here - sidePitch) > 0.5)) pitch = next - here;
+    }
+    if (Math.abs(down - sideTop) > 1 || pitch !== sidePitch) setSidePlace({ top: Math.abs(down - sideTop) > 1 ? down : sideTop, pitch });
   });
 
   useEffect(() => {
@@ -4746,6 +4783,13 @@ export default function StepSolver({
             <MixedText content={instance.problemText} />
           </div>
         )}
+        <div ref={sideWrapRef} className={sideListAll ? "side-list-wrap" : undefined} style={sideListAll ? { display: "flex", flexWrap: "nowrap", alignItems: "flex-start", columnGap: 28, maxWidth: "100%" } : undefined}>
+          {/* The work never shrinks to make room for the list beside it
+              (squeezed columns would stretch again when a wide answer
+              appears), and the list always stays to the right of the work
+              (the question panel is narrower for these). Only on a phone,
+              where there's no room beside it, does the list go below. */}
+          <div style={sideListAll ? { flex: "none", maxWidth: "100%" } : undefined}>
         {isSystem ? (
         <EquationGrid
           rows={visibleRows}
@@ -4765,15 +4809,9 @@ export default function StepSolver({
           pairedLayout={instance.pairedLayout}
           fullRows={allRowsEver.map((r) => r.row)}
           fullSlotIds={allRowsEver.map((r) => r.slotId)}
+          sideRoom={!!sideListAll}
         />
         ) : (
-          <div ref={sideWrapRef} className={sideListAll ? "side-list-wrap" : undefined} style={sideListAll ? { display: "flex", flexWrap: "nowrap", alignItems: "flex-start", columnGap: 28, maxWidth: "100%" } : undefined}>
-          {/* The work never shrinks to make room for the list beside it
-              (squeezed columns would stretch again when a wide answer
-              appears), and the list always stays to the right of the work
-              (the question panel is narrower for these). Only on a phone,
-              where there's no room beside it, does the list go below. */}
-          <div style={sideListAll ? { flex: "none", maxWidth: "100%" } : undefined}>
           <AnchoredEquation
             rows={visibleRows as GridRow[]}
             slotIds={slotOrder}
@@ -4785,10 +4823,10 @@ export default function StepSolver({
             crossLoops={crossLoopsState}
             alignColumns={instance.alignColumns}
           />
-          </div>
-          {sideListAll && sideListFull && <SideListPanel list={sideListShown ?? sideListFull} full={sideListFull} shown={!!sideListShown} top={sideTop} />}
-          </div>
         )}
+          </div>
+          {sideListAll && sideListFull && <SideListPanel list={sideListShown ?? sideListFull} full={sideListFull} shown={!!sideListShown} top={sideTop} pitch={sidePitch} />}
+        </div>
         {/* The finished number line, under the work. Its room is held from
             the first step (invisible until the graph question is answered),
             so nothing moves and the card never grows when it appears. */}

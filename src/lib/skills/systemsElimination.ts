@@ -1,4 +1,4 @@
-import type { SolverInstance, SolverStep, Choice, PairedGridRow, GridRow } from "./types";
+import type { SolverInstance, SolverStep, Choice, PairedGridRow, GridRow, SideList } from "./types";
 import { assembleRow, BLANK, randBool, randInt, randSign, renderConstant, renderMultiplyTerm, shuffle, SIGN_GAP } from "./isolateVariableCore";
 import { buildOneStepInstance } from "./oneStepEquations";
 import { buildSolverInstance as buildTwoStepInstance } from "./twoStepEquations";
@@ -525,9 +525,28 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
     return isSecond && coef < 0 ? `(${term})` : term;
   }
 
+  // The work for each part, written to the right once the student picks add
+  // or subtract: "2x - 2x = 0", "7y - 8y = -y", "-27 - (-28) = 1". Each
+  // result is written in as its own question is answered (until then it
+  // holds its room, unseen, so the list never moves).
+  const sideWork = [
+    `${combinePromptTerm(sA1, "x", false)} ${opWord} ${combinePromptTerm(sA2, "x", true)}`,
+    `${combinePromptTerm(sB1, "y", false)} ${opWord} ${combinePromptTerm(sB2, "y", true)}`,
+    `${sC1} ${opWord} ${sD2 < 0 ? `(${sD2})` : sD2}`,
+  ];
+  const sideResults = [combA === 0 ? "0" : renderMultiplyTerm(combA, "x"), combB === 0 ? "0" : renderMultiplyTerm(combB, "y"), `${combRHS}`];
+  const sideList = (answered: number): SideList => ({
+    title: operation === "add" ? "Add each part" : "Subtract each part",
+    items: sideWork.map((w, i) => (i < answered ? `${w} = ${sideResults[i]}` : `${w} \\textcolor{transparent}{= ${sideResults[i]}}`)),
+    atSlot: anyScaling ? "scale" : "__initial__",
+    itemsLevel: true,
+  });
+  addOrSubtract.sideList = sideList(0);
+
   const combineXTerms: SolverStep = {
     stepId: "combine_xterms",
     rowUpdates: [{ slotId: "combine", row: combineRow(true, false, false) }],
+    sideList: sideList(1),
     prompt: `What is $${combinePromptTerm(sA1, "x", false)} ${opWord} ${combinePromptTerm(sA2, "x", true)}$?`,
     choices: buildChoices(termAnswerText(combA, "x"), [
       { text: termAnswerText(-combA, "x"), tag: "sign_error" },
@@ -544,6 +563,7 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
   const combineYTerms: SolverStep = {
     stepId: "combine_yterms",
     rowUpdates: [{ slotId: "combine", row: combineRow(true, true, false) }],
+    sideList: sideList(2),
     prompt: `What is $${combinePromptTerm(sB1, "y", false)} ${opWord} ${combinePromptTerm(sB2, "y", true)}$?`,
     choices: buildChoices(termAnswerText(combB, "y"), [
       { text: termAnswerText(-combB, "y"), tag: "sign_error" },
@@ -604,6 +624,7 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
   const combineRHS: SolverStep = {
     stepId: "combine_rhs",
     rowUpdates: [{ slotId: "combine", row: combineRow(true, true, true) }],
+    sideList: sideList(3),
     prompt: `What is $${sC1} ${opWord} ${sD2 < 0 ? `(${sD2})` : sD2}$?`,
     choices: buildChoices(`${combRHS}`, [
       { text: `${-combRHS}`, tag: "sign_error" },
