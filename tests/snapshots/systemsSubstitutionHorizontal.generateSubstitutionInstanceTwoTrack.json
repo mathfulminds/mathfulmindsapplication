@@ -314,7 +314,7 @@
               }
             }
           ],
-          "prompt": "$36y$ and $7y$ are like terms. What is $36y +\\hspace{0.5em}7y$?",
+          "prompt": "$36y$ and $7y$ are like terms. What is $36y +7y$?",
           "choices": [
             {
               "text": "$-43y$",
@@ -332,7 +332,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$36y +\\hspace{0.5em}7y = 43y$."
+          "explanationOnCorrect": "$36y +7y = 43y$."
         },
         {
           "stepId": "goal_eliminate_constant",
@@ -1059,7 +1059,7 @@
               }
             }
           ],
-          "prompt": "$42y$ and $-4y$ are like terms. What is $42y -\\hspace{0.5em}4y$?",
+          "prompt": "$42y$ and $-4y$ are like terms. What is $42y -4y$?",
           "choices": [
             {
               "text": "$-38y$",
@@ -1077,7 +1077,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$42y -\\hspace{0.5em}4y = 38y$."
+          "explanationOnCorrect": "$42y -4y = 38y$."
         },
         {
           "stepId": "goal_eliminate_constant",
@@ -1804,7 +1804,7 @@
               }
             }
           ],
-          "prompt": "$10y$ and $3y$ are like terms. What is $10y +\\hspace{0.5em}3y$?",
+          "prompt": "$10y$ and $3y$ are like terms. What is $10y +3y$?",
           "choices": [
             {
               "text": "$13y$",
@@ -1822,7 +1822,7 @@
               "misconceptionTag": "wrong_operation_choice"
             }
           ],
-          "explanationOnCorrect": "$10y +\\hspace{0.5em}3y = 13y$."
+          "explanationOnCorrect": "$10y +3y = 13y$."
         },
         {
           "stepId": "goal_eliminate_constant",

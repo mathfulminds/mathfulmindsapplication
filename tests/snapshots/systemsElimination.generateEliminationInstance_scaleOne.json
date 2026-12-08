@@ -607,12 +607,12 @@
           "prompt": "You know $x = 10$. Which equation is simpler to substitute it into?",
           "choices": [
             {
-              "text": "Equation 1: $-3x -\\hspace{0.5em}8y = -22$",
+              "text": "Equation 1: $-3x -8y = -22$",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Equation 2: $7x -\\hspace{0.5em}4y = 74$",
+              "text": "Equation 2: $7x -4y = 74$",
               "isCorrect": false,
               "misconceptionTag": "chose_harder_equation_to_substitute_into"
             }
@@ -1525,12 +1525,12 @@
           "prompt": "You know $x = -8$. Which equation is simpler to substitute it into?",
           "choices": [
             {
-              "text": "Equation 1: $6x -\\hspace{0.5em}6y = -84$",
+              "text": "Equation 1: $6x -6y = -84$",
               "isCorrect": false,
               "misconceptionTag": "chose_harder_equation_to_substitute_into"
             },
             {
-              "text": "Equation 2: $-4x -\\hspace{0.5em}3y = 14$",
+              "text": "Equation 2: $-4x -3y = 14$",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -2443,12 +2443,12 @@
           "prompt": "You know $x = 1$. Which equation is simpler to substitute it into?",
           "choices": [
             {
-              "text": "Equation 1: $5x +\\hspace{0.5em}8y = -43$",
+              "text": "Equation 1: $5x +8y = -43$",
               "isCorrect": false,
               "misconceptionTag": "chose_harder_equation_to_substitute_into"
             },
             {
-              "text": "Equation 2: $2x -\\hspace{0.5em}4y = 26$",
+              "text": "Equation 2: $2x -4y = 26$",
               "isCorrect": true,
               "misconceptionTag": null
             }

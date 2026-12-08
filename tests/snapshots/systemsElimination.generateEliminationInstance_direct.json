@@ -416,12 +416,12 @@
           "prompt": "You know $x = -2$. Which equation is simpler to substitute it into?",
           "choices": [
             {
-              "text": "Equation 1: $9x -\\hspace{0.5em}2y = -38$",
+              "text": "Equation 1: $9x -2y = -38$",
               "isCorrect": false,
               "misconceptionTag": "chose_harder_equation_to_substitute_into"
             },
             {
-              "text": "Equation 2: $-6x +\\hspace{0.5em}2y = 32$",
+              "text": "Equation 2: $-6x +2y = 32$",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -1143,12 +1143,12 @@
           "prompt": "You know $x = 6$. Which equation is simpler to substitute it into?",
           "choices": [
             {
-              "text": "Equation 1: $-8x +\\hspace{0.5em}3y = -72$",
+              "text": "Equation 1: $-8x +3y = -72$",
               "isCorrect": false,
               "misconceptionTag": "chose_harder_equation_to_substitute_into"
             },
             {
-              "text": "Equation 2: $5x -\\hspace{0.5em}3y = 54$",
+              "text": "Equation 2: $5x -3y = 54$",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -1870,12 +1870,12 @@
           "prompt": "You know $x = -5$. Which equation is simpler to substitute it into?",
           "choices": [
             {
-              "text": "Equation 1: $7x +\\hspace{0.5em}2y = -33$",
+              "text": "Equation 1: $7x +2y = -33$",
               "isCorrect": false,
               "misconceptionTag": "chose_harder_equation_to_substitute_into"
             },
             {
-              "text": "Equation 2: $5x +\\hspace{0.5em}2y = -23$",
+              "text": "Equation 2: $5x +2y = -23$",
               "isCorrect": true,
               "misconceptionTag": null
             }

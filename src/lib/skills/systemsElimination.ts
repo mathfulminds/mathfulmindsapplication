@@ -786,12 +786,12 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
     // size coefficient on the known variable, either one is correct.
     choices: [
       {
-        text: `Equation 1: $${renderMultiplyTerm(a1, "x")} ${renderMultiplyTerm(b1, "y", true)} = ${c1}$`,
+        text: `Equation 1: $${renderMultiplyTerm(a1, "x")} ${renderMultiplyTerm(b1, "y", true, false)} = ${c1}$`,
         isCorrect: equationTie || substituteIntoEq === 1,
         misconceptionTag: equationTie || substituteIntoEq === 1 ? null : "chose_harder_equation_to_substitute_into",
       },
       {
-        text: `Equation 2: $${renderMultiplyTerm(a2, "x")} ${renderMultiplyTerm(b2, "y", true)} = ${d2}$`,
+        text: `Equation 2: $${renderMultiplyTerm(a2, "x")} ${renderMultiplyTerm(b2, "y", true, false)} = ${d2}$`,
         isCorrect: equationTie || substituteIntoEq === 2,
         misconceptionTag: equationTie || substituteIntoEq === 2 ? null : "chose_harder_equation_to_substitute_into",
       },

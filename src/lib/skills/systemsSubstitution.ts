@@ -459,8 +459,11 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
   // in the row above) - it isn't obvious just from reading left to
   // right which two pieces are meant to combine. Ordered to match
   // whichever term naturally comes first for this case.
-  const likeTermsText =
-    isolateVar === "y" ? `${keptTermNatural} ${distVarForced}` : `${distVarNatural} ${keptTermForced}`;
+  // (one line of math: the sign already gets its own space, so the gap the
+  // work's columns put after it is left out)
+  const likeTermsText = (
+    isolateVar === "y" ? `${keptTermNatural} ${distVarForced}` : `${distVarNatural} ${keptTermForced}`
+  ).replace(/\\hspace\{0\.5em\}/g, "");
   // The combined term takes the position its first-appearing piece
   // already had - column 1 for isolateVar="x" (where the distributed
   // variable term was), column 0 for isolateVar="y" (where the kept

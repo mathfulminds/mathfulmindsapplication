@@ -607,12 +607,12 @@
           "prompt": "You know $y = -8$. Which equation is simpler to substitute it into?",
           "choices": [
             {
-              "text": "Equation 1: $-18x -\\hspace{0.5em}6y = 66$",
+              "text": "Equation 1: $-18x -6y = 66$",
               "isCorrect": false,
               "misconceptionTag": "chose_harder_equation_to_substitute_into"
             },
             {
-              "text": "Equation 2: $6x -\\hspace{0.5em}4y = 26$",
+              "text": "Equation 2: $6x -4y = 26$",
               "isCorrect": true,
               "misconceptionTag": null
             }
@@ -1680,12 +1680,12 @@
           "prompt": "You know $y = -6$. Which equation is simpler to substitute it into?",
           "choices": [
             {
-              "text": "Equation 1: $-6x +\\hspace{0.5em}5y = -66$",
+              "text": "Equation 1: $-6x +5y = -66$",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "Equation 2: $-15x +\\hspace{0.5em}8y = -138$",
+              "text": "Equation 2: $-15x +8y = -138$",
               "isCorrect": false,
               "misconceptionTag": "chose_harder_equation_to_substitute_into"
             }
@@ -2753,12 +2753,12 @@
           "prompt": "You know $y = -9$. Which equation is simpler to substitute it into?",
           "choices": [
             {
-              "text": "Equation 1: $-6x +\\hspace{0.5em}5y = -9$",
+              "text": "Equation 1: $-6x +5y = -9$",
               "isCorrect": false,
               "misconceptionTag": "chose_harder_equation_to_substitute_into"
             },
             {
-              "text": "Equation 2: $8x -\\hspace{0.5em}3y = -21$",
+              "text": "Equation 2: $8x -3y = -21$",
               "isCorrect": true,
               "misconceptionTag": null
             }
