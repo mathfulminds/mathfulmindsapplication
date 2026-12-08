@@ -1922,6 +1922,7 @@ type ComputedAnnotation = {
   ownArcs?: 0 | 1 | 2; // the first group's own, when there's a chain
   chain?: DiagramGroup[];
   termCols: [number, number];
+  alignRight?: boolean;
   targetSlotId: string;
   prefix?: string;
   prefixColor?: string;
@@ -2088,7 +2089,7 @@ function EquationGrid({
   pairedLayout?: "sideBySide";
   trackLayout?: { leftSlotIds: string[]; rightSlotIds: string[] };
   // (see SolverInstance.newColumnsFrom)
-  newColumnsFrom?: string;
+  newColumnsFrom?: string | string[];
   // "slotId|equation" for every row that will ever carry distribute arrows.
   arcReserveKeys?: Set<string>;
 }) {
@@ -2308,8 +2309,12 @@ function EquationGrid({
         // diagram, once each has started) - each one still spans its
         // own two term columns independently, keyed by its own
         // termCols, rather than only ever one being shown at a time.
+        // (a diagram may span more than two columns: every column after its
+        // first, up to its last, is absorbed)
         const spanStartCols = new Set(annotations.map((a) => Math.min(...a.termCols)));
-        const spanAbsorbedCols = new Set(annotations.map((a) => Math.min(...a.termCols) + 1));
+        const spanAbsorbedCols = new Set(
+          annotations.flatMap((a) => Array.from({ length: Math.max(...a.termCols) - Math.min(...a.termCols) }, (_, k) => Math.min(...a.termCols) + 1 + k))
+        );
         // The "=" column's own padding needs to match whichever
         // diagram(s) currently have at least one arc visible - if ANY
         // of them do, this row's baseline has already shifted down by
@@ -2324,7 +2329,7 @@ function EquationGrid({
               <div
                 key={`${rowKey}-${colIndex}`}
                 data-row-slot={probing ? undefined : slotIdForRow}
-                style={{ gridColumn: `${colIndex + 1} / span 2`, ...style }}
+                style={{ gridColumn: `${colIndex + 1} / span ${Math.max(...annotation.termCols) - colIndex + 1}`, ...(annotation.alignRight ? { display: "flex", justifyContent: "flex-end" } : {}), ...style }}
               >
                 <DistributeDiagram
                   coefficient={annotation.coefficient}
@@ -2642,23 +2647,32 @@ function EquationGrid({
   // From newColumnsFrom on, the lines are a grid of their own under the
   // first one (its own column widths), at the same distance as any line.
   const allIds = fullSlotIds ?? [];
-  const cut = newColumnsFrom ? allIds.indexOf(newColumnsFrom) : -1;
-  const laterSet = new Set(cut > 0 ? allIds.slice(cut).filter((id) => !allIds.slice(0, cut).includes(id)) : []);
-  const pick = (rs: (GridRow | PairedGridRow)[], ids: string[], later: boolean) => {
+  // (each line belongs to the piece of work it first appears in)
+  const cuts = (Array.isArray(newColumnsFrom) ? newColumnsFrom : newColumnsFrom ? [newColumnsFrom] : [])
+    .map((id) => allIds.indexOf(id))
+    .filter((i) => i > 0)
+    .sort((x, y) => x - y);
+  const groupOf = new Map<string, number>();
+  allIds.forEach((id, i) => {
+    if (!groupOf.has(id)) groupOf.set(id, cuts.filter((c) => c <= i).length);
+  });
+  const groupCount = cuts.length + 1;
+  const pick = (rs: (GridRow | PairedGridRow)[], ids: string[], group: number) => {
     const outRows: (GridRow | PairedGridRow)[] = [];
     const outIds: string[] = [];
     rs.forEach((r, i) => {
-      if (laterSet.has(ids[i]) === later) {
+      if ((groupOf.get(ids[i]) ?? 0) === group) {
         outRows.push(r);
         outIds.push(ids[i]);
       }
     });
     return { rows: outRows, ids: outIds };
   };
-  const firstFull = pick(fullRows ?? [], allIds, false);
-  const laterFull = pick(fullRows ?? [], allIds, true);
-  const firstShown = pick(rows, slotIds, false);
-  const laterShown = pick(rows, slotIds, true);
+  const groups = Array.from({ length: groupCount }, (_, g) => ({
+    name: g === 0 ? "all" : g === 1 ? "later" : `later${g}`,
+    full: pick(fullRows ?? [], allIds, g),
+    shown: pick(rows, slotIds, g),
+  }));
   const gridStyle = (flow: string, full: { rows: (GridRow | PairedGridRow)[]; ids: string[] }): React.CSSProperties => ({
     display: "grid",
     gridTemplateColumns: `repeat(${totalGridColumns(eqColumnIndex, columnCount)}, auto)`,
@@ -2670,26 +2684,23 @@ function EquationGrid({
     fontSize: "calc(20px * var(--solver-fit, 1))",
   });
 
-  if (laterSet.size > 0) {
+  if (groupCount > 1) {
     return (
       <div data-fit-box="" style={fitBoxStyle}>
         <div ref={outerRef} style={{ position: "relative", width: "max-content" }}>
-          {renderHeightProbe([
-            { name: "all", rows: firstFull.rows, ids: firstFull.ids },
-            { name: "later", rows: laterFull.rows, ids: laterFull.ids },
-          ])}
+          {renderHeightProbe(groups.map((g) => ({ name: g.name, rows: g.full.rows, ids: g.full.ids })))}
           <AnswerBoxes containerRef={outerRef} />
           {connectorsToRender.map((rc, i) => (
             <RowConnector key={i} containerRef={outerRef} fromSlotId={rc.fromSlotId} toSlotId={rc.toSlotId} />
           ))}
-          <div data-fit-content="" style={gridStyle("all", firstFull)}>
-            {renderSizingProbe(firstFull.rows, firstFull.ids)}
-            {renderRowFlow(firstShown.rows, firstShown.ids)}
-          </div>
-          <div data-fit-content="" style={{ ...gridStyle("later", laterFull), marginTop: "var(--line-gap, 20px)" }}>
-            {renderSizingProbe(laterFull.rows, laterFull.ids)}
-            {renderRowFlow(laterShown.rows, laterShown.ids, firstFull.ids.length)}
-          </div>
+          {groups.map((g, gi) => (
+            // (no extra room above a later piece: its first grid row, the
+            // empty sizing row, already brings one line's gap)
+            <div key={g.name} data-fit-content="" style={gridStyle(g.name, g.full)}>
+              {renderSizingProbe(g.full.rows, g.full.ids)}
+              {renderRowFlow(g.shown.rows, g.shown.ids, gi === 0 ? undefined : groups.slice(0, gi).reduce((n, h) => n + h.full.ids.length, 0))}
+            </div>
+          ))}
         </div>
       </div>
     );
@@ -4161,11 +4172,16 @@ export default function StepSolver({
     for (const n of notes) {
       let els = Array.from(work.querySelectorAll<HTMLElement>(`[data-line="${CSS.escape(n.slotId)}"]`));
       if (!els.length) els = Array.from(work.querySelectorAll<HTMLElement>(`[data-row-slot="${CSS.escape(n.slotId)}"]`));
+      els = els.filter((el) => !el.closest("[data-height-probe]") && el.getBoundingClientRect().height > 0);
+      if (n.secondEquation && els.length) {
+        // (only the pieces of the lower of the two equations)
+        const rs = els.map((el) => el.getBoundingClientRect());
+        const mid = (Math.min(...rs.map((r) => r.top)) + Math.max(...rs.map((r) => r.bottom))) / 2;
+        els = els.filter((_, i) => (rs[i].top + rs[i].bottom) / 2 > mid);
+      }
       let top = Infinity, bottom = -Infinity;
       for (const el of els) {
-        if (el.closest("[data-height-probe]")) continue;
         const r = el.getBoundingClientRect();
-        if (r.height <= 0) continue;
         top = Math.min(top, r.top - base.top);
         bottom = Math.max(bottom, r.bottom - base.top);
       }
@@ -4503,6 +4519,7 @@ export default function StepSolver({
       arcsShown: chain?.length ? (Math.max(arcsShown, ...chain.map((g) => g.arcsShown)) as 0 | 1 | 2) : arcsShown,
       ...(chain?.length ? { chain, ownArcs: arcsShown } : {}),
       termCols,
+      alignRight: content.alignRight,
       targetSlotId: content.targetSlotId ?? "__initial__",
       prefix: content.prefix,
       prefixColor: content.prefixColor,
@@ -5098,11 +5115,10 @@ export default function StepSolver({
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 5,
-                  border: `1px solid ${fresh ? "var(--gold)" : "var(--line)"}`,
-                  background: fresh ? "rgba(232,185,59,0.14)" : "var(--paper)",
-                  color: fresh ? "#8a6410" : "var(--blue)",
-                  borderRadius: 999,
-                  padding: "1px 9px",
+                  border: 0,
+                  background: "none",
+                  padding: 0,
+                  color: "#8a6410",
                   fontSize: 11.5,
                   fontWeight: 700,
                   fontFamily: "var(--font-body)",
@@ -5110,8 +5126,19 @@ export default function StepSolver({
                   cursor: "pointer",
                 }}
               >
-                Why?
-                {/* (the "N new" part keeps its room when hidden, so the button never changes size) */}
+                {/* (the pill is only "Why?": every one is the same size) */}
+                <span
+                  style={{
+                    border: `1px solid ${fresh ? "var(--gold)" : "var(--line)"}`,
+                    background: fresh ? "rgba(232,185,59,0.14)" : "var(--paper)",
+                    color: fresh ? "#8a6410" : "var(--blue)",
+                    borderRadius: 999,
+                    padding: "1px 9px",
+                  }}
+                >
+                  Why?
+                </span>
+                {/* (the "N new" part after it keeps its room when hidden, so nothing moves) */}
                 <span
                   className={fresh ? "why-dot" : undefined}
                   aria-hidden="true"

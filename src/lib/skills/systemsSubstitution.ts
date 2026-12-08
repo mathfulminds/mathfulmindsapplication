@@ -2,23 +2,27 @@ import type { SolverInstance, SolverStep, Choice, PairedGridRow, GridRow } from 
 import { assembleRow, assembleRow3, BLANK, randBool, randInt, randSign, renderConstant, renderMultiplyTerm, shuffle, SIGN_GAP } from "./isolateVariableCore";
 import { buildSolverInstance as buildTwoStepInstance } from "./twoStepEquations";
 
-// This skill uses 3 term columns (not the usual 2), since the expand
-// phase genuinely needs 3 independent columns - a kept term, a
-// distributed constant, and a distributed variable term - each staying
-// in its own fixed column rather than any two of them being combined
-// into one column's text. Every row in this skill is 5 cells for
-// consistency (even ones that only ever use 2 real terms), since the
-// vertical layout shares one single grid for the whole problem and
-// every row in that shared grid needs the same cell count to align
-// correctly.
-function pad3(cells4: readonly [string, string, string, string]): [string, string, string, string, string] {
-  return [cells4[0], cells4[1], BLANK, cells4[2], cells4[3]];
-}
+// One column, top to bottom, in the order the problem is solved: the two
+// equations, getting one variable alone, putting that into the other
+// equation, solving it, then putting the answer back. Every line is 5
+// cells: three term columns, "=", and the right side.
+//  - the system and the work on it use the middle two term columns (x, y),
+//    the first one left empty, so "=" sits right after the y-term;
+//  - from the substituted line on, the lines are a grid of their own
+//    (newColumnsFrom), where all three term columns are needed; a line
+//    with fewer terms uses the columns nearest the "=".
+// All the work is black, except the two answers: the first variable found
+// in bold blue (and its value, put back in, in the same bold blue) and the
+// second in bold red, as in elimination.
+type Cells = [string, string, string, string, string];
+const sysRow = (cells4: readonly [string, string, string, string]): Cells => ["", cells4[0], cells4[1], cells4[2], cells4[3]];
+// a side that is one term sits right against the equals sign
+const loneRow = (term: string, eq: string, rhs: string): Cells => ["", BLANK, term, eq, rhs];
+const isBlank = (c: string) => c === BLANK || c === "";
+const bold = (c: string) => (isBlank(c) ? c : `\\boldsymbol{${c}}`);
+const SOLVED_BLUE = "#2e6fa3";
 
 type Variable = "x" | "y";
-type PhaseColor = "phase-blue" | "phase-red";
-const BLUE_HEX = "#3f6fa8";
-const RED_HEX = "#e2574c"; // matches the app's own --coral brand variable
 
 // a1 x + b1 y = c1
 // a2 x + b2 y = d2
@@ -96,8 +100,8 @@ export function generateSubstitution(): SubstitutionInstance {
   return { a1: 1, b1: 3, c1: 7, a2: 2, b2: -1, d2: 3, isolateEq: 1, isolateVar: "x", x0: 1, y0: 2 };
 }
 
-function equationRow(a: number, b: number, rhs: number): [string, string, string, string, string] {
-  return pad3(assembleRow(renderMultiplyTerm(a, "x"), renderMultiplyTerm(b, "y", true), renderConstant(rhs), "expressionLeft", "="));
+function equationRow(a: number, b: number, rhs: number): Cells {
+  return sysRow(assembleRow(renderMultiplyTerm(a, "x"), renderMultiplyTerm(b, "y", true), renderConstant(rhs), "expressionLeft", "="));
 }
 
 function pickDistinctDistractors(correct: string, candidates: { text: string; tag: string }[], count: number): { text: string; tag: string }[] {
@@ -146,33 +150,32 @@ function subtractTermText(constant: number, coef: number, symbol: string): strin
 export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): SolverInstance {
   const { a1, b1, c1, a2, b2, d2, isolateEq, isolateVar, x0, y0 } = inst;
 
-  // Equation 1 is always blue, Equation 2 is always red - fixed by
-  // identity, not by role, so a student can track "which equation is
-  // this" by color throughout the whole problem regardless of which one
-  // ends up being isolated. isolateColor/otherColor are just convenience
-  // lookups into that fixed assignment.
-  const eq1Color: PhaseColor = "phase-blue";
-  const eq2Color: PhaseColor = "phase-red";
-  const isolateColor: PhaseColor = isolateEq === 1 ? eq1Color : eq2Color;
-  const otherColor: PhaseColor = isolateEq === 1 ? eq2Color : eq1Color;
-  const isolateHex = isolateEq === 1 ? BLUE_HEX : RED_HEX;
-  const otherHex = isolateEq === 1 ? RED_HEX : BLUE_HEX;
-
   const eq1Row = equationRow(a1, b1, c1);
   const eq2Row = equationRow(a2, b2, d2);
-  // Colored from the very start and never touched again - a constant
-  // reference point for the whole problem, not something that changes.
-  const initialRow: PairedGridRow = { eq1: eq1Row, eq2: eq2Row, eq1Highlight: eq1Color, eq2Highlight: eq2Color };
+  const initialRow: PairedGridRow = { eq1: eq1Row, eq2: eq2Row };
 
   const isoCoef = isolateEq === 1 ? (isolateVar === "x" ? a1 : b1) : isolateVar === "x" ? a2 : b2;
   const otherCoefInIsolateEq = isolateEq === 1 ? (isolateVar === "x" ? b1 : a1) : isolateVar === "x" ? b2 : a2;
   const isolateEqRHS = isolateEq === 1 ? c1 : d2;
   const remainingVar: Variable = isolateVar === "x" ? "y" : "x";
+  const isolateEqRow = isolateEq === 1 ? eq1Row : eq2Row;
+
+  // The equation the variable is taken out of. Equation 2 is the last line
+  // of the system, so its work goes right under it, crossing out in the
+  // system's own line; Equation 1 is written once more under the system,
+  // as the first line of that work (as elimination writes the equation it
+  // puts its answer back into).
+  const sourceSlot = isolateEq === 2 ? "__initial__" : "isolate_source";
+  const sourceUpdate = (cells: Cells) =>
+    isolateEq === 2
+      ? { slotId: sourceSlot, row: { eq1: eq1Row, eq2: cells } as PairedGridRow }
+      : { slotId: sourceSlot, row: { cells } as GridRow };
 
   // --- Step 1: choose which (equation, variable) to isolate ---
   const chooseIsolate: SolverStep = {
     stepId: "choose_isolate",
-    rowUpdates: [],
+    rowUpdates: isolateEq === 1 ? [sourceUpdate(isolateEqRow)] : [],
+    noteOnSecondEquation: isolateEq === 2,
     prompt: "Which variable is easiest to get alone?",
     // Fixed order (not shuffled) - x in Eq1, y in Eq1, x in Eq2, y in Eq2 -
     // so the choices are predictable to scan, not rearranged every time.
@@ -187,27 +190,15 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
   };
 
   // --- Step 2a: move the other term to the other side ---
-  // Shows the operation applied to BOTH sides first (the moving term
-  // appearing under where it used to sit AND under the rhs), then the
-  // simplified row - matching the cancel-annotation convention already
-  // used in twoStepEquations.ts, rather than jumping straight to the
-  // simplified result.
+  // The term being moved and the term written under it are crossed out in
+  // place, and the line that's left is written below.
   const movingTermCoef = -otherCoefInIsolateEq; // the value being added/subtracted to cancel the original term
   const movingTermText = renderMultiplyTerm(movingTermCoef, remainingVar, true, false);
-  const cancelRow: GridRow = {
-    cells:
-      isolateVar === "x"
-        ? pad3(assembleRow(BLANK, movingTermText, movingTermText, "expressionLeft", ""))
-        : pad3(assembleRow(movingTermText, BLANK, movingTermText, "expressionLeft", "")),
-    highlight: isolateColor,
-  };
-  const movedRow: GridRow = {
-    cells:
-      isolateVar === "x"
-        ? pad3(assembleRow(renderMultiplyTerm(isoCoef, "x"), BLANK, subtractTermText(isolateEqRHS, otherCoefInIsolateEq, "y"), "expressionLeft", "="))
-        : pad3(assembleRow(BLANK, renderMultiplyTerm(isoCoef, "y"), subtractTermText(isolateEqRHS, otherCoefInIsolateEq, "x"), "expressionLeft", "=")),
-    highlight: isolateColor,
-  };
+  const movingCol = isolateVar === "x" ? 2 : 1; // the column of the term being moved
+  const sourceMarked = isolateEqRow.map((c, i) => (i === movingCol ? `MARKEDTERM:${c}` : c)) as Cells;
+  const cancelCells: Cells = ["", BLANK, BLANK, "", movingTermText];
+  cancelCells[movingCol] = `MARKEDTERM:${movingTermText}`;
+  const movedRow: GridRow = { cells: loneRow(renderMultiplyTerm(isoCoef, isolateVar), "=", subtractTermText(isolateEqRHS, otherCoefInIsolateEq, remainingVar)) };
   const moveDirection = otherCoefInIsolateEq >= 0 ? "Subtract" : "Add";
   const moveWord = otherCoefInIsolateEq >= 0 ? "from" : "to";
   const moveTermText = renderMultiplyTerm(Math.abs(otherCoefInIsolateEq), remainingVar);
@@ -217,8 +208,10 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
   const actualMoveTermText = renderMultiplyTerm(otherCoefInIsolateEq, remainingVar);
   const isolateMoveTerm: SolverStep = {
     stepId: "isolate_move_term",
+    // (the cancel line first: its action goes beside it)
     rowUpdates: [
-      { slotId: "cancel", row: cancelRow },
+      { slotId: "cancel", row: { cells: cancelCells } },
+      sourceUpdate(sourceMarked),
       { slotId: "isolate", row: movedRow },
     ],
     prompt: `What operation removes $${actualMoveTermText}$ from the left side of Equation ${isolateEq}?`,
@@ -243,22 +236,15 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
     isoTerm1 = -isolateEqRHS;
     isoTerm2Coef = otherCoefInIsolateEq;
   }
-  const isolatedDisplay = `${isolateVar} = ${renderConstant(isoTerm1)} ${isoTerm2Coef >= 0 ? "+" : "-"} ${renderMultiplyTerm(Math.abs(isoTerm2Coef), remainingVar)}`;
   const isolatedRHSExpr = `${renderConstant(isoTerm1)} ${isoTerm2Coef >= 0 ? "+" : "-"} ${renderMultiplyTerm(Math.abs(isoTerm2Coef), remainingVar)}`;
-  // Fraction-form annotation - shows the division actually applied to
-  // both sides (matching twoStepEquations.ts's own "undo the
-  // coefficient" convention). Written to the SAME slot as movedRow
-  // above ("isolate"), not a new one - dividing by isoCoef here doesn't
-  // introduce new information the way combining like terms does
-  // elsewhere; it's the same equation, just now shown with the division
-  // actually applied, so it updates the existing line rather than
-  // adding a separate one below it.
+  const isolatedDisplay = `${isolateVar} = ${isolatedRHSExpr}`;
+  // The division is written into the same line ("isolate"), in place.
   const divideAnnotationRow: GridRow = {
-    cells:
-      isolateVar === "x"
-        ? pad3(assembleRow(`\\dfrac{${renderMultiplyTerm(isoCoef, "x")}}{${isoCoef}}`, BLANK, `\\dfrac{${subtractTermText(isolateEqRHS, otherCoefInIsolateEq, "y")}}{${isoCoef}}`, "expressionLeft", "="))
-        : pad3(assembleRow(BLANK, `\\dfrac{${renderMultiplyTerm(isoCoef, "y")}}{${isoCoef}}`, `\\dfrac{${subtractTermText(isolateEqRHS, otherCoefInIsolateEq, "x")}}{${isoCoef}}`, "expressionLeft", "=")),
-    highlight: isolateColor,
+    cells: loneRow(
+      `\\dfrac{${renderMultiplyTerm(isoCoef, isolateVar)}}{${isoCoef}}`,
+      "=",
+      `\\dfrac{${subtractTermText(isolateEqRHS, otherCoefInIsolateEq, remainingVar)}}{${isoCoef}}`
+    ),
   };
   const isolateDivide: SolverStep = {
     stepId: "isolate_divide",
@@ -275,13 +261,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
   };
 
   // --- Step 2c: simplify the fraction form - a genuine step, not revealed for free ---
-  const isolatedFinalRow: GridRow = {
-    cells:
-      isolateVar === "x"
-        ? pad3(assembleRow(isolateVar, BLANK, isolatedRHSExpr, "expressionLeft", "="))
-        : pad3(assembleRow(BLANK, isolateVar, isolatedRHSExpr, "expressionLeft", "=")),
-    highlight: isolateColor,
-  };
+  const isolatedFinalRow: GridRow = { cells: loneRow(isolateVar, "=", isolatedRHSExpr) };
   const isolateCompute: SolverStep = {
     stepId: "isolate_compute",
     rowUpdates: [{ slotId: "isolate_final", row: isolatedFinalRow }],
@@ -291,9 +271,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
       // exactly the row BEFORE this step (the un-divided moved form).
       // Collides with the correct answer whenever isoCoef is 1 (dividing
       // by 1 changes nothing), which is exactly why a third, always-safe
-      // candidate exists below - without it, that collision fell through
-      // to buildChoices's placeholder fallback text instead of a real
-      // distractor.
+      // candidate exists below.
       { text: `$${isolateVar} = ${subtractTermText(isolateEqRHS, otherCoefInIsolateEq, remainingVar)}$`, tag: "forgot_final_operation" },
       // Flipped signs that shouldn't have flipped (meaningful even when
       // isoCoef is 1, where no flip was needed at all).
@@ -317,25 +295,24 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
   const isoTerm1Text = renderConstant(isoTerm1);
   const isoTerm2Text = renderMultiplyTerm(isoTerm2Coef, remainingVar);
   // The arc diagram shows term1 and term2 side by side with only a small
-  // visual gap between them (no literal "+" character) - that gap alone
-  // reads fine when term2 is negative (its own "-" fills the gap), but
-  // silently drops the sign entirely when term2 is positive, since
-  // isoTerm2Text has no leading character at all in that case. Forced
-  // here specifically for the arc; isoTerm2Text itself stays as-is since
-  // its other use (substitutedCellColored, below) already inserts its
-  // own "+" manually and forcing it here too would double it up.
+  // visual gap between them (no literal "+" character) - so a positive
+  // term2 needs its "+" forced here, or the sign would be dropped.
   const isoTerm2TextForced = renderMultiplyTerm(isoTerm2Coef, remainingVar, true);
-  // Colored to match the equation this expression came FROM (isolateColor),
-  // even though the surrounding row belongs to the OTHER equation - the
-  // same "trace where this came from" idea used throughout.
-  const substitutedCellColored = `${multiplierCoef}(\\textcolor{${isolateHex}}{${isoTerm1Text}${isoTerm2Coef >= 0 ? "+" : ""}${isoTerm2Text}})`;
+  const substitutedCell = `${multiplierCoef}(${isoTerm1Text}${isoTerm2Coef >= 0 ? "+" : ""}${isoTerm2Text})`;
 
+  // The substituted line's whole left side is one piece (the arrows'
+  // diagram, with the kept term before or after it), across all three term
+  // columns, right up against the "=".
+  const keptTermNatural = renderMultiplyTerm(keptCoef, remainingVar);
+  const keptTermForced = renderMultiplyTerm(keptCoef, remainingVar, true);
   const substitutedRow: GridRow = {
-    cells:
-      isolateVar === "x"
-        ? assembleRow3(substitutedCellColored, BLANK, renderMultiplyTerm(keptCoef, "y", true), renderConstant(otherRHS), "=")
-        : assembleRow3(renderMultiplyTerm(keptCoef, "x"), substitutedCellColored, BLANK, renderConstant(otherRHS), "="),
-    highlight: otherColor,
+    cells: [
+      isolateVar === "x" ? `${substitutedCell} ${keptTermForced}` : `${keptTermNatural} ${multiplierCoef >= 0 ? "+" : ""}${substitutedCell}`,
+      BLANK,
+      BLANK,
+      "=",
+      renderConstant(otherRHS),
+    ],
   };
 
   const chooseSubstitute: SolverStep = {
@@ -344,10 +321,6 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
     prompt: `You know $${isolatedDisplay}$. What should you substitute this into?`,
     // Fixed chronological order (not shuffled) - Equation 1 before
     // Equation 2, x before y - so the choices are predictable to scan.
-    // The one combination that isn't a real option here (substituting
-    // back into the very equation we isolated from, using the same
-    // variable) is naturally absent already; this just orders what's
-    // left rather than reshuffling it.
     choices: [
       { eqNum: otherEqNum, varName: isolateVar, isCorrect: true, misconceptionTag: null },
       { eqNum: isolateEq, varName: isolateVar, isCorrect: false, misconceptionTag: "substituted_into_same_equation" },
@@ -358,42 +331,24 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
     explanationOnCorrect: `Substituting into Equation ${otherEqNum} (not the equation you rearranged) gives one equation in a single variable.`,
   };
 
-  // --- Steps 4-5: distribute the multiplier into the substituted expression, combining as we go ---
+  // --- Steps 4-5: distribute the multiplier into the substituted expression ---
   const distributedConst = multiplierCoef * isoTerm1;
   const distributedVarCoef = multiplierCoef * isoTerm2Coef;
   const combinedVarCoef = keptCoef + distributedVarCoef;
 
-  const keptTermNatural = renderMultiplyTerm(keptCoef, remainingVar);
-  const keptTermForced = renderMultiplyTerm(keptCoef, remainingVar, true);
   const distConstNatural = renderConstant(distributedConst);
   const distConstForced = distributedConst >= 0 ? `+${SIGN_GAP}${distributedConst}` : `-${SIGN_GAP}${Math.abs(distributedConst)}`;
   const distVarNatural = renderMultiplyTerm(distributedVarCoef, remainingVar);
   const distVarForced = renderMultiplyTerm(distributedVarCoef, remainingVar, true);
-  const combinedForced = renderMultiplyTerm(combinedVarCoef, remainingVar, true);
 
-  // Three genuinely separate columns - one per term - each landing in
-  // its own fixed position that never changes once established, exactly
-  // matching how every other skill in the app shows one term per column
-  // rather than combining multiple terms into one column's text.
-  //
-  // isolateVar="x": substituted expression came first (columns 0-1 via
-  // the arc), kept term last (column 2). Column 0 = distributed
-  // constant, column 1 = distributed variable term, column 2 = kept
-  // term.
-  // isolateVar="y": kept term came first (column 0), substituted
-  // expression last (columns 1-2 via the arc). Column 0 = kept term,
-  // column 1 = distributed constant, column 2 = distributed variable
-  // term.
-  //
-  // Whichever column holds the piece computed by THIS step is the only
-  // one that changes; every other column either stays blank (not yet
-  // reachable) or holds a value that was already known and never moves.
+  // One term per column, each staying where it first appears:
+  // isolateVar="x": distributed constant, distributed variable term, kept term.
+  // isolateVar="y": kept term, distributed constant, distributed variable term.
   const afterConstRow: GridRow = {
     cells:
       isolateVar === "x"
         ? assembleRow3(distConstNatural, BLANK, BLANK, BLANK, "")
         : assembleRow3(keptTermNatural, distConstForced, BLANK, BLANK, ""),
-    highlight: otherColor,
   };
   const distributeConst: SolverStep = {
     stepId: "distribute_constant",
@@ -403,42 +358,33 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
       { text: `${-distributedConst}`, tag: "sign_error" },
       { text: `${isoTerm1}`, tag: "forgot_to_multiply_term" },
       // Both guaranteed distinct from distributedConst even when isoTerm1
-      // is 0 - which collapses BOTH candidates above to 0 as well, since
-      // distributedConst = multiplierCoef * isoTerm1 is then also 0.
+      // is 0 - which collapses BOTH candidates above to 0 as well.
       { text: `${distributedConst + multiplierCoef}`, tag: "arithmetic_slip" },
       { text: `${distributedConst - multiplierCoef}`, tag: "arithmetic_slip" },
     ]),
     explanationOnCorrect: `$${multiplierCoef} \\cdot ${isoTerm1} = ${distributedConst}$.`,
     distributeVisual: {
-      coefficient: isolateVar === "y" ? (multiplierCoef >= 0 ? `\\textcolor{${otherHex}}{+${SIGN_GAP}${multiplierCoef}}` : `\\textcolor{${otherHex}}{${multiplierCoef}}`) : `\\textcolor{${otherHex}}{${multiplierCoef}}`,
-      term1: `\\textcolor{${isolateHex}}{${isoTerm1Text}}`,
-      term2: `\\textcolor{${isolateHex}}{${isoTerm2TextForced}}`,
+      // (a sign in front gets the same space after it as in the lines below)
+      coefficient: isolateVar === "y" ? `${multiplierCoef >= 0 ? "+" : "-"}\\:${Math.abs(multiplierCoef)}` : `${multiplierCoef}`,
+      term1: isoTerm1Text,
+      term2: isoTerm2TextForced,
+      ...(isolateVar === "x" ? { suffix: keptTermForced.replace(SIGN_GAP, "\\:") } : { prefix: keptTermNatural }),
       targetSlotId: "substitute",
       chooseStepId: "choose_substitute",
       firstTermStepId: "distribute_constant",
       secondTermStepId: "distribute_variable",
-      // The arc spans whichever two of the three columns actually hold
-      // the substituted expression - the first two when it comes first
-      // (isolateVar="x"), the last two when the kept term comes first
-      // instead (isolateVar="y"). The kept term is its own genuine grid
-      // cell now (not a prefix/suffix glued onto the arc), so it renders
-      // through the normal cell path like any other term.
-      termCols: isolateVar === "x" ? [0, 1] : [1, 2],
+      termCols: [0, 2],
+      alignRight: true,
     },
   };
 
-  // This is the first point where the entire left side is known, so
-  // it's also the first reveal that shows "=rhs" - bringing the rest of
-  // the equation down now that it's genuinely complete, rather than
-  // asserting something false earlier. Every column already established
-  // above stays exactly where it was; only the newly-computed column
-  // changes.
+  // The first point where the entire left side is known, so "= rhs" is
+  // brought down now.
   const distributedRow: GridRow = {
     cells:
       isolateVar === "x"
         ? assembleRow3(distConstNatural, distVarForced, keptTermForced, renderConstant(otherRHS), "=")
         : assembleRow3(keptTermNatural, distConstForced, distVarForced, renderConstant(otherRHS), "="),
-    highlight: otherColor,
   };
   const distributeVariable: SolverStep = {
     stepId: "distribute_variable",
@@ -454,29 +400,44 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
     )}$, and the rest of the equation's parts, $${keptTermNatural}$, $=$, and $${otherRHS}$, get brought down unchanged.`,
   };
 
-  // Naming the two specific like terms explicitly before asking for
-  // their sum, since a column sits between them (they're not adjacent
-  // in the row above) - it isn't obvious just from reading left to
-  // right which two pieces are meant to combine. Ordered to match
-  // whichever term naturally comes first for this case.
-  // (one line of math: the sign already gets its own space, so the gap the
-  // work's columns put after it is left out)
+  // --- Steps 6-8: solve the resulting two-step equation (reused from twoStepEquations.ts) ---
+  const remainingValue = remainingVar === "x" ? x0 : y0;
+  // variableFirst matches the order the combined line is written in: the
+  // like terms combine where the first of them stood.
+  const twoStepInstance = buildTwoStepInstance(
+    {
+      a: combinedVarCoef,
+      b: distributedConst,
+      form: "multiply",
+      variableFirst: isolateVar === "y",
+      orientation: "expressionLeft",
+      rhs: otherRHS,
+      solution: remainingValue,
+    },
+    remainingVar
+  );
+  // The two-step lines have two term columns; here they use the two
+  // nearest the "=", and a side that is one term sits right against it.
+  const LONE_TERM_SLOTS = new Set(["simplified", "coefficient_confirmed"]);
+  const FIRST_ANSWER_SLOT = "coefficient_confirmed";
+  const twoStepCells = (slotId: string, c: readonly string[]): Cells => {
+    if (LONE_TERM_SLOTS.has(slotId)) {
+      const terms = [c[0], c[1]].filter((t) => !isBlank(t));
+      if (terms.length === 1) return loneRow(terms[0], c[2], c[3]);
+    }
+    return ["", c[0], c[1], c[2], c[3]];
+  };
+
+  // Naming the two like terms explicitly before asking for their sum,
+  // since a column sits between them. (one line of math: the sign already
+  // gets its own space, so the gap the work's columns put after it is
+  // left out)
   const likeTermsText = (
     isolateVar === "y" ? `${keptTermNatural} ${distVarForced}` : `${distVarNatural} ${keptTermForced}`
   ).replace(/\\hspace\{0\.5em\}/g, "");
-  // The combined term takes the position its first-appearing piece
-  // already had - column 1 for isolateVar="x" (where the distributed
-  // variable term was), column 0 for isolateVar="y" (where the kept
-  // term was) - and the OTHER of the two like-term columns is now
-  // absorbed into it, so it goes blank. The constant, uninvolved in this
-  // combination, stays exactly where it already was.
-  const finalExpandedRow: GridRow = {
-    cells:
-      isolateVar === "x"
-        ? assembleRow3(distConstNatural, combinedForced, BLANK, renderConstant(otherRHS), "=")
-        : assembleRow3(combinedVarCoef >= 0 ? renderMultiplyTerm(combinedVarCoef, remainingVar) : combinedForced, distConstForced, BLANK, renderConstant(otherRHS), "="),
-    highlight: otherColor,
-  };
+  // Exactly the line the two-step solve starts from, so its crossing out
+  // happens right in this line.
+  const finalExpandedRow: GridRow = { cells: twoStepCells("__initial__", (twoStepInstance.initialRow as GridRow).cells) };
   const combineTerms: SolverStep = {
     stepId: "combine_terms",
     rowUpdates: [{ slotId: "expand_combined", row: finalExpandedRow }],
@@ -491,56 +452,29 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
     explanationOnCorrect: `$${likeTermsText} = ${renderMultiplyTerm(combinedVarCoef, remainingVar)}$.`,
   };
 
-  // --- Steps 6-8: solve the resulting two-step equation (reused from twoStepEquations.ts) ---
-  const remainingValue = remainingVar === "x" ? x0 : y0;
-  const twoStepRaw = buildTwoStepInstance(
-    {
-      a: combinedVarCoef,
-      b: distributedConst,
-      form: "multiply",
-      variableFirst: isolateVar === "y",
-      orientation: "expressionLeft",
-      rhs: otherRHS,
-      solution: remainingValue,
-    },
-    remainingVar
-  );
-  // No column swap needed here anymore - variableFirst above is now set
-  // per isolateVar specifically so this reused engine's own column order
-  // already matches finalExpandedRow's natural order for both cases.
-  const twoStepInstance = twoStepRaw;
-
   const solveForRemainingSteps = twoStepInstance.steps.map((step) => ({
     ...step,
-    rowUpdates: step.rowUpdates.map((u) => ({
-      ...u,
-      slotId: `solve_${u.slotId}`,
-      row: "cells" in u.row ? { ...u.row, cells: pad3(u.row.cells as [string, string, string, string]), highlight: otherColor } : u.row,
-    })),
+    rowUpdates: step.rowUpdates.map((u) => {
+      if (!("cells" in u.row)) return u;
+      const cells = twoStepCells(u.slotId, u.row.cells);
+      const first = u.slotId === FIRST_ANSWER_SLOT;
+      return {
+        ...u,
+        slotId: u.slotId === "__initial__" ? "expand_combined" : `solve_${u.slotId}`,
+        row: { ...u.row, cells: first ? cells.map(bold) : cells, highlight: first ? ("phase-blue" as const) : undefined },
+      };
+    }),
   }));
 
   // --- Step 9: back-substitute into the isolated expression ---
   const isolatedValue = isolateVar === "x" ? x0 : y0;
   const backSubComputed = isoTerm2Coef * remainingValue;
-  // The substituted VALUE is colored to match where it came from
-  // (otherColor - it was solved via the other equation's work), while
-  // the row itself is isolateColor, since we're back in isolateEq's
-  // expression.
-  const backSubExprPending = `${isoTerm1Text} ${isoTerm2Coef >= 0 ? "+" : "-"} ${Math.abs(isoTerm2Coef)}(\\textcolor{${otherHex}}{${remainingValue}})`;
-  const backSubPendingRow: GridRow = {
-    cells:
-      isolateVar === "x"
-        ? pad3(assembleRow(isolateVar, BLANK, backSubExprPending, "expressionLeft", "="))
-        : pad3(assembleRow(BLANK, isolateVar, backSubExprPending, "expressionLeft", "=")),
-    highlight: isolateColor,
-  };
+  // The value put back in is in the first answer's bold blue.
+  const backSubValue = `(\\boldsymbol{\\textcolor{${SOLVED_BLUE}}{${remainingValue}}})`;
+  const backSubExprPending = `${isoTerm1Text} ${isoTerm2Coef >= 0 ? "+" : "-"} ${Math.abs(isoTerm2Coef) === 1 ? "" : Math.abs(isoTerm2Coef)}${backSubValue}`;
+  const backSubPendingRow: GridRow = { cells: loneRow(isolateVar, "=", backSubExprPending) };
   const chooseBackSubstitute: SolverStep = {
     stepId: "choose_back_substitute",
-    // Reveals the pending substitution immediately, matching how
-    // choosing the forward substitution equation already reveals that
-    // row right away - the student sees the substitution actually
-    // happen as soon as they identify where it belongs, not on some
-    // later step.
     rowUpdates: [{ slotId: "back_substitute_pending", row: backSubPendingRow }],
     prompt: `You know $${remainingVar} = ${remainingValue}$. What should you substitute this into?`,
     choices: shuffle([
@@ -550,15 +484,8 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
     ]),
     explanationOnCorrect: `Substituting into that equation gives $${isolateVar}$ directly.`,
   };
-  // Intermediate line showing the multiplication actually applied
-  // (e.g. "x = 18 - 27"), as its own persistent row - not overwriting
-  // the pending form above it, and not yet doing the final combine.
   const backSubIntermediateRow: GridRow = {
-    cells:
-      isolateVar === "x"
-        ? pad3(assembleRow(isolateVar, BLANK, `${isoTerm1Text} ${backSubComputed >= 0 ? "+" : "-"} ${Math.abs(backSubComputed)}`, "expressionLeft", "="))
-        : pad3(assembleRow(BLANK, isolateVar, `${isoTerm1Text} ${backSubComputed >= 0 ? "+" : "-"} ${Math.abs(backSubComputed)}`, "expressionLeft", "=")),
-    highlight: isolateColor,
+    cells: loneRow(isolateVar, "=", `${isoTerm1Text} ${backSubComputed >= 0 ? "+" : "-"} ${Math.abs(backSubComputed)}`),
   };
   const backSubStep: SolverStep = {
     stepId: "back_substitute",
@@ -568,21 +495,14 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
       { text: `${-backSubComputed}`, tag: "sign_error" },
       { text: `${isoTerm2Coef + remainingValue}`, tag: "arithmetic_slip" },
       // Guaranteed distinct - covers the rare coincidence where
-      // isoTerm2Coef + remainingValue happens to equal their product
-      // (e.g. 2 + 2 = 2 x 2), which collides the candidate above with
-      // the correct answer itself.
+      // isoTerm2Coef + remainingValue equals their product (2 + 2 = 2 x 2).
       { text: `${backSubComputed + 1}`, tag: "arithmetic_slip" },
     ]),
     explanationOnCorrect: `$${isoTerm2Coef} \\cdot ${remainingValue} = ${backSubComputed}$.`,
   };
 
-  const backSubFinalRow: GridRow = {
-    cells:
-      isolateVar === "x"
-        ? pad3(assembleRow(isolateVar, BLANK, `${isolatedValue}`, "expressionLeft", "="))
-        : pad3(assembleRow(BLANK, isolateVar, `${isolatedValue}`, "expressionLeft", "=")),
-    highlight: isolateColor,
-  };
+  // The second answer, in bold red.
+  const backSubFinalRow: GridRow = { cells: loneRow(isolateVar, "=", `${isolatedValue}`).map(bold) as Cells, highlight: "phase-red" };
   const backSubComputeStep: SolverStep = {
     stepId: "back_substitute_compute",
     rowUpdates: [{ slotId: "back_substitute_final", row: backSubFinalRow }],
@@ -591,8 +511,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
       { text: `${isolateVar} = ${-isolatedValue}`, tag: "sign_error" },
       { text: `${isolateVar} = ${isoTerm1 - backSubComputed}`, tag: "wrong_operation_choice" },
       // Guaranteed distinct - when isoTerm1 is 0, the two candidates
-      // above both reduce to -backSubComputed and collide with each
-      // other.
+      // above both reduce to -backSubComputed and collide.
       { text: `${isolateVar} = ${isolatedValue + 1}`, tag: "arithmetic_slip" },
     ]),
     explanationOnCorrect: `$${isoTerm1} ${backSubComputed >= 0 ? "+" : "-"} ${Math.abs(backSubComputed)} = ${isolatedValue}$.`,
@@ -626,12 +545,10 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
     ],
     eqColumnIndex: 3,
     termAlign: "right",
-    // Now targets isolate_final (the last thing revealed before
-    // substitute, once isolate_compute exists) instead of isolate - the
-    // fraction-annotation row sits between "isolate" and "substitute" in
-    // the visual order, which meant the old target made the arrow cut
-    // straight through that row's text instead of connecting cleanly.
-    rowConnectors: [{ fromSlotId: "isolate_final", toSlotId: "substitute" }],
+    // (the substituted line is a new one-variable equation, and putting the
+    // answer back is another new piece of work: each lines up only with
+    // itself, so a long line in one never widens another)
+    newColumnsFrom: ["substitute", "back_substitute_pending"],
   };
 }
 

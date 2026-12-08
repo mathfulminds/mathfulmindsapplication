@@ -4,26 +4,25 @@
     "instance": {
       "initialRow": {
         "eq1": [
+          "",
           "-4x",
           "+\\hspace{0.5em}7y",
-          "\\phantom{0}",
           "=",
           "-47"
         ],
         "eq2": [
+          "",
           "-x",
           "-\\hspace{0.5em}9y",
-          "\\phantom{0}",
           "=",
           "-1"
-        ],
-        "eq1Highlight": "phase-blue",
-        "eq2Highlight": "phase-red"
+        ]
       },
       "steps": [
         {
           "stepId": "choose_isolate",
           "rowUpdates": [],
+          "noteOnSecondEquation": true,
           "prompt": "Which variable is easiest to get alone?",
           "choices": [
             {
@@ -56,26 +55,43 @@
               "slotId": "cancel",
               "row": {
                 "cells": [
+                  "",
                   "\\phantom{0}",
-                  "+9y",
-                  "\\phantom{0}",
+                  "MARKEDTERM:+9y",
                   "",
                   "+9y"
+                ]
+              }
+            },
+            {
+              "slotId": "__initial__",
+              "row": {
+                "eq1": [
+                  "",
+                  "-4x",
+                  "+\\hspace{0.5em}7y",
+                  "=",
+                  "-47"
                 ],
-                "highlight": "phase-red"
+                "eq2": [
+                  "",
+                  "-x",
+                  "MARKEDTERM:-\\hspace{0.5em}9y",
+                  "=",
+                  "-1"
+                ]
               }
             },
             {
               "slotId": "isolate",
               "row": {
                 "cells": [
+                  "",
+                  "\\phantom{0}",
                   "-x",
-                  "\\phantom{0}",
-                  "\\phantom{0}",
                   "=",
                   "-1 + 9y"
-                ],
-                "highlight": "phase-red"
+                ]
               }
             }
           ],
@@ -106,13 +122,12 @@
               "slotId": "isolate",
               "row": {
                 "cells": [
+                  "",
+                  "\\phantom{0}",
                   "\\dfrac{-x}{-1}",
-                  "\\phantom{0}",
-                  "\\phantom{0}",
                   "=",
                   "\\dfrac{-1 + 9y}{-1}"
-                ],
-                "highlight": "phase-red"
+                ]
               }
             }
           ],
@@ -143,13 +158,12 @@
               "slotId": "isolate_final",
               "row": {
                 "cells": [
+                  "",
+                  "\\phantom{0}",
                   "x",
-                  "\\phantom{0}",
-                  "\\phantom{0}",
                   "=",
                   "1 - 9y"
-                ],
-                "highlight": "phase-red"
+                ]
               }
             }
           ],
@@ -180,13 +194,12 @@
               "slotId": "substitute",
               "row": {
                 "cells": [
-                  "-4(\\textcolor{#e2574c}{1-9y})",
+                  "-4(1-9y) +\\hspace{0.5em}7y",
                   "\\phantom{0}",
-                  "+\\hspace{0.5em}7y",
+                  "\\phantom{0}",
                   "=",
                   "-47"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -222,8 +235,7 @@
                   "\\phantom{0}",
                   "",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -247,17 +259,19 @@
           ],
           "explanationOnCorrect": "$-4 \\cdot 1 = -4$.",
           "distributeVisual": {
-            "coefficient": "\\textcolor{#3f6fa8}{-4}",
-            "term1": "\\textcolor{#e2574c}{1}",
-            "term2": "\\textcolor{#e2574c}{-\\hspace{0.5em}9y}",
+            "coefficient": "-4",
+            "term1": "1",
+            "term2": "-\\hspace{0.5em}9y",
+            "suffix": "+\\:7y",
             "targetSlotId": "substitute",
             "chooseStepId": "choose_substitute",
             "firstTermStepId": "distribute_constant",
             "secondTermStepId": "distribute_variable",
             "termCols": [
               0,
-              1
-            ]
+              2
+            ],
+            "alignRight": true
           }
         },
         {
@@ -272,8 +286,7 @@
                   "+\\hspace{0.5em}7y",
                   "=",
                   "-47"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -304,22 +317,21 @@
               "slotId": "expand_combined",
               "row": {
                 "cells": [
+                  "",
                   "-4",
                   "+\\hspace{0.5em}43y",
-                  "\\phantom{0}",
                   "=",
                   "-47"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
           "prompt": "$36y$ and $7y$ are like terms. What is $36y +7y$?",
           "choices": [
             {
-              "text": "$-43y$",
-              "isCorrect": false,
-              "misconceptionTag": "sign_error"
+              "text": "$43y$",
+              "isCorrect": true,
+              "misconceptionTag": null
             },
             {
               "text": "$-29y$",
@@ -327,9 +339,9 @@
               "misconceptionTag": "wrong_operation_choice"
             },
             {
-              "text": "$43y$",
-              "isCorrect": true,
-              "misconceptionTag": null
+              "text": "$-43y$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
             }
           ],
           "explanationOnCorrect": "$36y +7y = 43y$."
@@ -341,23 +353,17 @@
               "slotId": "solve_cancel_annotation",
               "row": {
                 "cells": [
+                  "",
                   "+4",
-                  "\\phantom{0}",
                   "\\phantom{0}",
                   "",
                   "+4"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
           "prompt": "What undoes -4?",
           "choices": [
-            {
-              "text": "Multiplying both sides by 4",
-              "isCorrect": false,
-              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
-            },
             {
               "text": "Adding 4 to both sides",
               "isCorrect": true,
@@ -367,6 +373,11 @@
               "text": "Subtracting 4 from both sides",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Multiplying both sides by 4",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
           "explanationOnCorrect": "Undo subtraction by adding 4 to both sides."
@@ -375,39 +386,32 @@
           "stepId": "cancel_constant",
           "rowUpdates": [
             {
-              "slotId": "solve___initial__",
+              "slotId": "expand_combined",
               "row": {
                 "cells": [
+                  "",
                   "MARKEDTERM:-4",
                   "+\\hspace{0.5em}43y",
-                  "\\phantom{0}",
                   "=",
                   "-47"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             },
             {
               "slotId": "solve_cancel_annotation",
               "row": {
                 "cells": [
+                  "",
                   "MARKEDTERM:+4",
-                  "\\phantom{0}",
                   "\\phantom{0}",
                   "",
                   "+4"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
           "prompt": "What is -4 + 4?",
           "choices": [
-            {
-              "text": "4",
-              "isCorrect": false,
-              "misconceptionTag": "forgot_to_apply_operation"
-            },
             {
               "text": "8",
               "isCorrect": false,
@@ -417,6 +421,11 @@
               "text": "0",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "4",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
           "explanationOnCorrect": "The constants are opposites resulting in 0."
@@ -428,23 +437,17 @@
               "slotId": "solve_simplified",
               "row": {
                 "cells": [
+                  "",
                   "\\phantom{0}",
                   "43y",
-                  "\\phantom{0}",
                   "=",
                   "-43"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
           "prompt": "What is -47 + 4?",
           "choices": [
-            {
-              "text": "-43",
-              "isCorrect": true,
-              "misconceptionTag": null
-            },
             {
               "text": "43",
               "isCorrect": false,
@@ -454,6 +457,11 @@
               "text": "-51",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "-43",
+              "isCorrect": true,
+              "misconceptionTag": null
             }
           ],
           "explanationOnCorrect": "The terms combine to -43. The rest of the equation gets brought down unchanged."
@@ -465,18 +473,22 @@
               "slotId": "solve_simplified",
               "row": {
                 "cells": [
+                  "",
                   "\\phantom{0}",
                   "\\dfrac{43y}{43}",
-                  "\\phantom{0}",
                   "=",
                   "\\dfrac{-43}{43}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
           "prompt": "What undoes multiplying y by 43?",
           "choices": [
+            {
+              "text": "Dividing both sides by 43",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
             {
               "text": "Dividing both sides by 4",
               "isCorrect": false,
@@ -486,11 +498,6 @@
               "text": "Multiplying both sides by 43",
               "isCorrect": false,
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
-            },
-            {
-              "text": "Dividing both sides by 43",
-              "isCorrect": true,
-              "misconceptionTag": null
             }
           ],
           "explanationOnCorrect": "Undo multiplication by dividing both sides by 43."
@@ -502,23 +509,22 @@
               "slotId": "solve_simplified",
               "row": {
                 "cells": [
+                  "",
                   "\\phantom{0}",
                   "MARKEDFRACTION:43\u0006y\u000543",
-                  "\\phantom{0}",
                   "=",
                   "\\dfrac{-43}{43}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             },
             {
               "slotId": "solve_coefficient_confirmed",
               "row": {
                 "cells": [
+                  "",
                   "\\phantom{0}",
-                  "y",
-                  "\\phantom{0}",
-                  "=",
+                  "\\boldsymbol{y}",
+                  "\\boldsymbol{=}",
                   "\\phantom{0}"
                 ],
                 "highlight": "phase-blue"
@@ -528,9 +534,9 @@
           "prompt": "What is 43 ÷ 43?",
           "choices": [
             {
-              "text": "1",
-              "isCorrect": true,
-              "misconceptionTag": null
+              "text": "43",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
             },
             {
               "text": "0",
@@ -538,9 +544,9 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             },
             {
-              "text": "43",
-              "isCorrect": false,
-              "misconceptionTag": "forgot_to_apply_operation"
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
             }
           ],
           "explanationOnCorrect": "The coefficient 43 divided by itself is 1, so the variable is alone."
@@ -552,11 +558,11 @@
               "slotId": "solve_coefficient_confirmed",
               "row": {
                 "cells": [
+                  "",
                   "\\phantom{0}",
-                  "y",
-                  "\\phantom{0}",
-                  "=",
-                  "-1"
+                  "\\boldsymbol{y}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{-1}"
                 ],
                 "highlight": "phase-blue"
               }
@@ -564,11 +570,6 @@
           ],
           "prompt": "-43 ÷ 43 = ? What is the value of y?",
           "choices": [
-            {
-              "text": "y = -1",
-              "isCorrect": true,
-              "misconceptionTag": null
-            },
             {
               "text": "y = -43",
               "isCorrect": false,
@@ -578,6 +579,11 @@
               "text": "y = 1",
               "isCorrect": false,
               "misconceptionTag": "sign_error"
+            },
+            {
+              "text": "y = -1",
+              "isCorrect": true,
+              "misconceptionTag": null
             }
           ],
           "explanationOnCorrect": "-43 ÷ 43 = -1. Different signs give a negative result."
@@ -589,13 +595,12 @@
               "slotId": "back_substitute_pending",
               "row": {
                 "cells": [
+                  "",
+                  "\\phantom{0}",
                   "x",
-                  "\\phantom{0}",
-                  "\\phantom{0}",
                   "=",
-                  "1 - 9(\\textcolor{#3f6fa8}{-1})"
-                ],
-                "highlight": "phase-red"
+                  "1 - 9(\\boldsymbol{\\textcolor{#2e6fa3}{-1}})"
+                ]
               }
             }
           ],
@@ -626,13 +631,12 @@
               "slotId": "back_substitute_computed",
               "row": {
                 "cells": [
+                  "",
+                  "\\phantom{0}",
                   "x",
-                  "\\phantom{0}",
-                  "\\phantom{0}",
                   "=",
                   "1 + 9"
-                ],
-                "highlight": "phase-red"
+                ]
               }
             }
           ],
@@ -663,11 +667,11 @@
               "slotId": "back_substitute_final",
               "row": {
                 "cells": [
-                  "x",
+                  "",
                   "\\phantom{0}",
-                  "\\phantom{0}",
-                  "=",
-                  "10"
+                  "\\boldsymbol{x}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{10}"
                 ],
                 "highlight": "phase-red"
               }
@@ -719,11 +723,9 @@
       ],
       "eqColumnIndex": 3,
       "termAlign": "right",
-      "rowConnectors": [
-        {
-          "fromSlotId": "isolate_final",
-          "toSlotId": "substitute"
-        }
+      "newColumnsFrom": [
+        "substitute",
+        "back_substitute_pending"
       ]
     }
   },
@@ -732,26 +734,25 @@
     "instance": {
       "initialRow": {
         "eq1": [
+          "",
           "7x",
           "-\\hspace{0.5em}4y",
-          "\\phantom{0}",
           "=",
           "-80"
         ],
         "eq2": [
+          "",
           "x",
           "-\\hspace{0.5em}6y",
-          "\\phantom{0}",
           "=",
           "-44"
-        ],
-        "eq1Highlight": "phase-blue",
-        "eq2Highlight": "phase-red"
+        ]
       },
       "steps": [
         {
           "stepId": "choose_isolate",
           "rowUpdates": [],
+          "noteOnSecondEquation": true,
           "prompt": "Which variable is easiest to get alone?",
           "choices": [
             {
@@ -784,26 +785,43 @@
               "slotId": "cancel",
               "row": {
                 "cells": [
+                  "",
                   "\\phantom{0}",
-                  "+6y",
-                  "\\phantom{0}",
+                  "MARKEDTERM:+6y",
                   "",
                   "+6y"
+                ]
+              }
+            },
+            {
+              "slotId": "__initial__",
+              "row": {
+                "eq1": [
+                  "",
+                  "7x",
+                  "-\\hspace{0.5em}4y",
+                  "=",
+                  "-80"
                 ],
-                "highlight": "phase-red"
+                "eq2": [
+                  "",
+                  "x",
+                  "MARKEDTERM:-\\hspace{0.5em}6y",
+                  "=",
+                  "-44"
+                ]
               }
             },
             {
               "slotId": "isolate",
               "row": {
                 "cells": [
+                  "",
+                  "\\phantom{0}",
                   "x",
-                  "\\phantom{0}",
-                  "\\phantom{0}",
                   "=",
                   "-44 + 6y"
-                ],
-                "highlight": "phase-red"
+                ]
               }
             }
           ],
@@ -834,13 +852,12 @@
               "slotId": "isolate",
               "row": {
                 "cells": [
+                  "",
+                  "\\phantom{0}",
                   "\\dfrac{x}{1}",
-                  "\\phantom{0}",
-                  "\\phantom{0}",
                   "=",
                   "\\dfrac{-44 + 6y}{1}"
-                ],
-                "highlight": "phase-red"
+                ]
               }
             }
           ],
@@ -871,13 +888,12 @@
               "slotId": "isolate_final",
               "row": {
                 "cells": [
+                  "",
+                  "\\phantom{0}",
                   "x",
-                  "\\phantom{0}",
-                  "\\phantom{0}",
                   "=",
                   "-44 + 6y"
-                ],
-                "highlight": "phase-red"
+                ]
               }
             }
           ],
@@ -908,13 +924,12 @@
               "slotId": "substitute",
               "row": {
                 "cells": [
-                  "7(\\textcolor{#e2574c}{-44+6y})",
+                  "7(-44+6y) -\\hspace{0.5em}4y",
                   "\\phantom{0}",
-                  "-\\hspace{0.5em}4y",
+                  "\\phantom{0}",
                   "=",
                   "-80"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -950,8 +965,7 @@
                   "\\phantom{0}",
                   "",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -975,17 +989,19 @@
           ],
           "explanationOnCorrect": "$7 \\cdot -44 = -308$.",
           "distributeVisual": {
-            "coefficient": "\\textcolor{#3f6fa8}{7}",
-            "term1": "\\textcolor{#e2574c}{-44}",
-            "term2": "\\textcolor{#e2574c}{+\\hspace{0.5em}6y}",
+            "coefficient": "7",
+            "term1": "-44",
+            "term2": "+\\hspace{0.5em}6y",
+            "suffix": "-\\:4y",
             "targetSlotId": "substitute",
             "chooseStepId": "choose_substitute",
             "firstTermStepId": "distribute_constant",
             "secondTermStepId": "distribute_variable",
             "termCols": [
               0,
-              1
-            ]
+              2
+            ],
+            "alignRight": true
           }
         },
         {
@@ -1000,8 +1016,7 @@
                   "-\\hspace{0.5em}4y",
                   "=",
                   "-80"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1032,23 +1047,17 @@
               "slotId": "expand_combined",
               "row": {
                 "cells": [
+                  "",
                   "-308",
                   "+\\hspace{0.5em}38y",
-                  "\\phantom{0}",
                   "=",
                   "-80"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
           "prompt": "$42y$ and $-4y$ are like terms. What is $42y -4y$?",
           "choices": [
-            {
-              "text": "$-38y$",
-              "isCorrect": false,
-              "misconceptionTag": "sign_error"
-            },
             {
               "text": "$-46y$",
               "isCorrect": false,
@@ -1058,6 +1067,11 @@
               "text": "$38y$",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "$-38y$",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
             }
           ],
           "explanationOnCorrect": "$42y -4y = 38y$."
@@ -1069,13 +1083,12 @@
               "slotId": "solve_cancel_annotation",
               "row": {
                 "cells": [
+                  "",
                   "+308",
-                  "\\phantom{0}",
                   "\\phantom{0}",
                   "",
                   "+308"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1087,14 +1100,14 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             },
             {
-              "text": "Adding 308 to both sides",
-              "isCorrect": true,
-              "misconceptionTag": null
-            },
-            {
               "text": "Subtracting 308 from both sides",
               "isCorrect": false,
               "misconceptionTag": "flipped_the_operation"
+            },
+            {
+              "text": "Adding 308 to both sides",
+              "isCorrect": true,
+              "misconceptionTag": null
             }
           ],
           "explanationOnCorrect": "Undo subtraction by adding 308 to both sides."
@@ -1103,34 +1116,37 @@
           "stepId": "cancel_constant",
           "rowUpdates": [
             {
-              "slotId": "solve___initial__",
+              "slotId": "expand_combined",
               "row": {
                 "cells": [
+                  "",
                   "MARKEDTERM:-308",
                   "+\\hspace{0.5em}38y",
-                  "\\phantom{0}",
                   "=",
                   "-80"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             },
             {
               "slotId": "solve_cancel_annotation",
               "row": {
                 "cells": [
+                  "",
                   "MARKEDTERM:+308",
-                  "\\phantom{0}",
                   "\\phantom{0}",
                   "",
                   "+308"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
           "prompt": "What is -308 + 308?",
           "choices": [
+            {
+              "text": "616",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
+            },
             {
               "text": "0",
               "isCorrect": true,
@@ -1140,11 +1156,6 @@
               "text": "308",
               "isCorrect": false,
               "misconceptionTag": "forgot_to_apply_operation"
-            },
-            {
-              "text": "616",
-              "isCorrect": false,
-              "misconceptionTag": "flipped_the_operation"
             }
           ],
           "explanationOnCorrect": "The constants are opposites resulting in 0."
@@ -1156,22 +1167,21 @@
               "slotId": "solve_simplified",
               "row": {
                 "cells": [
+                  "",
                   "\\phantom{0}",
                   "38y",
-                  "\\phantom{0}",
                   "=",
                   "228"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
           "prompt": "What is -80 + 308?",
           "choices": [
             {
-              "text": "-388",
-              "isCorrect": false,
-              "misconceptionTag": "flipped_the_operation"
+              "text": "228",
+              "isCorrect": true,
+              "misconceptionTag": null
             },
             {
               "text": "-228",
@@ -1179,9 +1189,9 @@
               "misconceptionTag": "sign_error"
             },
             {
-              "text": "228",
-              "isCorrect": true,
-              "misconceptionTag": null
+              "text": "-388",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_operation"
             }
           ],
           "explanationOnCorrect": "The terms combine to 228. The rest of the equation gets brought down unchanged."
@@ -1193,18 +1203,22 @@
               "slotId": "solve_simplified",
               "row": {
                 "cells": [
+                  "",
                   "\\phantom{0}",
                   "\\dfrac{38y}{38}",
-                  "\\phantom{0}",
                   "=",
                   "\\dfrac{228}{38}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
           "prompt": "What undoes multiplying y by 38?",
           "choices": [
+            {
+              "text": "Multiplying both sides by 38",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
             {
               "text": "Dividing both sides by 308",
               "isCorrect": false,
@@ -1214,11 +1228,6 @@
               "text": "Dividing both sides by 38",
               "isCorrect": true,
               "misconceptionTag": null
-            },
-            {
-              "text": "Multiplying both sides by 38",
-              "isCorrect": false,
-              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
           "explanationOnCorrect": "Undo multiplication by dividing both sides by 38."
@@ -1230,23 +1239,22 @@
               "slotId": "solve_simplified",
               "row": {
                 "cells": [
+                  "",
                   "\\phantom{0}",
                   "MARKEDFRACTION:38\u0006y\u000538",
-                  "\\phantom{0}",
                   "=",
                   "\\dfrac{228}{38}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             },
             {
               "slotId": "solve_coefficient_confirmed",
               "row": {
                 "cells": [
+                  "",
                   "\\phantom{0}",
-                  "y",
-                  "\\phantom{0}",
-                  "=",
+                  "\\boldsymbol{y}",
+                  "\\boldsymbol{=}",
                   "\\phantom{0}"
                 ],
                 "highlight": "phase-blue"
@@ -1280,11 +1288,11 @@
               "slotId": "solve_coefficient_confirmed",
               "row": {
                 "cells": [
+                  "",
                   "\\phantom{0}",
-                  "y",
-                  "\\phantom{0}",
-                  "=",
-                  "6"
+                  "\\boldsymbol{y}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{6}"
                 ],
                 "highlight": "phase-blue"
               }
@@ -1317,13 +1325,12 @@
               "slotId": "back_substitute_pending",
               "row": {
                 "cells": [
+                  "",
+                  "\\phantom{0}",
                   "x",
-                  "\\phantom{0}",
-                  "\\phantom{0}",
                   "=",
-                  "-44 + 6(\\textcolor{#3f6fa8}{6})"
-                ],
-                "highlight": "phase-red"
+                  "-44 + 6(\\boldsymbol{\\textcolor{#2e6fa3}{6}})"
+                ]
               }
             }
           ],
@@ -1354,13 +1361,12 @@
               "slotId": "back_substitute_computed",
               "row": {
                 "cells": [
+                  "",
+                  "\\phantom{0}",
                   "x",
-                  "\\phantom{0}",
-                  "\\phantom{0}",
                   "=",
                   "-44 + 36"
-                ],
-                "highlight": "phase-red"
+                ]
               }
             }
           ],
@@ -1391,11 +1397,11 @@
               "slotId": "back_substitute_final",
               "row": {
                 "cells": [
-                  "x",
+                  "",
                   "\\phantom{0}",
-                  "\\phantom{0}",
-                  "=",
-                  "-8"
+                  "\\boldsymbol{x}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{-8}"
                 ],
                 "highlight": "phase-red"
               }
@@ -1447,11 +1453,9 @@
       ],
       "eqColumnIndex": 3,
       "termAlign": "right",
-      "rowConnectors": [
-        {
-          "fromSlotId": "isolate_final",
-          "toSlotId": "substitute"
-        }
+      "newColumnsFrom": [
+        "substitute",
+        "back_substitute_pending"
       ]
     }
   },
@@ -1460,26 +1464,25 @@
     "instance": {
       "initialRow": {
         "eq1": [
+          "",
           "5x",
           "+\\hspace{0.5em}3y",
-          "\\phantom{0}",
           "=",
           "-13"
         ],
         "eq2": [
+          "",
           "x",
           "-\\hspace{0.5em}2y",
-          "\\phantom{0}",
           "=",
           "13"
-        ],
-        "eq1Highlight": "phase-blue",
-        "eq2Highlight": "phase-red"
+        ]
       },
       "steps": [
         {
           "stepId": "choose_isolate",
           "rowUpdates": [],
+          "noteOnSecondEquation": true,
           "prompt": "Which variable is easiest to get alone?",
           "choices": [
             {
@@ -1512,26 +1515,43 @@
               "slotId": "cancel",
               "row": {
                 "cells": [
+                  "",
                   "\\phantom{0}",
-                  "+2y",
-                  "\\phantom{0}",
+                  "MARKEDTERM:+2y",
                   "",
                   "+2y"
+                ]
+              }
+            },
+            {
+              "slotId": "__initial__",
+              "row": {
+                "eq1": [
+                  "",
+                  "5x",
+                  "+\\hspace{0.5em}3y",
+                  "=",
+                  "-13"
                 ],
-                "highlight": "phase-red"
+                "eq2": [
+                  "",
+                  "x",
+                  "MARKEDTERM:-\\hspace{0.5em}2y",
+                  "=",
+                  "13"
+                ]
               }
             },
             {
               "slotId": "isolate",
               "row": {
                 "cells": [
+                  "",
+                  "\\phantom{0}",
                   "x",
-                  "\\phantom{0}",
-                  "\\phantom{0}",
                   "=",
                   "13 + 2y"
-                ],
-                "highlight": "phase-red"
+                ]
               }
             }
           ],
@@ -1562,13 +1582,12 @@
               "slotId": "isolate",
               "row": {
                 "cells": [
+                  "",
+                  "\\phantom{0}",
                   "\\dfrac{x}{1}",
-                  "\\phantom{0}",
-                  "\\phantom{0}",
                   "=",
                   "\\dfrac{13 + 2y}{1}"
-                ],
-                "highlight": "phase-red"
+                ]
               }
             }
           ],
@@ -1599,13 +1618,12 @@
               "slotId": "isolate_final",
               "row": {
                 "cells": [
+                  "",
+                  "\\phantom{0}",
                   "x",
-                  "\\phantom{0}",
-                  "\\phantom{0}",
                   "=",
                   "13 + 2y"
-                ],
-                "highlight": "phase-red"
+                ]
               }
             }
           ],
@@ -1636,13 +1654,12 @@
               "slotId": "substitute",
               "row": {
                 "cells": [
-                  "5(\\textcolor{#e2574c}{13+2y})",
+                  "5(13+2y) +\\hspace{0.5em}3y",
                   "\\phantom{0}",
-                  "+\\hspace{0.5em}3y",
+                  "\\phantom{0}",
                   "=",
                   "-13"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1678,8 +1695,7 @@
                   "\\phantom{0}",
                   "",
                   "\\phantom{0}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1703,17 +1719,19 @@
           ],
           "explanationOnCorrect": "$5 \\cdot 13 = 65$.",
           "distributeVisual": {
-            "coefficient": "\\textcolor{#3f6fa8}{5}",
-            "term1": "\\textcolor{#e2574c}{13}",
-            "term2": "\\textcolor{#e2574c}{+\\hspace{0.5em}2y}",
+            "coefficient": "5",
+            "term1": "13",
+            "term2": "+\\hspace{0.5em}2y",
+            "suffix": "+\\:3y",
             "targetSlotId": "substitute",
             "chooseStepId": "choose_substitute",
             "firstTermStepId": "distribute_constant",
             "secondTermStepId": "distribute_variable",
             "termCols": [
               0,
-              1
-            ]
+              2
+            ],
+            "alignRight": true
           }
         },
         {
@@ -1728,8 +1746,7 @@
                   "+\\hspace{0.5em}3y",
                   "=",
                   "-13"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1760,23 +1777,17 @@
               "slotId": "expand_combined",
               "row": {
                 "cells": [
+                  "",
                   "65",
                   "+\\hspace{0.5em}13y",
-                  "\\phantom{0}",
                   "=",
                   "-13"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
           "prompt": "$10y$ and $3y$ are like terms. What is $10y +3y$?",
           "choices": [
-            {
-              "text": "$13y$",
-              "isCorrect": true,
-              "misconceptionTag": null
-            },
             {
               "text": "$-13y$",
               "isCorrect": false,
@@ -1786,6 +1797,11 @@
               "text": "$-7y$",
               "isCorrect": false,
               "misconceptionTag": "wrong_operation_choice"
+            },
+            {
+              "text": "$13y$",
+              "isCorrect": true,
+              "misconceptionTag": null
             }
           ],
           "explanationOnCorrect": "$10y +3y = 13y$."
@@ -1797,13 +1813,12 @@
               "slotId": "solve_cancel_annotation",
               "row": {
                 "cells": [
+                  "",
                   "-65",
-                  "\\phantom{0}",
                   "\\phantom{0}",
                   "",
                   "-65"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1831,34 +1846,37 @@
           "stepId": "cancel_constant",
           "rowUpdates": [
             {
-              "slotId": "solve___initial__",
+              "slotId": "expand_combined",
               "row": {
                 "cells": [
+                  "",
                   "MARKEDTERM:65",
                   "+\\hspace{0.5em}13y",
-                  "\\phantom{0}",
                   "=",
                   "-13"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             },
             {
               "slotId": "solve_cancel_annotation",
               "row": {
                 "cells": [
+                  "",
                   "MARKEDTERM:-65",
-                  "\\phantom{0}",
                   "\\phantom{0}",
                   "",
                   "-65"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
           "prompt": "What is 65 - 65?",
           "choices": [
+            {
+              "text": "65",
+              "isCorrect": false,
+              "misconceptionTag": "forgot_to_apply_operation"
+            },
             {
               "text": "130",
               "isCorrect": false,
@@ -1868,11 +1886,6 @@
               "text": "0",
               "isCorrect": true,
               "misconceptionTag": null
-            },
-            {
-              "text": "65",
-              "isCorrect": false,
-              "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
           "explanationOnCorrect": "The constants are opposites resulting in 0."
@@ -1884,13 +1897,12 @@
               "slotId": "solve_simplified",
               "row": {
                 "cells": [
+                  "",
                   "\\phantom{0}",
                   "13y",
-                  "\\phantom{0}",
                   "=",
                   "-78"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
@@ -1921,18 +1933,22 @@
               "slotId": "solve_simplified",
               "row": {
                 "cells": [
+                  "",
                   "\\phantom{0}",
                   "\\dfrac{13y}{13}",
-                  "\\phantom{0}",
                   "=",
                   "\\dfrac{-78}{13}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             }
           ],
           "prompt": "What undoes multiplying y by 13?",
           "choices": [
+            {
+              "text": "Multiplying both sides by 13",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
+            },
             {
               "text": "Dividing both sides by 13",
               "isCorrect": true,
@@ -1942,11 +1958,6 @@
               "text": "Dividing both sides by 65",
               "isCorrect": false,
               "misconceptionTag": "targets_wrong_term_first"
-            },
-            {
-              "text": "Multiplying both sides by 13",
-              "isCorrect": false,
-              "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
           "explanationOnCorrect": "Undo multiplication by dividing both sides by 13."
@@ -1958,23 +1969,22 @@
               "slotId": "solve_simplified",
               "row": {
                 "cells": [
+                  "",
                   "\\phantom{0}",
                   "MARKEDFRACTION:13\u0006y\u000513",
-                  "\\phantom{0}",
                   "=",
                   "\\dfrac{-78}{13}"
-                ],
-                "highlight": "phase-blue"
+                ]
               }
             },
             {
               "slotId": "solve_coefficient_confirmed",
               "row": {
                 "cells": [
+                  "",
                   "\\phantom{0}",
-                  "y",
-                  "\\phantom{0}",
-                  "=",
+                  "\\boldsymbol{y}",
+                  "\\boldsymbol{=}",
                   "\\phantom{0}"
                 ],
                 "highlight": "phase-blue"
@@ -1984,9 +1994,9 @@
           "prompt": "What is 13 ÷ 13?",
           "choices": [
             {
-              "text": "0",
-              "isCorrect": false,
-              "misconceptionTag": "confuses_division_with_subtraction_pattern"
+              "text": "1",
+              "isCorrect": true,
+              "misconceptionTag": null
             },
             {
               "text": "13",
@@ -1994,9 +2004,9 @@
               "misconceptionTag": "forgot_to_apply_operation"
             },
             {
-              "text": "1",
-              "isCorrect": true,
-              "misconceptionTag": null
+              "text": "0",
+              "isCorrect": false,
+              "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
           "explanationOnCorrect": "The coefficient 13 divided by itself is 1, so the variable is alone."
@@ -2008,11 +2018,11 @@
               "slotId": "solve_coefficient_confirmed",
               "row": {
                 "cells": [
+                  "",
                   "\\phantom{0}",
-                  "y",
-                  "\\phantom{0}",
-                  "=",
-                  "-6"
+                  "\\boldsymbol{y}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{-6}"
                 ],
                 "highlight": "phase-blue"
               }
@@ -2021,9 +2031,9 @@
           "prompt": "-78 ÷ 13 = ? What is the value of y?",
           "choices": [
             {
-              "text": "y = 6",
-              "isCorrect": false,
-              "misconceptionTag": "sign_error"
+              "text": "y = -6",
+              "isCorrect": true,
+              "misconceptionTag": null
             },
             {
               "text": "y = -78",
@@ -2031,9 +2041,9 @@
               "misconceptionTag": "forgot_final_operation"
             },
             {
-              "text": "y = -6",
-              "isCorrect": true,
-              "misconceptionTag": null
+              "text": "y = 6",
+              "isCorrect": false,
+              "misconceptionTag": "sign_error"
             }
           ],
           "explanationOnCorrect": "-78 ÷ 13 = -6. Different signs give a negative result."
@@ -2045,13 +2055,12 @@
               "slotId": "back_substitute_pending",
               "row": {
                 "cells": [
+                  "",
+                  "\\phantom{0}",
                   "x",
-                  "\\phantom{0}",
-                  "\\phantom{0}",
                   "=",
-                  "13 + 2(\\textcolor{#3f6fa8}{-6})"
-                ],
-                "highlight": "phase-red"
+                  "13 + 2(\\boldsymbol{\\textcolor{#2e6fa3}{-6}})"
+                ]
               }
             }
           ],
@@ -2082,13 +2091,12 @@
               "slotId": "back_substitute_computed",
               "row": {
                 "cells": [
+                  "",
+                  "\\phantom{0}",
                   "x",
-                  "\\phantom{0}",
-                  "\\phantom{0}",
                   "=",
                   "13 - 12"
-                ],
-                "highlight": "phase-red"
+                ]
               }
             }
           ],
@@ -2119,11 +2127,11 @@
               "slotId": "back_substitute_final",
               "row": {
                 "cells": [
-                  "x",
+                  "",
                   "\\phantom{0}",
-                  "\\phantom{0}",
-                  "=",
-                  "1"
+                  "\\boldsymbol{x}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{1}"
                 ],
                 "highlight": "phase-red"
               }
@@ -2175,11 +2183,9 @@
       ],
       "eqColumnIndex": 3,
       "termAlign": "right",
-      "rowConnectors": [
-        {
-          "fromSlotId": "isolate_final",
-          "toSlotId": "substitute"
-        }
+      "newColumnsFrom": [
+        "substitute",
+        "back_substitute_pending"
       ]
     }
   }

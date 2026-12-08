@@ -51,7 +51,7 @@ import type { CompoundInequality, InequalityPart } from "@/lib/skills/compoundIn
 import { buildOneStepRationalInstance } from "@/lib/skills/oneStepRational";
 import type { RationalMode } from "@/lib/skills/oneStepRational";
 import { buildEliminationSolverInstance } from "@/lib/skills/systemsElimination";
-import { buildSubstitutionInstanceTwoTrack } from "@/lib/skills/systemsSubstitutionHorizontal";
+import { buildSubstitutionSolverInstance } from "@/lib/skills/systemsSubstitution";
 import { parseInput } from "./parseEquation";
 import type { ParsedEquation, SurfaceTerm, VarTerm, ConstTerm, ParenTerm, Relation } from "./parseEquation";
 import { validateInstance, blockingIssues } from "./validateInstance";
@@ -900,7 +900,7 @@ function routeSystem(eqs: ParsedEquation[]): SolveOption[] {
   if (unitSpots.length === 1 && (unitSpots[0].eq === 1 ? c1 : d2) !== 0) {
     const u = unitSpots[0];
     tryOption(options, "substitution", "Substitution", SKILLS.substitution, () =>
-      buildSubstitutionInstanceTwoTrack({ a1, b1, c1, a2, b2, d2, isolateEq: u.eq, isolateVar: u.v, x0, y0 })
+      buildSubstitutionSolverInstance({ a1, b1, c1, a2, b2, d2, isolateEq: u.eq, isolateVar: u.v, x0, y0 })
     );
   }
 

@@ -119,6 +119,9 @@ export interface SolverStep {
   prompt: string;
   choices: Choice[];
   explanationOnCorrect: string;
+  // Optional: this step's note (its action) sits beside the second
+  // equation of the system, when its line is the system's two equations.
+  noteOnSecondEquation?: boolean;
   // Optional: shows a small reference diagram above the grid,
   // "coefficient(term1term2)", with an arc from the coefficient to
   // term1 once the first distribute step is answered, and a second arc
@@ -193,6 +196,10 @@ export interface DistributeVisual {
   // belongs to, since that can vary depending on where the substituted
   // expression actually sits.
   termCols?: [number, number];
+  // Optional: the expression sits at the right of its columns, right up
+  // against what comes after it, instead of at their left (when the
+  // columns are wider than it, for lines written under it).
+  alignRight?: boolean;
   // Optional: the stepIds marking when arc 1 and arc 2 should appear.
   // Defaults to "distribute_first_term"/"distribute_second_term" (the
   // parentheses skill's convention) when omitted, so existing behavior
@@ -277,8 +284,8 @@ export interface SolverInstance {
   // equation a found value is put back into. That line and every line that
   // first appears after it line up only with each other, written under the
   // lines above, so their widths (a "-8(-4)") never stretch the system's
-  // own columns apart.
-  newColumnsFrom?: string;
+  // own columns apart. Several lines may each start a new piece of work.
+  newColumnsFrom?: string | string[];
   // The problem as the student would type it, when the first line alone
   // isn't the whole problem (a long expression wraps onto more lines).
   exampleLatex?: string;

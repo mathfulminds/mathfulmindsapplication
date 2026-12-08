@@ -38,7 +38,7 @@ import { generateExpressionInstance } from "@/lib/skills/combiningExpressions";
 import { generateClearFractionsInstance, generateMultiStepInequalityInstance } from "@/lib/skills/linearGeneral";
 import { generateOneStepRationalInstance } from "@/lib/skills/oneStepRational";
 import { generateEliminationInstance } from "@/lib/skills/systemsElimination";
-import { generateSubstitutionInstanceTwoTrack } from "@/lib/skills/systemsSubstitutionHorizontal";
+import { generateSubstitutionInstance } from "@/lib/skills/systemsSubstitution";
 
 export interface SkillExample {
   title: string; // as shown on the Skills page
@@ -122,7 +122,7 @@ export const SKILL_GROUPS: SkillExampleGroup[] = [
     label: "Systems of Equations",
     color: "var(--green)",
     skills: [
-      { title: "Substitution", skill: SKILLS.substitution, generate: generateSubstitutionInstanceTwoTrack },
+      { title: "Substitution", skill: SKILLS.substitution, generate: generateSubstitutionInstance },
       { title: "Elimination", skill: SKILLS.elimination, generate: () => generateEliminationInstance() },
     ],
   },

@@ -23,6 +23,8 @@ export interface LineNote {
   // the action, and the step that earns it (null: a line with reasons only)
   action: string | null;
   actionStep: number;
+  // the line is the system's two equations, and the action is about the second
+  secondEquation?: boolean;
   // each reason, and the step that earns it
   reasons: { step: number; text: string }[];
 }
@@ -120,6 +122,7 @@ export function lineNotes(instance: SolverInstance): LineNote[] {
       if (!n.action) {
         n.action = action;
         n.actionStep = k;
+        if (step.noteOnSecondEquation) n.secondEquation = true;
       }
       home = target;
       working = target;
