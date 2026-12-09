@@ -202,6 +202,25 @@
                 ],
                 "firstCellSpans": 3
               }
+            },
+            {
+              "slotId": "__initial__",
+              "row": {
+                "eq1": [
+                  "",
+                  "\\boldsymbol{-4x}",
+                  "\\boldsymbol{+\\:7y}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{-47}"
+                ],
+                "eq2": [
+                  "",
+                  "-x",
+                  "MARKEDTERM:-\\hspace{0.5em}9y",
+                  "=",
+                  "-1"
+                ]
+              }
             }
           ],
           "prompt": "You know $x = 1 - 9y$. What should you substitute this into?",
@@ -501,7 +520,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by 43."
+          "explanationOnCorrect": "Dividing both sides by $43$ divides every part by $43$: $43y \\div 43$ and $-43 \\div 43$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -861,6 +880,25 @@
                 ],
                 "firstCellSpans": 3
               }
+            },
+            {
+              "slotId": "__initial__",
+              "row": {
+                "eq1": [
+                  "",
+                  "\\boldsymbol{7x}",
+                  "\\boldsymbol{-\\:4y}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{-80}"
+                ],
+                "eq2": [
+                  "",
+                  "x",
+                  "MARKEDTERM:-\\hspace{0.5em}6y",
+                  "=",
+                  "-44"
+                ]
+              }
             }
           ],
           "prompt": "You know $x = -44 + 6y$. What should you substitute this into?",
@@ -1160,7 +1198,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by 38."
+          "explanationOnCorrect": "Dividing both sides by $38$ divides every part by $38$: $38y \\div 38$ and $228 \\div 38$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1520,6 +1558,25 @@
                 ],
                 "firstCellSpans": 3
               }
+            },
+            {
+              "slotId": "__initial__",
+              "row": {
+                "eq1": [
+                  "",
+                  "\\boldsymbol{5x}",
+                  "\\boldsymbol{+\\:3y}",
+                  "\\boldsymbol{=}",
+                  "\\boldsymbol{-13}"
+                ],
+                "eq2": [
+                  "",
+                  "x",
+                  "MARKEDTERM:-\\hspace{0.5em}2y",
+                  "=",
+                  "13"
+                ]
+              }
             }
           ],
           "prompt": "You know $x = 13 + 2y$. What should you substitute this into?",
@@ -1819,7 +1876,7 @@
               "misconceptionTag": "targets_wrong_term_first"
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by 13."
+          "explanationOnCorrect": "Dividing both sides by $13$ divides every part by $13$: $13y \\div 13$ and $-78 \\div 13$."
         },
         {
           "stepId": "confirm_coefficient_one",

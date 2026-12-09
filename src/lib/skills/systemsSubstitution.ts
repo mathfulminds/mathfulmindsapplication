@@ -21,6 +21,10 @@ const loneRow = (term: string, eq: string, rhs: string): Cells => ["", BLANK, te
 const isBlank = (c: string) => c === BLANK || c === "";
 const bold = (c: string) => (isBlank(c) ? c : `\\boldsymbol{${c}}`);
 const SOLVED_BLUE = "#2e6fa3";
+// A whole equation in bold; a term that starts with its sign ("+ 2y") keeps
+// the gap after the sign (inside \boldsymbol it would otherwise be lost).
+const boldEquation = (cells: Cells): Cells =>
+  cells.map((c) => bold(c.replace(/^([+-])\\hspace\{0\.5em\}/, "$1\\:"))) as Cells;
 const ADDED_GREEN = "#3f9a62"; // elimination's first part color
 
 type Variable = "x" | "y";
@@ -323,7 +327,17 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
 
   const chooseSubstitute: SolverStep = {
     stepId: "choose_substitute",
-    rowUpdates: [{ slotId: "substitute", row: substitutedRow }],
+    // (the equation substituted into turns bold, in black, in the system)
+    rowUpdates: [
+      { slotId: "substitute", row: substitutedRow },
+      {
+        slotId: "__initial__",
+        row: {
+          eq1: otherEqNum === 1 ? boldEquation(eq1Row) : eq1Row,
+          eq2: otherEqNum === 2 ? boldEquation(eq2Row) : sourceMarked,
+        } as PairedGridRow,
+      },
+    ],
     prompt: `You know $${isolatedDisplay}$. What should you substitute this into?`,
     // Fixed chronological order (not shuffled) - Equation 1 before
     // Equation 2, x before y - so the choices are predictable to scan.
@@ -458,8 +472,14 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
     explanationOnCorrect: `$${likeTermsText} = ${renderMultiplyTerm(combinedVarCoef, remainingVar)}$.`,
   };
 
+  // The divide's Why names each part being divided (not the results: the
+  // next two questions ask for them).
+  const solveRhs = otherRHS - distributedConst;
+  const byCoef = combinedVarCoef < 0 ? `(${combinedVarCoef})` : `${combinedVarCoef}`;
+  const divideWhy = `Dividing both sides by $${combinedVarCoef}$ divides every part by $${combinedVarCoef}$: $${renderMultiplyTerm(combinedVarCoef, remainingVar)} \\div ${byCoef}$ and $${solveRhs} \\div ${byCoef}$.`;
   const solveForRemainingSteps = twoStepInstance.steps.map((step) => ({
     ...step,
+    ...(step.stepId === "eliminate_coefficient" ? { explanationOnCorrect: divideWhy } : {}),
     rowUpdates: step.rowUpdates.map((u) => {
       if (!("cells" in u.row)) return u;
       const cells = twoStepCells(u.slotId, u.row.cells);
