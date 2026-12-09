@@ -57,9 +57,9 @@
                 "cells": [
                   "",
                   "\\phantom{0}",
-                  "MARKEDTERM:+9y",
+                  "MARKEDTERM:\\textcolor{#3f9a62}{+9y}",
                   "",
-                  "+9y"
+                  "\\textcolor{#3f9a62}{+9y}"
                 ]
               }
             },
@@ -787,9 +787,9 @@
                 "cells": [
                   "",
                   "\\phantom{0}",
-                  "MARKEDTERM:+6y",
+                  "MARKEDTERM:\\textcolor{#3f9a62}{+6y}",
                   "",
-                  "+6y"
+                  "\\textcolor{#3f9a62}{+6y}"
                 ]
               }
             },
@@ -844,78 +844,6 @@
             }
           ],
           "explanationOnCorrect": "Adding $6y$ on both sides gets the $x$-term alone."
-        },
-        {
-          "stepId": "isolate_divide",
-          "rowUpdates": [
-            {
-              "slotId": "isolate",
-              "row": {
-                "cells": [
-                  "",
-                  "\\phantom{0}",
-                  "\\dfrac{x}{1}",
-                  "=",
-                  "\\dfrac{-44 + 6y}{1}"
-                ]
-              }
-            }
-          ],
-          "prompt": "What do you divide on both sides to get $x$ alone?",
-          "choices": [
-            {
-              "text": "1",
-              "isCorrect": true,
-              "misconceptionTag": null
-            },
-            {
-              "text": "-1",
-              "isCorrect": false,
-              "misconceptionTag": "sign_error"
-            },
-            {
-              "text": "2",
-              "isCorrect": false,
-              "misconceptionTag": "arithmetic_slip"
-            }
-          ],
-          "explanationOnCorrect": "Dividing by 1 on both sides doesn't change the sign of the equation."
-        },
-        {
-          "stepId": "isolate_compute",
-          "rowUpdates": [
-            {
-              "slotId": "isolate_final",
-              "row": {
-                "cells": [
-                  "",
-                  "\\phantom{0}",
-                  "x",
-                  "=",
-                  "-44 + 6y"
-                ]
-              }
-            }
-          ],
-          "prompt": "What is the fully simplified equation?",
-          "choices": [
-            {
-              "text": "$x = -43 + 6y$",
-              "isCorrect": false,
-              "misconceptionTag": "arithmetic_slip"
-            },
-            {
-              "text": "$x = 44 - 6y$",
-              "isCorrect": false,
-              "misconceptionTag": "sign_error"
-            },
-            {
-              "text": "$x = -44 + 6y$",
-              "isCorrect": true,
-              "misconceptionTag": null
-            }
-          ],
-          "explanationOnCorrect": "Simplifying gives $x = -44 + 6y$."
         },
         {
           "stepId": "choose_substitute",
@@ -1517,9 +1445,9 @@
                 "cells": [
                   "",
                   "\\phantom{0}",
-                  "MARKEDTERM:+2y",
+                  "MARKEDTERM:\\textcolor{#3f9a62}{+2y}",
                   "",
-                  "+2y"
+                  "\\textcolor{#3f9a62}{+2y}"
                 ]
               }
             },
@@ -1574,78 +1502,6 @@
             }
           ],
           "explanationOnCorrect": "Adding $2y$ on both sides gets the $x$-term alone."
-        },
-        {
-          "stepId": "isolate_divide",
-          "rowUpdates": [
-            {
-              "slotId": "isolate",
-              "row": {
-                "cells": [
-                  "",
-                  "\\phantom{0}",
-                  "\\dfrac{x}{1}",
-                  "=",
-                  "\\dfrac{13 + 2y}{1}"
-                ]
-              }
-            }
-          ],
-          "prompt": "What do you divide on both sides to get $x$ alone?",
-          "choices": [
-            {
-              "text": "1",
-              "isCorrect": true,
-              "misconceptionTag": null
-            },
-            {
-              "text": "2",
-              "isCorrect": false,
-              "misconceptionTag": "arithmetic_slip"
-            },
-            {
-              "text": "-1",
-              "isCorrect": false,
-              "misconceptionTag": "sign_error"
-            }
-          ],
-          "explanationOnCorrect": "Dividing by 1 on both sides doesn't change the sign of the equation."
-        },
-        {
-          "stepId": "isolate_compute",
-          "rowUpdates": [
-            {
-              "slotId": "isolate_final",
-              "row": {
-                "cells": [
-                  "",
-                  "\\phantom{0}",
-                  "x",
-                  "=",
-                  "13 + 2y"
-                ]
-              }
-            }
-          ],
-          "prompt": "What is the fully simplified equation?",
-          "choices": [
-            {
-              "text": "$x = -13 - 2y$",
-              "isCorrect": false,
-              "misconceptionTag": "sign_error"
-            },
-            {
-              "text": "$x = 13 + 2y$",
-              "isCorrect": true,
-              "misconceptionTag": null
-            },
-            {
-              "text": "$x = 14 + 2y$",
-              "isCorrect": false,
-              "misconceptionTag": "arithmetic_slip"
-            }
-          ],
-          "explanationOnCorrect": "Simplifying gives $x = 13 + 2y$."
         },
         {
           "stepId": "choose_substitute",

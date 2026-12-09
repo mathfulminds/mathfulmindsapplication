@@ -21,6 +21,7 @@ const loneRow = (term: string, eq: string, rhs: string): Cells => ["", BLANK, te
 const isBlank = (c: string) => c === BLANK || c === "";
 const bold = (c: string) => (isBlank(c) ? c : `\\boldsymbol{${c}}`);
 const SOLVED_BLUE = "#2e6fa3";
+const ADDED_GREEN = "#3f9a62"; // elimination's first part color
 
 type Variable = "x" | "y";
 
@@ -196,8 +197,11 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
   const movingTermText = renderMultiplyTerm(movingTermCoef, remainingVar, true, false);
   const movingCol = isolateVar === "x" ? 2 : 1; // the column of the term being moved
   const sourceMarked = isolateEqRow.map((c, i) => (i === movingCol ? `MARKEDTERM:${c}` : c)) as Cells;
-  const cancelCells: Cells = ["", BLANK, BLANK, "", movingTermText];
-  cancelCells[movingCol] = `MARKEDTERM:${movingTermText}`;
+  // The term added or subtracted is green on both sides, the first of
+  // elimination's part colors.
+  const movingTermGreen = `\\textcolor{${ADDED_GREEN}}{${movingTermText}}`;
+  const cancelCells: Cells = ["", BLANK, BLANK, "", movingTermGreen];
+  cancelCells[movingCol] = `MARKEDTERM:${movingTermGreen}`;
   const movedRow: GridRow = { cells: loneRow(renderMultiplyTerm(isoCoef, isolateVar), "=", subtractTermText(isolateEqRHS, otherCoefInIsolateEq, remainingVar)) };
   const moveDirection = otherCoefInIsolateEq >= 0 ? "Subtract" : "Add";
   const moveWord = otherCoefInIsolateEq >= 0 ? "from" : "to";
@@ -531,8 +535,8 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
     steps: [
       chooseIsolate,
       isolateMoveTerm,
-      isolateDivide,
-      isolateCompute,
+      // a coefficient of 1 leaves the variable alone already: no divide-by-1
+      ...(isoCoef === 1 ? [] : [isolateDivide, isolateCompute]),
       chooseSubstitute,
       distributeConst,
       distributeVariable,
