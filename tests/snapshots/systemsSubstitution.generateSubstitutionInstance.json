@@ -59,7 +59,7 @@
                   "\\phantom{0}",
                   "MARKEDTERM:\\textcolor{#3f9a62}{+9y}",
                   "",
-                  "\\textcolor{#3f9a62}{+9y}"
+                  "+9y"
                 ]
               }
             },
@@ -90,7 +90,7 @@
                   "\\phantom{0}",
                   "-x",
                   "=",
-                  "-1 \\textcolor{#3f9a62}{+ 9y}"
+                  "\\textcolor{#3f9a62}{-1 + 9y}"
                 ]
               }
             }
@@ -126,7 +126,7 @@
                   "\\phantom{0}",
                   "\\dfrac{-x}{-1}",
                   "=",
-                  "\\dfrac{-1 + 9y}{-1}"
+                  "\\dfrac{\\textcolor{#3f9a62}{-1 + 9y}}{-1}"
                 ]
               }
             }
@@ -790,7 +790,7 @@
                   "\\phantom{0}",
                   "MARKEDTERM:\\textcolor{#3f9a62}{+6y}",
                   "",
-                  "\\textcolor{#3f9a62}{+6y}"
+                  "+6y"
                 ]
               }
             },
@@ -821,7 +821,7 @@
                   "\\phantom{0}",
                   "x",
                   "=",
-                  "-44 \\textcolor{#3f9a62}{+ 6y}"
+                  "\\textcolor{#3f9a62}{-44 + 6y}"
                 ]
               }
             }
@@ -1449,7 +1449,7 @@
                   "\\phantom{0}",
                   "MARKEDTERM:\\textcolor{#3f9a62}{+2y}",
                   "",
-                  "\\textcolor{#3f9a62}{+2y}"
+                  "+2y"
                 ]
               }
             },
@@ -1480,7 +1480,7 @@
                   "\\phantom{0}",
                   "x",
                   "=",
-                  "13 \\textcolor{#3f9a62}{+ 2y}"
+                  "\\textcolor{#3f9a62}{13 + 2y}"
                 ]
               }
             }
