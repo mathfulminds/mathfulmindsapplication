@@ -197,12 +197,13 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
   const movingTermText = renderMultiplyTerm(movingTermCoef, remainingVar, true, false);
   const movingCol = isolateVar === "x" ? 2 : 1; // the column of the term being moved
   const sourceMarked = isolateEqRow.map((c, i) => (i === movingCol ? `MARKEDTERM:${c}` : c)) as Cells;
-  // The term added or subtracted is green under the term it cancels (the
-  // first of elimination's part colors) and black on the right side; the
-  // right side it makes is green, on its own line and in the fraction.
+  // The term added or subtracted is green on the right side, where it stays
+  // (the first of elimination's part colors), and black where it's crossed
+  // out with the term it cancels; the right side it makes is green, on its
+  // own line and in the fraction.
   const movingTermGreen = `\\textcolor{${ADDED_GREEN}}{${movingTermText}}`;
-  const cancelCells: Cells = ["", BLANK, BLANK, "", movingTermText];
-  cancelCells[movingCol] = `MARKEDTERM:${movingTermGreen}`;
+  const cancelCells: Cells = ["", BLANK, BLANK, "", movingTermGreen];
+  cancelCells[movingCol] = `MARKEDTERM:${movingTermText}`;
   const movedRHS = `\\textcolor{${ADDED_GREEN}}{${subtractTermText(isolateEqRHS, otherCoefInIsolateEq, remainingVar)}}`;
   const movedRow: GridRow = { cells: loneRow(renderMultiplyTerm(isoCoef, isolateVar), "=", movedRHS) };
   const moveDirection = otherCoefInIsolateEq >= 0 ? "Subtract" : "Add";
