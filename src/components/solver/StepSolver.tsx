@@ -2170,13 +2170,17 @@ function EquationGrid({
         ));
       }
       if (row.caption !== undefined) return [];
-      return row.cells.map((cellValue, colIndex) => (
+      const span = row.firstCellSpans ?? 1;
+      return row.cells.map((cellValue, colIndex) => colIndex > 0 && colIndex < span ? null : (
         <div
           key={`probe-${rowIndex}-${colIndex}`}
           aria-hidden="true"
           style={{
             gridRow: 1,
-            gridColumn: colIndex + 1,
+            gridColumn: colIndex === 0 && span > 1 ? `1 / span ${span}` : colIndex + 1,
+            // (its full width as its minimum, so the room is found first, in
+            // the first column: the others never grow past their own lines)
+            ...(colIndex === 0 && span > 1 ? { minWidth: "max-content" } : {}),
             height: 0,
             overflow: "hidden",
             visibility: "hidden",
@@ -2673,9 +2677,19 @@ function EquationGrid({
     full: pick(fullRows ?? [], allIds, g),
     shown: pick(rows, slotIds, g),
   }));
+  // (a line whose first cell spans N columns: the columns after the first
+  // never grow for it - a fixed 0 maximum, at least their own lines' width -
+  // so all the room it needs beyond them goes to the first column)
+  const spanColumns = (full: { rows: (GridRow | PairedGridRow)[] }) =>
+    Math.max(1, ...full.rows.map((r) => (!isPairedRow(r) && r.firstCellSpans) || 1));
+  const columnsFor = (full: { rows: (GridRow | PairedGridRow)[] }) => {
+    const total = totalGridColumns(eqColumnIndex, columnCount);
+    const span = Math.min(spanColumns(full), total);
+    return span === 1 ? `repeat(${total}, auto)` : `auto repeat(${span - 1}, minmax(min-content, 0px))${total > span ? ` repeat(${total - span}, auto)` : ""}`;
+  };
   const gridStyle = (flow: string, full: { rows: (GridRow | PairedGridRow)[]; ids: string[] }): React.CSSProperties => ({
     display: "grid",
-    gridTemplateColumns: `repeat(${totalGridColumns(eqColumnIndex, columnCount)}, auto)`,
+    gridTemplateColumns: columnsFor(full),
     gridTemplateRows: heldRows(flow, full.rows, full.ids, full.rows.length > 0),
     width: "max-content",
     columnGap: GRID_GAP,

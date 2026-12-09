@@ -199,7 +199,8 @@
                   "\\phantom{0}",
                   "=",
                   "-47"
-                ]
+                ],
+                "firstCellSpans": 3
               }
             }
           ],
@@ -857,7 +858,8 @@
                   "\\phantom{0}",
                   "=",
                   "-80"
-                ]
+                ],
+                "firstCellSpans": 3
               }
             }
           ],
@@ -1515,7 +1517,8 @@
                   "\\phantom{0}",
                   "=",
                   "-13"
-                ]
+                ],
+                "firstCellSpans": 3
               }
             }
           ],

@@ -20,6 +20,12 @@ export interface GridRow {
   // no matter how long the surrounding terms are, or how many there
   // are). The equals-sign position is always cells.length - 2.
   cells: readonly string[];
+  // Optional: cell 0 is one piece across the first N columns (the rest of
+  // those cells blank). The room it needs beyond what the other lines
+  // need in those columns all goes to the first column, so the line
+  // starts at the left edge and the lines around it keep their terms
+  // together, with their "=" under its "=".
+  firstCellSpans?: number;
   // Pulls the NEXT row this many px closer (negative value shrinks the
   // gap). The grid's own rowGap is 20px, but each cell also has its own
   // line-height creating extra space above/below its content - so fully

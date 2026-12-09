@@ -317,6 +317,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
       "=",
       renderConstant(otherRHS),
     ],
+    firstCellSpans: 3,
   };
 
   const chooseSubstitute: SolverStep = {
