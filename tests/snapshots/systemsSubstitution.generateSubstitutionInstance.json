@@ -90,7 +90,7 @@
                   "\\phantom{0}",
                   "-x",
                   "=",
-                  "-1 + 9y"
+                  "-1 \\textcolor{#3f9a62}{+ 9y}"
                 ]
               }
             }
@@ -149,7 +149,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "Dividing by -1 on both sides changes the sign of each part of the equation."
+          "explanationOnCorrect": "Dividing by $-1$ changes the sign of every part: $-x \\div (-1) = x$, $-1 \\div (-1) = 1$, and $9y \\div (-1) = -9y$."
         },
         {
           "stepId": "isolate_compute",
@@ -821,7 +821,7 @@
                   "\\phantom{0}",
                   "x",
                   "=",
-                  "-44 + 6y"
+                  "-44 \\textcolor{#3f9a62}{+ 6y}"
                 ]
               }
             }
@@ -1480,7 +1480,7 @@
                   "\\phantom{0}",
                   "x",
                   "=",
-                  "13 + 2y"
+                  "13 \\textcolor{#3f9a62}{+ 2y}"
                 ]
               }
             }

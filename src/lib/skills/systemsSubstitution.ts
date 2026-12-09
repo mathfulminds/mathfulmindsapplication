@@ -202,7 +202,10 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
   const movingTermGreen = `\\textcolor{${ADDED_GREEN}}{${movingTermText}}`;
   const cancelCells: Cells = ["", BLANK, BLANK, "", movingTermGreen];
   cancelCells[movingCol] = `MARKEDTERM:${movingTermGreen}`;
-  const movedRow: GridRow = { cells: loneRow(renderMultiplyTerm(isoCoef, isolateVar), "=", subtractTermText(isolateEqRHS, otherCoefInIsolateEq, remainingVar)) };
+  // (the term carried down to the right side is green too, so it's clear
+  // where it came from)
+  const movedRHS = `${isolateEqRHS} \\textcolor{${ADDED_GREEN}}{${otherCoefInIsolateEq >= 0 ? "-" : "+"} ${renderMultiplyTerm(Math.abs(otherCoefInIsolateEq), remainingVar)}}`;
+  const movedRow: GridRow = { cells: loneRow(renderMultiplyTerm(isoCoef, isolateVar), "=", movedRHS) };
   const moveDirection = otherCoefInIsolateEq >= 0 ? "Subtract" : "Add";
   const moveWord = otherCoefInIsolateEq >= 0 ? "from" : "to";
   const moveTermText = renderMultiplyTerm(Math.abs(otherCoefInIsolateEq), remainingVar);
@@ -258,10 +261,8 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
       { text: `${-isoCoef}`, tag: "sign_error" },
       { text: `2`, tag: "arithmetic_slip" },
     ]),
-    explanationOnCorrect:
-      isoCoef === 1
-        ? "Dividing by 1 on both sides doesn't change the sign of the equation."
-        : "Dividing by -1 on both sides changes the sign of each part of the equation.",
+    // (each part divided out, written in full: the sign change is easy to miss)
+    explanationOnCorrect: `Dividing by $${isoCoef}$ ${isoCoef === 1 ? "leaves every part the same" : "changes the sign of every part"}: $${renderMultiplyTerm(isoCoef, isolateVar)} \\div (${isoCoef}) = ${isolateVar}$, $${isolateEqRHS} \\div (${isoCoef}) = ${isolateEqRHS * isoCoef}$, and $${renderMultiplyTerm(-otherCoefInIsolateEq, remainingVar)} \\div (${isoCoef}) = ${renderMultiplyTerm(-otherCoefInIsolateEq * isoCoef, remainingVar)}$.`,
   };
 
   // --- Step 2c: simplify the fraction form - a genuine step, not revealed for free ---
