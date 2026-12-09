@@ -439,7 +439,12 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
   // The two-step lines have two term columns; here they use the two
   // nearest the "=", and a side that is one term sits right against it.
   const LONE_TERM_SLOTS = new Set(["simplified", "coefficient_confirmed"]);
-  const FIRST_ANSWER_SLOT = "coefficient_confirmed";
+  // A coefficient of 1 leaves the variable alone once the constant is
+  // gone: no divide-by-1 (or the two questions after it), and that line is
+  // the answer.
+  const coefficientIsOne = combinedVarCoef === 1;
+  const SKIPPED_WHEN_ONE = new Set(["eliminate_coefficient", "confirm_coefficient_one", "compute_value"]);
+  const FIRST_ANSWER_SLOT = coefficientIsOne ? "simplified" : "coefficient_confirmed";
   const twoStepCells = (slotId: string, c: readonly string[]): Cells => {
     if (LONE_TERM_SLOTS.has(slotId)) {
       const terms = [c[0], c[1]].filter((t) => !isBlank(t));
@@ -477,7 +482,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
   const solveRhs = otherRHS - distributedConst;
   const byCoef = combinedVarCoef < 0 ? `(${combinedVarCoef})` : `${combinedVarCoef}`;
   const divideWhy = `Dividing both sides by $${combinedVarCoef}$ divides every part by $${combinedVarCoef}$: $${renderMultiplyTerm(combinedVarCoef, remainingVar)} \\div ${byCoef}$ and $${solveRhs} \\div ${byCoef}$.`;
-  const solveForRemainingSteps = twoStepInstance.steps.map((step) => ({
+  const solveForRemainingSteps = twoStepInstance.steps.filter((step) => !(coefficientIsOne && SKIPPED_WHEN_ONE.has(step.stepId))).map((step) => ({
     ...step,
     ...(step.stepId === "eliminate_coefficient" ? { explanationOnCorrect: divideWhy } : {}),
     rowUpdates: step.rowUpdates.map((u) => {

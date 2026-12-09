@@ -655,7 +655,7 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
       { text: `${operation === "add" ? sC1 - sD2 : sC1 + sD2}`, tag: "wrong_operation_choice" },
       { text: `${combRHS + 1}`, tag: "arithmetic_slip" },
     ]),
-    explanationOnCorrect: `$${sC1} ${opWord} ${sD2 < 0 ? `(${sD2})` : sD2} = ${combRHS}$. That leaves $${combinedCoef}${remainingVar} = ${combRHS}$.`,
+    explanationOnCorrect: `$${sC1} ${opWord} ${sD2 < 0 ? `(${sD2})` : sD2} = ${combRHS}$. That leaves $${renderMultiplyTerm(combinedCoef, remainingVar)} = ${combRHS}$.`,
   };
 
   // --- Steps 14-15: solve the combined equation (reused from oneStepEquations.ts) ---
@@ -678,7 +678,11 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
   // way through solving for the first variable, not just the
   // scaling/combining phase - green is reserved entirely for the
   // substitution phase that follows.
-  const solveForRemainingSteps = combinedInstance.steps.map((step) => ({
+  // A coefficient of 1 leaves the variable alone already: no divide-by-1
+  // (or the two questions after it); that line is the answer.
+  const SKIPPED_WHEN_ONE = new Set(["eliminate_coefficient", "confirm_coefficient_one", "compute_value"]);
+  const combinedIsOne = combinedCoef === 1;
+  const solveForRemainingSteps = combinedInstance.steps.filter((step) => !(combinedIsOne && SKIPPED_WHEN_ONE.has(step.stepId))).map((step) => ({
     ...step,
     rowUpdates: step.rowUpdates.map((u) => ({
       ...u,
@@ -814,13 +818,20 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
   };
 
   // --- Steps 18-20: solve for the second variable (reused from twoStepEquations.ts), colored green ---
-  const solveForUnknownSteps = backSubInstance.steps.map((step) => ({
+  const unknownIsOne = subEqCoefUnknown === 1;
+  const solveForUnknownSteps = backSubInstance.steps.filter((step) => !(unknownIsOne && SKIPPED_WHEN_ONE.has(step.stepId))).map((step) => ({
     ...step,
     rowUpdates: step.rowUpdates.map((u) => ({
       ...u,
       // (the two-step solve's own first line is the line just written,
-      // "4x + 3 = -21": its numbers are crossed out right there)
-      slotId: u.slotId === "__initial__" ? "substituted_simplified" : `unknown_${u.slotId}`,
+      // "4x + 3 = -21": its numbers are crossed out right there; with a
+      // coefficient of 1, the line after the constant is gone is the answer)
+      slotId:
+        u.slotId === "__initial__"
+          ? "substituted_simplified"
+          : unknownIsOne && u.slotId === "simplified"
+            ? SECOND_ANSWER_SLOT
+            : `unknown_${u.slotId}`,
       row: "cells" in u.row ? { ...u.row, highlight: (u.row.highlight ?? "phase-green") as GridRow["highlight"] } : u.row,
     })),
   }));
@@ -851,7 +862,14 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
 
   return {
     initialRow,
-    steps: allSteps.map((step) => ({ ...step, rowUpdates: step.rowUpdates.map((u) => ({ ...u, row: finishRow(u.slotId, u.row, unknownVar === "x") })) })),
+    // (with a combined coefficient of 1, the combined line is the first answer)
+    steps: allSteps.map((step) => ({
+      ...step,
+      rowUpdates: step.rowUpdates.map((u) => ({
+        ...u,
+        row: finishRow(combinedIsOne && step.stepId === "combine_rhs" && u.slotId === "combine" ? FIRST_ANSWER_SLOT : u.slotId, u.row, unknownVar === "x"),
+      })),
+    })),
     eqColumnIndex: 2,
     termAlign: "right",
     // (putting the value back in is a new one-variable equation: it lines
