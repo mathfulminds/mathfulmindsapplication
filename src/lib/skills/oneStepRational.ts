@@ -15,6 +15,7 @@
 //         x = 7/12
 
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
+import { par, coefTerm } from "./whyText";
 import type { Fraction } from "./fraction";
 import { makeFraction, addFraction, subFraction, mulFraction, divFraction, negFraction, isInteger, fromInt } from "./fraction";
 import {
@@ -237,8 +238,8 @@ function buildAdditive(prob: OneStepRationalProblem, v: string): SolverInstance 
       { text: positive ? `Adding ${bP} to both sides` : `Subtracting ${bP} from both sides`, isCorrect: false, misconceptionTag: "flipped_the_operation" },
     ]),
     explanationOnCorrect: positive
-      ? `Undo addition by subtracting ${bP} from both sides.`
-      : `Undo subtraction by adding ${bP} to both sides.`,
+      ? `Subtracting ${bP} from both sides undoes the +${bP}.`
+      : `Adding ${bP} to both sides undoes the -${bP}.`,
   });
 
   const opSym = positive ? "-" : "+";
@@ -254,7 +255,7 @@ function buildAdditive(prob: OneStepRationalProblem, v: string): SolverInstance 
     ],
     prompt: `What is ${positive ? bP : `-${bP}`} ${opSym} ${bP}?`,
     choices: choicesWith("0", cancelWrong),
-    explanationOnCorrect: "The two numbers are opposites, so they make 0.",
+    explanationOnCorrect: `${bP} and -${bP} are opposites, so they combine to 0.`,
   });
 
   // ----- fractions over different denominators: rewrite first -----
@@ -312,7 +313,7 @@ function buildAdditive(prob: OneStepRationalProblem, v: string): SolverInstance 
             { text: `$\\dfrac{${num + (lcd - f.den)}}{${lcd}}$`, tag: "added_instead_of_multiplied" },
             { text: `$\\dfrac{${num * factor + 1}}{${lcd}}$`, tag: "arithmetic_slip" },
           ], 2)),
-          explanationOnCorrect: `Multiply the top and bottom by ${factor}: ${Pabs(f, mode)} = ${correctOver}.`,
+          explanationOnCorrect: `Multiplying the top and bottom by ${factor} keeps the fraction equal: ${Pabs(f, mode)} = ${correctOver}.`,
         };
       };
       // The second fraction's room is held (invisibly) until it's written,
@@ -405,7 +406,7 @@ function buildMultiplyByDividing(prob: OneStepRationalProblem, v: string): Solve
       { text: `Multiplying both sides by ${aP}`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
       { text: `Subtracting ${aP} from both sides`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
     ]),
-    explanationOnCorrect: `Undo multiplication by dividing both sides by ${aP}.`,
+    explanationOnCorrect: `Dividing both sides by ${aP} undoes the ${aP} in ${coefTerm(aP, v)}.`,
   });
   steps.push({
     stepId: "confirm_coefficient_one",
@@ -418,7 +419,7 @@ function buildMultiplyByDividing(prob: OneStepRationalProblem, v: string): Solve
       { text: aP, tag: "forgot_to_apply_operation" },
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
     ], 2)),
-    explanationOnCorrect: `${aP} divided by itself is 1, so ${v} is alone.`,
+    explanationOnCorrect: `${aP} ÷ ${par(aP)} = 1, so ${v} is alone.`,
   });
 
   const correct = `${v} = ${P(solution, mode)}`;
@@ -437,7 +438,7 @@ function buildMultiplyByDividing(prob: OneStepRationalProblem, v: string): Solve
     rowUpdates: [{ slotId: "coefficient_confirmed", row: varAlone(K(solution, mode), "success") }],
     prompt: `${cP} ÷ ${aP} = ? What is the value of ${v}?`,
     choices: choicesWith(correct, dedup(correct, wrong, 2)),
-    explanationOnCorrect: `${cP} ÷ ${aP} = ${P(solution, mode)}.`,
+    explanationOnCorrect: `${cP} ÷ ${par(aP)} = ${P(solution, mode)}.`,
   });
   return { initialRow, steps, eqColumnIndex: eqColumnIndexFor(orientation), termAlign: "right" };
 }
@@ -479,7 +480,7 @@ function buildMultiplyByReciprocal(prob: OneStepRationalProblem, v: string): Sol
       { text: `Multiplying both sides by ${aP}`, isCorrect: false, misconceptionTag: "forgot_to_flip_reciprocal" },
       { text: `Subtracting ${aP} from both sides`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
     ]),
-    explanationOnCorrect: `Multiply both sides by the reciprocal, ${rP}, since a fraction times its reciprocal equals 1.`,
+    explanationOnCorrect: `Multiplying both sides by ${rP} clears the fraction, since ${aP} · ${par(rP)} = 1.`,
   });
   steps.push({
     stepId: "confirm_coefficient_one",
@@ -493,7 +494,7 @@ function buildMultiplyByReciprocal(prob: OneStepRationalProblem, v: string): Sol
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
       { text: rP, tag: "left_answer_as_reciprocal" },
     ], 2)),
-    explanationOnCorrect: `${aP} and ${rP} are reciprocals, so their product is 1, and ${v} is alone.`,
+    explanationOnCorrect: `${aP} · ${par(rP)} = 1, so ${v} is alone.`,
   });
   const correct = `${v} = ${P(solution, mode)}`;
   const cP = P(c, mode);
@@ -540,7 +541,7 @@ function buildDivide(prob: OneStepRationalProblem, v: string): SolverInstance {
       { text: `Dividing both sides by ${a}`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
       { text: `Adding ${a} to both sides`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
     ]),
-    explanationOnCorrect: `Undo division by multiplying both sides by ${a}.`,
+    explanationOnCorrect: `Multiplying both sides by ${a} undoes the ÷ ${par(a)}.`,
   });
   steps.push({
     stepId: "confirm_coefficient_one",
@@ -553,7 +554,7 @@ function buildDivide(prob: OneStepRationalProblem, v: string): SolverInstance {
       { text: `${a}`, tag: "forgot_to_apply_operation" },
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
     ], 2)),
-    explanationOnCorrect: `${a} and $\\dfrac{1}{${a}}$ are reciprocals, so their product is 1, and ${v} is alone.`,
+    explanationOnCorrect: `${a} · $\\dfrac{1}{${a}}$ = 1, so ${v} is alone.`,
   });
   const correct = `${v} = ${P(solution, mode)}`;
   const cP = P(c, mode);

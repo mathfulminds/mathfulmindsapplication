@@ -1,4 +1,5 @@
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
+import { par, coefTerm } from "./whyText";
 import {
   BLANK,
   Orientation,
@@ -162,8 +163,8 @@ export function buildOneStepInstance(
       prompt: b > 0 && rhs > 0 ? `What undoes adding ${b}?` : `What undoes ${signedWord(b)}?`,
       choices: shuffle(stepOneChoices),
       explanationOnCorrect: constantIsPositive
-        ? `Undo addition by subtracting ${Math.abs(b)} from both sides.`
-        : `Undo subtraction by adding ${Math.abs(b)} to both sides.`,
+        ? `Subtracting ${Math.abs(b)} from both sides undoes the +${Math.abs(b)}.`
+        : `Adding ${Math.abs(b)} to both sides undoes the -${Math.abs(b)}.`,
     };
 
     // ---------- Confirm the constant cancels to 0 ----------
@@ -191,7 +192,7 @@ export function buildOneStepInstance(
         { text: cancelConstDistractors[0].text, isCorrect: false, misconceptionTag: cancelConstDistractors[0].tag },
         { text: cancelConstDistractors[1].text, isCorrect: false, misconceptionTag: cancelConstDistractors[1].tag },
       ]),
-      explanationOnCorrect: "The constants are opposites resulting in 0.",
+      explanationOnCorrect: `${absB} and -${absB} are opposites, so they combine to 0.`,
     };
 
     // Second step: explicitly test the arithmetic, same as the
@@ -284,9 +285,9 @@ export function buildOneStepInstance(
         misconceptionTag: "confuses_additive_and_multiplicative_inverse",
       },
     ];
-    explanationOnCorrect = `Undo multiplication by dividing both sides by ${a}.`;
+    explanationOnCorrect = `Dividing both sides by ${a} undoes the ${a} in ${coefTerm(a, variableSymbol)}.`;
     coeffConfirmPrompt = `What is ${a} \u00f7 ${a}?`;
-    coeffConfirmExplanation = `The coefficient ${a} divided by itself is 1, so the variable is alone.`;
+    coeffConfirmExplanation = `${a} ÷ ${par(a)} = 1, so ${variableSymbol} is alone.`;
     coeffConfirmDistractorCandidates = [
       { text: `${a}`, tag: "forgot_to_apply_operation" },
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
@@ -323,9 +324,9 @@ export function buildOneStepInstance(
         misconceptionTag: "confuses_additive_and_multiplicative_inverse",
       },
     ];
-    explanationOnCorrect = `Undo division by multiplying both sides by ${a}.`;
+    explanationOnCorrect = `Multiplying both sides by ${a} undoes the ÷ ${par(a)}.`;
     coeffConfirmPrompt = `What is ${a} multiplied by $\\dfrac{1}{${a}}$?`;
-    coeffConfirmExplanation = `${a} and $\\dfrac{1}{${a}}$ are reciprocals, so ${a} · $\\dfrac{1}{${a}}$ equals 1, so the variable is alone.`;
+    coeffConfirmExplanation = `${a} · $\\dfrac{1}{${a}}$ = 1, so ${variableSymbol} is alone.`;
     coeffConfirmDistractorCandidates = [
       { text: `${a}`, tag: "forgot_to_apply_operation" },
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
@@ -414,8 +415,8 @@ export function buildOneStepInstance(
     prompt: `${rhs} ${opSymbol} ${a} = ? What is the value of ${variableSymbol}?`,
     choices: shuffle(finalChoices),
     explanationOnCorrect: sameSign
-      ? `${rhs} ${opSymbol} ${a} = ${computed}. Same signs give a positive result.`
-      : `${rhs} ${opSymbol} ${a} = ${computed}. Different signs give a negative result.`,
+      ? `${rhs} ${opSymbol} ${par(a)} = ${computed}. Same signs give a positive answer.`
+      : `${rhs} ${opSymbol} ${par(a)} = ${computed}. Different signs give a negative answer.`,
   };
 
   return {

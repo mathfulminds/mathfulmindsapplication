@@ -46,7 +46,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "The terms combine to x. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "7x - 6x = x. The rest of the equation stays the same."
         },
         {
           "stepId": "goal_eliminate_constant",
@@ -142,7 +142,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "19 and -19 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -179,7 +179,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -5. Since the coefficient of x is already 1, this is the final answer: x = -5."
+          "explanationOnCorrect": "14 - 19 = -5. x is already alone, so x = -5."
         }
       ],
       "eqColumnIndex": 1,
@@ -234,7 +234,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 3x. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "7x - 4x = 3x. The rest of the equation stays the same."
         },
         {
           "stepId": "goal_eliminate_constant",
@@ -330,7 +330,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "15 and -15 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -366,7 +366,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 9. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "24 - 15 = 9. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -402,7 +402,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by 3 undoes the coefficient 3."
+          "explanationOnCorrect": "Dividing both sides by 3 undoes the 3 in 3x."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -450,7 +450,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient 3 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "3 ÷ 3 = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -487,7 +487,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The quotient 9 ÷ 3 = 3. Same signs give a positive result."
+          "explanationOnCorrect": "9 ÷ 3 = 3. Same signs give a positive answer."
         }
       ],
       "eqColumnIndex": 3,
@@ -542,7 +542,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 12x. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "7x + 5x = 12x. The rest of the equation stays the same."
         },
         {
           "stepId": "goal_eliminate_constant",
@@ -638,7 +638,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "11 and -11 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -674,7 +674,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -96. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-85 - 11 = -96. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -710,7 +710,7 @@
               "misconceptionTag": "targets_wrong_term_first"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by 12 undoes the coefficient 12."
+          "explanationOnCorrect": "Dividing both sides by 12 undoes the 12 in 12x."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -758,7 +758,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient 12 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "12 ÷ 12 = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -795,7 +795,7 @@
               "misconceptionTag": "forgot_final_operation"
             }
           ],
-          "explanationOnCorrect": "The quotient -96 ÷ 12 = -8. Different signs give a negative result."
+          "explanationOnCorrect": "-96 ÷ 12 = -8. Different signs give a negative answer."
         }
       ],
       "eqColumnIndex": 3,

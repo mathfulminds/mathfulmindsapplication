@@ -1,4 +1,5 @@
 import { flipQuestion } from "./inequalityCore";
+import { par } from "./whyText";
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
 import {
   BLANK,
@@ -159,8 +160,8 @@ export function buildFractionSolverInstance(
     prompt: `What undoes ${signedWord(b)}?`,
     choices: shuffle(stepAChoices),
     explanationOnCorrect: constantIsPositive
-      ? `Undo addition by subtracting ${absB} from both sides.`
-      : `Undo subtraction by adding ${absB} to both sides.`,
+      ? `Subtracting ${absB} from both sides undoes the +${absB}.`
+      : `Adding ${absB} to both sides undoes the -${absB}.`,
   };
 
   const stepAFlip: SolverStep = {
@@ -193,7 +194,7 @@ export function buildFractionSolverInstance(
       { text: cancelConstDistractors[0].text, isCorrect: false, misconceptionTag: cancelConstDistractors[0].tag },
       { text: cancelConstDistractors[1].text, isCorrect: false, misconceptionTag: cancelConstDistractors[1].tag },
     ]),
-    explanationOnCorrect: "The constants are opposites resulting in 0.",
+    explanationOnCorrect: `${absB} and -${absB} are opposites, so they combine to 0.`,
   };
 
   const combineConstDistractors = dedupNumeric(`${simplifiedRhs}`, [
@@ -210,7 +211,7 @@ export function buildFractionSolverInstance(
       { text: combineConstDistractors[0].text, isCorrect: false, misconceptionTag: combineConstDistractors[0].tag },
       { text: combineConstDistractors[1].text, isCorrect: false, misconceptionTag: combineConstDistractors[1].tag },
     ]),
-    explanationOnCorrect: `The terms combine to ${simplifiedRhs}. The rest of the inequality gets brought down unchanged.`,
+    explanationOnCorrect: `${rhs} ${constOpSym} ${absB} = ${simplifiedRhs}. The rest of the inequality stays the same.`,
   };
 
   // --- Step B: multiply by the reciprocal (flips iff the reciprocal is negative, i.e. iff n < 0) ---
@@ -267,7 +268,7 @@ export function buildFractionSolverInstance(
     rowUpdates: [{ slotId: "simplified", row: reciprocalRow }],
     prompt: `What operation gets ${variableSymbol} alone when its coefficient is ${coefficientKatex}?`,
     choices: shuffle(stepBChoices),
-    explanationOnCorrect: `Multiplying both sides by the reciprocal, ${reciprocalKatex}, since a fraction times its reciprocal equals 1.`,
+    explanationOnCorrect: `Multiplying both sides by ${reciprocalKatex} clears the fraction, since ${coefficientKatex} · ${par(reciprocalKatex)} = 1.`,
   };
 
   const willFlip = n < 0;
@@ -299,8 +300,8 @@ export function buildFractionSolverInstance(
       },
     ]),
     explanationOnCorrect: willFlip
-      ? `The reciprocal, ${reciprocalKatex}, is negative, so multiplying both sides by it flips the inequality symbol.`
-      : `The reciprocal, ${reciprocalKatex}, is positive, so multiplying both sides by it does not flip the inequality symbol.`,
+      ? `${reciprocalKatex} is negative, so the symbol flips.`
+      : `${reciprocalKatex} is positive, so the symbol stays the same.`,
   };
 
   // ---------- Confirm the coefficient becomes 1 ----------
@@ -325,7 +326,7 @@ export function buildFractionSolverInstance(
       { text: confirmDistractors[0].text, isCorrect: false, misconceptionTag: confirmDistractors[0].tag },
       { text: confirmDistractors[1].text, isCorrect: false, misconceptionTag: confirmDistractors[1].tag },
     ]),
-    explanationOnCorrect: `${coefficientKatex} and ${reciprocalKatex} are reciprocals, so ${coefficientKatex} · ${reciprocalKatex} equals 1, so the variable is alone.`,
+    explanationOnCorrect: `${coefficientKatex} · ${par(reciprocalKatex)} = 1, so ${variableSymbol} is alone.`,
   };
 
   // --- Step C: compute the resulting value ---

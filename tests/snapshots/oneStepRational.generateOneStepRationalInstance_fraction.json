@@ -44,7 +44,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting $\\dfrac{3}{4}$ from both sides."
+          "explanationOnCorrect": "Subtracting $\\dfrac{3}{4}$ from both sides undoes the +$\\dfrac{3}{4}$."
         },
         {
           "stepId": "cancel_constant",
@@ -90,7 +90,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The two numbers are opposites, so they make 0."
+          "explanationOnCorrect": "$\\dfrac{3}{4}$ and -$\\dfrac{3}{4}$ are opposites, so they combine to 0."
         },
         {
           "stepId": "common_denominator",
@@ -148,7 +148,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Multiply the top and bottom by 4: $\\dfrac{5}{3}$ = $\\dfrac{20}{12}$."
+          "explanationOnCorrect": "Multiplying the top and bottom by 4 keeps the fraction equal: $\\dfrac{5}{3}$ = $\\dfrac{20}{12}$."
         },
         {
           "stepId": "rewrite_second_fraction",
@@ -183,7 +183,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Multiply the top and bottom by 3: $\\dfrac{3}{4}$ = $\\dfrac{9}{12}$."
+          "explanationOnCorrect": "Multiplying the top and bottom by 3 keeps the fraction equal: $\\dfrac{3}{4}$ = $\\dfrac{9}{12}$."
         },
         {
           "stepId": "compute_value",
@@ -271,7 +271,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo subtraction by adding $\\dfrac{3}{8}$ to both sides."
+          "explanationOnCorrect": "Adding $\\dfrac{3}{8}$ to both sides undoes the -$\\dfrac{3}{8}$."
         },
         {
           "stepId": "cancel_constant",
@@ -317,7 +317,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The two numbers are opposites, so they make 0."
+          "explanationOnCorrect": "$\\dfrac{3}{8}$ and -$\\dfrac{3}{8}$ are opposites, so they combine to 0."
         },
         {
           "stepId": "common_denominator",
@@ -375,7 +375,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Multiply the top and bottom by 3: $\\dfrac{3}{8}$ = $\\dfrac{9}{24}$."
+          "explanationOnCorrect": "Multiplying the top and bottom by 3 keeps the fraction equal: $\\dfrac{3}{8}$ = $\\dfrac{9}{24}$."
         },
         {
           "stepId": "compute_value",
@@ -463,7 +463,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting $\\dfrac{2}{5}$ from both sides."
+          "explanationOnCorrect": "Subtracting $\\dfrac{2}{5}$ from both sides undoes the +$\\dfrac{2}{5}$."
         },
         {
           "stepId": "cancel_constant",
@@ -509,7 +509,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The two numbers are opposites, so they make 0."
+          "explanationOnCorrect": "$\\dfrac{2}{5}$ and -$\\dfrac{2}{5}$ are opposites, so they combine to 0."
         },
         {
           "stepId": "common_denominator",
@@ -567,7 +567,7 @@
               "misconceptionTag": "added_instead_of_multiplied"
             }
           ],
-          "explanationOnCorrect": "Multiply the top and bottom by 2: $\\dfrac{2}{5}$ = $\\dfrac{4}{10}$."
+          "explanationOnCorrect": "Multiplying the top and bottom by 2 keeps the fraction equal: $\\dfrac{2}{5}$ = $\\dfrac{4}{10}$."
         },
         {
           "stepId": "compute_value",

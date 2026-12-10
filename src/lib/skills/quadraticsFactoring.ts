@@ -157,8 +157,8 @@ export function buildFactorInstance(
     choices: shuffle(pairChoices),
     explanationOnCorrect:
       c < 0
-        ? `${small} and ${big} are ${big - small} apart, so with one of them negative they can add to ${b}. The two blanks are for these numbers.`
-        : `${small} + ${big} = ${small + big}, so with the same sign on both they can add to ${b}. The two blanks are for these numbers.`,
+        ? `${small} and ${big} are ${big - small} apart, so with one of them negative they can add to ${b}.`
+        : `${small} + ${big} = ${small + big}, so with the same sign on both they can add to ${b}.`,
     sideList: { ...list, marked: chosen },
   });
 
@@ -208,13 +208,13 @@ export function buildFactorInstance(
       { text: `${factorText(p, x)} = 0 only`, tag: "forgot_second_factor" },
       { text: `${factorText(p, x)} = ${c} or ${factorText(q, x)} = ${c}`, tag: "sets_factors_to_c" },
     ], 2)),
-    explanationOnCorrect: `The only way a product is 0 is if one of the factors is 0. So ${factorText(p, x)} = 0 or ${factorText(q, x)} = 0.`,
+    explanationOnCorrect: `A product is 0 only if a factor is 0, so ${factorText(p, x)} = 0 or ${factorText(q, x)} = 0.`,
   });
 
   if (zl) {
     const zp = steps[steps.length - 1];
     zp.choices = zp.choices.map((ch) => ({ ...ch, text: zeroLeftText(ch.text) }));
-    zp.explanationOnCorrect = `The only way a product is 0 is if one of the factors is 0. So ${zeroLeftText(ans)}.`;
+    zp.explanationOnCorrect = `A product is 0 only if a factor is 0, so ${zeroLeftText(ans)}.`;
   }
 
   // ---------- 5. solve both ----------

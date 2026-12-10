@@ -44,7 +44,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting 11 from both sides."
+          "explanationOnCorrect": "Subtracting 11 from both sides undoes the +11."
         },
         {
           "stepId": "cancel_constant",
@@ -90,7 +90,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "11 and -11 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -125,7 +125,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -108. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-97 - 11 = -108. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -160,7 +160,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by -12."
+          "explanationOnCorrect": "Dividing both sides by -12 undoes the -12 in -12a."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -206,7 +206,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient -12 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "-12 ÷ (-12) = 1, so a is alone."
         },
         {
           "stepId": "compute_value",
@@ -242,7 +242,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "-108 ÷ -12 = 9. Same signs give a positive result."
+          "explanationOnCorrect": "-108 ÷ (-12) = 9. Same signs give a positive answer."
         }
       ],
       "eqColumnIndex": 2,
@@ -294,7 +294,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting 11 from both sides."
+          "explanationOnCorrect": "Subtracting 11 from both sides undoes the +11."
         },
         {
           "stepId": "cancel_constant",
@@ -340,7 +340,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "11 and -11 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -375,7 +375,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -108. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-97 - 11 = -108. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -410,7 +410,7 @@
               "misconceptionTag": "targets_wrong_term_first"
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by -12."
+          "explanationOnCorrect": "Dividing both sides by -12 undoes the -12 in -12a."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -456,7 +456,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient -12 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "-12 ÷ (-12) = 1, so a is alone."
         },
         {
           "stepId": "compute_value",
@@ -492,7 +492,7 @@
               "misconceptionTag": "forgot_final_operation"
             }
           ],
-          "explanationOnCorrect": "-108 ÷ -12 = 9. Same signs give a positive result."
+          "explanationOnCorrect": "-108 ÷ (-12) = 9. Same signs give a positive answer."
         }
       ],
       "eqColumnIndex": 2,
@@ -544,7 +544,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting 11 from both sides."
+          "explanationOnCorrect": "Subtracting 11 from both sides undoes the +11."
         },
         {
           "stepId": "cancel_constant",
@@ -590,7 +590,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "11 and -11 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -625,7 +625,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -108. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-97 - 11 = -108. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -660,7 +660,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by -12."
+          "explanationOnCorrect": "Dividing both sides by -12 undoes the -12 in -12a."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -706,7 +706,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient -12 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "-12 ÷ (-12) = 1, so a is alone."
         },
         {
           "stepId": "compute_value",
@@ -742,7 +742,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "-108 ÷ -12 = 9. Same signs give a positive result."
+          "explanationOnCorrect": "-108 ÷ (-12) = 9. Same signs give a positive answer."
         }
       ],
       "eqColumnIndex": 2,

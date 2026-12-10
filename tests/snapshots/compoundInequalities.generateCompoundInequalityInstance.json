@@ -163,7 +163,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$7$ and $-7$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -203,7 +203,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-20$. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "$-27 + 7 = -20$. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -243,7 +243,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $5$ undoes the coefficient $5$."
+          "explanationOnCorrect": "Dividing both sides by $5$ undoes the $5$ in $5x$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -278,7 +278,7 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "$5$ is positive, so dividing both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "$5$ is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -334,7 +334,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $5$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$5 \\div 5 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -375,7 +375,7 @@
               "misconceptionTag": "multiplied_instead"
             }
           ],
-          "explanationOnCorrect": "$-20 \\div 5 = -4$. Different signs give a negative result."
+          "explanationOnCorrect": "$-20 \\div 5 = -4$. Different signs give a negative answer."
         },
         {
           "stepId": "goal_constant_2",
@@ -524,7 +524,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$4$ and $-4$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant_2",
@@ -564,7 +564,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $40$. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "$44 - 4 = 40$. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient_2",
@@ -604,7 +604,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $-5$ undoes the coefficient $-5$."
+          "explanationOnCorrect": "Dividing both sides by $-5$ undoes the $-5$ in $-5x$."
         },
         {
           "stepId": "sign_flip_check_coefficient_2",
@@ -639,7 +639,7 @@
               "misconceptionTag": "forgot_to_flip_sign"
             }
           ],
-          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number ($-5$) flips the inequality symbol."
+          "explanationOnCorrect": "Dividing by a negative number ($-5$) flips the symbol."
         },
         {
           "stepId": "confirm_coefficient_one_2",
@@ -695,7 +695,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $-5$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$-5 \\div (-5) = 1$, so x is alone."
         },
         {
           "stepId": "compute_value_2",
@@ -736,7 +736,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$40 \\div (-5) = -8$. Different signs give a negative result."
+          "explanationOnCorrect": "$40 \\div (-5) = -8$. Different signs give a negative answer."
         },
         {
           "stepId": "graph_solution",
@@ -954,7 +954,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$3$ and $-3$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -994,7 +994,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-20$. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "$-23 + 3 = -20$. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -1034,7 +1034,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $5$ undoes the coefficient $5$."
+          "explanationOnCorrect": "Dividing both sides by $5$ undoes the $5$ in $5x$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -1069,7 +1069,7 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "$5$ is positive, so dividing both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "$5$ is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1125,7 +1125,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $5$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$5 \\div 5 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -1166,7 +1166,7 @@
               "misconceptionTag": "multiplied_instead"
             }
           ],
-          "explanationOnCorrect": "$-20 \\div 5 = -4$. Different signs give a negative result."
+          "explanationOnCorrect": "$-20 \\div 5 = -4$. Different signs give a negative answer."
         },
         {
           "stepId": "goal_constant_2",
@@ -1315,7 +1315,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$1$ and $-1$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant_2",
@@ -1356,7 +1356,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-2$. Since the coefficient of x is already 1, this is the final answer."
+          "explanationOnCorrect": "$-3 + 1 = -2$. x is already alone, so that's the answer."
         },
         {
           "stepId": "graph_solution",
@@ -1574,7 +1574,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$6$ and $-6$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -1614,7 +1614,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-32$. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "$-38 + 6 = -32$. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -1654,7 +1654,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $4$ undoes the coefficient $4$."
+          "explanationOnCorrect": "Dividing both sides by $4$ undoes the $4$ in $4x$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -1689,7 +1689,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$4$ is positive, so dividing both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "$4$ is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1745,7 +1745,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient $4$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$4 \\div 4 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -1786,7 +1786,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$-32 \\div 4 = -8$. Different signs give a negative result."
+          "explanationOnCorrect": "$-32 \\div 4 = -8$. Different signs give a negative answer."
         },
         {
           "stepId": "eliminate_coefficient_2",
@@ -1826,7 +1826,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $-3$ undoes the coefficient $-3$.",
+          "explanationOnCorrect": "Dividing both sides by $-3$ undoes the $-3$ in $-3x$.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",
@@ -1879,7 +1879,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number ($-3$) flips the inequality symbol."
+          "explanationOnCorrect": "Dividing by a negative number ($-3$) flips the symbol."
         },
         {
           "stepId": "confirm_coefficient_one_2",
@@ -1935,7 +1935,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $-3$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$-3 \\div (-3) = 1$, so x is alone."
         },
         {
           "stepId": "compute_value_2",
@@ -1976,7 +1976,7 @@
               "misconceptionTag": "multiplied_instead"
             }
           ],
-          "explanationOnCorrect": "$12 \\div (-3) = -4$. Different signs give a negative result."
+          "explanationOnCorrect": "$12 \\div (-3) = -4$. Different signs give a negative answer."
         },
         {
           "stepId": "graph_solution",

@@ -1,4 +1,5 @@
 import type { SolverInstance, SolverStep, Choice, GridRow, DistributeVisual } from "./types";
+import { par, productWhy } from "./whyText";
 import { assembleBothSides, randBool, randInt, renderConstant, renderMultiplyTerm, SIGN_GAP } from "./isolateVariableCore";
 import { buildSolverInstance as buildVariablesBothSidesInstance } from "./variablesBothSides";
 
@@ -174,7 +175,7 @@ function buildDistributeStep1(m: number, n: number, x: string, sideLabel: string
     resultCell: mnxNatural,
     prompt: `Distribute on the ${sideLabel} side. What is $${m} \\cdot ${nxNatural}$?`,
     choices,
-    explanation: `$${m} \\cdot ${nxNatural} = ${mnxNatural}$.`,
+    explanation: `${productWhy(m, n, x)}.`,
   };
 }
 
@@ -192,7 +193,7 @@ function buildDistributeStep2(m: number, p: number, sideLabel: string) {
     mpSigned,
     prompt: `Distribute on the ${sideLabel} side. What is $${m} \\cdot ${p}$?`,
     choices,
-    explanation: `$${m} \\cdot ${p} = ${mp}$.`,
+    explanation: `$${m} \\cdot ${par(p)} = ${mp}$.`,
   };
 }
 
@@ -211,7 +212,7 @@ function buildCombineVarStep(coef1: number, coef2: number, x: string, sideLabel:
     { text: distractors[0].text, isCorrect: false, misconceptionTag: distractors[0].tag },
     { text: distractors[1].text, isCorrect: false, misconceptionTag: distractors[1].tag },
   ]);
-  const explanationBase = `The terms combine to ${plainTerm(combined, x)}.`;
+  const explanationBase = `${plainTerm(coef1, x)} ${op} ${abs2}${x} = ${plainTerm(combined, x)}.`;
   return {
     combined,
     prompt: `Combine the like terms on the ${sideLabel} side. What is ${plainTerm(coef1, x)} ${op} ${abs2}${x}?`,
@@ -219,7 +220,7 @@ function buildCombineVarStep(coef1: number, coef2: number, x: string, sideLabel:
     explanationBase,
     // Used when this side's own reveal isn't also bringing the whole
     // equation down - see explanationBase for the whole-equation case.
-    explanation: `${explanationBase} The rest of the ${sideLabel} side of the equation gets brought down unchanged.`,
+    explanation: `${explanationBase} The rest of the ${sideLabel} side stays the same.`,
   };
 }
 
@@ -238,13 +239,13 @@ function buildCombineConstStep(b1: number, b2: number, sideLabel: string) {
     { text: distractors[0].text, isCorrect: false, misconceptionTag: distractors[0].tag },
     { text: distractors[1].text, isCorrect: false, misconceptionTag: distractors[1].tag },
   ]);
-  const explanationBase = `The constants combine to ${combined}.`;
+  const explanationBase = `${b1} ${op} ${abs2} = ${combined}.`;
   return {
     combined,
     prompt: `Combine the like terms on the ${sideLabel} side. What is ${b1} ${op} ${abs2}?`,
     choices,
     explanationBase,
-    explanation: `${explanationBase} The rest of the ${sideLabel} side of the equation gets brought down unchanged.`,
+    explanation: `${explanationBase} The rest of the ${sideLabel} side stays the same.`,
   };
 }
 
@@ -420,8 +421,8 @@ export function buildSolverInstance(
       // its own distribute phase ahead of it - only the rest of LEFT's
       // own side is what's actually being brought down here.
       explanationOnCorrect: isLeftLastDistribute
-        ? `${s2.explanation} The rest of the equation gets brought down unchanged.`
-        : `${s2.explanation} The rest of the left side of the equation gets brought down unchanged.`,
+        ? `${s2.explanation} The rest of the equation stays the same.`
+        : `${s2.explanation} The rest of the left side stays the same.`,
       distributeVisual: distributeVisualLeft,
     });
   }
@@ -503,7 +504,7 @@ export function buildSolverInstance(
       ],
       prompt: s2.prompt,
       choices: s2.choices,
-      explanationOnCorrect: `${s2.explanation} The rest of the equation gets brought down unchanged.`,
+      explanationOnCorrect: `${s2.explanation} The rest of the equation stays the same.`,
       distributeVisual: distributeVisualRight,
     });
   }
@@ -545,7 +546,7 @@ export function buildSolverInstance(
       prompt: c.prompt,
       choices: c.choices,
       explanationOnCorrect: isLeftLastCombine
-        ? `${c.explanationBase} The rest of the equation gets brought down unchanged.`
+        ? `${c.explanationBase} The rest of the equation stays the same.`
         : c.explanation,
     });
   }
@@ -581,7 +582,7 @@ export function buildSolverInstance(
       ],
       prompt: c.prompt,
       choices: c.choices,
-      explanationOnCorrect: `${c.explanationBase} The rest of the equation gets brought down unchanged.`,
+      explanationOnCorrect: `${c.explanationBase} The rest of the equation stays the same.`,
     });
   }
 

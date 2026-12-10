@@ -107,7 +107,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$5 \\cdot 3 = 15$. The rest of the left side gets brought down unchanged.",
+          "explanationOnCorrect": "$5 \\cdot 3 = 15$. The rest of the left side stays the same.",
           "distributeVisual": {
             "coefficient": "5",
             "term1": "x",
@@ -259,7 +259,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Distributing only rewrites one side - nothing was done to both sides, so the symbol stays the same. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "Distributing only rewrites one side - nothing was done to both sides, so the symbol stays the same. The rest of the inequality stays the same."
         },
         {
           "stepId": "combine_left_number",
@@ -326,7 +326,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Combining like terms only rewrites one side - nothing was done to both sides, so the symbol stays the same. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "Combining like terms only rewrites one side - nothing was done to both sides, so the symbol stays the same. The rest of the inequality stays the same."
         },
         {
           "stepId": "goal_variable_left",
@@ -441,7 +441,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The x terms are opposites resulting in 0."
+          "explanationOnCorrect": "$3x$ and $-3x$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_variable_term",
@@ -477,7 +477,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to $2x$. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "$5x - 3x = 2x$. The rest of the inequality stays the same."
         },
         {
           "stepId": "goal_constant",
@@ -592,7 +592,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$7$ and $-7$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -628,7 +628,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $4$. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "$-3 + 7 = 4$. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -664,7 +664,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the $2$ in $2x$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -695,7 +695,7 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "$2$ is positive, so dividing both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "$2$ is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -743,7 +743,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -780,7 +780,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$4 \\div 2 = 2$. Same signs give a positive result."
+          "explanationOnCorrect": "$4 \\div 2 = 2$. Same signs give a positive answer."
         },
         {
           "stepId": "graph_solution",
@@ -898,7 +898,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Combining like terms only rewrites one side - nothing was done to both sides, so the symbol stays the same. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "Combining like terms only rewrites one side - nothing was done to both sides, so the symbol stays the same. The rest of the inequality stays the same."
         },
         {
           "stepId": "goal_variable_left",
@@ -1013,7 +1013,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The x terms are opposites resulting in 0."
+          "explanationOnCorrect": "$2x$ and $-2x$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_variable_term",
@@ -1049,7 +1049,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $9x$. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "$7x + 2x = 9x$. The rest of the inequality stays the same."
         },
         {
           "stepId": "goal_constant",
@@ -1164,7 +1164,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$7$ and $-7$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -1200,7 +1200,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to $36$. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "$43 - 7 = 36$. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -1236,7 +1236,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $9$ undoes the coefficient $9$."
+          "explanationOnCorrect": "Dividing both sides by $9$ undoes the $9$ in $9x$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -1267,7 +1267,7 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "$9$ is positive, so dividing both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "$9$ is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1315,7 +1315,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $9$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$9 \\div 9 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -1352,7 +1352,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$36 \\div 9 = 4$. Same signs give a positive result."
+          "explanationOnCorrect": "$36 \\div 9 = 4$. Same signs give a positive answer."
         },
         {
           "stepId": "graph_solution",
@@ -1470,7 +1470,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Combining like terms only rewrites one side - nothing was done to both sides, so the symbol stays the same. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "Combining like terms only rewrites one side - nothing was done to both sides, so the symbol stays the same. The rest of the inequality stays the same."
         },
         {
           "stepId": "goal_variable_left",
@@ -1585,7 +1585,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The x terms are opposites resulting in 0."
+          "explanationOnCorrect": "$4x$ and $-4x$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_variable_term",
@@ -1621,7 +1621,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $x$. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "$-3x + 4x = x$. The rest of the inequality stays the same."
         },
         {
           "stepId": "goal_constant",
@@ -1736,7 +1736,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$6$ and $-6$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -1773,7 +1773,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $4$. Since the coefficient of x is already 1, this is the final answer."
+          "explanationOnCorrect": "$-2 + 6 = 4$. x is already alone, so that's the answer."
         },
         {
           "stepId": "graph_solution",

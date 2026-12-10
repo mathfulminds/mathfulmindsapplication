@@ -12,6 +12,7 @@
 //      layout as Absolute Value Equations).
 
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
+import { par } from "./whyText";
 import { BLANK, randBool, randInt, renderConstant, renderMultiplyTerm, shuffle } from "./isolateVariableCore";
 import type { ComparisonSymbol } from "./inequalityCore";
 import {
@@ -96,7 +97,7 @@ export function buildSqInstance(p: SqProblem, x: string = "x"): SolverInstance {
       rowUpdates: [{ slotId: "sq_annotation", row: notes(cTex, cTex) }],
       prompt: `First, get the square alone. What undoes the ${b >= 0 ? "+" : ""}${b}?`,
       choices: goalChoices(b, "both sides", "the side with the square only"),
-      explanationOnCorrect: b >= 0 ? `Undo addition by subtracting ${b} from both sides.` : `Undo subtraction by adding ${-b} to both sides.`,
+      explanationOnCorrect: b >= 0 ? `Subtracting ${b} from both sides undoes the +${b}.` : `Adding ${-b} to both sides undoes the -${-b}.`,
     });
     const cs = cancelStep(b, [
       { slotId: "__initial__", row: { ...initialRow, cells: initialRow.cells.map((x2, i) => (i === 1 ? `MARKEDTERM:${x2}` : x2)) } },
@@ -110,7 +111,7 @@ export function buildSqInstance(p: SqProblem, x: string = "x"): SolverInstance {
       rowUpdates: [{ slotId: "sq_simplified", row: a === 1 ? rootLine(ghostRoot(sqTex), `${c - b}`) : line(renderMultiplyTerm(a, sqTex), BLANK, `${c - b}`) }],
       prompt: cp.prompt,
       choices: cp.choices,
-      explanationOnCorrect: `The terms combine to ${c - b}. The rest of the equation gets brought down unchanged.`,
+      explanationOnCorrect: `${cp.prompt.replace(/^What is |\?$/g, "")} = ${c - b}. The rest of the equation stays the same.`,
     });
     curSlot = "sq_simplified";
   }
@@ -124,14 +125,14 @@ export function buildSqInstance(p: SqProblem, x: string = "x"): SolverInstance {
       rowUpdates: [{ slotId: divSlot, row: divLine(false) }],
       prompt: `${b === 0 ? "First, get the square alone. " : ""}What undoes multiplying ${sqText} by ${a}?`,
       choices: divideChoices(a, "both sides", b),
-      explanationOnCorrect: `Dividing both sides by ${a} undoes the ${a}.`,
+      explanationOnCorrect: `Dividing both sides by ${a} clears the ${a} outside of the square.`,
     });
     const co = coefficientOneStep(a, [
       { slotId: divSlot, row: divLine(true) },
       { slotId: "sq_isolated", row: rootLine(ghostRoot(sqTex), BLANK) },
     ]);
     co.stepId = "sq_confirm_coefficient_one";
-    co.explanationOnCorrect = `The ${a} divided by itself is 1, so the square is alone.`;
+    co.explanationOnCorrect = `${a} ÷ ${par(a)} = 1, so the square is alone.`;
     steps.push(co);
     steps.push(computeStep("sq_compute_value", flat, a, [{ slotId: "sq_isolated", row: rootLine(ghostRoot(sqTex), `${k}`) }], "", `What is ${sqText} equal to?`));
   }
@@ -161,7 +162,7 @@ export function buildSqInstance(p: SqProblem, x: string = "x"): SolverInstance {
         { text: "No - a number times itself is never negative", isCorrect: true, misconceptionTag: null },
         { text: `Yes: (-${Math.round(Math.sqrt(-k)) || 1})² = ${k}`, isCorrect: false, misconceptionTag: "thinks_square_can_be_negative" },
       ]),
-      explanationOnCorrect: `A positive times a positive and a negative times a negative are both positive, so nothing squared gives ${k}. There is no real solution.`,
+      explanationOnCorrect: `No real number squared is negative, so there is no real solution.`,
     });
     return { initialRow, steps, eqColumnIndex: e, columnCount: 9, termAlign: "right", alignColumns: true };
   }
@@ -194,7 +195,7 @@ export function buildSqInstance(p: SqProblem, x: string = "x"): SolverInstance {
       { text: `${inner} = ${k} or ${inner} = ${-k}`, tag: "forgot_square_root" },
       { text: `${inner} = ${r} or ${inner} = ${r * 2}`, tag: "wrong_second_case" },
     ], 2)),
-    explanationOnCorrect: `√${k} = ${r}, so ${inner} can be ${r} or ${-r} (both square to ${k}). It splits into two equations, one for each.`,
+    explanationOnCorrect: `${r} and ${-r} both square to ${k}, so it splits into two equations.`,
   });
 
   // ---------- 4. solve both ----------

@@ -1,4 +1,5 @@
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
+import { par, coefTerm } from "./whyText";
 import type { Orientation } from "./isolateVariableCore";
 import { BLANK, randBool, randInt, renderConstant, renderMultiplyTerm, signedWord } from "./isolateVariableCore";
 
@@ -141,7 +142,7 @@ export function buildSolverInstance(
       { text: combineDistractors[0].text, isCorrect: false, misconceptionTag: combineDistractors[0].tag },
       { text: combineDistractors[1].text, isCorrect: false, misconceptionTag: combineDistractors[1].tag },
     ]),
-    explanationOnCorrect: `The terms combine to ${plainTerm(combinedA, x)}. The rest of the equation gets brought down unchanged.`,
+    explanationOnCorrect: `${plainTerm(a1, x)} ${op2} ${absA2}${x} = ${plainTerm(combinedA, x)}. The rest of the equation stays the same.`,
   };
 
   // ---------- Step 2: undo the constant ----------
@@ -232,7 +233,7 @@ export function buildSolverInstance(
       { text: cancelDistractors[0].text, isCorrect: false, misconceptionTag: cancelDistractors[0].tag },
       { text: cancelDistractors[1].text, isCorrect: false, misconceptionTag: cancelDistractors[1].tag },
     ]),
-    explanationOnCorrect: "The constants are opposites resulting in 0.",
+    explanationOnCorrect: `${absB} and -${absB} are opposites, so they combine to 0.`,
   };
 
   // ---------- Step 3b: the other side - c minus b ----------
@@ -251,8 +252,8 @@ export function buildSolverInstance(
       { text: combineConstDistractors[1].text, isCorrect: false, misconceptionTag: combineConstDistractors[1].tag },
     ]),
     explanationOnCorrect: needsDivide
-      ? `The terms combine to ${newRhs}. The rest of the equation gets brought down unchanged.`
-      : `The terms combine to ${newRhs}. Since the coefficient of ${x} is already 1, this is the final answer: ${x} = ${newRhs}.`,
+      ? `${c} ${opSym} ${absB} = ${newRhs}. The rest of the equation stays the same.`
+      : `${c} ${opSym} ${absB} = ${newRhs}. ${x} is already alone, so ${x} = ${newRhs}.`,
   };
 
   // ---------- Step 4: divide by the combined coefficient ----------
@@ -301,7 +302,7 @@ export function buildSolverInstance(
     rowUpdates: [{ slotId: "reduced_equation", row: divRow }],
     prompt: `What undoes multiplying ${x} by ${combinedA}?`,
     choices: shuffle(step4Choices),
-    explanationOnCorrect: `Dividing both sides by ${combinedA} undoes the coefficient ${combinedA}.`,
+    explanationOnCorrect: `Dividing both sides by ${combinedA} undoes the ${combinedA} in ${coefTerm(combinedA, x)}.`,
   };
 
   // ---------- Step 5: confirm the coefficient becomes 1 ----------
@@ -337,7 +338,7 @@ export function buildSolverInstance(
       { text: coeffOneDistractors[0].text, isCorrect: false, misconceptionTag: coeffOneDistractors[0].tag },
       { text: coeffOneDistractors[1].text, isCorrect: false, misconceptionTag: coeffOneDistractors[1].tag },
     ]),
-    explanationOnCorrect: `The coefficient ${combinedA} divided by itself is 1, so the variable is alone.`,
+    explanationOnCorrect: `${combinedA} ÷ ${par(combinedA)} = 1, so ${x} is alone.`,
   };
 
   // ---------- Step 6: compute the final value ----------
@@ -369,8 +370,8 @@ export function buildSolverInstance(
       { text: finalDistractors[1].text, isCorrect: false, misconceptionTag: finalDistractors[1].tag },
     ]),
     explanationOnCorrect: sameSign
-      ? `The quotient ${newRhs} \u00f7 ${combinedA} = ${solution}. Same signs give a positive result.`
-      : `The quotient ${newRhs} \u00f7 ${combinedA} = ${solution}. Different signs give a negative result.`,
+      ? `${newRhs} \u00f7 ${par(combinedA)} = ${solution}. Same signs give a positive answer.`
+      : `${newRhs} \u00f7 ${par(combinedA)} = ${solution}. Different signs give a negative answer.`,
   };
 
   return {

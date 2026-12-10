@@ -1,4 +1,5 @@
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
+import { par, coefTerm } from "./whyText";
 import { BLANK, randBool, randInt, renderConstant, renderMultiplyTerm, divNumerator } from "./isolateVariableCore";
 
 // ---------- shared small helpers ----------
@@ -269,7 +270,7 @@ function buildCombineVarStepN(values: number[], x: string, sideLabel: string) {
     combined,
     prompt: `Combine the like terms on the ${sideLabel} side. What is ${promptStr}?`,
     choices,
-    explanation: `The terms combine to ${plainTerm(combined, x)}.${impliedCoefficientNoteMulti(values, x)}`,
+    explanation: `${promptStr} = ${plainTerm(combined, x)}.${impliedCoefficientNoteMulti(values, x)}`,
   };
 }
 
@@ -296,7 +297,7 @@ function buildCombineConstStepN(values: number[], sideLabel: string) {
     combined,
     prompt: `Combine the like terms on the ${sideLabel} side. What is ${promptStr}?`,
     choices,
-    explanation: `The constants combine to ${combined}.`,
+    explanation: `${promptStr} = ${combined}.`,
   };
 }
 
@@ -396,10 +397,10 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
       prompt: info.prompt,
       choices: info.choices,
       explanationOnCorrect: isGenuineFinalStep
-        ? `${info.explanation} Since the coefficient of ${x} is already 1, this is the final answer: ${x} = ${solution}.`
+        ? `${info.explanation} ${x} is already alone, so ${x} = ${solution}.`
         : isLeftLastCombine
-        ? `${info.explanation} The rest of the equation gets brought down unchanged.`
-        : `${info.explanation} The rest of the left side of the equation gets brought down unchanged.`,
+        ? `${info.explanation} The rest of the equation stays the same.`
+        : `${info.explanation} The rest of the left side stays the same.`,
     });
   }
 
@@ -433,10 +434,10 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
       prompt: info.prompt,
       choices: info.choices,
       explanationOnCorrect: isGenuineFinalStep
-        ? `${info.explanation} Since the coefficient of ${x} is already 1, this is the final answer: ${x} = ${solution}.`
+        ? `${info.explanation} ${x} is already alone, so ${x} = ${solution}.`
         : isRightFirstReveal
-        ? `${info.explanation} The rest of the equation gets brought down unchanged.`
-        : `${info.explanation} The rest of the right side of the equation gets brought down unchanged.`,
+        ? `${info.explanation} The rest of the equation stays the same.`
+        : `${info.explanation} The rest of the right side stays the same.`,
     });
   }
 
@@ -586,7 +587,7 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
         { text: cancel1Distractors[0].text, isCorrect: false, misconceptionTag: cancel1Distractors[0].tag },
         { text: cancel1Distractors[1].text, isCorrect: false, misconceptionTag: cancel1Distractors[1].tag },
       ]),
-      explanationOnCorrect: `The ${plainAbsTerm(opAbs, x)} terms are opposites resulting in 0.`,
+      explanationOnCorrect: `${plainAbsTerm(opAbs, x)} and -${plainAbsTerm(opAbs, x)} are opposites, so they combine to 0.`,
     });
 
     working = [...working];
@@ -620,12 +621,12 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
         ]);
       })(),
       explanationOnCorrect: isCombineVarFinal
-        ? `The terms combine to ${plainTerm(newA, x)}.${impliedCoefficientNote(
+        ? `${plainTerm(aLeft, x)} ${opSym} ${plainAbsTerm(opAbs, x)} = ${plainTerm(newA, x)}.${impliedCoefficientNote(
             aLeft,
             -aRight,
             x
-          )} Since the coefficient of ${x} is already 1, this is the final answer: ${x} = ${bRight}.`
-        : `The terms combine to ${plainTerm(newA, x)}.${impliedCoefficientNote(aLeft, -aRight, x)} The rest of the equation gets brought down unchanged.`,
+          )} ${x} is already alone, so ${x} = ${bRight}.`
+        : `${plainTerm(aLeft, x)} ${opSym} ${plainAbsTerm(opAbs, x)} = ${plainTerm(newA, x)}.${impliedCoefficientNote(aLeft, -aRight, x)} The rest of the equation stays the same.`,
     });
 
     let newRhs = bRight;
@@ -702,7 +703,7 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
           { text: cancel2Distractors[0].text, isCorrect: false, misconceptionTag: cancel2Distractors[0].tag },
           { text: cancel2Distractors[1].text, isCorrect: false, misconceptionTag: cancel2Distractors[1].tag },
         ]),
-        explanationOnCorrect: `The constants are opposites resulting in 0.`,
+        explanationOnCorrect: `${op2Abs} and -${op2Abs} are opposites, so they combine to 0.`,
       });
 
       newRhs = bRight - bLeft;
@@ -734,8 +735,8 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
           { text: combine2Distractors[1].text, isCorrect: false, misconceptionTag: combine2Distractors[1].tag },
         ]),
         explanationOnCorrect: needsDivide
-          ? `The terms combine to ${newRhs}. The rest of the equation gets brought down unchanged.`
-          : `The terms combine to ${newRhs}. Since the coefficient of ${x} is already 1, this is the final answer: ${x} = ${newRhs}.`,
+          ? `${bRight} ${op2Sym} ${op2Abs} = ${newRhs}. The rest of the equation stays the same.`
+          : `${bRight} ${op2Sym} ${op2Abs} = ${newRhs}. ${x} is already alone, so ${x} = ${newRhs}.`,
       });
 
       divideSlotId = "after_const_elim";
@@ -783,7 +784,7 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
                 ]
           );
         })(),
-        explanationOnCorrect: `Dividing both sides by ${newA} undoes the coefficient ${newA}.`,
+        explanationOnCorrect: `Dividing both sides by ${newA} undoes the ${newA} in ${coefTerm(newA, x)}.`,
       });
 
       // Confirming the coefficient is 1 reveals a NEW, partial line: only
@@ -823,7 +824,7 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
           { text: coeffOneDistractors1[0].text, isCorrect: false, misconceptionTag: coeffOneDistractors1[0].tag },
           { text: coeffOneDistractors1[1].text, isCorrect: false, misconceptionTag: coeffOneDistractors1[1].tag },
         ]),
-        explanationOnCorrect: `The coefficient ${newA} divided by itself is 1, so the variable is alone.`,
+        explanationOnCorrect: `${newA} ÷ ${par(newA)} = 1, so ${x} is alone.`,
       });
 
       const sameSign = newRhs >= 0 === newA >= 0;
@@ -854,8 +855,8 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
           { text: finalDistractors[1].text, isCorrect: false, misconceptionTag: finalDistractors[1].tag },
         ]),
         explanationOnCorrect: sameSign
-          ? `The quotient ${newRhs} \u00f7 ${newA} = ${solution}. Same signs give a positive result.`
-          : `The quotient ${newRhs} \u00f7 ${newA} = ${solution}. Different signs give a negative result.`,
+          ? `${newRhs} \u00f7 ${par(newA)} = ${solution}. Same signs give a positive answer.`
+          : `${newRhs} \u00f7 ${par(newA)} = ${solution}. Different signs give a negative answer.`,
       });
     }
   } else {
@@ -945,7 +946,7 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
           { text: cancelDistractors[0].text, isCorrect: false, misconceptionTag: cancelDistractors[0].tag },
           { text: cancelDistractors[1].text, isCorrect: false, misconceptionTag: cancelDistractors[1].tag },
         ]),
-        explanationOnCorrect: "The constants are opposites resulting in 0.",
+        explanationOnCorrect: `${absB} and -${absB} are opposites, so they combine to 0.`,
       });
 
       newRhs = rhsValue - bOnVarSide;
@@ -974,8 +975,8 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
           { text: combineDistractors[1].text, isCorrect: false, misconceptionTag: combineDistractors[1].tag },
         ]),
         explanationOnCorrect: needsDivide
-          ? `The terms combine to ${newRhs}. The rest of the equation gets brought down unchanged.`
-          : `The terms combine to ${newRhs}. Since the coefficient of ${x} is already 1, this is the final answer: ${x} = ${newRhs}.`,
+          ? `${rhsValue} ${opSym} ${absB} = ${newRhs}. The rest of the equation stays the same.`
+          : `${rhsValue} ${opSym} ${absB} = ${newRhs}. ${x} is already alone, so ${x} = ${newRhs}.`,
       });
     }
 
@@ -1002,7 +1003,7 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
             misconceptionTag: "confuses_additive_and_multiplicative_inverse",
           },
         ]),
-        explanationOnCorrect: `Dividing both sides by ${coef} undoes the coefficient ${coef}.`,
+        explanationOnCorrect: `Dividing both sides by ${coef} undoes the ${coef} in ${coefTerm(coef, x)}.`,
       });
 
       // Confirming the coefficient is 1 reveals a NEW, partial line: only
@@ -1033,7 +1034,7 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
           { text: coeffOneDistractors2[0].text, isCorrect: false, misconceptionTag: coeffOneDistractors2[0].tag },
           { text: coeffOneDistractors2[1].text, isCorrect: false, misconceptionTag: coeffOneDistractors2[1].tag },
         ]),
-        explanationOnCorrect: `The coefficient ${coef} divided by itself is 1, so the variable is alone.`,
+        explanationOnCorrect: `${coef} ÷ ${par(coef)} = 1, so ${x} is alone.`,
       });
 
       const sameSign = newRhs >= 0 === coef >= 0;
@@ -1061,8 +1062,8 @@ export function buildSolverInstance(eq: EquationInstance, variableSymbol: string
           { text: finalDistractors[1].text, isCorrect: false, misconceptionTag: finalDistractors[1].tag },
         ]),
         explanationOnCorrect: sameSign
-          ? `The quotient ${newRhs} \u00f7 ${coef} = ${solution}. Same signs give a positive result.`
-          : `The quotient ${newRhs} \u00f7 ${coef} = ${solution}. Different signs give a negative result.`,
+          ? `${newRhs} \u00f7 ${par(coef)} = ${solution}. Same signs give a positive answer.`
+          : `${newRhs} \u00f7 ${par(coef)} = ${solution}. Different signs give a negative answer.`,
       });
     }
   }

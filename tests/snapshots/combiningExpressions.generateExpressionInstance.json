@@ -144,7 +144,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "They all have exactly $x^{3}$ - the same letter with the same power - so they're like terms."
+          "explanationOnCorrect": "They all have exactly $x^{3}$, so they're like terms."
         },
         {
           "stepId": "mark_like_terms_2",
@@ -256,7 +256,7 @@
               "misconceptionTag": "unlike_term_included"
             }
           ],
-          "explanationOnCorrect": "No other term has exactly $x$ (the same letter with the same power), so it has no like terms."
+          "explanationOnCorrect": "No other term has exactly $x$, so it has no like terms."
         },
         {
           "stepId": "mark_like_terms_3",
@@ -371,7 +371,7 @@
               "misconceptionTag": "unlike_term_included"
             }
           ],
-          "explanationOnCorrect": "Both have exactly $x^{2}$ - the same letter with the same power - so they're like terms."
+          "explanationOnCorrect": "Both have exactly $x^{2}$, so they're like terms."
         },
         {
           "stepId": "combine_like_terms",
@@ -594,7 +594,7 @@
               "misconceptionTag": "unlike_term_included"
             }
           ],
-          "explanationOnCorrect": "Both have exactly $x^{3}$ - the same letter with the same power - so they're like terms."
+          "explanationOnCorrect": "Both have exactly $x^{3}$, so they're like terms."
         },
         {
           "stepId": "mark_like_terms_2",
@@ -694,7 +694,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "No other term has exactly $x^{2}$ (the same letter with the same power), so it has no like terms."
+          "explanationOnCorrect": "No other term has exactly $x^{2}$, so it has no like terms."
         },
         {
           "stepId": "combine_like_terms",
@@ -895,7 +895,7 @@
               "misconceptionTag": "missed_the_like_terms"
             }
           ],
-          "explanationOnCorrect": "Both have exactly $x^{2}$ - the same letter with the same power - so they're like terms."
+          "explanationOnCorrect": "Both have exactly $x^{2}$, so they're like terms."
         },
         {
           "stepId": "mark_like_terms_2",
@@ -1126,7 +1126,7 @@
               "misconceptionTag": "missed_the_like_terms"
             }
           ],
-          "explanationOnCorrect": "They all have exactly $x$ - the same letter with the same power - so they're like terms."
+          "explanationOnCorrect": "They all have exactly $x$, so they're like terms."
         },
         {
           "stepId": "combine_like_terms",

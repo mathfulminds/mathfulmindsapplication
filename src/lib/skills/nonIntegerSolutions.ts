@@ -1,4 +1,5 @@
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
+import { par, coefTerm } from "./whyText";
 import {
   BLANK,
   Orientation,
@@ -292,8 +293,8 @@ export function buildNonIntegerSolverInstance(
     prompt: `What undoes ${b.num >= 0 ? "+" : "-"}${bAbsPrompt}?`,
     choices: shuffle(stepAChoices),
     explanationOnCorrect: bIsPositive
-      ? `Undo addition by subtracting ${bAbsPrompt} from both sides.`
-      : `Undo subtraction by adding ${bAbsPrompt} to both sides.`,
+      ? `Subtracting ${bAbsPrompt} from both sides undoes the +${bAbsPrompt}.`
+      : `Adding ${bAbsPrompt} to both sides undoes the -${bAbsPrompt}.`,
   };
 
   const cancelConstant: SolverStep = {
@@ -314,7 +315,7 @@ export function buildNonIntegerSolverInstance(
       },
       { text: bAbsPrompt, isCorrect: false, misconceptionTag: "forgot_to_apply_operation" },
     ]),
-    explanationOnCorrect: "The constants are opposites resulting in 0.",
+    explanationOnCorrect: `${bAbsPrompt} and -${bAbsPrompt} are opposites, so they combine to 0.`,
   };
 
   const combineConstDistractors = dedupNumeric(renderPromptValue(simplifiedRhs, mode), [
@@ -331,7 +332,7 @@ export function buildNonIntegerSolverInstance(
       { text: combineConstDistractors[0].text, isCorrect: false, misconceptionTag: combineConstDistractors[0].tag },
       { text: combineConstDistractors[1].text, isCorrect: false, misconceptionTag: combineConstDistractors[1].tag },
     ]),
-    explanationOnCorrect: `The terms combine to ${renderPromptValue(simplifiedRhs, mode)}. The rest of the equation gets brought down unchanged.`,
+    explanationOnCorrect: `${renderPromptValue(rhs, mode)} ${bIsPositive ? "-" : "+"} ${bAbsPrompt} = ${renderPromptValue(simplifiedRhs, mode)}. The rest of the equation stays the same.`,
   };
 
   // ---- Step B choices ----
@@ -353,7 +354,7 @@ export function buildNonIntegerSolverInstance(
         misconceptionTag: "confuses_additive_and_multiplicative_inverse",
       },
     ];
-    stepBExplanation = "Multiplying both sides by the reciprocal clears the coefficient.";
+    stepBExplanation = `Multiplying both sides by ${reciprocalKatex} clears the fraction, since ${coefficientKatex} · ${par(reciprocalKatex)} = 1.`;
   } else {
     stepBChoices = [
       { text: `Dividing both sides by ${coefficientKatex}`, isCorrect: true, misconceptionTag: null },
@@ -368,7 +369,7 @@ export function buildNonIntegerSolverInstance(
         misconceptionTag: "targets_wrong_term_first",
       },
     ];
-    stepBExplanation = `Undo multiplication by dividing both sides by ${a}.`;
+    stepBExplanation = `Dividing both sides by ${a} undoes the ${a} in ${coefTerm(a, variableSymbol)}.`;
   }
 
   const stepB: SolverStep = {
@@ -397,7 +398,7 @@ export function buildNonIntegerSolverInstance(
   let confirmDistractorCandidates: { text: string; tag: string }[];
   if (mode === "fraction") {
     confirmPrompt = `What is ${coefficientKatex} · ${reciprocalKatex}?`;
-    confirmExplanation = `${coefficientKatex} and ${reciprocalKatex} are reciprocals, so ${coefficientKatex} · ${reciprocalKatex} equals 1, so the variable is alone.`;
+    confirmExplanation = `${coefficientKatex} · ${par(reciprocalKatex)} = 1, so ${variableSymbol} is alone.`;
     confirmDistractorCandidates = [
       { text: coefficientKatex, tag: "forgot_to_apply_operation" },
       { text: "$0$", tag: "confuses_division_with_subtraction_pattern" },
@@ -405,7 +406,7 @@ export function buildNonIntegerSolverInstance(
     ];
   } else {
     confirmPrompt = `What is ${a} \u00f7 ${a}?`;
-    confirmExplanation = `The coefficient ${a} divided by itself is 1, so the variable is alone.`;
+    confirmExplanation = `${a} ÷ ${par(a)} = 1, so ${variableSymbol} is alone.`;
     confirmDistractorCandidates = [
       { text: coefficientKatex, tag: "forgot_to_apply_operation" },
       { text: "$0$", tag: "confuses_division_with_subtraction_pattern" },

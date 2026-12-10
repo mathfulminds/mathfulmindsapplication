@@ -44,7 +44,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$7 \\cdot -3x = -21x$.",
+          "explanationOnCorrect": "$7 \\cdot (-3) = -21$, so $7 \\cdot (-3x) = -21x$.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "-3x",
@@ -84,7 +84,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$7 \\cdot 12 = 84$. The rest of the inequality gets brought down.",
+          "explanationOnCorrect": "$7 \\cdot 12 = 84$. The rest of the inequality stays the same.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "-3x",
@@ -124,7 +124,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting 84 from both sides."
+          "explanationOnCorrect": "Subtracting 84 from both sides undoes the +84."
         },
         {
           "stepId": "sign_flip_check_constant",
@@ -200,7 +200,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "84 and -84 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -235,7 +235,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -42. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "42 - 84 = -42. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -270,7 +270,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by -21."
+          "explanationOnCorrect": "Dividing both sides by -21 undoes the -21 in -21x."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -300,7 +300,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number (-21) flips the inequality symbol."
+          "explanationOnCorrect": "Dividing by a negative number (-21) flips the symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -346,7 +346,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient -21 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "-21 ÷ (-21) = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -381,7 +381,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "-42 ÷ -21 = 2. Same signs give a positive result."
+          "explanationOnCorrect": "-42 ÷ (-21) = 2. Same signs give a positive answer."
         },
         {
           "stepId": "canonicalize_orientation",
@@ -492,7 +492,7 @@
               "misconceptionTag": "forgot_outside_coefficient"
             }
           ],
-          "explanationOnCorrect": "$7 \\cdot -2x = -14x$.",
+          "explanationOnCorrect": "$7 \\cdot (-2) = -14$, so $7 \\cdot (-2x) = -14x$.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "-2x",
@@ -532,7 +532,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$7 \\cdot -11 = -77$. The rest of the inequality gets brought down.",
+          "explanationOnCorrect": "$7 \\cdot (-11) = -77$. The rest of the inequality stays the same.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "-2x",
@@ -572,7 +572,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "Undo subtraction by adding 77 to both sides."
+          "explanationOnCorrect": "Adding 77 to both sides undoes the -77."
         },
         {
           "stepId": "sign_flip_check_constant",
@@ -648,7 +648,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "77 and -77 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -683,7 +683,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 42. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "-35 + 77 = 42. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -718,7 +718,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by -14."
+          "explanationOnCorrect": "Dividing both sides by -14 undoes the -14 in -14x."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -748,7 +748,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number (-14) flips the inequality symbol."
+          "explanationOnCorrect": "Dividing by a negative number (-14) flips the symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -794,7 +794,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient -14 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "-14 ÷ (-14) = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -829,7 +829,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "42 ÷ -14 = -3. Different signs give a negative result."
+          "explanationOnCorrect": "42 ÷ (-14) = -3. Different signs give a negative answer."
         },
         {
           "stepId": "canonicalize_orientation",
@@ -940,7 +940,7 @@
               "misconceptionTag": "forgot_outside_coefficient"
             }
           ],
-          "explanationOnCorrect": "$7 \\cdot 2x = 14x$.",
+          "explanationOnCorrect": "$7 \\cdot 2 = 14$, so $7 \\cdot 2x = 14x$.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "2x",
@@ -980,7 +980,7 @@
               "misconceptionTag": "forgot_to_distribute_second_term"
             }
           ],
-          "explanationOnCorrect": "$7 \\cdot 10 = 70$. The rest of the inequality gets brought down.",
+          "explanationOnCorrect": "$7 \\cdot 10 = 70$. The rest of the inequality stays the same.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "2x",
@@ -1020,7 +1020,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting 70 from both sides."
+          "explanationOnCorrect": "Subtracting 70 from both sides undoes the +70."
         },
         {
           "stepId": "sign_flip_check_constant",
@@ -1096,7 +1096,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "70 and -70 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -1131,7 +1131,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -98. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "-28 - 70 = -98. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -1166,7 +1166,7 @@
               "misconceptionTag": "targets_wrong_term_first"
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by 14."
+          "explanationOnCorrect": "Dividing both sides by 14 undoes the 14 in 14x."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -1196,7 +1196,7 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "14 is positive, so dividing both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "14 is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1242,7 +1242,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient 14 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "14 ÷ 14 = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -1278,7 +1278,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "-98 ÷ 14 = -7. Different signs give a negative result."
+          "explanationOnCorrect": "-98 ÷ 14 = -7. Different signs give a negative answer."
         },
         {
           "stepId": "graph_solution",

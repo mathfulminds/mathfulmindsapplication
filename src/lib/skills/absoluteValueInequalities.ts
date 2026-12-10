@@ -14,6 +14,7 @@
 //      the answer graphed (the same layout as Compound Inequalities).
 
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
+import { par } from "./whyText";
 import { BLANK, randBool, randInt, renderConstant, renderMultiplyTerm, shuffle } from "./isolateVariableCore";
 import { flipSymbol, isInclusive, symbolDirection, type ComparisonSymbol } from "./inequalityCore";
 import {
@@ -83,7 +84,7 @@ export function buildAbsIneqInstance(p: AbsIneqProblem, x: string = "x"): Solver
       rowUpdates: [{ slotId: "abs_annotation", row: notes(cTex, cTex) }],
       prompt: `First, get the absolute value alone. What undoes the ${b >= 0 ? "+" : ""}${b}?`,
       choices: goalChoices(b, "both sides", "the absolute value side only"),
-      explanationOnCorrect: b >= 0 ? `Undo addition by subtracting ${b} from both sides.` : `Undo subtraction by adding ${-b} to both sides.`,
+      explanationOnCorrect: b >= 0 ? `Subtracting ${b} from both sides undoes the +${b}.` : `Adding ${-b} to both sides undoes the -${-b}.`,
     });
     steps.push(
       flipCheck("abs_flip_check_constant", "abs_simplified", line(BLANK, BLANK, BLANK, REL(p.sym)), false, "", false,
@@ -101,7 +102,7 @@ export function buildAbsIneqInstance(p: AbsIneqProblem, x: string = "x"): Solver
       rowUpdates: [{ slotId: "abs_simplified", row: line(renderMultiplyTerm(a, absTex), BLANK, `${c - b}`, REL(p.sym)) }],
       prompt: cp.prompt,
       choices: cp.choices,
-      explanationOnCorrect: `The terms combine to ${c - b}. The rest of the inequality gets brought down unchanged.`,
+      explanationOnCorrect: `${cp.prompt.replace(/^What is |\?$/g, "")} = ${c - b}. The rest of the inequality stays the same.`,
     });
     curSlot = "abs_simplified";
   }
@@ -117,20 +118,20 @@ export function buildAbsIneqInstance(p: AbsIneqProblem, x: string = "x"): Solver
       rowUpdates: [{ slotId: divSlot, row: divRow(false) }],
       prompt: `${b === 0 ? "First, get the absolute value alone. " : ""}What undoes multiplying ${absText} by ${a}?`,
       choices: divideChoices(a, "both sides", b),
-      explanationOnCorrect: `Dividing both sides by ${a} undoes the ${a}.`,
+      explanationOnCorrect: `Dividing both sides by ${a} clears the ${a} outside of the absolute value.`,
     });
     steps.push(
       flipCheck("abs_flip_check_coefficient", "abs_isolated", line(BLANK, BLANK, BLANK, REL(s)), willFlip, `dividing both sides by ${a}`, false,
         willFlip
-          ? `Multiplying or dividing both sides by a negative number (${a}) flips the inequality symbol.`
-          : `${a} is positive, so dividing both sides by it does not flip the inequality symbol.`)
+          ? `Dividing by a negative number (${a}) flips the symbol.`
+          : `${a} is positive, so the symbol stays the same.`)
     );
     const co = coefficientOneStep(a, [
       { slotId: divSlot, row: divRow(true) },
       { slotId: "abs_isolated", row: line(absTex, BLANK, BLANK, REL(s)) },
     ]);
     co.stepId = "abs_confirm_coefficient_one";
-    co.explanationOnCorrect = `The ${a} divided by itself is 1, so the absolute value is alone.`;
+    co.explanationOnCorrect = `${a} ÷ ${par(a)} = 1, so the absolute value is alone.`;
     steps.push(co);
     steps.push(computeStep("abs_compute_value", flat, a, [{ slotId: "abs_isolated", row: line(absTex, BLANK, `${k}`, REL(s)) }]));
   }
@@ -155,8 +156,8 @@ export function buildAbsIneqInstance(p: AbsIneqProblem, x: string = "x"): Solver
             { text: `Only when ${innerText(m, n, x)} ${ps(s)} ${-k}`, isCorrect: false, misconceptionTag: "drops_the_sign" },
           ]),
       explanationOnCorrect: less
-        ? `Absolute value is distance from 0, and a distance is never negative. So ${absText} is never ${s === "<" ? "less than" : "less than or equal to"} ${k}: there's no solution.`
-        : `Absolute value is distance from 0, so it's always 0 or more - always bigger than ${k}. Every number works: all real numbers.`,
+        ? `Absolute value is never negative, so it's never ${s === "<" ? "less than" : "less than or equal to"} ${k}. There's no solution.`
+        : `Absolute value is always 0 or more, so it's always bigger than ${k}. All real numbers work.`,
     });
     return done();
   }
@@ -182,8 +183,8 @@ export function buildAbsIneqInstance(p: AbsIneqProblem, x: string = "x"): Solver
     ], 3)),
     explanationOnCorrect:
       join === "and"
-        ? `${absText} ${ps(s)} ${k} means ${inner} is ${away} ${k} away from 0 - between ${-k} and ${k}. So ${inner} ${ps(s)} ${k} and ${inner} ${ps(s2)} ${-k}, and both have to be true.`
-        : `${absText} ${ps(s)} ${k} means ${inner} is ${away} ${k} away from 0 - past ${k}, or past ${-k} the other way. So ${inner} ${ps(s)} ${k} or ${inner} ${ps(s2)} ${-k}.`,
+        ? `${absText} ${ps(s)} ${k} means ${inner} is between ${-k} and ${k}, so ${inner} ${ps(s)} ${k} and ${inner} ${ps(s2)} ${-k}.`
+        : `${absText} ${ps(s)} ${k} means ${inner} is past ${k} or past ${-k}, so ${inner} ${ps(s)} ${k} or ${inner} ${ps(s2)} ${-k}.`,
   });
 
   // ---------- 4. solve both, then graph ----------

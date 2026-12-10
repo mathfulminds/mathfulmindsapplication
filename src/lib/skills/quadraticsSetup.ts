@@ -11,6 +11,7 @@
 //        2x = 0 or x + 3 = 0.
 
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
+import { par } from "./whyText";
 import { moveTag } from "./types";
 import { BLANK, renderMultiplyTerm, renderConstant, shuffle } from "./isolateVariableCore";
 import type { ComparisonSymbol } from "./inequalityCore";
@@ -325,7 +326,7 @@ export function buildQuadraticInstance(q: QuadInput, x: string = "x", method: Le
         { text: zt(`${gx} = 0 only`), tag: "forgot_second_factor" },
         { text: zt(`${gx} = ${ib} or ${innerText} = 0`), tag: "sets_factor_to_number" },
       ], 2)),
-      explanationOnCorrect: `The only way a product is 0 is if one of the factors is 0. So ${zt(ans)}.`,
+      explanationOnCorrect: `A product is 0 only if a factor is 0, so ${zt(ans)}.`,
     });
     return buildTwoPart(
       { kind: "twoPart", join: "or", p1: { a: g, b: 0, sym: EQ, rhs: 0 }, p2: { a: ia, b: ib, sym: EQ, rhs: 0 } },
@@ -391,7 +392,7 @@ export function buildQuadraticInstance(q: QuadInput, x: string = "x", method: Le
       { slotId: "setup_inner", row: workLine(inner) },
     ]);
     co.stepId = "gcf_cancel";
-    co.explanationOnCorrect = `${g} ÷ ${g} = 1 and 0 ÷ ${g} = 0, so what's left to factor is ${$(eq0(inner))}.`;
+    co.explanationOnCorrect = `${g} ÷ ${par(g)} = 1 and 0 ÷ ${par(g)} = 0, so what's left to factor is ${$(eq0(inner))}.`;
     steps.push(co);
     trinomialAt = { slotId: "setup_inner", row: workLine(inner) };
   }

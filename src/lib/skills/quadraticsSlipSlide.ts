@@ -174,8 +174,8 @@ export function buildSlipInstance(
     choices: shuffle(pairChoices),
     explanationOnCorrect:
       ac < 0
-        ? `${small} and ${big} are ${big - small} apart, so with one of them negative they can add to ${b}. The two blanks are for these numbers.`
-        : `${small} + ${big} = ${small + big}, so with the same sign on both they can add to ${b}. The two blanks are for these numbers.`,
+        ? `${small} and ${big} are ${big - small} apart, so with one of them negative they can add to ${b}.`
+        : `${small} + ${big} = ${small + big}, so with the same sign on both they can add to ${b}.`,
     sideList: { ...list, marked: chosen },
   });
   const fac = (u: number, v: number) => `(${x} ${signed(u)})(${x} ${signed(v)})`;
@@ -212,7 +212,7 @@ export function buildSlipInstance(
       { text: $(`(${x} ${signed(p * a)})(${x} ${signed(q * a)})`), isCorrect: false, misconceptionTag: "multiplies_instead_of_divides" },
       { text: $(`(\\dfrac{${x}}{${a}} ${signed(p)})(\\dfrac{${x}}{${a}} ${signed(q)})`), isCorrect: false, misconceptionTag: "divides_the_x" },
     ]),
-    explanationOnCorrect: `You multiplied by ${a} to slip it over, so you divide both numbers by ${a} to slide it back: ${dividedText}.`,
+    explanationOnCorrect: `It was multiplied by ${a} to slip over, so dividing by ${a} slides it back: ${dividedText}.`,
   });
 
   // ---------- 4. reduce (when something reduces) ----------
@@ -290,13 +290,13 @@ export function buildSlipInstance(
       { text: `${bottomsText(p, a, x)} = 0 only`, tag: "forgot_second_factor" },
       { text: `${x} ${signed(p)} = 0 or ${x} ${signed(q)} = 0`, tag: "uses_the_slipped_factors" },
     ], 2)),
-    explanationOnCorrect: `The only way a product is 0 is if one of the factors is 0. So ${ans}.`,
+    explanationOnCorrect: `A product is 0 only if a factor is 0, so ${ans}.`,
   });
 
   if (zl) {
     const zp = steps[steps.length - 1];
     zp.choices = zp.choices.map((ch) => ({ ...ch, text: zeroLeftText(ch.text) }));
-    zp.explanationOnCorrect = `The only way a product is 0 is if one of the factors is 0. So ${zeroLeftText(ans)}.`;
+    zp.explanationOnCorrect = `A product is 0 only if a factor is 0, so ${zeroLeftText(ans)}.`;
   }
   // (one under the other: buildTwoPart lays them out)
   return buildTwoPart(

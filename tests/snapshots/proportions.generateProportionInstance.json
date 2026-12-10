@@ -149,7 +149,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by 30."
+          "explanationOnCorrect": "Dividing both sides by 30 undoes the 30 in 30x."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -195,7 +195,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "30 divided by itself is 1, so x is alone."
+          "explanationOnCorrect": "30 ÷ 30 = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -392,7 +392,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by 21."
+          "explanationOnCorrect": "Dividing both sides by 21 undoes the 21 in 21x."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -438,7 +438,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "21 divided by itself is 1, so x is alone."
+          "explanationOnCorrect": "21 ÷ 21 = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -635,7 +635,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by 7."
+          "explanationOnCorrect": "Dividing both sides by 7 undoes the 7 in 7x."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -681,7 +681,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "7 divided by itself is 1, so x is alone."
+          "explanationOnCorrect": "7 ÷ 7 = 1, so x is alone."
         },
         {
           "stepId": "compute_value",

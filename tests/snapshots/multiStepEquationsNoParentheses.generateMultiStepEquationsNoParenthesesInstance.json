@@ -48,7 +48,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to -6x. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-4x - 2x = -6x. The rest of the equation stays the same."
         },
         {
           "stepId": "goal_variable_left",
@@ -135,7 +135,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The 6x terms are opposites resulting in 0."
+          "explanationOnCorrect": "6x and -6x are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_variable_term",
@@ -172,7 +172,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to -3x. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-9x + 6x = -3x. The rest of the equation stays the same."
         },
         {
           "stepId": "goal_constant_right",
@@ -259,7 +259,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "7 and -7 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -296,7 +296,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -9. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-16 + 7 = -9. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -333,7 +333,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by -3 undoes the coefficient -3."
+          "explanationOnCorrect": "Dividing both sides by -3 undoes the -3 in -3x."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -383,7 +383,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient -3 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "-3 ÷ (-3) = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -421,7 +421,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The quotient -9 ÷ -3 = 3. Same signs give a positive result."
+          "explanationOnCorrect": "-9 ÷ (-3) = 3. Same signs give a positive answer."
         }
       ],
       "eqColumnIndex": 2,
@@ -478,7 +478,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The constants combine to 4. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-8 + 12 = 4. The rest of the equation stays the same."
         },
         {
           "stepId": "goal_variable_left",
@@ -565,7 +565,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The 5x terms are opposites resulting in 0."
+          "explanationOnCorrect": "5x and -5x are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_variable_term",
@@ -602,7 +602,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to -10x. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-5x - 5x = -10x. The rest of the equation stays the same."
         },
         {
           "stepId": "goal_constant_right",
@@ -689,7 +689,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "4 and -4 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -726,7 +726,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -50. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-46 - 4 = -50. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -763,7 +763,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by -10 undoes the coefficient -10."
+          "explanationOnCorrect": "Dividing both sides by -10 undoes the -10 in -10x."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -813,7 +813,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient -10 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "-10 ÷ (-10) = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -851,7 +851,7 @@
               "misconceptionTag": "forgot_final_operation"
             }
           ],
-          "explanationOnCorrect": "The quotient -50 ÷ -10 = 5. Same signs give a positive result."
+          "explanationOnCorrect": "-50 ÷ (-10) = 5. Same signs give a positive answer."
         }
       ],
       "eqColumnIndex": 3,
@@ -910,7 +910,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -x. The rest of the left side of the equation gets brought down unchanged."
+          "explanationOnCorrect": "2x - 3x = -x. The rest of the left side stays the same."
         },
         {
           "stepId": "combine_right",
@@ -948,7 +948,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to 5x. Remember, -x means -1x. The rest of the right side of the equation gets brought down unchanged."
+          "explanationOnCorrect": "6x - x = 5x. Remember, -x means -1x. The rest of the right side stays the same."
         },
         {
           "stepId": "goal_variable_left",
@@ -1038,7 +1038,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The 5x terms are opposites resulting in 0."
+          "explanationOnCorrect": "5x and -5x are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_variable_term",
@@ -1076,7 +1076,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -6x. Remember, -x means -1x. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-x - 5x = -6x. Remember, -x means -1x. The rest of the equation stays the same."
         },
         {
           "stepId": "goal_constant_right",
@@ -1166,7 +1166,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "1 and -1 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -1204,7 +1204,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to -30. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-31 + 1 = -30. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -1242,7 +1242,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by -6 undoes the coefficient -6."
+          "explanationOnCorrect": "Dividing both sides by -6 undoes the -6 in -6x."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1294,7 +1294,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient -6 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "-6 ÷ (-6) = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -1333,7 +1333,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The quotient -30 ÷ -6 = 5. Same signs give a positive result."
+          "explanationOnCorrect": "-30 ÷ (-6) = 5. Same signs give a positive answer."
         }
       ],
       "eqColumnIndex": 3,

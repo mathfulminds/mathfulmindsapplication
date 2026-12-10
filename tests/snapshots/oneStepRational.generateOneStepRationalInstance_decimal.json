@@ -44,7 +44,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by 0.05."
+          "explanationOnCorrect": "Dividing both sides by 0.05 undoes the 0.05 in 0.05x."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -90,7 +90,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "0.05 divided by itself is 1, so x is alone."
+          "explanationOnCorrect": "0.05 ÷ 0.05 = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -178,7 +178,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting 4.99 from both sides."
+          "explanationOnCorrect": "Subtracting 4.99 from both sides undoes the +4.99."
         },
         {
           "stepId": "cancel_constant",
@@ -224,7 +224,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The two numbers are opposites, so they make 0."
+          "explanationOnCorrect": "4.99 and -4.99 are opposites, so they combine to 0."
         },
         {
           "stepId": "compute_value",
@@ -312,7 +312,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting 4.9 from both sides."
+          "explanationOnCorrect": "Subtracting 4.9 from both sides undoes the +4.9."
         },
         {
           "stepId": "cancel_constant",
@@ -358,7 +358,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The two numbers are opposites, so they make 0."
+          "explanationOnCorrect": "4.9 and -4.9 are opposites, so they combine to 0."
         },
         {
           "stepId": "compute_value",

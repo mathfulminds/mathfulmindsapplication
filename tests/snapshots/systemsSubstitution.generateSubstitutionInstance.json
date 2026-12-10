@@ -46,7 +46,7 @@
               "misconceptionTag": "chose_harder_variable_to_isolate"
             }
           ],
-          "explanationOnCorrect": "The x in Equation 2 has a coefficient of -1, the simplest one to work with."
+          "explanationOnCorrect": "x in Equation 2 has a coefficient of -1, the easiest to work with."
         },
         {
           "stepId": "isolate_move_term",
@@ -113,7 +113,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "Adding $9y$ on both sides gets the $x$-term alone."
+          "explanationOnCorrect": "Adding $9y$ to both sides undoes the $-9y$."
         },
         {
           "stepId": "isolate_divide",
@@ -149,7 +149,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "Dividing by $-1$ changes the sign of every part: $-x \\div (-1) = x$, $-1 \\div (-1) = 1$, and $9y \\div (-1) = -9y$."
+          "explanationOnCorrect": "Dividing by $-1$ flips every sign: $-x \\div (-1) = x$, $-1 \\div (-1) = 1$, and $9y \\div (-1) = -9y$."
         },
         {
           "stepId": "isolate_compute",
@@ -241,7 +241,7 @@
               "misconceptionTag": "substituted_into_same_equation"
             }
           ],
-          "explanationOnCorrect": "Substituting into Equation 1 (not the equation you rearranged) gives one equation in a single variable."
+          "explanationOnCorrect": "Substituting into Equation 1 leaves an equation with only $y$."
         },
         {
           "stepId": "distribute_constant",
@@ -328,7 +328,7 @@
               "misconceptionTag": "forgot_to_multiply_term"
             }
           ],
-          "explanationOnCorrect": "$-4 \\cdot -9y = 36y$, and the rest of the equation's parts, $7y$, $=$, and $-47$, get brought down unchanged."
+          "explanationOnCorrect": "$-4 \\cdot (-9) = 36$, so $-4 \\cdot (-9y) = 36y$. The rest of the equation stays the same."
         },
         {
           "stepId": "combine_terms",
@@ -364,7 +364,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$36y +7y = 43y$."
+          "explanationOnCorrect": "$36 + 7 = 43$, so $36y + 7y = 43y$."
         },
         {
           "stepId": "goal_eliminate_constant",
@@ -400,7 +400,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo subtraction by adding 4 to both sides."
+          "explanationOnCorrect": "Adding 4 to both sides undoes the -4."
         },
         {
           "stepId": "cancel_constant",
@@ -448,7 +448,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "4 and -4 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -484,7 +484,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to -43. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-47 + 4 = -43. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -569,7 +569,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient 43 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "43 ÷ 43 = 1, so y is alone."
         },
         {
           "stepId": "compute_value",
@@ -606,7 +606,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "-43 ÷ 43 = -1. Different signs give a negative result."
+          "explanationOnCorrect": "-43 ÷ 43 = -1. Different signs give a negative answer."
         },
         {
           "stepId": "choose_back_substitute",
@@ -642,7 +642,7 @@
               "misconceptionTag": "used_unsimplified_form"
             }
           ],
-          "explanationOnCorrect": "Substituting into that equation gives $x$ directly."
+          "explanationOnCorrect": "$x$ is already alone in that equation."
         },
         {
           "stepId": "back_substitute",
@@ -678,7 +678,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "$-9 \\cdot -1 = 9$."
+          "explanationOnCorrect": "$-9 \\cdot (-1) = 9$."
         },
         {
           "stepId": "back_substitute_compute",
@@ -796,7 +796,7 @@
               "misconceptionTag": "chose_harder_variable_to_isolate"
             }
           ],
-          "explanationOnCorrect": "The x in Equation 2 has a coefficient of 1, the simplest one to work with."
+          "explanationOnCorrect": "x in Equation 2 has a coefficient of 1, the easiest to work with."
         },
         {
           "stepId": "isolate_move_term",
@@ -863,7 +863,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Adding $6y$ on both sides gets the $x$-term alone."
+          "explanationOnCorrect": "Adding $6y$ to both sides undoes the $-6y$."
         },
         {
           "stepId": "choose_substitute",
@@ -919,7 +919,7 @@
               "misconceptionTag": "substituted_into_same_equation"
             }
           ],
-          "explanationOnCorrect": "Substituting into Equation 1 (not the equation you rearranged) gives one equation in a single variable."
+          "explanationOnCorrect": "Substituting into Equation 1 leaves an equation with only $y$."
         },
         {
           "stepId": "distribute_constant",
@@ -955,7 +955,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$7 \\cdot -44 = -308$.",
+          "explanationOnCorrect": "$7 \\cdot (-44) = -308$.",
           "distributeVisual": {
             "coefficient": "7",
             "term1": "-44",
@@ -1006,7 +1006,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$7 \\cdot 6y = 42y$, and the rest of the equation's parts, $-4y$, $=$, and $-80$, get brought down unchanged."
+          "explanationOnCorrect": "$7 \\cdot 6 = 42$, so $7 \\cdot 6y = 42y$. The rest of the equation stays the same."
         },
         {
           "stepId": "combine_terms",
@@ -1042,7 +1042,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$42y -4y = 38y$."
+          "explanationOnCorrect": "$42 - 4 = 38$, so $42y - 4y = 38y$."
         },
         {
           "stepId": "goal_eliminate_constant",
@@ -1078,7 +1078,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo subtraction by adding 308 to both sides."
+          "explanationOnCorrect": "Adding 308 to both sides undoes the -308."
         },
         {
           "stepId": "cancel_constant",
@@ -1126,7 +1126,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "308 and -308 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -1162,7 +1162,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 228. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-80 + 308 = 228. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -1247,7 +1247,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient 38 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "38 ÷ 38 = 1, so y is alone."
         },
         {
           "stepId": "compute_value",
@@ -1284,7 +1284,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "228 ÷ 38 = 6. Same signs give a positive result."
+          "explanationOnCorrect": "228 ÷ 38 = 6. Same signs give a positive answer."
         },
         {
           "stepId": "choose_back_substitute",
@@ -1320,7 +1320,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Substituting into that equation gives $x$ directly."
+          "explanationOnCorrect": "$x$ is already alone in that equation."
         },
         {
           "stepId": "back_substitute",
@@ -1474,7 +1474,7 @@
               "misconceptionTag": "chose_harder_variable_to_isolate"
             }
           ],
-          "explanationOnCorrect": "The x in Equation 2 has a coefficient of 1, the simplest one to work with."
+          "explanationOnCorrect": "x in Equation 2 has a coefficient of 1, the easiest to work with."
         },
         {
           "stepId": "isolate_move_term",
@@ -1541,7 +1541,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Adding $2y$ on both sides gets the $x$-term alone."
+          "explanationOnCorrect": "Adding $2y$ to both sides undoes the $-2y$."
         },
         {
           "stepId": "choose_substitute",
@@ -1597,7 +1597,7 @@
               "misconceptionTag": "substituted_into_same_equation"
             }
           ],
-          "explanationOnCorrect": "Substituting into Equation 1 (not the equation you rearranged) gives one equation in a single variable."
+          "explanationOnCorrect": "Substituting into Equation 1 leaves an equation with only $y$."
         },
         {
           "stepId": "distribute_constant",
@@ -1684,7 +1684,7 @@
               "misconceptionTag": "forgot_to_multiply_term"
             }
           ],
-          "explanationOnCorrect": "$5 \\cdot 2y = 10y$, and the rest of the equation's parts, $3y$, $=$, and $-13$, get brought down unchanged."
+          "explanationOnCorrect": "$5 \\cdot 2 = 10$, so $5 \\cdot 2y = 10y$. The rest of the equation stays the same."
         },
         {
           "stepId": "combine_terms",
@@ -1720,7 +1720,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$10y +3y = 13y$."
+          "explanationOnCorrect": "$10 + 3 = 13$, so $10y + 3y = 13y$."
         },
         {
           "stepId": "goal_eliminate_constant",
@@ -1756,7 +1756,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting 65 from both sides."
+          "explanationOnCorrect": "Subtracting 65 from both sides undoes the +65."
         },
         {
           "stepId": "cancel_constant",
@@ -1804,7 +1804,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "65 and -65 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -1840,7 +1840,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -78. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-13 - 65 = -78. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -1925,7 +1925,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient 13 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "13 ÷ 13 = 1, so y is alone."
         },
         {
           "stepId": "compute_value",
@@ -1962,7 +1962,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "-78 ÷ 13 = -6. Different signs give a negative result."
+          "explanationOnCorrect": "-78 ÷ 13 = -6. Different signs give a negative answer."
         },
         {
           "stepId": "choose_back_substitute",
@@ -1998,7 +1998,7 @@
               "misconceptionTag": "substituted_into_wrong_equation"
             }
           ],
-          "explanationOnCorrect": "Substituting into that equation gives $x$ directly."
+          "explanationOnCorrect": "$x$ is already alone in that equation."
         },
         {
           "stepId": "back_substitute",
@@ -2034,7 +2034,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$2 \\cdot -6 = -12$."
+          "explanationOnCorrect": "$2 \\cdot (-6) = -12$."
         },
         {
           "stepId": "back_substitute_compute",

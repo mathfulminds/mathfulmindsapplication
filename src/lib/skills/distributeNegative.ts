@@ -17,6 +17,7 @@
 // other skill's.
 
 import type { SolverInstance, SolverStep, Choice, GridRow, PairedGridRow } from "./types";
+import { par, productWhy } from "./whyText";
 import { BLANK, Orientation, SIGN_GAP, randBool, randInt, renderConstant, renderMultiplyTerm, shuffle } from "./isolateVariableCore";
 import { buildSolverInstance as buildTwoStepInstance } from "./twoStepEquations";
 import { buildParenSolverInstance } from "./parenthesesEquations";
@@ -124,7 +125,7 @@ export function buildSubtractGroupInstance(prob: SubtractGroupProblem, v: string
       { text: `$${nx}$`, tag: "forgot_outside_coefficient" },
       { text: `$${renderMultiplyTerm(Mn * 2, v)}$`, tag: "arithmetic_slip" },
     ]),
-    explanationOnCorrect: `$${M} \\cdot ${nx} = ${MnxNatural}$.`,
+    explanationOnCorrect: `${productWhy(M, n, v)}.`,
     distributeVisual,
   });
 
@@ -137,7 +138,7 @@ export function buildSubtractGroupInstance(prob: SubtractGroupProblem, v: string
       { text: `$${pSigned}$`, tag: "forgot_to_distribute_second_term" },
       { text: `$${renderConstant(Mp - 1, true)}$`, tag: "arithmetic_slip" },
     ]),
-    explanationOnCorrect: `$${M} \\cdot ${p} = ${Mp}$. The rest of the equation gets brought down unchanged.`,
+    explanationOnCorrect: `$${M} \\cdot ${par(p)} = ${Mp}$. The rest of the equation stays the same.`,
     distributeVisual,
   });
 
@@ -151,7 +152,7 @@ export function buildSubtractGroupInstance(prob: SubtractGroupProblem, v: string
       { text: `${-b}`, tag: "sign_error" },
       { text: `${b + 1}`, tag: "arithmetic_slip" },
     ]),
-    explanationOnCorrect: `${combinePrompt} = ${b}. The $${MnxNatural}$ comes down unchanged.`,
+    explanationOnCorrect: `${combinePrompt} = ${b}. The $${MnxNatural}$ stays the same.`,
   });
 
   for (const st of twoStep.steps) {

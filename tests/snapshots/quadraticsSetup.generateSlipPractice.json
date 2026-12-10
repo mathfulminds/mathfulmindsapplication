@@ -172,7 +172,7 @@
               "misconceptionTag": "wrong_factor_pair"
             }
           ],
-          "explanationOnCorrect": "2 + 9 = 11, so with the same sign on both they can add to 11. The two blanks are for these numbers.",
+          "explanationOnCorrect": "2 + 9 = 11, so with the same sign on both they can add to 11.",
           "sideList": {
             "title": "Factor pairs of 18",
             "items": [
@@ -307,7 +307,7 @@
               "misconceptionTag": "multiplies_instead_of_divides"
             }
           ],
-          "explanationOnCorrect": "You multiplied by 3 to slip it over, so you divide both numbers by 3 to slide it back: $(x + \\dfrac{2}{3})(x + \\dfrac{9}{3})$."
+          "explanationOnCorrect": "It was multiplied by 3 to slip over, so dividing by 3 slides it back: $(x + \\dfrac{2}{3})(x + \\dfrac{9}{3})$."
         },
         {
           "stepId": "slide_reduce",
@@ -441,7 +441,7 @@
               "misconceptionTag": "takes_numbers_as_answers"
             }
           ],
-          "explanationOnCorrect": "The only way a product is 0 is if one of the factors is 0. So 3x + 2 = 0 or x + 3 = 0."
+          "explanationOnCorrect": "A product is 0 only if a factor is 0, so 3x + 2 = 0 or x + 3 = 0."
         },
         {
           "stepId": "goal_constant",
@@ -537,7 +537,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$2$ and $-2$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -577,7 +577,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-2$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$0 - 2 = -2$. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -617,7 +617,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $3$ undoes the coefficient $3$."
+          "explanationOnCorrect": "Dividing both sides by $3$ undoes the $3$ in $3x$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -673,7 +673,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $3$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$3 \\div 3 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -714,7 +714,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$-2 \\div 3 = -\\dfrac{2}{3}$. It doesn't divide evenly, so the answer stays a fraction. Different signs give a negative result."
+          "explanationOnCorrect": "$-2 \\div 3 = -\\dfrac{2}{3}$. It doesn't divide evenly, so the answer stays a fraction. Different signs give a negative answer."
         },
         {
           "stepId": "goal_constant_2",
@@ -828,7 +828,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$3$ and $-3$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant_2",
@@ -869,7 +869,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-3$. Since the coefficient of x is already 1, this is the final answer."
+          "explanationOnCorrect": "$0 - 3 = -3$. x is already alone, so that's the answer."
         }
       ],
       "eqColumnIndex": 2,
@@ -1056,7 +1056,7 @@
               "misconceptionTag": "wrong_factor_pair"
             }
           ],
-          "explanationOnCorrect": "4 and 12 are 8 apart, so with one of them negative they can add to -8. The two blanks are for these numbers.",
+          "explanationOnCorrect": "4 and 12 are 8 apart, so with one of them negative they can add to -8.",
           "sideList": {
             "title": "Factor pairs of 48",
             "items": [
@@ -1193,7 +1193,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "You multiplied by 3 to slip it over, so you divide both numbers by 3 to slide it back: $(x - \\dfrac{12}{3})(x + \\dfrac{4}{3})$."
+          "explanationOnCorrect": "It was multiplied by 3 to slip over, so dividing by 3 slides it back: $(x - \\dfrac{12}{3})(x + \\dfrac{4}{3})$."
         },
         {
           "stepId": "slide_reduce",
@@ -1327,7 +1327,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The only way a product is 0 is if one of the factors is 0. So x - 4 = 0 or 3x + 4 = 0."
+          "explanationOnCorrect": "A product is 0 only if a factor is 0, so x - 4 = 0 or 3x + 4 = 0."
         },
         {
           "stepId": "goal_constant",
@@ -1423,7 +1423,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$4$ and $-4$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -1464,7 +1464,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $4$. Since the coefficient of x is already 1, this is the final answer."
+          "explanationOnCorrect": "$0 + 4 = 4$. x is already alone, so that's the answer."
         },
         {
           "stepId": "goal_constant_2",
@@ -1578,7 +1578,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$4$ and $-4$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant_2",
@@ -1618,7 +1618,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-4$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$0 - 4 = -4$. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient_2",
@@ -1658,7 +1658,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $3$ undoes the coefficient $3$."
+          "explanationOnCorrect": "Dividing both sides by $3$ undoes the $3$ in $3x$."
         },
         {
           "stepId": "confirm_coefficient_one_2",
@@ -1714,7 +1714,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $3$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$3 \\div 3 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value_2",
@@ -1755,7 +1755,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$-4 \\div 3 = -\\dfrac{4}{3}$. It doesn't divide evenly, so the answer stays a fraction. Different signs give a negative result."
+          "explanationOnCorrect": "$-4 \\div 3 = -\\dfrac{4}{3}$. It doesn't divide evenly, so the answer stays a fraction. Different signs give a negative answer."
         }
       ],
       "eqColumnIndex": 2,
@@ -1935,7 +1935,7 @@
               "misconceptionTag": "wrong_factor_pair"
             }
           ],
-          "explanationOnCorrect": "1 + 18 = 19, so with the same sign on both they can add to -19. The two blanks are for these numbers.",
+          "explanationOnCorrect": "1 + 18 = 19, so with the same sign on both they can add to -19.",
           "sideList": {
             "title": "Factor pairs of 18",
             "items": [
@@ -2070,7 +2070,7 @@
               "misconceptionTag": "divides_the_x"
             }
           ],
-          "explanationOnCorrect": "You multiplied by 3 to slip it over, so you divide both numbers by 3 to slide it back: $(x - \\dfrac{1}{3})(x - \\dfrac{18}{3})$."
+          "explanationOnCorrect": "It was multiplied by 3 to slip over, so dividing by 3 slides it back: $(x - \\dfrac{1}{3})(x - \\dfrac{18}{3})$."
         },
         {
           "stepId": "slide_reduce",
@@ -2204,7 +2204,7 @@
               "misconceptionTag": "takes_numbers_as_answers"
             }
           ],
-          "explanationOnCorrect": "The only way a product is 0 is if one of the factors is 0. So 3x - 1 = 0 or x - 6 = 0."
+          "explanationOnCorrect": "A product is 0 only if a factor is 0, so 3x - 1 = 0 or x - 6 = 0."
         },
         {
           "stepId": "goal_constant",
@@ -2300,7 +2300,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$1$ and $-1$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -2340,7 +2340,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $1$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$0 + 1 = 1$. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -2380,7 +2380,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $3$ undoes the coefficient $3$."
+          "explanationOnCorrect": "Dividing both sides by $3$ undoes the $3$ in $3x$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -2436,7 +2436,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient $3$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$3 \\div 3 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -2477,7 +2477,7 @@
               "misconceptionTag": "multiplied_instead"
             }
           ],
-          "explanationOnCorrect": "$1 \\div 3 = \\dfrac{1}{3}$. It doesn't divide evenly, so the answer stays a fraction. Same signs give a positive result."
+          "explanationOnCorrect": "$1 \\div 3 = \\dfrac{1}{3}$. It doesn't divide evenly, so the answer stays a fraction. Same signs give a positive answer."
         },
         {
           "stepId": "goal_constant_2",
@@ -2591,7 +2591,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$6$ and $-6$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant_2",
@@ -2632,7 +2632,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $6$. Since the coefficient of x is already 1, this is the final answer."
+          "explanationOnCorrect": "$0 + 6 = 6$. x is already alone, so that's the answer."
         }
       ],
       "eqColumnIndex": 2,

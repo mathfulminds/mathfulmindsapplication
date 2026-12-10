@@ -54,7 +54,7 @@
               "misconceptionTag": "added_whole_number_to_numerator"
             }
           ],
-          "explanationOnCorrect": "Multiply the whole number by the denominator, then add the numerator: $1 \\cdot 5 + 3 = 8$. So $1\\dfrac{3}{5} = \\dfrac{8}{5}$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$1 \\cdot 5 + 3 = 8$, so $1\\dfrac{3}{5} = \\dfrac{8}{5}$. The rest of the equation stays the same."
         },
         {
           "stepId": "find_lcd",
@@ -94,7 +94,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Multiplying by $5$ undoes the denominator. Multiply every term on both sides of the equation by $5$."
+          "explanationOnCorrect": "Multiplying every term by $5$ clears the denominator."
         },
         {
           "stepId": "clear_left_0",
@@ -334,7 +334,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$20$ and $-20$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -370,7 +370,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $80$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$100 - 20 = 80$. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -406,7 +406,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $8$ undoes the coefficient $8$."
+          "explanationOnCorrect": "Dividing both sides by $8$ undoes the $8$ in $8x$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -454,7 +454,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $8$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$8 \\div 8 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -491,7 +491,7 @@
               "misconceptionTag": "multiplied_instead"
             }
           ],
-          "explanationOnCorrect": "$80 \\div 8 = 10$. Same signs give a positive result."
+          "explanationOnCorrect": "$80 \\div 8 = 10$. Same signs give a positive answer."
         }
       ],
       "eqColumnIndex": 2,
@@ -555,7 +555,7 @@
               "misconceptionTag": "multiplied_whole_number_by_numerator"
             }
           ],
-          "explanationOnCorrect": "Multiply the whole number by the denominator, then add the numerator: $2 \\cdot 5 + 2 = 12$. So $2\\dfrac{2}{5} = \\dfrac{12}{5}$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$2 \\cdot 5 + 2 = 12$, so $2\\dfrac{2}{5} = \\dfrac{12}{5}$. The rest of the equation stays the same."
         },
         {
           "stepId": "find_lcd",
@@ -595,7 +595,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "Multiplying by $5$ undoes the denominator. Multiply every term on both sides of the equation by $5$."
+          "explanationOnCorrect": "Multiplying every term by $5$ clears the denominator."
         },
         {
           "stepId": "clear_left_0",
@@ -835,7 +835,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$40$ and $-40$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -871,7 +871,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $60$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$20 + 40 = 60$. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -907,7 +907,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $12$ undoes the coefficient $12$."
+          "explanationOnCorrect": "Dividing both sides by $12$ undoes the $12$ in $12x$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -955,7 +955,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $12$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$12 \\div 12 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -992,7 +992,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$60 \\div 12 = 5$. Same signs give a positive result."
+          "explanationOnCorrect": "$60 \\div 12 = 5$. Same signs give a positive answer."
         }
       ],
       "eqColumnIndex": 2,
@@ -1056,7 +1056,7 @@
               "misconceptionTag": "used_largest_denominator"
             }
           ],
-          "explanationOnCorrect": "$10$ is the smallest number that $5$ and $2$ both divide into evenly. Multiply every term on both sides of the equation by $10$."
+          "explanationOnCorrect": "$10$ is the smallest number $5$ and $2$ both divide into, so multiplying every term by $10$ clears the fractions."
         },
         {
           "stepId": "clear_left_0",
@@ -1348,7 +1348,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The x terms are opposites resulting in 0."
+          "explanationOnCorrect": "$5x$ and $-5x$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_variable_term",
@@ -1384,7 +1384,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-x$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$4x - 5x = -x$. The rest of the equation stays the same."
         },
         {
           "stepId": "goal_constant",
@@ -1468,7 +1468,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$50$ and $-50$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -1504,7 +1504,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $10$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$-40 + 50 = 10$. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -1540,7 +1540,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $-1$ undoes the coefficient $-1$."
+          "explanationOnCorrect": "Dividing both sides by $-1$ undoes the $-1$ in $-x$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1588,7 +1588,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $-1$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$-1 \\div (-1) = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -1625,7 +1625,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$10 \\div (-1) = -10$. Different signs give a negative result."
+          "explanationOnCorrect": "$10 \\div (-1) = -10$. Different signs give a negative answer."
         }
       ],
       "eqColumnIndex": 2,

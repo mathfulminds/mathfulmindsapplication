@@ -10,6 +10,7 @@
 // answer never needs its sides swapped.
 
 import { flipQuestion } from "./inequalityCore";
+import { par, coefTerm } from "./whyText";
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
 import { BLANK, assembleBothSides, randBool, randInt, renderConstant, renderMultiplyTerm, shuffle, divNumerator } from "./isolateVariableCore";
 import {
@@ -158,7 +159,7 @@ export function buildBothSidesInequalityInstance(ineq: BothSidesInequality, x: s
       { text: absTerm(opAbs, x), tag: "forgot_to_apply_operation" },
       { text: `-${absTerm(opAbs, x)}`, tag: "sign_error" },
     ])),
-    explanationOnCorrect: `The ${absTerm(opAbs, x)} terms are opposites resulting in 0.`,
+    explanationOnCorrect: `${absTerm(opAbs, x)} and -${absTerm(opAbs, x)} are opposites, so they combine to 0.`,
   });
 
   const combine1Correct = plainTerm(newA, x);
@@ -171,7 +172,7 @@ export function buildBothSidesInequalityInstance(ineq: BothSidesInequality, x: s
       { text: plainTerm(-newA, x), tag: "sign_error" },
       { text: plainTerm(newA + 1, x), tag: "arithmetic_slip" },
     ])),
-    explanationOnCorrect: `The terms combine to ${plainTerm(newA, x)}. The rest of the inequality gets brought down unchanged.`,
+    explanationOnCorrect: `${plainTerm(aLeft, x)} ${opSym} ${absTerm(opAbs, x)} = ${plainTerm(newA, x)}. The rest of the inequality stays the same.`,
   });
 
   // ---------- Phase 2: the constant moves to the right ----------
@@ -213,7 +214,7 @@ export function buildBothSidesInequalityInstance(ineq: BothSidesInequality, x: s
       { text: `${op2Abs}`, tag: "forgot_to_apply_operation" },
       { text: `${-op2Abs}`, tag: "sign_error" },
     ])),
-    explanationOnCorrect: "The constants are opposites resulting in 0.",
+    explanationOnCorrect: `${op2Abs} and -${op2Abs} are opposites, so they combine to 0.`,
   });
 
   steps.push({
@@ -226,8 +227,8 @@ export function buildBothSidesInequalityInstance(ineq: BothSidesInequality, x: s
       { text: `${newRhs + 1}`, tag: "arithmetic_slip" },
     ])),
     explanationOnCorrect: needsDivide
-      ? `The terms combine to ${newRhs}. The rest of the inequality gets brought down unchanged.`
-      : `The terms combine to ${newRhs}. Since the coefficient of ${x} is already 1, this is the final answer: ${x} ${plainSymbol(sym)} ${newRhs}.`,
+      ? `${bRight} ${op2Sym} ${op2Abs} = ${newRhs}. The rest of the inequality stays the same.`
+      : `${bRight} ${op2Sym} ${op2Abs} = ${newRhs}. ${x} is already alone, so ${x} ${plainSymbol(sym)} ${newRhs}.`,
   });
 
   // ---------- Phase 3: divide by the coefficient (flips if negative) ----------
@@ -247,13 +248,13 @@ export function buildBothSidesInequalityInstance(ineq: BothSidesInequality, x: s
         { text: `Multiplying both sides by ${newA}`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
         { text: `Adding ${Math.abs(newA)} to both sides`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
       ]),
-      explanationOnCorrect: `Dividing both sides by ${newA} undoes the coefficient ${newA}.`,
+      explanationOnCorrect: `Dividing both sides by ${newA} undoes the ${newA} in ${coefTerm(newA, x)}.`,
     });
 
     const flip3 = flipCheck("sign_flip_check_coefficient", row(BLANK, BLANK, BLANK, BLANK, finalSymbol), "coefficient_confirmed", willFlip, `dividing both sides by ${newA}`);
     flip3.explanationOnCorrect = willFlip
-      ? `Multiplying or dividing both sides by a negative number (${newA}) flips the inequality symbol.`
-      : `${newA} is positive, so dividing both sides by it does not flip the inequality symbol.`;
+      ? `Dividing by a negative number (${newA}) flips the symbol.`
+      : `${newA} is positive, so the symbol stays the same.`;
     steps.push(flip3);
 
     steps.push({
@@ -268,7 +269,7 @@ export function buildBothSidesInequalityInstance(ineq: BothSidesInequality, x: s
         { text: "0", tag: "confuses_division_with_subtraction_pattern" },
         { text: `${-newA}`, tag: "sign_error" },
       ])),
-      explanationOnCorrect: `The coefficient ${newA} divided by itself is 1, so the variable is alone.`,
+      explanationOnCorrect: `${newA} ÷ ${par(newA)} = 1, so ${x} is alone.`,
     });
 
     const sameSign = newRhs >= 0 === newA >= 0;
@@ -282,8 +283,8 @@ export function buildBothSidesInequalityInstance(ineq: BothSidesInequality, x: s
         { text: `${boundary + 1}`, tag: "arithmetic_slip" },
       ])),
       explanationOnCorrect: sameSign
-        ? `${newRhs} ÷ ${newA} = ${boundary}. Same signs give a positive result.`
-        : `${newRhs} ÷ ${newA} = ${boundary}. Different signs give a negative result.`,
+        ? `${newRhs} ÷ ${par(newA)} = ${boundary}. Same signs give a positive answer.`
+        : `${newRhs} ÷ ${par(newA)} = ${boundary}. Different signs give a negative answer.`,
     });
   }
 

@@ -1,4 +1,5 @@
 import { flipQuestion } from "./inequalityCore";
+import { par, coefTerm } from "./whyText";
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
 import {
   BLANK,
@@ -141,7 +142,7 @@ function buildTailSteps(
           misconceptionTag: "forgot_symbol_flips_on_side_swap",
         },
       ]),
-      explanationOnCorrect: `Swapping which side each quantity sits on flips the symbol: ${boundary} ${plainSymbol(
+      explanationOnCorrect: `Swapping sides flips the symbol: ${boundary} ${plainSymbol(
         afterMultSymbol
       )} ${variableSymbol} becomes ${variableSymbol} ${plainSymbol(canonicalSymbol)} ${boundary}.`,
     });
@@ -269,8 +270,8 @@ export function buildOneStepInstance(
       prompt: `What undoes ${signedWord(b)}?`,
       choices: shuffle(stepOneChoices),
       explanationOnCorrect: constantIsPositive
-        ? `Undo addition by subtracting ${absB} from both sides.`
-        : `Undo subtraction by adding ${absB} to both sides.`,
+        ? `Subtracting ${absB} from both sides undoes the +${absB}.`
+        : `Adding ${absB} to both sides undoes the -${absB}.`,
     };
 
     const stepOneFlip: SolverStep = {
@@ -304,7 +305,7 @@ export function buildOneStepInstance(
         { text: cancelConstDistractors[0].text, isCorrect: false, misconceptionTag: cancelConstDistractors[0].tag },
         { text: cancelConstDistractors[1].text, isCorrect: false, misconceptionTag: cancelConstDistractors[1].tag },
       ]),
-      explanationOnCorrect: "The constants are opposites resulting in 0.",
+      explanationOnCorrect: `${absB} and -${absB} are opposites, so they combine to 0.`,
     };
 
     const opSymbol = constantIsPositive ? "\u2212" : "+";
@@ -383,9 +384,9 @@ export function buildOneStepInstance(
         misconceptionTag: "confuses_additive_and_multiplicative_inverse",
       },
     ];
-    explanationOnCorrect = `Undo multiplication by dividing both sides by ${a}.`;
+    explanationOnCorrect = `Dividing both sides by ${a} undoes the ${a} in ${coefTerm(a, variableSymbol)}.`;
     coeffConfirmPrompt = `What is ${a} \u00f7 ${a}?`;
-    coeffConfirmExplanation = `The coefficient ${a} divided by itself is 1, so the variable is alone.`;
+    coeffConfirmExplanation = `${a} ÷ ${par(a)} = 1, so ${variableSymbol} is alone.`;
     coeffConfirmDistractorCandidates = [
       { text: `${a}`, tag: "forgot_to_apply_operation" },
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
@@ -420,9 +421,9 @@ export function buildOneStepInstance(
         misconceptionTag: "confuses_additive_and_multiplicative_inverse",
       },
     ];
-    explanationOnCorrect = `Undo division by multiplying both sides by ${a}.`;
+    explanationOnCorrect = `Multiplying both sides by ${a} undoes the ÷ ${par(a)}.`;
     coeffConfirmPrompt = `What is ${a} multiplied by $\\dfrac{1}{${a}}$?`;
-    coeffConfirmExplanation = `${a} and $\\dfrac{1}{${a}}$ are reciprocals, so ${a} · $\\dfrac{1}{${a}}$ equals 1, so the variable is alone.`;
+    coeffConfirmExplanation = `${a} · $\\dfrac{1}{${a}}$ = 1, so ${variableSymbol} is alone.`;
     coeffConfirmDistractorCandidates = [
       { text: `${a}`, tag: "forgot_to_apply_operation" },
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
@@ -467,8 +468,8 @@ export function buildOneStepInstance(
       },
     ]),
     explanationOnCorrect: willFlip
-      ? `Multiplying or dividing both sides by a negative number (${a}) flips the inequality symbol.`
-      : `${a} is positive, so ${opWord} both sides by it does not flip the inequality symbol.`,
+      ? `${opWord[0].toUpperCase()}${opWord.slice(1)} by a negative number (${a}) flips the symbol.`
+      : `${a} is positive, so the symbol stays the same.`,
   };
 
   // ---------- Confirm the coefficient becomes 1 ----------
@@ -516,8 +517,8 @@ export function buildOneStepInstance(
     prompt: `${rhs} ${opSymbol} ${a} = ? What number completes the inequality?`,
     choices: shuffle(finalChoices),
     explanationOnCorrect: sameSign
-      ? `${rhs} ${opSymbol} ${a} = ${boundary}. Same signs give a positive result.`
-      : `${rhs} ${opSymbol} ${a} = ${boundary}. Different signs give a negative result.`,
+      ? `${rhs} ${opSymbol} ${par(a)} = ${boundary}. Same signs give a positive answer.`
+      : `${rhs} ${opSymbol} ${par(a)} = ${boundary}. Different signs give a negative answer.`,
   };
 
   const tailSteps = buildTailSteps(variableSymbol, orientation, boundary, afterMultSymbol, needsCanonicalize);

@@ -66,7 +66,7 @@
               "misconceptionTag": "forgot_to_flip_second_case"
             }
           ],
-          "explanationOnCorrect": "|2x + 9| ≤ 9 means 2x + 9 is at most 9 away from 0 - between -9 and 9. So 2x + 9 ≤ 9 and 2x + 9 ≥ -9, and both have to be true."
+          "explanationOnCorrect": "|2x + 9| ≤ 9 means 2x + 9 is between -9 and 9, so 2x + 9 ≤ 9 and 2x + 9 ≥ -9."
         },
         {
           "stepId": "goal_constant",
@@ -197,7 +197,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$9$ and $-9$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -237,7 +237,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $0$. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "$9 - 9 = 0$. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -277,7 +277,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the $2$ in $2x$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -312,7 +312,7 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "$2$ is positive, so dividing both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "$2$ is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -368,7 +368,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -558,7 +558,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$9$ and $-9$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant_2",
@@ -598,7 +598,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-18$. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "$-9 - 9 = -18$. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient_2",
@@ -638,7 +638,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the $2$ in $2x$."
         },
         {
           "stepId": "sign_flip_check_coefficient_2",
@@ -673,7 +673,7 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "$2$ is positive, so dividing both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "$2$ is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one_2",
@@ -729,7 +729,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value_2",
@@ -770,7 +770,7 @@
               "misconceptionTag": "multiplied_instead"
             }
           ],
-          "explanationOnCorrect": "$-18 \\div 2 = -9$. Different signs give a negative result."
+          "explanationOnCorrect": "$-18 \\div 2 = -9$. Different signs give a negative answer."
         },
         {
           "stepId": "graph_solution",
@@ -891,7 +891,7 @@
               "misconceptionTag": "forgot_negative_case"
             }
           ],
-          "explanationOnCorrect": "|2x - 4| > 2 means 2x - 4 is more than 2 away from 0 - past 2, or past -2 the other way. So 2x - 4 > 2 or 2x - 4 < -2."
+          "explanationOnCorrect": "|2x - 4| > 2 means 2x - 4 is past 2 or past -2, so 2x - 4 > 2 or 2x - 4 < -2."
         },
         {
           "stepId": "goal_constant",
@@ -1022,7 +1022,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$4$ and $-4$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -1062,7 +1062,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to $6$. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "$2 + 4 = 6$. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -1102,7 +1102,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the $2$ in $2x$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -1137,7 +1137,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$2$ is positive, so dividing both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "$2$ is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1193,7 +1193,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -1234,7 +1234,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$6 \\div 2 = 3$. Same signs give a positive result."
+          "explanationOnCorrect": "$6 \\div 2 = 3$. Same signs give a positive answer."
         },
         {
           "stepId": "goal_constant_2",
@@ -1383,7 +1383,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$4$ and $-4$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant_2",
@@ -1423,7 +1423,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to $2$. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "$-2 + 4 = 2$. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient_2",
@@ -1463,7 +1463,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the $2$ in $2x$."
         },
         {
           "stepId": "sign_flip_check_coefficient_2",
@@ -1498,7 +1498,7 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "$2$ is positive, so dividing both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "$2$ is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one_2",
@@ -1554,7 +1554,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value_2",
@@ -1595,7 +1595,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$2 \\div 2 = 1$. Same signs give a positive result."
+          "explanationOnCorrect": "$2 \\div 2 = 1$. Same signs give a positive answer."
         },
         {
           "stepId": "graph_solution",
@@ -1707,7 +1707,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting 2 from both sides."
+          "explanationOnCorrect": "Subtracting 2 from both sides undoes the +2."
         },
         {
           "stepId": "abs_flip_check_constant",
@@ -1808,7 +1808,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "2 and -2 are opposites, so they combine to 0."
         },
         {
           "stepId": "abs_combine_constant",
@@ -1855,7 +1855,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 6. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "8 - 2 = 6. The rest of the inequality stays the same."
         },
         {
           "stepId": "abs_split",
@@ -1900,7 +1900,7 @@
               "misconceptionTag": "confuses_and_with_or"
             }
           ],
-          "explanationOnCorrect": "|2x| ≤ 6 means 2x is at most 6 away from 0 - between -6 and 6. So 2x ≤ 6 and 2x ≥ -6, and both have to be true."
+          "explanationOnCorrect": "|2x| ≤ 6 means 2x is between -6 and 6, so 2x ≤ 6 and 2x ≥ -6."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -1940,7 +1940,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the $2$ in $2x$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -1975,7 +1975,7 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "$2$ is positive, so dividing both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "$2$ is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -2031,7 +2031,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -2072,7 +2072,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$6 \\div 2 = 3$. Same signs give a positive result."
+          "explanationOnCorrect": "$6 \\div 2 = 3$. Same signs give a positive answer."
         },
         {
           "stepId": "eliminate_coefficient_2",
@@ -2112,7 +2112,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$.",
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the $2$ in $2x$.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",
@@ -2165,7 +2165,7 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "$2$ is positive, so dividing both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "$2$ is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one_2",
@@ -2221,7 +2221,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value_2",
@@ -2262,7 +2262,7 @@
               "misconceptionTag": "multiplied_instead"
             }
           ],
-          "explanationOnCorrect": "$-6 \\div 2 = -3$. Different signs give a negative result."
+          "explanationOnCorrect": "$-6 \\div 2 = -3$. Different signs give a negative answer."
         },
         {
           "stepId": "graph_solution",

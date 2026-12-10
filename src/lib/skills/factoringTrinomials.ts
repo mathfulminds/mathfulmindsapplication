@@ -221,7 +221,7 @@ export function buildPolyEquationInstance(t: Trinomial, x: string = "x", method:
       { text: `${$(`${innerTex} = 0`)} only`, tag: "divides_away_the_x" },
       { text: `${$(`${gx} = 0`)} only`, tag: "forgot_second_factor" },
     ]),
-    explanationOnCorrect: `The only way a product is 0 is if one of the factors is 0. So ${both}.${solvedAtOnce ? " The first one is already an answer." : ""}`,
+    explanationOnCorrect: `A product is 0 only if a factor is 0, so ${both}.${solvedAtOnce ? " The first one is already an answer." : ""}`,
   });
 
   // ---------- the first equation: "2x = 0" down to "x = 0" ----------
@@ -243,7 +243,7 @@ export function buildPolyEquationInstance(t: Trinomial, x: string = "x", method:
         { text: "0", tag: "confuses_division_with_subtraction_pattern" },
         { text: `${g}`, tag: "forgot_to_apply_operation" },
       ]),
-      explanationOnCorrect: `A number divided by itself is 1, so ${$(xk)} is alone.`,
+      explanationOnCorrect: `${$(`${g} \\div ${g} = 1`)}, so ${$(xk)} is alone.`,
     });
     steps.push({
       stepId: "compute_value",

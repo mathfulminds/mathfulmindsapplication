@@ -44,7 +44,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "Undo subtraction by adding 20 to both sides."
+          "explanationOnCorrect": "Adding 20 to both sides undoes the -20."
         },
         {
           "stepId": "sign_flip_check_constant",
@@ -120,7 +120,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "20 and -20 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -155,7 +155,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -1. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "-21 + 20 = -1. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -190,7 +190,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo division by multiplying both sides by -6."
+          "explanationOnCorrect": "Multiplying both sides by -6 undoes the ÷ (-6)."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -220,7 +220,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number (-6) flips the inequality symbol."
+          "explanationOnCorrect": "Multiplying by a negative number (-6) flips the symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -266,7 +266,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "-6 and $\\dfrac{1}{-6}$ are reciprocals, so -6 · $\\dfrac{1}{-6}$ equals 1, so the variable is alone."
+          "explanationOnCorrect": "-6 · $\\dfrac{1}{-6}$ = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -302,7 +302,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "-1 · -6 = 6. Same signs give a positive result."
+          "explanationOnCorrect": "-1 · (-6) = 6. Same signs give a positive answer."
         },
         {
           "stepId": "graph_solution",
@@ -382,7 +382,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo subtraction by adding 11 to both sides."
+          "explanationOnCorrect": "Adding 11 to both sides undoes the -11."
         },
         {
           "stepId": "sign_flip_check_constant",
@@ -458,7 +458,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "11 and -11 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -493,7 +493,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 5. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "-6 + 11 = 5. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -528,7 +528,7 @@
               "misconceptionTag": "targets_wrong_term_first"
             }
           ],
-          "explanationOnCorrect": "Undo division by multiplying both sides by 5."
+          "explanationOnCorrect": "Multiplying both sides by 5 undoes the ÷ 5."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -558,7 +558,7 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "5 is positive, so multiplying both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "5 is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -604,7 +604,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "5 and $\\dfrac{1}{5}$ are reciprocals, so 5 · $\\dfrac{1}{5}$ equals 1, so the variable is alone."
+          "explanationOnCorrect": "5 · $\\dfrac{1}{5}$ = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -640,7 +640,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "5 · 5 = 25. Same signs give a positive result."
+          "explanationOnCorrect": "5 · 5 = 25. Same signs give a positive answer."
         },
         {
           "stepId": "graph_solution",
@@ -720,7 +720,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo subtraction by adding 2 to both sides."
+          "explanationOnCorrect": "Adding 2 to both sides undoes the -2."
         },
         {
           "stepId": "sign_flip_check_constant",
@@ -796,7 +796,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "2 and -2 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -831,7 +831,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -4. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "-6 + 2 = -4. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -866,7 +866,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo division by multiplying both sides by 5."
+          "explanationOnCorrect": "Multiplying both sides by 5 undoes the ÷ 5."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -896,7 +896,7 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "5 is positive, so multiplying both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "5 is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -942,7 +942,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "5 and $\\dfrac{1}{5}$ are reciprocals, so 5 · $\\dfrac{1}{5}$ equals 1, so the variable is alone."
+          "explanationOnCorrect": "5 · $\\dfrac{1}{5}$ = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -978,7 +978,7 @@
               "misconceptionTag": "forgot_final_operation"
             }
           ],
-          "explanationOnCorrect": "-4 · 5 = -20. Different signs give a negative result."
+          "explanationOnCorrect": "-4 · 5 = -20. Different signs give a negative answer."
         },
         {
           "stepId": "graph_solution",

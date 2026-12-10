@@ -94,7 +94,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The 6x terms are opposites resulting in 0."
+          "explanationOnCorrect": "6x and -6x are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_variable_term",
@@ -130,7 +130,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 13x. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "7x + 6x = 13x. The rest of the equation stays the same."
         },
         {
           "stepId": "goal_constant_right",
@@ -214,7 +214,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "19 and -19 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -250,7 +250,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -65. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-46 - 19 = -65. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -286,7 +286,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by 13 undoes the coefficient 13."
+          "explanationOnCorrect": "Dividing both sides by 13 undoes the 13 in 13x."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -334,7 +334,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient 13 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "13 ÷ 13 = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -371,7 +371,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The quotient -65 ÷ 13 = -5. Different signs give a negative result."
+          "explanationOnCorrect": "-65 ÷ 13 = -5. Different signs give a negative answer."
         }
       ],
       "eqColumnIndex": 2,
@@ -474,7 +474,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The 4x terms are opposites resulting in 0."
+          "explanationOnCorrect": "4x and -4x are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_variable_term",
@@ -510,7 +510,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 11x. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "7x + 4x = 11x. The rest of the equation stays the same."
         },
         {
           "stepId": "goal_constant_right",
@@ -594,7 +594,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "15 and -15 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -630,7 +630,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 33. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "48 - 15 = 33. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -666,7 +666,7 @@
               "misconceptionTag": "targets_wrong_term_first"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by 11 undoes the coefficient 11."
+          "explanationOnCorrect": "Dividing both sides by 11 undoes the 11 in 11x."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -714,7 +714,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient 11 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "11 ÷ 11 = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -751,7 +751,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The quotient 33 ÷ 11 = 3. Same signs give a positive result."
+          "explanationOnCorrect": "33 ÷ 11 = 3. Same signs give a positive answer."
         }
       ],
       "eqColumnIndex": 2,
@@ -854,7 +854,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The 5x terms are opposites resulting in 0."
+          "explanationOnCorrect": "5x and -5x are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_variable_term",
@@ -890,7 +890,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 2x. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "7x - 5x = 2x. The rest of the equation stays the same."
         },
         {
           "stepId": "goal_constant_right",
@@ -974,7 +974,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "11 and -11 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -1010,7 +1010,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to -16. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-5 - 11 = -16. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -1046,7 +1046,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by 2 undoes the coefficient 2."
+          "explanationOnCorrect": "Dividing both sides by 2 undoes the 2 in 2x."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1094,7 +1094,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "2 ÷ 2 = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -1131,7 +1131,7 @@
               "misconceptionTag": "forgot_final_operation"
             }
           ],
-          "explanationOnCorrect": "The quotient -16 ÷ 2 = -8. Different signs give a negative result."
+          "explanationOnCorrect": "-16 ÷ 2 = -8. Different signs give a negative answer."
         }
       ],
       "eqColumnIndex": 2,

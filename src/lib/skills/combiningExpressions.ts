@@ -283,8 +283,8 @@ export function buildExpressionInstance(p: ExprProblem): SolverInstance {
         ? `${list([first, ...others]).replace(/\$\+/g, "$")} are ${others.length === 1 ? "both" : "all"} numbers with no variable, so they're like terms.`
         : `${firstTex} is the only number with no variable.`
       : others.length
-      ? `${others.length === 1 ? "Both" : "They all"} have exactly ${$(varsTex(k.vars))} - the same letter${k.vars.length > 1 ? "s" : ""} with the same power${k.vars.length > 1 ? "s" : ""} - so they're like terms.`
-      : `No other term has exactly ${$(varsTex(k.vars))} (the same letter${k.vars.length > 1 ? "s" : ""} with the same power${k.vars.length > 1 ? "s" : ""}), so it has no like terms.`;
+      ? `${others.length === 1 ? "Both" : "They all"} have exactly ${$(varsTex(k.vars))}, so they're like terms.`
+      : `No other term has exactly ${$(varsTex(k.vars))}, so it has no like terms.`;
     const before = [...marked];
     marked.push(...k.terms);
     steps.push({

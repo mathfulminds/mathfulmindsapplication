@@ -125,7 +125,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The 6x terms are opposites resulting in 0."
+          "explanationOnCorrect": "6x and -6x are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_variable_term",
@@ -161,7 +161,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 13x. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "7x + 6x = 13x. The rest of the inequality stays the same."
         },
         {
           "stepId": "goal_constant_right",
@@ -276,7 +276,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "9 and -9 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -312,7 +312,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to 39. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "30 + 9 = 39. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -348,7 +348,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by 13 undoes the coefficient 13."
+          "explanationOnCorrect": "Dividing both sides by 13 undoes the 13 in 13x."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -379,7 +379,7 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "13 is positive, so dividing both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "13 is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -427,7 +427,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient 13 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "13 ÷ 13 = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -464,7 +464,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "39 ÷ 13 = 3. Same signs give a positive result."
+          "explanationOnCorrect": "39 ÷ 13 = 3. Same signs give a positive answer."
         },
         {
           "stepId": "graph_solution",
@@ -626,7 +626,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The 4x terms are opposites resulting in 0."
+          "explanationOnCorrect": "4x and -4x are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_variable_term",
@@ -662,7 +662,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 11x. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "7x + 4x = 11x. The rest of the inequality stays the same."
         },
         {
           "stepId": "goal_constant_right",
@@ -777,7 +777,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "5 and -5 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -813,7 +813,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to -44. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "-39 - 5 = -44. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -849,7 +849,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by 11 undoes the coefficient 11."
+          "explanationOnCorrect": "Dividing both sides by 11 undoes the 11 in 11x."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -880,7 +880,7 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "11 is positive, so dividing both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "11 is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -928,7 +928,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient 11 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "11 ÷ 11 = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -965,7 +965,7 @@
               "misconceptionTag": "forgot_final_operation"
             }
           ],
-          "explanationOnCorrect": "-44 ÷ 11 = -4. Different signs give a negative result."
+          "explanationOnCorrect": "-44 ÷ 11 = -4. Different signs give a negative answer."
         },
         {
           "stepId": "graph_solution",
@@ -1127,7 +1127,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The 5x terms are opposites resulting in 0."
+          "explanationOnCorrect": "5x and -5x are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_variable_term",
@@ -1163,7 +1163,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 2x. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "7x - 5x = 2x. The rest of the inequality stays the same."
         },
         {
           "stepId": "goal_constant_right",
@@ -1278,7 +1278,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "1 and -1 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -1314,7 +1314,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -16. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "-17 + 1 = -16. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -1350,7 +1350,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by 2 undoes the coefficient 2."
+          "explanationOnCorrect": "Dividing both sides by 2 undoes the 2 in 2x."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -1381,7 +1381,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "2 is positive, so dividing both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "2 is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1429,7 +1429,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient 2 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "2 ÷ 2 = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -1466,7 +1466,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "-16 ÷ 2 = -8. Different signs give a negative result."
+          "explanationOnCorrect": "-16 ÷ 2 = -8. Different signs give a negative answer."
         },
         {
           "stepId": "graph_solution",

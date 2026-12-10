@@ -157,7 +157,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$9$ and $-9$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -197,7 +197,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to $0$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$9 - 9 = 0$. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -237,7 +237,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the $2$ in $2x$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -293,7 +293,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -448,7 +448,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$9$ and $-9$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant_2",
@@ -488,7 +488,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-18$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$-9 - 9 = -18$. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient_2",
@@ -528,7 +528,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the $2$ in $2x$."
         },
         {
           "stepId": "confirm_coefficient_one_2",
@@ -584,7 +584,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value_2",
@@ -625,7 +625,7 @@
               "misconceptionTag": "multiplied_instead"
             }
           ],
-          "explanationOnCorrect": "$-18 \\div 2 = -9$. Different signs give a negative result."
+          "explanationOnCorrect": "$-18 \\div 2 = -9$. Different signs give a negative answer."
         }
       ],
       "eqColumnIndex": 2,
@@ -790,7 +790,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$4$ and $-4$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -830,7 +830,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $6$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$2 + 4 = 6$. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -870,7 +870,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the $2$ in $2x$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -926,7 +926,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -967,7 +967,7 @@
               "misconceptionTag": "multiplied_instead"
             }
           ],
-          "explanationOnCorrect": "$6 \\div 2 = 3$. Same signs give a positive result."
+          "explanationOnCorrect": "$6 \\div 2 = 3$. Same signs give a positive answer."
         },
         {
           "stepId": "goal_constant_2",
@@ -1081,7 +1081,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$4$ and $-4$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant_2",
@@ -1121,7 +1121,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $2$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$-2 + 4 = 2$. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient_2",
@@ -1161,7 +1161,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the $2$ in $2x$."
         },
         {
           "stepId": "confirm_coefficient_one_2",
@@ -1217,7 +1217,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value_2",
@@ -1258,7 +1258,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$2 \\div 2 = 1$. Same signs give a positive result."
+          "explanationOnCorrect": "$2 \\div 2 = 1$. Same signs give a positive answer."
         }
       ],
       "eqColumnIndex": 2,
@@ -1367,7 +1367,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the $2$ in $2x$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1423,7 +1423,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -1464,7 +1464,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$6 \\div 2 = 3$. Same signs give a positive result."
+          "explanationOnCorrect": "$6 \\div 2 = 3$. Same signs give a positive answer."
         },
         {
           "stepId": "eliminate_coefficient_2",
@@ -1504,7 +1504,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$.",
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the $2$ in $2x$.",
           "rowUpdatesOnShow": [
             {
               "slotId": "part2_line",
@@ -1578,7 +1578,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value_2",
@@ -1619,7 +1619,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$-6 \\div 2 = -3$. Different signs give a negative result."
+          "explanationOnCorrect": "$-6 \\div 2 = -3$. Different signs give a negative answer."
         }
       ],
       "eqColumnIndex": 2,

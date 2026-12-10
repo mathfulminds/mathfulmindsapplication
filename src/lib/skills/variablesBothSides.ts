@@ -1,4 +1,5 @@
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
+import { par, coefTerm } from "./whyText";
 import { BLANK, assembleBothSides, randBool, randInt, renderConstant, renderMultiplyTerm, divNumerator } from "./isolateVariableCore";
 
 interface EquationInstance {
@@ -172,7 +173,7 @@ export function buildSolverInstance(
       { text: cancel1Distractors[0].text, isCorrect: false, misconceptionTag: cancel1Distractors[0].tag },
       { text: cancel1Distractors[1].text, isCorrect: false, misconceptionTag: cancel1Distractors[1].tag },
     ]),
-    explanationOnCorrect: `The ${opAbs}${x} terms are opposites resulting in 0.`,
+    explanationOnCorrect: `${opAbs}${x} and -${opAbs}${x} are opposites, so they combine to 0.`,
   };
 
   // Right side now has only its constant, so it's first-position there -
@@ -210,7 +211,7 @@ export function buildSolverInstance(
       { text: combine1Distractors[0].text, isCorrect: false, misconceptionTag: combine1Distractors[0].tag },
       { text: combine1Distractors[1].text, isCorrect: false, misconceptionTag: combine1Distractors[1].tag },
     ]),
-    explanationOnCorrect: `The terms combine to ${plainTerm(newA, x)}. The rest of the equation gets brought down unchanged.`,
+    explanationOnCorrect: `${plainTerm(aLeft, x)} ${opSym} ${opAbs}${x} = ${plainTerm(newA, x)}. The rest of the equation stays the same.`,
   };
 
   // ---------- Phase 2: get the constant onto the right only ----------
@@ -280,7 +281,7 @@ export function buildSolverInstance(
       { text: cancel2Distractors[0].text, isCorrect: false, misconceptionTag: cancel2Distractors[0].tag },
       { text: cancel2Distractors[1].text, isCorrect: false, misconceptionTag: cancel2Distractors[1].tag },
     ]),
-    explanationOnCorrect: `The constants are opposites resulting in 0.`,
+    explanationOnCorrect: `${op2Abs} and -${op2Abs} are opposites, so they combine to 0.`,
   };
 
   // If the combined coefficient is already 1, dividing by it is a no-op -
@@ -314,8 +315,8 @@ export function buildSolverInstance(
       { text: combine2Distractors[1].text, isCorrect: false, misconceptionTag: combine2Distractors[1].tag },
     ]),
     explanationOnCorrect: needsDivide
-      ? `The terms combine to ${newRhs}. The rest of the equation gets brought down unchanged.`
-      : `The terms combine to ${newRhs}. Since the coefficient of ${x} is already 1, this is the final answer: ${x} = ${newRhs}.`,
+      ? `${bRight} ${op2Sym} ${op2Abs} = ${newRhs}. The rest of the equation stays the same.`
+      : `${bRight} ${op2Sym} ${op2Abs} = ${newRhs}. ${x} is already alone, so ${x} = ${newRhs}.`,
   };
 
   // ---------- Phase 3: divide by the combined coefficient ----------
@@ -371,7 +372,7 @@ export function buildSolverInstance(
     rowUpdates: [{ slotId: "after_const_elim", row: divRow }],
     prompt: `What undoes multiplying ${x} by ${newA}?`,
     choices: shuffle(step3Choices),
-    explanationOnCorrect: `Dividing both sides by ${newA} undoes the coefficient ${newA}.`,
+    explanationOnCorrect: `Dividing both sides by ${newA} undoes the ${newA} in ${coefTerm(newA, x)}.`,
   };
 
   // ---------- Phase 4: confirm the coefficient becomes 1 ----------
@@ -408,7 +409,7 @@ export function buildSolverInstance(
       { text: coeffOneDistractors[0].text, isCorrect: false, misconceptionTag: coeffOneDistractors[0].tag },
       { text: coeffOneDistractors[1].text, isCorrect: false, misconceptionTag: coeffOneDistractors[1].tag },
     ]),
-    explanationOnCorrect: `The coefficient ${newA} divided by itself is 1, so the variable is alone.`,
+    explanationOnCorrect: `${newA} ÷ ${par(newA)} = 1, so ${x} is alone.`,
   };
 
   // ---------- Phase 5: compute the final value ----------
@@ -441,8 +442,8 @@ export function buildSolverInstance(
       { text: step4Distractors[1].text, isCorrect: false, misconceptionTag: step4Distractors[1].tag },
     ]),
     explanationOnCorrect: sameSign
-      ? `The quotient ${newRhs} \u00f7 ${newA} = ${solution}. Same signs give a positive result.`
-      : `The quotient ${newRhs} \u00f7 ${newA} = ${solution}. Different signs give a negative result.`,
+      ? `${newRhs} \u00f7 ${par(newA)} = ${solution}. Same signs give a positive answer.`
+      : `${newRhs} \u00f7 ${par(newA)} = ${solution}. Different signs give a negative answer.`,
   };
 
   return {

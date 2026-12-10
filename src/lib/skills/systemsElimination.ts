@@ -1,4 +1,5 @@
 import type { SolverInstance, SolverStep, Choice, PairedGridRow, GridRow, SideList } from "./types";
+import { par, productWhy, sumWhy } from "./whyText";
 import { assembleRow, BLANK, randBool, randInt, randSign, renderConstant, renderMultiplyTerm, shuffle, SIGN_GAP } from "./isolateVariableCore";
 import { buildOneStepInstance } from "./oneStepEquations";
 import { buildSolverInstance as buildTwoStepInstance } from "./twoStepEquations";
@@ -365,7 +366,7 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
       ],
       prompt: `What should you multiply Equation ${eqNum} by to eliminate ${eliminateVar}?`,
       choices: multiplierChoices(m, mAlt),
-      explanationOnCorrect: `Multiplying both sides of Equation ${eqNum} by ${m} will make its ${eliminateVar} coefficient match the other equation's.`,
+      explanationOnCorrect: `Multiplying Equation ${eqNum} by ${m} makes its ${eliminateVar}-coefficient match the other equation's.`,
       distributeVisual: {
         coefficient: `(\\textcolor{${BLUE_HEX}}{${m}})`,
         term1: renderMultiplyTerm(a, "x"),
@@ -413,7 +414,7 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
         { text: `$${xNatural}$`, tag: "forgot_to_multiply_term" },
         { text: `$${renderMultiplyTerm(m * a + 1, "x")}$`, tag: "arithmetic_slip" },
       ]),
-      explanationOnCorrect: `$${m} \\cdot ${xNatural} = ${xComputed}$.`,
+      explanationOnCorrect: `${productWhy(m, a, "x")}.`,
     };
 
     const yNatural = renderMultiplyTerm(b, "y");
@@ -427,7 +428,7 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
         { text: `$${yNatural}$`, tag: "forgot_to_multiply_term" },
         { text: `$${renderMultiplyTerm(m * b + 1, "y")}$`, tag: "arithmetic_slip" },
       ]),
-      explanationOnCorrect: `$${m} \\cdot ${yNatural} = ${yComputed}$.`,
+      explanationOnCorrect: `${productWhy(m, b, "y")}.`,
     };
 
     const rhsComputed = m * c;
@@ -440,7 +441,7 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
         { text: `${c}`, tag: "forgot_to_multiply_term" },
         { text: `${rhsComputed + 1}`, tag: "arithmetic_slip" },
       ]),
-      explanationOnCorrect: `$${m} \\cdot ${c} = ${rhsComputed}$.`,
+      explanationOnCorrect: `$${m} \\cdot ${par(c)} = ${rhsComputed}$.`,
     };
 
     return { steps: [chooseStep, xStep, yStep, rhsStep], annotatedInitialRow: thisAnnotated };
@@ -573,11 +574,7 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
       { text: termAnswerText(operation === "add" ? sA1 - sA2 : sA1 + sA2, "x"), tag: "wrong_operation_choice" },
       { text: termAnswerText(combA + 1, "x"), tag: "arithmetic_slip" },
     ]),
-    explanationOnCorrect: `$${combinePromptTerm(sA1, "x", false)} ${opWord} ${combinePromptTerm(
-      sA2,
-      "x",
-      true
-    )}$ = ${termAnswerText(combA, "x")}.`,
+    explanationOnCorrect: sumWhy(sA1, opWord, sA2, "x"),
   };
 
   const combineYTerms: SolverStep = {
@@ -592,11 +589,7 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
       { text: termAnswerText(operation === "add" ? sB1 - sB2 : sB1 + sB2, "y"), tag: "wrong_operation_choice" },
       { text: termAnswerText(combB + 1, "y"), tag: "arithmetic_slip" },
     ]),
-    explanationOnCorrect: `$${combinePromptTerm(sB1, "y", false)} ${opWord} ${combinePromptTerm(
-      sB2,
-      "y",
-      true
-    )}$ = ${termAnswerText(combB, "y")}.`,
+    explanationOnCorrect: sumWhy(sB1, opWord, sB2, "y"),
   };
 
   // The reused engines (oneStepEquations.ts, twoStepEquations.ts) always
@@ -802,7 +795,7 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
     ],
     explanationOnCorrect: equationTie
       ? `Both equations have the same size coefficient on $${knownVar}$, so either one works. Use Equation ${substituteIntoEq}.`
-      : `The Equation ${substituteIntoEq} has the simpler coefficient to work with.`,
+      : `Equation ${substituteIntoEq} has the easier coefficient to work with.`,
   };
 
   const substituteStep: SolverStep = {
@@ -814,7 +807,7 @@ export function buildEliminationSolverInstance(inst: EliminationInstance): Solve
       { text: `${subEqCoefKnown + knownValue}`, tag: "arithmetic_slip" },
       { text: `${substitutedConstant + 1}`, tag: "arithmetic_slip" },
     ]),
-    explanationOnCorrect: `$${subEqCoefKnown} \\cdot ${knownValue} = ${substitutedConstant}$.`,
+    explanationOnCorrect: `$${subEqCoefKnown} \\cdot ${par(knownValue)} = ${substitutedConstant}$.`,
   };
 
   // --- Steps 18-20: solve for the second variable (reused from twoStepEquations.ts), colored green ---

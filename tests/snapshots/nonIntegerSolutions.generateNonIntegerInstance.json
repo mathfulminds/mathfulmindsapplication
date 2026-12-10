@@ -44,7 +44,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting \u00039\u0004 from both sides."
+          "explanationOnCorrect": "Subtracting \u00039\u0004 from both sides undoes the +\u00039\u0004."
         },
         {
           "stepId": "cancel_constant",
@@ -90,7 +90,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "\u00039\u0004 and -\u00039\u0004 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -125,7 +125,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to \u0003-10.5\u0004. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "\u0003-1.5\u0004 - \u00039\u0004 = \u0003-10.5\u0004. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -160,7 +160,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by 7."
+          "explanationOnCorrect": "Dividing both sides by 7 undoes the 7 in 7x."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -206,7 +206,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient 7 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "7 ÷ 7 = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -294,7 +294,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting \u00032.5\u0004 from both sides."
+          "explanationOnCorrect": "Subtracting \u00032.5\u0004 from both sides undoes the +\u00032.5\u0004."
         },
         {
           "stepId": "cancel_constant",
@@ -340,7 +340,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "\u00032.5\u0004 and -\u00032.5\u0004 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -375,7 +375,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to \u0003-19.6\u0004. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "\u0003-17.1\u0004 - \u00032.5\u0004 = \u0003-19.6\u0004. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -410,7 +410,7 @@
               "misconceptionTag": "targets_wrong_term_first"
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by 7."
+          "explanationOnCorrect": "Dividing both sides by 7 undoes the 7 in 7x."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -456,7 +456,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient 7 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "7 ÷ 7 = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -544,7 +544,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting \u00034\u0004 from both sides."
+          "explanationOnCorrect": "Subtracting \u00034\u0004 from both sides undoes the +\u00034\u0004."
         },
         {
           "stepId": "cancel_constant",
@@ -590,7 +590,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "\u00034\u0004 and -\u00034\u0004 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -625,7 +625,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to \u000315\u0004. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "\u000319\u0004 - \u00034\u0004 = \u000315\u0004. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -660,7 +660,7 @@
               "misconceptionTag": "targets_wrong_term_first"
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by 10."
+          "explanationOnCorrect": "Dividing both sides by 10 undoes the 10 in 10x."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -706,7 +706,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient 10 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "10 ÷ 10 = 1, so x is alone."
         },
         {
           "stepId": "compute_value",

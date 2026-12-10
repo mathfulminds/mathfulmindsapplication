@@ -294,12 +294,12 @@ export function buildAustralianInstance(
       { text: `${insideText(p, g1)} = 0 only`, tag: "forgot_second_factor" },
       { text: `${ax} ${signed(p)} = 0 or ${ax} ${signed(q)} = 0`, tag: "uses_the_setup_factors" },
     ], 2)),
-    explanationOnCorrect: `The only way a product is 0 is if one of the factors is 0. So ${ans}.`,
+    explanationOnCorrect: `A product is 0 only if a factor is 0, so ${ans}.`,
   });
   if (zl) {
     const zp = steps[steps.length - 1];
     zp.choices = zp.choices.map((ch) => ({ ...ch, text: zeroLeftText(ch.text) }));
-    zp.explanationOnCorrect = `The only way a product is 0 is if one of the factors is 0. So ${zeroLeftText(ans)}.`;
+    zp.explanationOnCorrect = `A product is 0 only if a factor is 0, so ${zeroLeftText(ans)}.`;
   }
   // (one under the other: buildTwoPart lays them out)
   return buildTwoPart(

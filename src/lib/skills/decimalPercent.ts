@@ -16,6 +16,7 @@
 //   "What % is 12 out of 48?" (and, typed in, "12 is 15% of what number?").
 
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
+import { par, coefTerm } from "./whyText";
 import type { Fraction } from "./fraction";
 import { makeFraction, addFraction, subFraction, mulFraction, divFraction, negFraction, isInteger, fromInt } from "./fraction";
 import { BLANK, Orientation, SIGN_GAP, assembleRow, eqColumnIndexFor, randBool, randInt, shuffle } from "./isolateVariableCore";
@@ -125,7 +126,7 @@ function divideSteps(
       { text: `Multiplying both sides by ${aP}`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
       { text: `Subtracting ${aP} from both sides`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
     ]),
-    explanationOnCorrect: `Undo multiplication by dividing both sides by ${aP}.`,
+    explanationOnCorrect: `Dividing both sides by ${aP} undoes the ${aP} in ${coefTerm(aP, v)}.`,
   });
   steps.push({
     stepId: "confirm_coefficient_one",
@@ -139,7 +140,7 @@ function divideSteps(
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
       { text: plain(negFraction(a)), tag: "sign_error" },
     ], 2)),
-    explanationOnCorrect: `The coefficient ${aP} divided by itself is 1, so the variable is alone.`,
+    explanationOnCorrect: `${aP} ÷ ${par(aP)} = 1, so ${v} is alone.`,
   });
   const correct = `${v} = ${plain(solution)}`;
   const sameSign = rhs.num < 0 === a.num < 0;
@@ -153,7 +154,7 @@ function divideSteps(
       { text: `${v} = ${plain(negFraction(solution))}`, tag: "sign_error" },
       { text: `${v} = ${plain(mulFraction(rhs, a))}`, tag: "multiplied_instead_of_divided" },
     ], 2)),
-    explanationOnCorrect: `${rhsP} ÷ ${aP} = ${plain(solution)}. ${sameSign ? "Same signs give a positive result." : "Different signs give a negative result."}`,
+    explanationOnCorrect: `${rhsP} ÷ ${par(aP)} = ${plain(solution)}. ${sameSign ? "Same signs give a positive answer." : "Different signs give a negative answer."}`,
   });
   return steps;
 }
@@ -193,7 +194,7 @@ function buildTwoStep(prob: Extract<DecimalPercentProblem, { kind: "twoStep" }>,
       { text: `${positive ? "Dividing" : "Multiplying"} both sides by ${bP}`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
       { text: positive ? `Adding ${bP} to both sides` : `Subtracting ${bP} from both sides`, isCorrect: false, misconceptionTag: "flipped_the_operation" },
     ]),
-    explanationOnCorrect: positive ? `Undo addition by subtracting ${bP} from both sides.` : `Undo subtraction by adding ${bP} to both sides.`,
+    explanationOnCorrect: positive ? `Subtracting ${bP} from both sides undoes the +${bP}.` : `Adding ${bP} to both sides undoes the -${bP}.`,
   });
   const opSym = positive ? "-" : "+";
   steps.push({
@@ -207,7 +208,7 @@ function buildTwoStep(prob: Extract<DecimalPercentProblem, { kind: "twoStep" }>,
       { text: plain(mulFraction(bAbs, fromInt(2))), tag: "flipped_the_operation" },
       { text: bP, tag: "forgot_to_apply_operation" },
     ], 2)),
-    explanationOnCorrect: "The constants are opposites resulting in 0.",
+    explanationOnCorrect: `${bP} and -${bP} are opposites, so they combine to 0.`,
   });
   steps.push({
     stepId: "combine_constant",
@@ -218,7 +219,7 @@ function buildTwoStep(prob: Extract<DecimalPercentProblem, { kind: "twoStep" }>,
       { text: plain(negFraction(newRhs)), tag: "sign_error" },
       { text: plain(addFraction(newRhs, makeFraction(1, 10))), tag: "arithmetic_slip" },
     ], 2)),
-    explanationOnCorrect: `The terms combine to ${plain(newRhs)}. The rest of the equation gets brought down unchanged.`,
+    explanationOnCorrect: `${plain(c)} ${opSym} ${bP} = ${plain(newRhs)}. The rest of the equation stays the same.`,
   });
   steps.push(...divideSteps(a, newRhs, v, "simplified", rowFor));
   return { initialRow, steps, eqColumnIndex: eqColumnIndexFor(orientation), termAlign: "right" };
@@ -324,7 +325,7 @@ function buildPercentWord(prob: PercentWordProblem, v: string): SolverInstance {
       { text: "0", isCorrect: false, misconceptionTag: "zero_for_unknown" },
       { text: "100", isCorrect: false, misconceptionTag: "misplaced_number" },
     ]),
-    explanationOnCorrect: `Use a variable, ${v}, for the number you don't know. It goes in the ${SPOT_NAME[unknownSpot].toLowerCase()}.`,
+    explanationOnCorrect: `${v} stands for the number you don't know, so it goes in the ${SPOT_NAME[unknownSpot].toLowerCase()}.`,
   });
 
   // Now it's a proportion - the Proportions skill's own steps, on this line.
@@ -344,7 +345,7 @@ function buildPercentWord(prob: PercentWordProblem, v: string): SolverInstance {
     if (/^\d+(\.\d+)?$/.test(decimalText)) {
       steps[steps.length - 1] = {
         ...last,
-        explanationOnCorrect: last.explanationOnCorrect.replace("so the answer stays a fraction:", "so first write it as a fraction:"),
+        explanationOnCorrect: last.explanationOnCorrect.replace("so it stays as", "so first write it as a fraction:"),
         rowUpdates: last.rowUpdates.map((u) => (u === finalUpdate ? { ...u, row: { ...finalRow, highlight: undefined } } : u)),
       };
       steps.push({

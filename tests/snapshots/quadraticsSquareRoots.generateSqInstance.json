@@ -57,7 +57,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting 5 from both sides."
+          "explanationOnCorrect": "Subtracting 5 from both sides undoes the +5."
         },
         {
           "stepId": "sq_cancel_constant",
@@ -116,7 +116,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "5 and -5 are opposites, so they combine to 0."
         },
         {
           "stepId": "sq_combine_constant",
@@ -163,7 +163,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 324. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "329 - 5 = 324. The rest of the equation stays the same."
         },
         {
           "stepId": "sq_eliminate_coefficient",
@@ -210,7 +210,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by 4 undoes the 4."
+          "explanationOnCorrect": "Dividing both sides by 4 clears the 4 outside of the square."
         },
         {
           "stepId": "sq_confirm_coefficient_one",
@@ -281,7 +281,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The 4 divided by itself is 1, so the square is alone."
+          "explanationOnCorrect": "4 ÷ 4 = 1, so the square is alone."
         },
         {
           "stepId": "sq_compute_value",
@@ -329,7 +329,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "324 ÷ 4 = 81. Same signs give a positive result."
+          "explanationOnCorrect": "324 ÷ 4 = 81. Same signs give a positive answer."
         },
         {
           "stepId": "sq_goal_root",
@@ -465,7 +465,7 @@
               "misconceptionTag": "forgot_negative_root"
             }
           ],
-          "explanationOnCorrect": "√81 = 9, so x - 1 can be 9 or -9 (both square to 81). It splits into two equations, one for each."
+          "explanationOnCorrect": "9 and -9 both square to 81, so it splits into two equations."
         },
         {
           "stepId": "goal_constant",
@@ -561,7 +561,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$1$ and $-1$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -602,7 +602,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to $10$. Since the coefficient of x is already 1, this is the final answer."
+          "explanationOnCorrect": "$9 + 1 = 10$. x is already alone, so that's the answer."
         },
         {
           "stepId": "goal_constant_2",
@@ -716,7 +716,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$1$ and $-1$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant_2",
@@ -757,7 +757,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-8$. Since the coefficient of x is already 1, this is the final answer."
+          "explanationOnCorrect": "$-9 + 1 = -8$. x is already alone, so that's the answer."
         }
       ],
       "eqColumnIndex": 2,
@@ -833,7 +833,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by 2 undoes the 2."
+          "explanationOnCorrect": "Dividing both sides by 2 clears the 2 outside of the square."
         },
         {
           "stepId": "sq_confirm_coefficient_one",
@@ -904,7 +904,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The 2 divided by itself is 1, so the square is alone."
+          "explanationOnCorrect": "2 ÷ 2 = 1, so the square is alone."
         },
         {
           "stepId": "sq_compute_value",
@@ -952,7 +952,7 @@
               "misconceptionTag": "forgot_final_operation"
             }
           ],
-          "explanationOnCorrect": "50 ÷ 2 = 25. Same signs give a positive result."
+          "explanationOnCorrect": "50 ÷ 2 = 25. Same signs give a positive answer."
         },
         {
           "stepId": "sq_goal_root",
@@ -1088,7 +1088,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "√25 = 5, so 2x - 5 can be 5 or -5 (both square to 25). It splits into two equations, one for each."
+          "explanationOnCorrect": "5 and -5 both square to 25, so it splits into two equations."
         },
         {
           "stepId": "goal_constant",
@@ -1184,7 +1184,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$5$ and $-5$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -1224,7 +1224,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to $10$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$5 + 5 = 10$. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -1264,7 +1264,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the $2$ in $2x$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1320,7 +1320,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -1361,7 +1361,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$10 \\div 2 = 5$. Same signs give a positive result."
+          "explanationOnCorrect": "$10 \\div 2 = 5$. Same signs give a positive answer."
         },
         {
           "stepId": "goal_constant_2",
@@ -1475,7 +1475,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$5$ and $-5$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant_2",
@@ -1515,7 +1515,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $0$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$-5 + 5 = 0$. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient_2",
@@ -1555,7 +1555,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the $2$ in $2x$."
         },
         {
           "stepId": "confirm_coefficient_one_2",
@@ -1611,7 +1611,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value_2",
@@ -1717,7 +1717,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting 2 from both sides."
+          "explanationOnCorrect": "Subtracting 2 from both sides undoes the +2."
         },
         {
           "stepId": "sq_cancel_constant",
@@ -1776,7 +1776,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "2 and -2 are opposites, so they combine to 0."
         },
         {
           "stepId": "sq_combine_constant",
@@ -1824,7 +1824,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to 25. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "27 - 2 = 25. The rest of the equation stays the same."
         },
         {
           "stepId": "sq_goal_root",
@@ -1960,7 +1960,7 @@
               "misconceptionTag": "forgot_negative_root"
             }
           ],
-          "explanationOnCorrect": "√25 = 5, so 2x - 1 can be 5 or -5 (both square to 25). It splits into two equations, one for each."
+          "explanationOnCorrect": "5 and -5 both square to 25, so it splits into two equations."
         },
         {
           "stepId": "goal_constant",
@@ -2056,7 +2056,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$1$ and $-1$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -2096,7 +2096,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $6$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$5 + 1 = 6$. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -2136,7 +2136,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the $2$ in $2x$."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -2192,7 +2192,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -2233,7 +2233,7 @@
               "misconceptionTag": "multiplied_instead"
             }
           ],
-          "explanationOnCorrect": "$6 \\div 2 = 3$. Same signs give a positive result."
+          "explanationOnCorrect": "$6 \\div 2 = 3$. Same signs give a positive answer."
         },
         {
           "stepId": "goal_constant_2",
@@ -2347,7 +2347,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$1$ and $-1$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant_2",
@@ -2387,7 +2387,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-4$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$-5 + 1 = -4$. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient_2",
@@ -2427,7 +2427,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $2$ undoes the coefficient $2$."
+          "explanationOnCorrect": "Dividing both sides by $2$ undoes the $2$ in $2x$."
         },
         {
           "stepId": "confirm_coefficient_one_2",
@@ -2483,7 +2483,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient $2$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value_2",
@@ -2524,7 +2524,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "$-4 \\div 2 = -2$. Different signs give a negative result."
+          "explanationOnCorrect": "$-4 \\div 2 = -2$. Different signs give a negative answer."
         }
       ],
       "eqColumnIndex": 2,

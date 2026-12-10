@@ -1,4 +1,5 @@
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
+import { par, productWhy } from "./whyText";
 import {
   BLANK,
   Orientation,
@@ -123,7 +124,7 @@ export function buildParenInequalitySolverInstance(
     rowUpdates: [{ slotId: "distributed", row: rowAfterFirstTerm }],
     prompt: `What is $${m} \\cdot ${nxNatural}$?`,
     choices: step1Choices,
-    explanationOnCorrect: `$${m} \\cdot ${nxNatural} = ${mnxNatural}$.`,
+    explanationOnCorrect: `${productWhy(m, n, variableSymbol)}.`,
     distributeVisual: { coefficient: `${m}`, term1: nxNatural, term2: pSigned },
   };
 
@@ -138,7 +139,7 @@ export function buildParenInequalitySolverInstance(
     rowUpdates: [{ slotId: "distributed", row: twoStep.initialRow }],
     prompt: `What is $${m} \\cdot ${p}$?`,
     choices: step2Choices,
-    explanationOnCorrect: `$${m} \\cdot ${p} = ${mp}$. The rest of the inequality gets brought down.`,
+    explanationOnCorrect: `$${m} \\cdot ${par(p)} = ${mp}$. The rest of the inequality stays the same.`,
     distributeVisual: { coefficient: `${m}`, term1: nxNatural, term2: pSigned },
   };
 

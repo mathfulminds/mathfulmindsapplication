@@ -12,6 +12,7 @@
 // equation skill - "16 = x" is not flipped to "x = 16").
 
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
+import { par, coefTerm } from "./whyText";
 import { BLANK, randInt, shuffle } from "./isolateVariableCore";
 import { makeFraction, fractionToKatex, isInteger } from "./fraction";
 
@@ -203,7 +204,7 @@ export function buildProportionInstance(prob: ProportionProblem, v: string = "x"
       { text: `Multiplying both sides by ${coef}`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
       { text: `Subtracting ${coef} from both sides`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
     ]),
-    explanationOnCorrect: `Undo multiplication by dividing both sides by ${coef}.`,
+    explanationOnCorrect: `Dividing both sides by ${coef} undoes the ${coef} in ${coefTerm(coef, v)}.`,
   });
 
   // ---------- 4. The coefficient becomes 1 ----------
@@ -224,7 +225,7 @@ export function buildProportionInstance(prob: ProportionProblem, v: string = "x"
       { text: "1", isCorrect: true, misconceptionTag: null },
       ...confirmDistractors.map((d) => ({ text: d.text, isCorrect: false, misconceptionTag: d.tag })),
     ]),
-    explanationOnCorrect: `${coef} divided by itself is 1, so ${v} is alone.`,
+    explanationOnCorrect: `${coef} ÷ ${par(coef)} = 1, so ${v} is alone.`,
   });
 
   // ---------- 5. Compute the value ----------
@@ -249,8 +250,8 @@ export function buildProportionInstance(prob: ProportionProblem, v: string = "x"
       ...computeDistractors.map((d) => ({ text: d.text, isCorrect: false, misconceptionTag: d.tag })),
     ]),
     explanationOnCorrect: isInteger(answer)
-      ? `${known} ÷ ${coef} = ${answer.num}.`
-      : `${known} ÷ ${coef} doesn't come out even, so the answer stays a fraction: ${answerPlain}.`,
+      ? `${known} ÷ ${par(coef)} = ${answer.num}.`
+      : `${known} ÷ ${par(coef)} isn't a whole number, so it stays as ${answerPlain}.`,
   });
 
   return {

@@ -1,4 +1,5 @@
 import type { SolverInstance, SolverStep, Choice, PairedGridRow, GridRow } from "./types";
+import { par, productWhy, sumWhy } from "./whyText";
 import { assembleRow, assembleRow3, BLANK, randBool, randInt, randSign, renderConstant, renderMultiplyTerm, shuffle, SIGN_GAP } from "./isolateVariableCore";
 import { buildSolverInstance as buildTwoStepInstance } from "./twoStepEquations";
 
@@ -191,7 +192,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
         misconceptionTag: eqNum === isolateEq && v === isolateVar ? null : "chose_harder_variable_to_isolate",
       }))
     ),
-    explanationOnCorrect: `The ${isolateVar} in Equation ${isolateEq} has a coefficient of ${isoCoef === 1 ? "1" : "-1"}, the simplest one to work with.`,
+    explanationOnCorrect: `${isolateVar} in Equation ${isolateEq} has a coefficient of ${isoCoef === 1 ? "1" : "-1"}, the easiest to work with.`,
   };
 
   // --- Step 2a: move the other term to the other side ---
@@ -234,7 +235,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
       { text: `${moveDirection === "Subtract" ? "Adding" : "Subtracting"} $${moveTermText}$ ${moveWord === "from" ? "to" : "from"} both sides`, tag: "flipped_the_operation" },
       { text: `Dividing both sides by $${Math.abs(otherCoefInIsolateEq)}$`, tag: "targets_wrong_term_first" },
     ]),
-    explanationOnCorrect: `${moveDirection}ing $${moveTermText}$ ${moveWord.replace("to", "on")} both sides gets the $${isolateVar}$-term alone.`,
+    explanationOnCorrect: `${moveDirection}ing $${moveTermText}$ ${moveWord} both sides undoes the $${moveDirection === "Subtract" ? "+" : "-"}${moveTermText}$.`,
   };
 
   // --- Step 2b: divide by the coefficient (always +-1, but always asked) ---
@@ -270,7 +271,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
       { text: `2`, tag: "arithmetic_slip" },
     ]),
     // (each part divided out, written in full: the sign change is easy to miss)
-    explanationOnCorrect: `Dividing by $${isoCoef}$ ${isoCoef === 1 ? "leaves every part the same" : "changes the sign of every part"}: $${renderMultiplyTerm(isoCoef, isolateVar)} \\div (${isoCoef}) = ${isolateVar}$, $${isolateEqRHS} \\div (${isoCoef}) = ${isolateEqRHS * isoCoef}$, and $${renderMultiplyTerm(-otherCoefInIsolateEq, remainingVar)} \\div (${isoCoef}) = ${renderMultiplyTerm(-otherCoefInIsolateEq * isoCoef, remainingVar)}$.`,
+    explanationOnCorrect: `Dividing by $${isoCoef}$ ${isoCoef === 1 ? "leaves every part the same" : "flips every sign"}: $${renderMultiplyTerm(isoCoef, isolateVar)} \\div (${isoCoef}) = ${isolateVar}$, $${isolateEqRHS} \\div (${isoCoef}) = ${isolateEqRHS * isoCoef}$, and $${renderMultiplyTerm(-otherCoefInIsolateEq, remainingVar)} \\div (${isoCoef}) = ${renderMultiplyTerm(-otherCoefInIsolateEq * isoCoef, remainingVar)}$.`,
   };
 
   // --- Step 2c: simplify the fraction form - a genuine step, not revealed for free ---
@@ -352,7 +353,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
     ]
       .sort((a, b) => a.eqNum - b.eqNum || (a.varName === b.varName ? 0 : a.varName === "x" ? -1 : 1))
       .map((o) => ({ text: `Equation ${o.eqNum}, in place of $${o.varName}$`, isCorrect: o.isCorrect, misconceptionTag: o.misconceptionTag })),
-    explanationOnCorrect: `Substituting into Equation ${otherEqNum} (not the equation you rearranged) gives one equation in a single variable.`,
+    explanationOnCorrect: `Substituting into Equation ${otherEqNum} leaves an equation with only $${remainingVar}$.`,
   };
 
   // --- Steps 4-5: distribute the multiplier into the substituted expression ---
@@ -386,7 +387,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
       { text: `${distributedConst + multiplierCoef}`, tag: "arithmetic_slip" },
       { text: `${distributedConst - multiplierCoef}`, tag: "arithmetic_slip" },
     ]),
-    explanationOnCorrect: `$${multiplierCoef} \\cdot ${isoTerm1} = ${distributedConst}$.`,
+    explanationOnCorrect: `$${multiplierCoef} \\cdot ${par(isoTerm1)} = ${distributedConst}$.`,
     distributeVisual: {
       // (a sign in front gets the same space after it as in the lines below)
       coefficient: isolateVar === "y" ? `${multiplierCoef >= 0 ? "+" : "-"}\\:${Math.abs(multiplierCoef)}` : `${multiplierCoef}`,
@@ -418,10 +419,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
       { text: `$${renderMultiplyTerm(-distributedVarCoef, remainingVar)}$`, tag: "sign_error" },
       { text: `$${renderMultiplyTerm(isoTerm2Coef, remainingVar)}$`, tag: "forgot_to_multiply_term" },
     ]),
-    explanationOnCorrect: `$${multiplierCoef} \\cdot ${isoTerm2Text} = ${renderMultiplyTerm(
-      distributedVarCoef,
-      remainingVar
-    )}$, and the rest of the equation's parts, $${keptTermNatural}$, $=$, and $${otherRHS}$, get brought down unchanged.`,
+    explanationOnCorrect: `${productWhy(multiplierCoef, isoTerm2Coef, remainingVar)}. The rest of the equation stays the same.`,
   };
 
   // --- Steps 6-8: solve the resulting two-step equation (reused from twoStepEquations.ts) ---
@@ -478,7 +476,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
       { text: `$${renderMultiplyTerm(-combinedVarCoef, remainingVar)}$`, tag: "sign_error" },
       { text: `$${renderMultiplyTerm(keptCoef - distributedVarCoef, remainingVar)}$`, tag: "wrong_operation_choice" },
     ]),
-    explanationOnCorrect: `$${likeTermsText} = ${renderMultiplyTerm(combinedVarCoef, remainingVar)}$.`,
+    explanationOnCorrect: (isolateVar === "y" ? sumWhy(keptCoef, distributedVarCoef < 0 ? "-" : "+", Math.abs(distributedVarCoef), remainingVar) : sumWhy(distributedVarCoef, keptCoef < 0 ? "-" : "+", Math.abs(keptCoef), remainingVar)),
   };
 
   // The divide's Why names each part being divided (not the results: the
@@ -517,7 +515,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
       { text: `Equation ${otherEqNum} (the one you just solved)`, isCorrect: false, misconceptionTag: "substituted_into_wrong_equation" },
       { text: `The original Equation ${isolateEq} (before it was rearranged)`, isCorrect: false, misconceptionTag: "used_unsimplified_form" },
     ]),
-    explanationOnCorrect: `Substituting into that equation gives $${isolateVar}$ directly.`,
+    explanationOnCorrect: `$${isolateVar}$ is already alone in that equation.`,
   };
   const backSubIntermediateRow: GridRow = {
     cells: loneRow(isolateVar, "=", `${isoTerm1Text} ${backSubComputed >= 0 ? "+" : "-"} ${Math.abs(backSubComputed)}`),
@@ -533,7 +531,7 @@ export function buildSubstitutionSolverInstance(inst: SubstitutionInstance): Sol
       // isoTerm2Coef + remainingValue equals their product (2 + 2 = 2 x 2).
       { text: `${backSubComputed + 1}`, tag: "arithmetic_slip" },
     ]),
-    explanationOnCorrect: `$${isoTerm2Coef} \\cdot ${remainingValue} = ${backSubComputed}$.`,
+    explanationOnCorrect: `$${isoTerm2Coef} \\cdot ${par(remainingValue)} = ${backSubComputed}$.`,
   };
 
   // The second answer, in bold red.

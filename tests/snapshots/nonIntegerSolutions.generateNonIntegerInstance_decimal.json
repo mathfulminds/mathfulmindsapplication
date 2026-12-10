@@ -44,7 +44,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo subtraction by adding \u000313\u0004 to both sides."
+          "explanationOnCorrect": "Adding \u000313\u0004 to both sides undoes the -\u000313\u0004."
         },
         {
           "stepId": "cancel_constant",
@@ -90,7 +90,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "\u000313\u0004 and -\u000313\u0004 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -125,7 +125,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to \u00031.5\u0004. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "\u0003-11.5\u0004 + \u000313\u0004 = \u00031.5\u0004. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -160,7 +160,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by -12."
+          "explanationOnCorrect": "Dividing both sides by -12 undoes the -12 in -12x."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -206,7 +206,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The coefficient -12 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "-12 ÷ (-12) = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -294,7 +294,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting \u000316\u0004 from both sides."
+          "explanationOnCorrect": "Subtracting \u000316\u0004 from both sides undoes the +\u000316\u0004."
         },
         {
           "stepId": "cancel_constant",
@@ -340,7 +340,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "\u000316\u0004 and -\u000316\u0004 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -375,7 +375,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to \u0003-13.\u000109\u0002\u0004. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "\u00032.\u000190\u0002\u0004 - \u000316\u0004 = \u0003-13.\u000109\u0002\u0004. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -410,7 +410,7 @@
               "misconceptionTag": "targets_wrong_term_first"
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by 8."
+          "explanationOnCorrect": "Dividing both sides by 8 undoes the 8 in 8x."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -456,7 +456,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient 8 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "8 ÷ 8 = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -544,7 +544,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting \u000310\u0004 from both sides."
+          "explanationOnCorrect": "Subtracting \u000310\u0004 from both sides undoes the +\u000310\u0004."
         },
         {
           "stepId": "cancel_constant",
@@ -590,7 +590,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "\u000310\u0004 and -\u000310\u0004 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -625,7 +625,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to \u0003-0.\u00014\u0002\u0004. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "\u00039.\u00015\u0002\u0004 - \u000310\u0004 = \u0003-0.\u00014\u0002\u0004. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -660,7 +660,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by -2."
+          "explanationOnCorrect": "Dividing both sides by -2 undoes the -2 in -2x."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -706,7 +706,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient -2 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "-2 ÷ (-2) = 1, so x is alone."
         },
         {
           "stepId": "compute_value",

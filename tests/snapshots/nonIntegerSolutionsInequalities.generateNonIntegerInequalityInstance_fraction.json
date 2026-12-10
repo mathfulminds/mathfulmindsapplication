@@ -54,7 +54,7 @@
               "misconceptionTag": "multiplies_by_reciprocal_of_denominator"
             }
           ],
-          "explanationOnCorrect": "Multiplying by $2$ undoes the denominator. Multiply every term on both sides of the inequality by $2$."
+          "explanationOnCorrect": "Multiplying every term by $2$ clears the denominator."
         },
         {
           "stepId": "sign_flip_check_lcd",
@@ -85,7 +85,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$2$ is positive, so multiplying both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "$2$ is positive, so the symbol stays the same."
         },
         {
           "stepId": "clear_left_0",
@@ -356,7 +356,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$26$ and $-26$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -392,7 +392,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $3$. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "$-23 + 26 = 3$. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -428,7 +428,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $-24$ undoes the coefficient $-24$."
+          "explanationOnCorrect": "Dividing both sides by $-24$ undoes the $-24$ in $-24x$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -459,7 +459,7 @@
               "misconceptionTag": "forgot_to_flip_sign"
             }
           ],
-          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number ($-24$) flips the inequality symbol."
+          "explanationOnCorrect": "Dividing by a negative number ($-24$) flips the symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -507,7 +507,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "The coefficient $-24$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$-24 \\div (-24) = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -543,7 +543,7 @@
               "misconceptionTag": "multiplied_instead"
             }
           ],
-          "explanationOnCorrect": "$3 \\div (-24) = -\\dfrac{1}{8}$. Different signs give a negative result."
+          "explanationOnCorrect": "$3 \\div (-24) = -\\dfrac{1}{8}$. Different signs give a negative answer."
         },
         {
           "stepId": "canonicalize_orientation",
@@ -575,7 +575,7 @@
               "misconceptionTag": "forgot_symbol_flips_on_side_swap"
             }
           ],
-          "explanationOnCorrect": "Swapping the sides flips the symbol: $-\\dfrac{1}{8} < x$ becomes $x > -\\dfrac{1}{8}$."
+          "explanationOnCorrect": "Swapping sides flips the symbol: $-\\dfrac{1}{8} < x$ becomes $x > -\\dfrac{1}{8}$."
         },
         {
           "stepId": "graph_solution",
@@ -667,7 +667,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "Multiplying by $11$ undoes the denominator. Multiply every term on both sides of the inequality by $11$."
+          "explanationOnCorrect": "Multiplying every term by $11$ clears the denominator."
         },
         {
           "stepId": "sign_flip_check_lcd",
@@ -698,7 +698,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$11$ is positive, so multiplying both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "$11$ is positive, so the symbol stays the same."
         },
         {
           "stepId": "clear_left_0",
@@ -1017,7 +1017,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$176$ and $-176$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -1053,7 +1053,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-144$. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "$32 - 176 = -144$. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -1089,7 +1089,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $88$ undoes the coefficient $88$."
+          "explanationOnCorrect": "Dividing both sides by $88$ undoes the $88$ in $88x$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -1120,7 +1120,7 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "$88$ is positive, so dividing both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "$88$ is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1168,7 +1168,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $88$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$88 \\div 88 = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -1205,7 +1205,7 @@
               "misconceptionTag": "multiplied_instead"
             }
           ],
-          "explanationOnCorrect": "$-144 \\div 88 = -\\dfrac{18}{11}$. It doesn't divide evenly, so the answer stays a fraction. Different signs give a negative result."
+          "explanationOnCorrect": "$-144 \\div 88 = -\\dfrac{18}{11}$. It doesn't divide evenly, so the answer stays a fraction. Different signs give a negative answer."
         },
         {
           "stepId": "graph_solution",
@@ -1297,7 +1297,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Multiplying by $9$ undoes the denominator. Multiply every term on both sides of the inequality by $9$."
+          "explanationOnCorrect": "Multiplying every term by $9$ clears the denominator."
         },
         {
           "stepId": "sign_flip_check_lcd",
@@ -1328,7 +1328,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$9$ is positive, so multiplying both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "$9$ is positive, so the symbol stays the same."
         },
         {
           "stepId": "clear_left_0",
@@ -1599,7 +1599,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$90$ and $-90$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -1635,7 +1635,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-4$. The rest of the inequality gets brought down unchanged."
+          "explanationOnCorrect": "$86 - 90 = -4$. The rest of the inequality stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -1671,7 +1671,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by $-18$ undoes the coefficient $-18$."
+          "explanationOnCorrect": "Dividing both sides by $-18$ undoes the $-18$ in $-18x$."
         },
         {
           "stepId": "sign_flip_check_coefficient",
@@ -1702,7 +1702,7 @@
               "misconceptionTag": "forgot_to_flip_sign"
             }
           ],
-          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number ($-18$) flips the inequality symbol."
+          "explanationOnCorrect": "Dividing by a negative number ($-18$) flips the symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -1750,7 +1750,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient $-18$ divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "$-18 \\div (-18) = 1$, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -1786,7 +1786,7 @@
               "misconceptionTag": "multiplied_instead"
             }
           ],
-          "explanationOnCorrect": "$-4 \\div (-18) = \\dfrac{2}{9}$. It doesn't divide evenly, so the answer stays a fraction. Same signs give a positive result."
+          "explanationOnCorrect": "$-4 \\div (-18) = \\dfrac{2}{9}$. It doesn't divide evenly, so the answer stays a fraction. Same signs give a positive answer."
         },
         {
           "stepId": "canonicalize_orientation",
@@ -1818,7 +1818,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Swapping the sides flips the symbol: $\\dfrac{2}{9} > x$ becomes $x < \\dfrac{2}{9}$."
+          "explanationOnCorrect": "Swapping sides flips the symbol: $\\dfrac{2}{9} > x$ becomes $x < \\dfrac{2}{9}$."
         },
         {
           "stepId": "graph_solution",

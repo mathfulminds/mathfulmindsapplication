@@ -106,7 +106,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The 7x terms are opposites resulting in 0 on both sides, so the variable disappears completely."
+          "explanationOnCorrect": "7x and -7x are opposites, so they combine to 0 on both sides. x is gone."
         },
         {
           "stepId": "interpret_result",
@@ -253,7 +253,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The 7x terms are opposites resulting in 0 on both sides, so the variable disappears completely."
+          "explanationOnCorrect": "7x and -7x are opposites, so they combine to 0 on both sides. x is gone."
         },
         {
           "stepId": "interpret_result",
@@ -400,7 +400,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The 7x terms are opposites resulting in 0 on both sides, so the variable disappears completely."
+          "explanationOnCorrect": "7x and -7x are opposites, so they combine to 0 on both sides. x is gone."
         },
         {
           "stepId": "interpret_result",

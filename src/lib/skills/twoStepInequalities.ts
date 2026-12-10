@@ -1,4 +1,5 @@
 import { flipQuestion } from "./inequalityCore";
+import { par, coefTerm } from "./whyText";
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
 import {
   BLANK,
@@ -196,8 +197,8 @@ export function buildSolverInstance(
     prompt: `What undoes ${signedWord(b)}?`,
     choices: shuffle(stepAChoices),
     explanationOnCorrect: constantIsPositive
-      ? `Undo addition by subtracting ${absB} from both sides.`
-      : `Undo subtraction by adding ${absB} to both sides.`,
+      ? `Subtracting ${absB} from both sides undoes the +${absB}.`
+      : `Adding ${absB} to both sides undoes the -${absB}.`,
   };
 
   const cancelConstDistractors = dedupNumeric("0", [
@@ -219,7 +220,7 @@ export function buildSolverInstance(
       { text: cancelConstDistractors[0].text, isCorrect: false, misconceptionTag: cancelConstDistractors[0].tag },
       { text: cancelConstDistractors[1].text, isCorrect: false, misconceptionTag: cancelConstDistractors[1].tag },
     ]),
-    explanationOnCorrect: "The constants are opposites resulting in 0.",
+    explanationOnCorrect: `${absB} and -${absB} are opposites, so they combine to 0.`,
   };
 
   const combineConstDistractors = dedupNumeric(`${newRhs}`, [
@@ -236,7 +237,7 @@ export function buildSolverInstance(
       { text: combineConstDistractors[0].text, isCorrect: false, misconceptionTag: combineConstDistractors[0].tag },
       { text: combineConstDistractors[1].text, isCorrect: false, misconceptionTag: combineConstDistractors[1].tag },
     ]),
-    explanationOnCorrect: `The terms combine to ${newRhs}. The rest of the inequality gets brought down unchanged.`,
+    explanationOnCorrect: `${rhs} ${constOpSym} ${absB} = ${newRhs}. The rest of the inequality stays the same.`,
   };
 
   const stepAFlip: SolverStep = {
@@ -316,7 +317,7 @@ export function buildSolverInstance(
               misconceptionTag: "confuses_additive_and_multiplicative_inverse",
             },
           ];
-    stepBExplanation = `Undo multiplication by dividing both sides by ${a}.`;
+    stepBExplanation = `Dividing both sides by ${a} undoes the ${a} in ${coefTerm(a, variableSymbol)}.`;
   } else {
     opWord = "multiplying";
 
@@ -371,7 +372,7 @@ export function buildSolverInstance(
               misconceptionTag: "confuses_additive_and_multiplicative_inverse",
             },
           ];
-    stepBExplanation = `Undo division by multiplying both sides by ${a}.`;
+    stepBExplanation = `Multiplying both sides by ${a} undoes the ÷ ${par(a)}.`;
   }
 
   const stepB: SolverStep = {
@@ -408,7 +409,7 @@ export function buildSolverInstance(
   let coeffConfirmDistractorCandidates: { text: string; tag: string }[];
   if (form === "multiply") {
     coeffConfirmPrompt = `What is ${a} \u00f7 ${a}?`;
-    coeffConfirmExplanation = `The coefficient ${a} divided by itself is 1, so the variable is alone.`;
+    coeffConfirmExplanation = `${a} ÷ ${par(a)} = 1, so ${variableSymbol} is alone.`;
     coeffConfirmDistractorCandidates = [
       { text: `${a}`, tag: "forgot_to_apply_operation" },
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
@@ -416,7 +417,7 @@ export function buildSolverInstance(
     ];
   } else {
     coeffConfirmPrompt = `What is ${a} multiplied by $\\dfrac{1}{${a}}$?`;
-    coeffConfirmExplanation = `${a} and $\\dfrac{1}{${a}}$ are reciprocals, so ${a} · $\\dfrac{1}{${a}}$ equals 1, so the variable is alone.`;
+    coeffConfirmExplanation = `${a} · $\\dfrac{1}{${a}}$ = 1, so ${variableSymbol} is alone.`;
     coeffConfirmDistractorCandidates = [
       { text: `${a}`, tag: "forgot_to_apply_operation" },
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
@@ -464,8 +465,8 @@ export function buildSolverInstance(
       },
     ]),
     explanationOnCorrect: willFlip
-      ? `Multiplying or dividing both sides by a negative number (${a}) flips the inequality symbol.`
-      : `${a} is positive, so ${opWord} both sides by it does not flip the inequality symbol.`,
+      ? `${opWord[0].toUpperCase()}${opWord.slice(1)} by a negative number (${a}) flips the symbol.`
+      : `${a} is positive, so the symbol stays the same.`,
   };
 
   // --- Step C: compute the resulting value ---
@@ -501,8 +502,8 @@ export function buildSolverInstance(
     prompt: `${newRhs} ${opSymbol} ${a} = ? What number completes the inequality?`,
     choices: shuffle(stepCChoices),
     explanationOnCorrect: sameSign
-      ? `${newRhs} ${opSymbol} ${a} = ${boundary}. Same signs give a positive result.`
-      : `${newRhs} ${opSymbol} ${a} = ${boundary}. Different signs give a negative result.`,
+      ? `${newRhs} ${opSymbol} ${par(a)} = ${boundary}. Same signs give a positive answer.`
+      : `${newRhs} ${opSymbol} ${par(a)} = ${boundary}. Different signs give a negative answer.`,
   };
 
   const steps: SolverStep[] = [

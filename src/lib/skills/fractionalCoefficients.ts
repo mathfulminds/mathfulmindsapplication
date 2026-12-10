@@ -1,4 +1,5 @@
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
+import { par } from "./whyText";
 import {
   BLANK,
   Orientation,
@@ -189,8 +190,8 @@ export function buildFractionSolverInstance(
     prompt: `What undoes ${signedWord(b)}?`,
     choices: shuffle(stepAChoices),
     explanationOnCorrect: constantIsPositive
-      ? `Undo addition by subtracting ${absB} from both sides.`
-      : `Undo subtraction by adding ${absB} to both sides.`,
+      ? `Subtracting ${absB} from both sides undoes the +${absB}.`
+      : `Adding ${absB} to both sides undoes the -${absB}.`,
   };
 
   const cancelConstDistractors = dedupNumeric("0", [
@@ -209,7 +210,7 @@ export function buildFractionSolverInstance(
       { text: cancelConstDistractors[0].text, isCorrect: false, misconceptionTag: cancelConstDistractors[0].tag },
       { text: cancelConstDistractors[1].text, isCorrect: false, misconceptionTag: cancelConstDistractors[1].tag },
     ]),
-    explanationOnCorrect: "The constants are opposites resulting in 0.",
+    explanationOnCorrect: `${absB} and -${absB} are opposites, so they combine to 0.`,
   };
 
   const combineConstDistractors = dedupNumeric(`${simplifiedRhs}`, [
@@ -226,7 +227,7 @@ export function buildFractionSolverInstance(
       { text: combineConstDistractors[0].text, isCorrect: false, misconceptionTag: combineConstDistractors[0].tag },
       { text: combineConstDistractors[1].text, isCorrect: false, misconceptionTag: combineConstDistractors[1].tag },
     ]),
-    explanationOnCorrect: `The terms combine to ${simplifiedRhs}. The rest of the equation gets brought down unchanged.`,
+    explanationOnCorrect: `${rhs} ${constOpSym} ${absB} = ${simplifiedRhs}. The rest of the equation stays the same.`,
   };
 
   // ---- Step B choices: the reciprocal technique itself ----
@@ -258,7 +259,7 @@ export function buildFractionSolverInstance(
     rowUpdates: [{ slotId: "simplified", row: reciprocalRow }],
     prompt: `What operation gets ${variableSymbol} alone when its coefficient is ${coefficientKatex}?`,
     choices: shuffle(stepBChoices),
-    explanationOnCorrect: `Multiplying both sides by the reciprocal, ${reciprocalKatex}, since a fraction times its reciprocal equals 1.`,
+    explanationOnCorrect: `Multiplying both sides by ${reciprocalKatex} clears the fraction, since ${coefficientKatex} · ${par(reciprocalKatex)} = 1.`,
   };
 
   // ---------- Confirm the coefficient becomes 1 ----------
@@ -276,7 +277,7 @@ export function buildFractionSolverInstance(
       { text: confirmDistractors[0].text, isCorrect: false, misconceptionTag: confirmDistractors[0].tag },
       { text: confirmDistractors[1].text, isCorrect: false, misconceptionTag: confirmDistractors[1].tag },
     ]),
-    explanationOnCorrect: `${coefficientKatex} and ${reciprocalKatex} are reciprocals, so ${coefficientKatex} · ${reciprocalKatex} equals 1, so the variable is alone.`,
+    explanationOnCorrect: `${coefficientKatex} · ${par(reciprocalKatex)} = 1, so ${variableSymbol} is alone.`,
   };
 
   // ---- Step C: compute the final value ----

@@ -32,7 +32,7 @@
               "misconceptionTag": "picks_wrong_term"
             }
           ],
-          "explanationOnCorrect": "$2x$ has the $x$."
+          "explanationOnCorrect": "$2x$ is the term with $x$."
         },
         {
           "stepId": "goal_move_term",
@@ -67,7 +67,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting $3y$ from both sides."
+          "explanationOnCorrect": "Subtracting $3y$ from both sides undoes the $+3y$."
         },
         {
           "stepId": "cancel_term",
@@ -113,7 +113,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The $3y$ terms are opposites resulting in 0."
+          "explanationOnCorrect": "$3y$ and $-3y$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_side",
@@ -148,7 +148,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "$12$ and $3y$ aren't like terms, so they can't be combined. The right side is $12 - 3y$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$12$ and $3y$ aren't like terms, so the right side stays $12 - 3y$."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -229,7 +229,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Anything divided by itself is 1, so $x$ is alone."
+          "explanationOnCorrect": "$2 \\div 2 = 1$, so $x$ is alone."
         },
         {
           "stepId": "compute_value",
@@ -273,7 +273,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$x$ is equal to the whole right side divided by $2$: $\\dfrac{12 - 3y}{2}$."
+          "explanationOnCorrect": "The whole right side is divided by $2$: $\\dfrac{12 - 3y}{2}$."
         }
       ],
       "eqColumnIndex": 2,
@@ -315,7 +315,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$6x$ has the $x$."
+          "explanationOnCorrect": "$6x$ is the term with $x$."
         },
         {
           "stepId": "goal_move_term",
@@ -350,7 +350,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo addition by subtracting $3y$ from both sides."
+          "explanationOnCorrect": "Subtracting $3y$ from both sides undoes the $+3y$."
         },
         {
           "stepId": "cancel_term",
@@ -396,7 +396,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The $3y$ terms are opposites resulting in 0."
+          "explanationOnCorrect": "$3y$ and $-3y$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_side",
@@ -431,7 +431,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "$9$ and $3y$ aren't like terms, so they can't be combined. The right side is $9 - 3y$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$9$ and $3y$ aren't like terms, so the right side stays $9 - 3y$."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -512,7 +512,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "Anything divided by itself is 1, so $x$ is alone."
+          "explanationOnCorrect": "$6 \\div 6 = 1$, so $x$ is alone."
         },
         {
           "stepId": "compute_value",
@@ -556,7 +556,7 @@
               "misconceptionTag": "divides_only_one_term"
             }
           ],
-          "explanationOnCorrect": "$x$ is equal to the whole right side divided by $6$: $\\dfrac{9 - 3y}{6}$."
+          "explanationOnCorrect": "The whole right side is divided by $6$: $\\dfrac{9 - 3y}{6}$."
         }
       ],
       "eqColumnIndex": 2,
@@ -598,7 +598,7 @@
               "misconceptionTag": "picks_wrong_term"
             }
           ],
-          "explanationOnCorrect": "$4x$ has the $x$."
+          "explanationOnCorrect": "$4x$ is the term with $x$."
         },
         {
           "stepId": "goal_move_term",
@@ -633,7 +633,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo subtraction by adding $2y$ to both sides."
+          "explanationOnCorrect": "Adding $2y$ to both sides undoes the $-2y$."
         },
         {
           "stepId": "cancel_term",
@@ -679,7 +679,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The $2y$ terms are opposites resulting in 0."
+          "explanationOnCorrect": "$2y$ and $-2y$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_side",
@@ -714,7 +714,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$8$ and $2y$ aren't like terms, so they can't be combined. The right side is $8 + 2y$. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "$8$ and $2y$ aren't like terms, so the right side stays $8 + 2y$."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -795,7 +795,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "Anything divided by itself is 1, so $x$ is alone."
+          "explanationOnCorrect": "$4 \\div 4 = 1$, so $x$ is alone."
         },
         {
           "stepId": "compute_value",
@@ -839,7 +839,7 @@
               "misconceptionTag": "flips_the_division"
             }
           ],
-          "explanationOnCorrect": "$x$ is equal to the whole right side divided by $4$: $\\dfrac{8 + 2y}{4}$."
+          "explanationOnCorrect": "The whole right side is divided by $4$: $\\dfrac{8 + 2y}{4}$."
         }
       ],
       "eqColumnIndex": 2,

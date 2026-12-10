@@ -168,7 +168,7 @@ export function buildPowerInstance(p: PowerProblem, v: string = "x"): SolverInst
             misconceptionTag: "thinks_square_can_be_negative",
           },
         ]),
-        explanationOnCorrect: `A positive times a positive and a negative times a negative are both positive, so no real number squared gives ${$(vTex)}. There is no real solution.`,
+        explanationOnCorrect: `No real number squared is negative, so there is no real solution.`,
       });
     } else if (value.num === 0) {
       steps.push({
@@ -176,7 +176,7 @@ export function buildPowerInstance(p: PowerProblem, v: string = "x"): SolverInst
         rowUpdates: [{ slotId: "root_answer", row: line(v, "0", "success") }],
         prompt: `What is ${$(root("0"))}?`,
         choices: dedup("0", [{ text: $("\\pm 1"), tag: "arithmetic_slip" }, { text: "1", tag: "arithmetic_slip" }]),
-        explanationOnCorrect: `${$("0 \\cdot 0 = 0")}, and 0 is the only number that works (0 is neither positive nor negative), so ${$(`${v} = 0`)}.`,
+        explanationOnCorrect: `${$("0 \\cdot 0 = 0")}, and only 0 works, so ${$(`${v} = 0`)}.`,
       });
     } else {
       const r = fracRoot(value, 2);

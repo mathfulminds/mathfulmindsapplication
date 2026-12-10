@@ -44,7 +44,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "Undo subtraction by adding 20 to both sides."
+          "explanationOnCorrect": "Adding 20 to both sides undoes the -20."
         },
         {
           "stepId": "cancel_constant",
@@ -90,7 +90,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "20 and -20 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -125,7 +125,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to 2. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-18 + 20 = 2. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -160,7 +160,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo division by multiplying both sides by 4."
+          "explanationOnCorrect": "Multiplying both sides by 4 undoes the ÷ 4."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -206,7 +206,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "4 and $\\dfrac{1}{4}$ are reciprocals, so 4 · $\\dfrac{1}{4}$ equals 1, so the variable is alone."
+          "explanationOnCorrect": "4 · $\\dfrac{1}{4}$ = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -242,7 +242,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "2 · 4 = 8. Same signs give a positive result."
+          "explanationOnCorrect": "2 · 4 = 8. Same signs give a positive answer."
         }
       ],
       "eqColumnIndex": 2,
@@ -294,7 +294,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "Undo subtraction by adding 11 to both sides."
+          "explanationOnCorrect": "Adding 11 to both sides undoes the -11."
         },
         {
           "stepId": "cancel_constant",
@@ -340,7 +340,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "11 and -11 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -375,7 +375,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -3. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-14 + 11 = -3. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -410,7 +410,7 @@
               "misconceptionTag": "targets_wrong_term_first"
             }
           ],
-          "explanationOnCorrect": "Undo division by multiplying both sides by 7."
+          "explanationOnCorrect": "Multiplying both sides by 7 undoes the ÷ 7."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -456,7 +456,7 @@
               "misconceptionTag": "confuses_division_with_subtraction_pattern"
             }
           ],
-          "explanationOnCorrect": "7 and $\\dfrac{1}{7}$ are reciprocals, so 7 · $\\dfrac{1}{7}$ equals 1, so the variable is alone."
+          "explanationOnCorrect": "7 · $\\dfrac{1}{7}$ = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -492,7 +492,7 @@
               "misconceptionTag": "forgot_final_operation"
             }
           ],
-          "explanationOnCorrect": "-3 · 7 = -21. Different signs give a negative result."
+          "explanationOnCorrect": "-3 · 7 = -21. Different signs give a negative answer."
         }
       ],
       "eqColumnIndex": 2,
@@ -544,7 +544,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo subtraction by adding 2 to both sides."
+          "explanationOnCorrect": "Adding 2 to both sides undoes the -2."
         },
         {
           "stepId": "cancel_constant",
@@ -590,7 +590,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "2 and -2 are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -625,7 +625,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "The terms combine to -6. The rest of the equation gets brought down unchanged."
+          "explanationOnCorrect": "-8 + 2 = -6. The rest of the equation stays the same."
         },
         {
           "stepId": "eliminate_coefficient",
@@ -660,7 +660,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo division by multiplying both sides by 5."
+          "explanationOnCorrect": "Multiplying both sides by 5 undoes the ÷ 5."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -706,7 +706,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "5 and $\\dfrac{1}{5}$ are reciprocals, so 5 · $\\dfrac{1}{5}$ equals 1, so the variable is alone."
+          "explanationOnCorrect": "5 · $\\dfrac{1}{5}$ = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -742,7 +742,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "-6 · 5 = -30. Different signs give a negative result."
+          "explanationOnCorrect": "-6 · 5 = -30. Different signs give a negative answer."
         }
       ],
       "eqColumnIndex": 2,

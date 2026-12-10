@@ -12,6 +12,7 @@
 //      same layout as Compound Inequalities).
 
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
+import { par } from "./whyText";
 import { BLANK, randBool, randInt, renderConstant, renderMultiplyTerm, shuffle, divNumerator } from "./isolateVariableCore";
 import type { ComparisonSymbol } from "./inequalityCore";
 import {
@@ -78,7 +79,7 @@ export function buildAbsInstance(p: AbsProblem, x: string = "x"): SolverInstance
       rowUpdates: [{ slotId: "abs_annotation", row: notes(cTex, cTex) }],
       prompt: `First, get the absolute value alone. What undoes the ${b >= 0 ? "+" : ""}${b}?`,
       choices: goalChoices(b, "both sides", "the absolute value side only"),
-      explanationOnCorrect: b >= 0 ? `Undo addition by subtracting ${b} from both sides.` : `Undo subtraction by adding ${-b} to both sides.`,
+      explanationOnCorrect: b >= 0 ? `Subtracting ${b} from both sides undoes the +${b}.` : `Adding ${-b} to both sides undoes the -${-b}.`,
     });
     const cs = cancelStep(b, [
       { slotId: "__initial__", row: { ...initialRow, cells: initialRow.cells.map((x2, i) => (i === 1 ? `MARKEDTERM:${x2}` : x2)) } },
@@ -92,7 +93,7 @@ export function buildAbsInstance(p: AbsProblem, x: string = "x"): SolverInstance
       rowUpdates: [{ slotId: "abs_simplified", row: line(renderMultiplyTerm(a, absTex), BLANK, `${c - b}`, REL(EQ)) }],
       prompt: cp.prompt,
       choices: cp.choices,
-      explanationOnCorrect: `The terms combine to ${c - b}. The rest of the equation gets brought down unchanged.`,
+      explanationOnCorrect: `${cp.prompt.replace(/^What is |\?$/g, "")} = ${c - b}. The rest of the equation stays the same.`,
     });
     curSlot = "abs_simplified";
   }
@@ -107,14 +108,14 @@ export function buildAbsInstance(p: AbsProblem, x: string = "x"): SolverInstance
       rowUpdates: [{ slotId: divSlot, row: divLine(false) }],
       prompt: `${b === 0 ? "First, get the absolute value alone. " : ""}What undoes multiplying ${absText} by ${a}?`,
       choices: divideChoices(a, "both sides", b),
-      explanationOnCorrect: `Dividing both sides by ${a} undoes the ${a}.`,
+      explanationOnCorrect: `Dividing both sides by ${a} clears the ${a} outside of the absolute value.`,
     });
     const co = coefficientOneStep(a, [
       { slotId: divSlot, row: divLine(true) },
       { slotId: "abs_isolated", row: line(absTex, BLANK, BLANK) },
     ]);
     co.stepId = "abs_confirm_coefficient_one";
-    co.explanationOnCorrect = `The ${a} divided by itself is 1, so the absolute value is alone.`;
+    co.explanationOnCorrect = `${a} ÷ ${par(a)} = 1, so the absolute value is alone.`;
     steps.push(co);
     const cv = computeStep("abs_compute_value", flat, a, [{ slotId: "abs_isolated", row: line(absTex, BLANK, `${k}`) }], "", `What is ${absText} equal to?`);
     steps.push(cv);
@@ -131,7 +132,7 @@ export function buildAbsInstance(p: AbsProblem, x: string = "x"): SolverInstance
         { text: `Yes, ${innerText(m, n, x)} = ${k}`, isCorrect: false, misconceptionTag: "thinks_absolute_value_can_be_negative" },
         { text: `Yes, ${innerText(m, n, x)} = ${-k}`, isCorrect: false, misconceptionTag: "drops_the_sign" },
       ]),
-      explanationOnCorrect: `Absolute value is distance from 0, and a distance can't be negative. So nothing makes ${absText} = ${k}: there's no solution.`,
+      explanationOnCorrect: `Absolute value is a distance which is always positive, so it can't be ${k}. There's no solution.`,
     });
     return { initialRow, steps, eqColumnIndex: e, columnCount: 9, termAlign: "right", alignColumns: true };
   }

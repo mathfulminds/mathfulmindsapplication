@@ -93,7 +93,7 @@
               "misconceptionTag": "wrong_factor_pair"
             }
           ],
-          "explanationOnCorrect": "1 and 9 are 8 apart, so with one of them negative they can add to 8. The two blanks are for these numbers.",
+          "explanationOnCorrect": "1 and 9 are 8 apart, so with one of them negative they can add to 8.",
           "sideList": {
             "title": "Factor pairs of 9",
             "items": [
@@ -193,7 +193,7 @@
               "misconceptionTag": "takes_numbers_as_answers"
             }
           ],
-          "explanationOnCorrect": "The only way a product is 0 is if one of the factors is 0. So x + 9 = 0 or x - 1 = 0."
+          "explanationOnCorrect": "A product is 0 only if a factor is 0, so x + 9 = 0 or x - 1 = 0."
         },
         {
           "stepId": "goal_constant",
@@ -289,7 +289,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$9$ and $-9$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -330,7 +330,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-9$. Since the coefficient of x is already 1, this is the final answer."
+          "explanationOnCorrect": "$0 - 9 = -9$. x is already alone, so that's the answer."
         },
         {
           "stepId": "goal_constant_2",
@@ -444,7 +444,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$1$ and $-1$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant_2",
@@ -485,7 +485,7 @@
               "misconceptionTag": "arithmetic_slip"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $1$. Since the coefficient of x is already 1, this is the final answer."
+          "explanationOnCorrect": "$0 + 1 = 1$. x is already alone, so that's the answer."
         }
       ],
       "eqColumnIndex": 2,
@@ -592,7 +592,7 @@
               "misconceptionTag": "wrong_factor_pair"
             }
           ],
-          "explanationOnCorrect": "3 + 4 = 7, so with the same sign on both they can add to 7. The two blanks are for these numbers.",
+          "explanationOnCorrect": "3 + 4 = 7, so with the same sign on both they can add to 7.",
           "sideList": {
             "title": "Factor pairs of 12",
             "items": [
@@ -693,7 +693,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The only way a product is 0 is if one of the factors is 0. So x + 3 = 0 or x + 4 = 0."
+          "explanationOnCorrect": "A product is 0 only if a factor is 0, so x + 3 = 0 or x + 4 = 0."
         },
         {
           "stepId": "goal_constant",
@@ -789,7 +789,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$3$ and $-3$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -830,7 +830,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-3$. Since the coefficient of x is already 1, this is the final answer."
+          "explanationOnCorrect": "$0 - 3 = -3$. x is already alone, so that's the answer."
         },
         {
           "stepId": "goal_constant_2",
@@ -944,7 +944,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$4$ and $-4$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant_2",
@@ -985,7 +985,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-4$. Since the coefficient of x is already 1, this is the final answer."
+          "explanationOnCorrect": "$0 - 4 = -4$. x is already alone, so that's the answer."
         }
       ],
       "eqColumnIndex": 2,
@@ -1391,7 +1391,7 @@
               "misconceptionTag": "wrong_factor_pair"
             }
           ],
-          "explanationOnCorrect": "1 + 9 = 10, so with the same sign on both they can add to 10. The two blanks are for these numbers.",
+          "explanationOnCorrect": "1 + 9 = 10, so with the same sign on both they can add to 10.",
           "sideList": {
             "title": "Factor pairs of 9",
             "items": [
@@ -1491,7 +1491,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The only way a product is 0 is if one of the factors is 0. So x + 1 = 0 or x + 9 = 0."
+          "explanationOnCorrect": "A product is 0 only if a factor is 0, so x + 1 = 0 or x + 9 = 0."
         },
         {
           "stepId": "goal_constant",
@@ -1587,7 +1587,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$1$ and $-1$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant",
@@ -1628,7 +1628,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-1$. Since the coefficient of x is already 1, this is the final answer."
+          "explanationOnCorrect": "$0 - 1 = -1$. x is already alone, so that's the answer."
         },
         {
           "stepId": "goal_constant_2",
@@ -1742,7 +1742,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "The constants are opposites resulting in 0."
+          "explanationOnCorrect": "$9$ and $-9$ are opposites, so they combine to 0."
         },
         {
           "stepId": "combine_constant_2",
@@ -1783,7 +1783,7 @@
               "misconceptionTag": "flipped_the_operation"
             }
           ],
-          "explanationOnCorrect": "The terms combine to $-9$. Since the coefficient of x is already 1, this is the final answer."
+          "explanationOnCorrect": "$0 - 9 = -9$. x is already alone, so that's the answer."
         }
       ],
       "eqColumnIndex": 2,

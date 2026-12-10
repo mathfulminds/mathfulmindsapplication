@@ -147,7 +147,7 @@ export function buildSolverInstance(
       { text: cancelDistractors[0].text, isCorrect: false, misconceptionTag: cancelDistractors[0].tag },
       { text: cancelDistractors[1].text, isCorrect: false, misconceptionTag: cancelDistractors[1].tag },
     ]),
-    explanationOnCorrect: `The ${absA}${x} terms are opposites resulting in 0 on both sides, so the variable disappears completely.`,
+    explanationOnCorrect: `${absA}${x} and -${absA}${x} are opposites, so they combine to 0 on both sides. ${x} is gone.`,
   };
 
   // ---------- Step 3: interpret the reduced statement ----------

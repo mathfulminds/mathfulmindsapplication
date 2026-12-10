@@ -22,6 +22,7 @@
 // like a relation and keep them in place when a line is divided.
 
 import type { SolverInstance, SolverStep, Choice, GridRow } from "./types";
+import { par, coefTerm } from "./whyText";
 import { BLANK, randBool, randInt, renderConstant, renderMultiplyTerm, shuffle, divNumerator } from "./isolateVariableCore";
 import { ComparisonSymbol, flipQuestion, flipSymbol, isInclusive, plainSymbol, symbolDirection } from "./inequalityCore";
 import { solveInSequence, type StackPart } from "./solveInSequence";
@@ -113,7 +114,7 @@ export function cancelStep(b: number, rowUpdates: SolverStep["rowUpdates"]): Sol
       { text: `${abs}`, tag: "forgot_to_apply_operation" },
       { text: `${-abs}`, tag: "sign_error" },
     ])),
-    explanationOnCorrect: "The constants are opposites resulting in 0.",
+    explanationOnCorrect: `${abs} and -${abs} are opposites, so they combine to 0.`,
   };
 }
 
@@ -152,7 +153,7 @@ export function coefficientOneStep(a: number, rowUpdates: SolverStep["rowUpdates
       { text: "0", tag: "confuses_division_with_subtraction_pattern" },
       { text: `${-a}`, tag: "sign_error" },
     ])),
-    explanationOnCorrect: `The coefficient ${a} divided by itself is 1, so the variable is alone.`,
+    explanationOnCorrect: `${a} ÷ ${par(a)} = 1, so the variable is alone.`,
   };
 }
 
@@ -204,7 +205,7 @@ export function computeStep(
         { text: f(d * (n < 0 ? -1 : 1), Math.abs(n)), tag: "flipped_fraction" },
         { text: `${num}`, tag: "forgot_final_operation" },
       ])),
-      explanationOnCorrect: `${num} ÷ ${a} doesn't come out to a whole number, so it stays a fraction: ${right}. ${sameSign ? "Same signs give a positive result." : "Different signs give a negative result."}${suffix}`,
+      explanationOnCorrect: `${num} ÷ ${par(a)} isn't a whole number, so it stays as ${right}. ${sameSign ? "Same signs give a positive answer." : "Different signs give a negative answer."}${suffix}`,
     };
   }
   return {
@@ -219,7 +220,7 @@ export function computeStep(
     explanationOnCorrect:
       value === 0
         ? `${num} ÷ ${a} = 0.${suffix}`
-        : `${num} ÷ ${a} = ${value}. ${sameSign ? "Same signs give a positive result." : "Different signs give a negative result."}${suffix}`,
+        : `${num} ÷ ${par(a)} = ${value}. ${sameSign ? "Same signs give a positive answer." : "Different signs give a negative answer."}${suffix}`,
   };
 }
 
@@ -309,8 +310,8 @@ function emptyOrAllStep(kind: "none" | "all", statement: string, lo: number, hi:
       { text: none ? "All real numbers" : "None - no solution", isCorrect: false, misconceptionTag: "confuses_and_with_or" },
     ]),
     explanationOnCorrect: none
-      ? `With "and", a number has to make both true - it would have to be on both rays. The rays never overlap, so there's no solution.`
-      : `With "or", a number only has to make one of them true - it just has to be on one of the rays. Every number is on at least one, so the answer is all real numbers.`,
+      ? `With "and", a number must be on both rays. They never overlap, so there's no solution.`
+      : `With "or", a number only has to be on one ray. Every number is, so the answer is all real numbers.`,
   };
 }
 
@@ -561,7 +562,7 @@ export function buildTwoPartSideBySide(p: Extract<CompoundInequality, { kind: "t
         rowUpdates: [{ slotId: "cancel_annotation", row: row(ann) }],
         prompt: `${lead()}What undoes the ${signedConst(q.b)}?`,
         choices: goalChoices(q.b, "both sides", `the side with ${x} only`),
-        explanationOnCorrect: q.b >= 0 ? `Undo addition by subtracting ${q.b} from both sides.` : `Undo subtraction by adding ${-q.b} to both sides.`,
+        explanationOnCorrect: q.b >= 0 ? `Subtracting ${q.b} from both sides undoes the +${q.b}.` : `Adding ${-q.b} to both sides undoes the -${-q.b}.`,
       });
       const note = startFinal(i, "simplified");
       simp[k.s] = symCell(i, q.sym);
@@ -591,7 +592,7 @@ export function buildTwoPartSideBySide(p: Extract<CompoundInequality, { kind: "t
         rowUpdates: updates,
         prompt: cp.prompt,
         choices: cp.choices,
-        explanationOnCorrect: `The terms combine to ${after[i]}. The rest of the ${noun} gets brought down unchanged.`,
+        explanationOnCorrect: `${cp.prompt.replace(/^What is |\?$/g, "")} = ${after[i]}. The rest of the ${noun} stays the same.`,
       });
       if (q.a === 1) answers.push({ i, slot: "simplified", from: steps.length - 1 });
     }
@@ -617,7 +618,7 @@ export function buildTwoPartSideBySide(p: Extract<CompoundInequality, { kind: "t
         rowUpdates: [{ slotId: divSlot, row: rowFor(divSlot) }],
         prompt: `${lead()}What undoes multiplying ${x} by ${q.a}?`,
         choices: divideChoices(q.a, "both sides", q.b),
-        explanationOnCorrect: `Dividing both sides by ${q.a} undoes the coefficient ${q.a}.`,
+        explanationOnCorrect: `Dividing both sides by ${q.a} undoes the ${q.a} in ${coefTerm(q.a, x)}.`,
       });
       const note = startFinal(i, resSlot);
       res[k.s] = symCell(i, fs);
@@ -631,8 +632,8 @@ export function buildTwoPartSideBySide(p: Extract<CompoundInequality, { kind: "t
           `dividing both sides by ${q.a}`,
           false,
           (willFlip
-            ? `Multiplying or dividing both sides by a negative number (${q.a}) flips the inequality symbol.`
-            : `${q.a} is positive, so dividing both sides by it does not flip the inequality symbol.`) + note
+            ? `Dividing by a negative number (${q.a}) flips the symbol.`
+            : `${q.a} is positive, so the symbol stays the same.`) + note
         )
       );
       div[divSlot === startSlot ? k.v : tcol(i)] = `MARKEDFRACTION:${q.a}\u0006${x}\u0005${q.a}`;

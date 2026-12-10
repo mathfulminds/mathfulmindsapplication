@@ -44,7 +44,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo division by multiplying both sides by 9."
+          "explanationOnCorrect": "Multiplying both sides by 9 undoes the ÷ 9."
         },
         {
           "stepId": "sign_flip_check",
@@ -74,7 +74,7 @@
               "misconceptionTag": "flipped_when_not_needed"
             }
           ],
-          "explanationOnCorrect": "9 is positive, so multiplying both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "9 is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -120,7 +120,7 @@
               "misconceptionTag": "forgot_to_apply_operation"
             }
           ],
-          "explanationOnCorrect": "9 and $\\dfrac{1}{9}$ are reciprocals, so 9 · $\\dfrac{1}{9}$ equals 1, so the variable is alone."
+          "explanationOnCorrect": "9 · $\\dfrac{1}{9}$ = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -156,7 +156,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "2 · 9 = 18. Same signs give a positive result."
+          "explanationOnCorrect": "2 · 9 = 18. Same signs give a positive answer."
         },
         {
           "stepId": "graph_solution",
@@ -236,7 +236,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Undo division by multiplying both sides by -9."
+          "explanationOnCorrect": "Multiplying both sides by -9 undoes the ÷ (-9)."
         },
         {
           "stepId": "sign_flip_check",
@@ -266,7 +266,7 @@
               "misconceptionTag": "forgot_to_flip_sign"
             }
           ],
-          "explanationOnCorrect": "Multiplying or dividing both sides by a negative number (-9) flips the inequality symbol."
+          "explanationOnCorrect": "Multiplying by a negative number (-9) flips the symbol."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -312,7 +312,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "-9 and $\\dfrac{1}{-9}$ are reciprocals, so -9 · $\\dfrac{1}{-9}$ equals 1, so the variable is alone."
+          "explanationOnCorrect": "-9 · $\\dfrac{1}{-9}$ = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -348,7 +348,7 @@
               "misconceptionTag": "forgot_final_operation"
             }
           ],
-          "explanationOnCorrect": "-3 · -9 = 27. Same signs give a positive result."
+          "explanationOnCorrect": "-3 · (-9) = 27. Same signs give a positive answer."
         },
         {
           "stepId": "graph_solution",
@@ -428,7 +428,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "Undo multiplication by dividing both sides by 8."
+          "explanationOnCorrect": "Dividing both sides by 8 undoes the 8 in 8x."
         },
         {
           "stepId": "sign_flip_check",
@@ -458,7 +458,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "8 is positive, so dividing both sides by it does not flip the inequality symbol."
+          "explanationOnCorrect": "8 is positive, so the symbol stays the same."
         },
         {
           "stepId": "confirm_coefficient_one",
@@ -504,7 +504,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "The coefficient 8 divided by itself is 1, so the variable is alone."
+          "explanationOnCorrect": "8 ÷ 8 = 1, so x is alone."
         },
         {
           "stepId": "compute_value",
@@ -540,7 +540,7 @@
               "misconceptionTag": "sign_error"
             }
           ],
-          "explanationOnCorrect": "-64 ÷ 8 = -8. Different signs give a negative result."
+          "explanationOnCorrect": "-64 ÷ 8 = -8. Different signs give a negative answer."
         },
         {
           "stepId": "graph_solution",

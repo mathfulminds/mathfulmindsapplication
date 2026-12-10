@@ -147,7 +147,7 @@ export function buildLiteralInstance(p: LiteralProblem): SolverInstance {
       others.map((m) => ({ text: $(natural(m)), tag: "picks_wrong_term" })),
       Math.min(2, others.length)
     ),
-    explanationOnCorrect: `${$(natural(T))} has the ${$(tt)}.`,
+    explanationOnCorrect: `${$(natural(T))} is the term with ${$(tt)}.`,
   });
 
   // 2. Move every other term on that side.
@@ -179,8 +179,8 @@ export function buildLiteralInstance(p: LiteralProblem): SolverInstance {
         { text: `${plus ? "Dividing" : "Multiplying"} both sides by ${$(body(m))}`, isCorrect: false, misconceptionTag: "confuses_additive_and_multiplicative_inverse" },
       ]),
       explanationOnCorrect: plus
-        ? `Undo addition by subtracting ${$(body(m))} from both sides.`
-        : `Undo subtraction by adding ${$(body(m))} to both sides.`,
+        ? `Subtracting ${$(body(m))} from both sides undoes the ${$(`+${body(m)}`)}.`
+        : `Adding ${$(body(m))} to both sides undoes the ${$(`-${body(m)}`)}.`,
     });
 
     const marked = [...curCells];
@@ -198,7 +198,7 @@ export function buildLiteralInstance(p: LiteralProblem): SolverInstance {
         { text: $(body(scale(m, fromInt(2)))), tag: "flipped_the_operation" },
         { text: $(body(m)), tag: "forgot_to_apply_operation" },
       ]),
-      explanationOnCorrect: `The ${$(body(m))} terms are opposites resulting in 0.`,
+      explanationOnCorrect: `${$(body(m))} and ${$(`-${body(m)}`)} are opposites, so they combine to 0.`,
     });
 
     const { side: newO, combinedWith } = addTerm(O, opp);
@@ -222,8 +222,10 @@ export function buildLiteralInstance(p: LiteralProblem): SolverInstance {
       prompt: `What does the ${sideName} side become?`,
       choices: dedupChoices($(exprTex(newO)), wrong),
       explanationOnCorrect: combinedWith
-        ? `${$(natural(combinedWith))} and ${$(signed(opp, false))} are like terms, so they combine: the ${sideName} side is ${$(exprTex(newO))}. The rest of the equation gets brought down unchanged.`
-        : `${exprTex(O) === "0" ? "" : `${$(exprTex(O))} and ${$(body(m))} aren't like terms, so they can't be combined. `}The ${sideName} side is ${$(exprTex(newO))}. The rest of the equation gets brought down unchanged.`,
+        ? `${$(natural(combinedWith))} and ${$(signed(opp, false))} are like terms, so they combine: the ${sideName} side is ${$(exprTex(newO))}. The rest of the equation stays the same.`
+        : exprTex(O) === "0"
+        ? `The ${sideName} side is ${$(exprTex(newO))}. The rest of the equation stays the same.`
+        : `${$(exprTex(O))} and ${$(body(m))} aren't like terms, so the ${sideName} side stays ${$(exprTex(newO))}.`,
     });
     O = newO;
     curSlot = lineSlot;
@@ -259,7 +261,7 @@ export function buildLiteralInstance(p: LiteralProblem): SolverInstance {
         { text: `Multiplying both sides by ${$(fracTex(T.coef))}`, tag: "uses_same_fraction" },
         { text: `Multiplying only the ${$(tt)} side by ${$(recipTex)}`, tag: "one_side_only" },
       ]),
-      explanationOnCorrect: `${$(`${fracTex(T.coef)} \\cdot ${recipTex} = 1`)}, so the fraction is gone. The whole ${sideName} side gets multiplied by ${$(recipTex)}.`,
+      explanationOnCorrect: `${$(`${fracTex(T.coef)} \\cdot ${recipTex} = 1`)}, so the fraction clears. The whole ${sideName} side is multiplied by ${$(recipTex)}.`,
     });
     curSlot = "cleared";
     curCells = cells;
@@ -323,7 +325,7 @@ export function buildLiteralInstance(p: LiteralProblem): SolverInstance {
         { text: "0", tag: "confuses_division_with_subtraction_pattern" },
         { text: $(kPlain), tag: "forgot_to_apply_operation" },
       ]),
-      explanationOnCorrect: `Anything divided by itself is 1, so ${$(tt)} is alone.`,
+      explanationOnCorrect: `${$(`${kPlain} \\div ${kPlain} = 1`)}, so ${$(tt)} is alone.`,
     });
 
     finalTex = `\\dfrac{${oTex}}{${kPlain}}`;
@@ -344,7 +346,7 @@ export function buildLiteralInstance(p: LiteralProblem): SolverInstance {
       rowUpdates: [{ slotId: "isolated", row: row(isolatedCells(finalTex), tInLeft && !simplifiable ? "success" : undefined) }],
       prompt: `So what does ${$(tt)} equal?`,
       choices: dedupChoices($(finalTex), wrong),
-      explanationOnCorrect: `${$(tt)} is equal to the whole ${sideName} side divided by ${$(kPlain)}: ${$(finalTex)}.`,
+      explanationOnCorrect: `The whole ${sideName} side is divided by ${$(kPlain)}: ${$(finalTex)}.`,
     });
 
     if (simplifiable) {
@@ -364,14 +366,14 @@ export function buildLiteralInstance(p: LiteralProblem): SolverInstance {
           { text: $(onlyFirst), tag: "divides_only_one_term" },
           { text: $(signSlip), tag: "sign_error" },
         ]),
-        explanationOnCorrect: `Divide each term by ${$(`${kNum}`)}: ${$(simple)}.`,
+        explanationOnCorrect: `Each term divides by ${$(`${kNum}`)}: ${$(simple)}.`,
       });
     }
   } else if (curSlot !== "__initial__" && tInLeft) {
     // nothing multiplies the letter: the last line is the answer
     const last = steps[steps.length - 1];
     last.rowUpdates = last.rowUpdates.map((u) => (u.slotId === curSlot ? { ...u, row: { ...u.row, highlight: "success" } } : u));
-    last.explanationOnCorrect += ` Since ${$(tt)} is already alone, that's the answer.`;
+    last.explanationOnCorrect += ` ${$(tt)} is already alone, so that's the answer.`;
   }
 
   // 5. Letter on the right: write it on the left.
@@ -391,7 +393,7 @@ export function buildLiteralInstance(p: LiteralProblem): SolverInstance {
         { text: $(`${tt} = ${negFinal}`), tag: "changes_sign_on_swap" },
         { text: $(`-${tt} = ${finalTex}`), tag: "changes_sign_on_swap" },
       ]),
-      explanationOnCorrect: `Swapping the two sides of an equation doesn't change anything - no signs change: ${$(answer)}.`,
+      explanationOnCorrect: `Swapping sides changes nothing: ${$(answer)}.`,
     });
   }
 

@@ -328,7 +328,7 @@
               "misconceptionTag": "wrong_factor_pair"
             }
           ],
-          "explanationOnCorrect": "2 + 9 = 11, so with the same sign on both they can add to 11. The two blanks are for these numbers.",
+          "explanationOnCorrect": "2 + 9 = 11, so with the same sign on both they can add to 11.",
           "sideList": {
             "title": "Factor pairs of 18",
             "items": [
@@ -451,7 +451,7 @@
               "misconceptionTag": "multiplies_instead_of_divides"
             }
           ],
-          "explanationOnCorrect": "You multiplied by 3 to slip it over, so you divide both numbers by 3 to slide it back: $(x + \\dfrac{2}{3})(x + \\dfrac{9}{3})$."
+          "explanationOnCorrect": "It was multiplied by 3 to slip over, so dividing by 3 slides it back: $(x + \\dfrac{2}{3})(x + \\dfrac{9}{3})$."
         },
         {
           "stepId": "slide_reduce",
@@ -887,7 +887,7 @@
               "misconceptionTag": "wrong_factor_pair"
             }
           ],
-          "explanationOnCorrect": "4 and 12 are 8 apart, so with one of them negative they can add to -8. The two blanks are for these numbers.",
+          "explanationOnCorrect": "4 and 12 are 8 apart, so with one of them negative they can add to -8.",
           "sideList": {
             "title": "Factor pairs of 48",
             "items": [
@@ -1012,7 +1012,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "You multiplied by 3 to slip it over, so you divide both numbers by 3 to slide it back: $(x - \\dfrac{12}{3})(x + \\dfrac{4}{3})$."
+          "explanationOnCorrect": "It was multiplied by 3 to slip over, so dividing by 3 slides it back: $(x - \\dfrac{12}{3})(x + \\dfrac{4}{3})$."
         },
         {
           "stepId": "slide_reduce",
@@ -1269,7 +1269,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "1 + 18 = 19, so with the same sign on both they can add to -19. The two blanks are for these numbers.",
+          "explanationOnCorrect": "1 + 18 = 19, so with the same sign on both they can add to -19.",
           "sideList": {
             "title": "Factor pairs of 18",
             "items": [
@@ -1392,7 +1392,7 @@
               "misconceptionTag": "divides_the_x"
             }
           ],
-          "explanationOnCorrect": "You multiplied by 3 to slip it over, so you divide both numbers by 3 to slide it back: $(x - \\dfrac{1}{3})(x - \\dfrac{18}{3})$."
+          "explanationOnCorrect": "It was multiplied by 3 to slip over, so dividing by 3 slides it back: $(x - \\dfrac{1}{3})(x - \\dfrac{18}{3})$."
         },
         {
           "stepId": "slide_reduce",
