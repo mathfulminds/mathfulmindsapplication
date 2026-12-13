@@ -20,10 +20,10 @@
               "slotId": "points",
               "row": {
                 "cells": [
-                  "(\\underset{x_1}{2},\\ \\underset{y_1}{80})",
+                  "(\\overset{x_1}{2},\\ \\overset{y_1}{80})",
                   "\\phantom{0}",
                   "\\text{and}",
-                  "(\\underset{x_2}{6},\\ \\underset{y_2}{240})"
+                  "(\\overset{x_2}{6},\\ \\overset{y_2}{240})"
                 ],
                 "marginBottom": 8
               }
@@ -85,7 +85,42 @@
           "explanationOnCorrect": "Slope is rise over run: the change in $y$ over the change in $x$."
         },
         {
-          "stepId": "substitute",
+          "stepId": "top_numbers",
+          "rowUpdates": [
+            {
+              "slotId": "work",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{240 - 80}{\\phantom{6 - 2}}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Put the numbers into the top, $y_2 - y_1$. Which is right?",
+          "choices": [
+            {
+              "text": "$240 - 80$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$6 - 2$",
+              "isCorrect": false,
+              "misconceptionTag": "used_x_on_top"
+            },
+            {
+              "text": "$80 - 240$",
+              "isCorrect": false,
+              "misconceptionTag": "subtracts_backward"
+            }
+          ],
+          "explanationOnCorrect": "$y_2 = 240$ and $y_1 = 80$, so the top is $240 - 80$."
+        },
+        {
+          "stepId": "bottom_numbers",
           "rowUpdates": [
             {
               "slotId": "work",
@@ -99,43 +134,48 @@
               }
             }
           ],
-          "prompt": "Put the numbers into the formula. Which is right?",
+          "prompt": "Put the numbers into the bottom, $x_2 - x_1$. Which is right?",
           "choices": [
             {
-              "text": "$m = \\dfrac{240 - 80}{6 - 2}$",
+              "text": "$240 - 80$",
+              "isCorrect": false,
+              "misconceptionTag": "used_y_on_bottom"
+            },
+            {
+              "text": "$6 - 2$",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "$m = \\dfrac{6 - 2}{240 - 80}$",
+              "text": "$2 - 6$",
               "isCorrect": false,
-              "misconceptionTag": "run_over_rise"
-            },
-            {
-              "text": "$m = \\dfrac{240 - 80}{2 - 6}$",
-              "isCorrect": false,
-              "misconceptionTag": "subtracts_in_different_orders"
+              "misconceptionTag": "subtracts_backward"
             }
           ],
-          "explanationOnCorrect": "$y_2 = 240$ and $y_1 = 80$ go on top, and $x_2 = 6$ and $x_1 = 2$ go on the bottom."
+          "explanationOnCorrect": "$x_2 = 6$ and $x_1 = 2$, so the bottom is $6 - 2$."
         },
         {
           "stepId": "top",
           "rowUpdates": [
             {
-              "slotId": "work",
+              "slotId": "result",
               "row": {
                 "cells": [
                   "m",
                   "\\phantom{0}",
                   "=",
-                  "\\dfrac{160}{6 - 2}"
+                  "\\dfrac{160}{\\phantom{4}}"
                 ]
               }
             }
           ],
           "prompt": "What is $240 - 80$?",
           "choices": [
+            {
+              "text": "$320$",
+              "isCorrect": false,
+              "misconceptionTag": "added_instead_of_subtracted"
+            },
             {
               "text": "$-160$",
               "isCorrect": false,
@@ -145,11 +185,6 @@
               "text": "$160$",
               "isCorrect": true,
               "misconceptionTag": null
-            },
-            {
-              "text": "$320$",
-              "isCorrect": false,
-              "misconceptionTag": "added_instead_of_subtracted"
             }
           ],
           "explanationOnCorrect": "$240 - 80 = 160$."
@@ -158,7 +193,7 @@
           "stepId": "bottom",
           "rowUpdates": [
             {
-              "slotId": "work",
+              "slotId": "result",
               "row": {
                 "cells": [
                   "m",
@@ -208,11 +243,6 @@
           "prompt": "What is the slope, with its units?",
           "choices": [
             {
-              "text": "$40$ hours per mile",
-              "isCorrect": false,
-              "misconceptionTag": "flipped_the_units"
-            },
-            {
               "text": "$\\dfrac{1}{40}$ miles per hour",
               "isCorrect": false,
               "misconceptionTag": "run_over_rise"
@@ -221,6 +251,11 @@
               "text": "$40$ miles per hour",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "$40$ hours per mile",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_units"
             }
           ],
           "explanationOnCorrect": "$\\dfrac{160}{4} = 40$. The miles change by $40$ for every hour."
@@ -253,10 +288,10 @@
               "slotId": "points",
               "row": {
                 "cells": [
-                  "(\\underset{x_1}{1},\\ \\underset{y_1}{45})",
+                  "(\\overset{x_1}{1},\\ \\overset{y_1}{45})",
                   "\\phantom{0}",
                   "\\text{and}",
-                  "(\\underset{x_2}{4},\\ \\underset{y_2}{180})"
+                  "(\\overset{x_2}{4},\\ \\overset{y_2}{180})"
                 ],
                 "marginBottom": 8
               }
@@ -318,7 +353,42 @@
           "explanationOnCorrect": "Slope is rise over run: the change in $y$ over the change in $x$."
         },
         {
-          "stepId": "substitute",
+          "stepId": "top_numbers",
+          "rowUpdates": [
+            {
+              "slotId": "work",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{180 - 45}{\\phantom{4 - 1}}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Put the numbers into the top, $y_2 - y_1$. Which is right?",
+          "choices": [
+            {
+              "text": "$45 - 180$",
+              "isCorrect": false,
+              "misconceptionTag": "subtracts_backward"
+            },
+            {
+              "text": "$180 - 45$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$4 - 1$",
+              "isCorrect": false,
+              "misconceptionTag": "used_x_on_top"
+            }
+          ],
+          "explanationOnCorrect": "$y_2 = 180$ and $y_1 = 45$, so the top is $180 - 45$."
+        },
+        {
+          "stepId": "bottom_numbers",
           "rowUpdates": [
             {
               "slotId": "work",
@@ -332,48 +402,43 @@
               }
             }
           ],
-          "prompt": "Put the numbers into the formula. Which is right?",
+          "prompt": "Put the numbers into the bottom, $x_2 - x_1$. Which is right?",
           "choices": [
             {
-              "text": "$m = \\dfrac{180 - 45}{1 - 4}$",
+              "text": "$1 - 4$",
               "isCorrect": false,
-              "misconceptionTag": "subtracts_in_different_orders"
+              "misconceptionTag": "subtracts_backward"
             },
             {
-              "text": "$m = \\dfrac{180 - 45}{4 - 1}$",
+              "text": "$4 - 1$",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "$m = \\dfrac{4 - 1}{180 - 45}$",
+              "text": "$180 - 45$",
               "isCorrect": false,
-              "misconceptionTag": "run_over_rise"
+              "misconceptionTag": "used_y_on_bottom"
             }
           ],
-          "explanationOnCorrect": "$y_2 = 180$ and $y_1 = 45$ go on top, and $x_2 = 4$ and $x_1 = 1$ go on the bottom."
+          "explanationOnCorrect": "$x_2 = 4$ and $x_1 = 1$, so the bottom is $4 - 1$."
         },
         {
           "stepId": "top",
           "rowUpdates": [
             {
-              "slotId": "work",
+              "slotId": "result",
               "row": {
                 "cells": [
                   "m",
                   "\\phantom{0}",
                   "=",
-                  "\\dfrac{135}{4 - 1}"
+                  "\\dfrac{135}{\\phantom{3}}"
                 ]
               }
             }
           ],
           "prompt": "What is $180 - 45$?",
           "choices": [
-            {
-              "text": "$225$",
-              "isCorrect": false,
-              "misconceptionTag": "added_instead_of_subtracted"
-            },
             {
               "text": "$135$",
               "isCorrect": true,
@@ -383,6 +448,11 @@
               "text": "$-135$",
               "isCorrect": false,
               "misconceptionTag": "subtracted_backward"
+            },
+            {
+              "text": "$225$",
+              "isCorrect": false,
+              "misconceptionTag": "added_instead_of_subtracted"
             }
           ],
           "explanationOnCorrect": "$180 - 45 = 135$."
@@ -391,7 +461,7 @@
           "stepId": "bottom",
           "rowUpdates": [
             {
-              "slotId": "work",
+              "slotId": "result",
               "row": {
                 "cells": [
                   "m",
@@ -405,14 +475,14 @@
           "prompt": "What is $4 - 1$?",
           "choices": [
             {
-              "text": "$3$",
-              "isCorrect": true,
-              "misconceptionTag": null
-            },
-            {
               "text": "$-3$",
               "isCorrect": false,
               "misconceptionTag": "subtracted_backward"
+            },
+            {
+              "text": "$3$",
+              "isCorrect": true,
+              "misconceptionTag": null
             },
             {
               "text": "$5$",
@@ -441,9 +511,9 @@
           "prompt": "What is the slope, with its units?",
           "choices": [
             {
-              "text": "$\\dfrac{1}{45}$ miles per hour",
+              "text": "$45$ hours per mile",
               "isCorrect": false,
-              "misconceptionTag": "run_over_rise"
+              "misconceptionTag": "flipped_the_units"
             },
             {
               "text": "$45$ miles per hour",
@@ -451,9 +521,9 @@
               "misconceptionTag": null
             },
             {
-              "text": "$45$ hours per mile",
+              "text": "$\\dfrac{1}{45}$ miles per hour",
               "isCorrect": false,
-              "misconceptionTag": "flipped_the_units"
+              "misconceptionTag": "run_over_rise"
             }
           ],
           "explanationOnCorrect": "$\\dfrac{135}{3} = 45$. The miles change by $45$ for every hour."
@@ -486,10 +556,10 @@
               "slotId": "points",
               "row": {
                 "cells": [
-                  "(\\underset{x_1}{2},\\ \\underset{y_1}{80})",
+                  "(\\overset{x_1}{2},\\ \\overset{y_1}{80})",
                   "\\phantom{0}",
                   "\\text{and}",
-                  "(\\underset{x_2}{4},\\ \\underset{y_2}{160})"
+                  "(\\overset{x_2}{4},\\ \\overset{y_2}{160})"
                 ],
                 "marginBottom": 8
               }
@@ -551,7 +621,42 @@
           "explanationOnCorrect": "Slope is rise over run: the change in $y$ over the change in $x$."
         },
         {
-          "stepId": "substitute",
+          "stepId": "top_numbers",
+          "rowUpdates": [
+            {
+              "slotId": "work",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{160 - 80}{\\phantom{4 - 2}}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Put the numbers into the top, $y_2 - y_1$. Which is right?",
+          "choices": [
+            {
+              "text": "$4 - 2$",
+              "isCorrect": false,
+              "misconceptionTag": "used_x_on_top"
+            },
+            {
+              "text": "$80 - 160$",
+              "isCorrect": false,
+              "misconceptionTag": "subtracts_backward"
+            },
+            {
+              "text": "$160 - 80$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$y_2 = 160$ and $y_1 = 80$, so the top is $160 - 80$."
+        },
+        {
+          "stepId": "bottom_numbers",
           "rowUpdates": [
             {
               "slotId": "work",
@@ -565,37 +670,37 @@
               }
             }
           ],
-          "prompt": "Put the numbers into the formula. Which is right?",
+          "prompt": "Put the numbers into the bottom, $x_2 - x_1$. Which is right?",
           "choices": [
             {
-              "text": "$m = \\dfrac{4 - 2}{160 - 80}$",
+              "text": "$2 - 4$",
               "isCorrect": false,
-              "misconceptionTag": "run_over_rise"
+              "misconceptionTag": "subtracts_backward"
             },
             {
-              "text": "$m = \\dfrac{160 - 80}{2 - 4}$",
+              "text": "$160 - 80$",
               "isCorrect": false,
-              "misconceptionTag": "subtracts_in_different_orders"
+              "misconceptionTag": "used_y_on_bottom"
             },
             {
-              "text": "$m = \\dfrac{160 - 80}{4 - 2}$",
+              "text": "$4 - 2$",
               "isCorrect": true,
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$y_2 = 160$ and $y_1 = 80$ go on top, and $x_2 = 4$ and $x_1 = 2$ go on the bottom."
+          "explanationOnCorrect": "$x_2 = 4$ and $x_1 = 2$, so the bottom is $4 - 2$."
         },
         {
           "stepId": "top",
           "rowUpdates": [
             {
-              "slotId": "work",
+              "slotId": "result",
               "row": {
                 "cells": [
                   "m",
                   "\\phantom{0}",
                   "=",
-                  "\\dfrac{80}{4 - 2}"
+                  "\\dfrac{80}{\\phantom{2}}"
                 ]
               }
             }
@@ -608,14 +713,14 @@
               "misconceptionTag": "added_instead_of_subtracted"
             },
             {
-              "text": "$-80$",
-              "isCorrect": false,
-              "misconceptionTag": "subtracted_backward"
-            },
-            {
               "text": "$80$",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "$-80$",
+              "isCorrect": false,
+              "misconceptionTag": "subtracted_backward"
             }
           ],
           "explanationOnCorrect": "$160 - 80 = 80$."
@@ -624,7 +729,7 @@
           "stepId": "bottom",
           "rowUpdates": [
             {
-              "slotId": "work",
+              "slotId": "result",
               "row": {
                 "cells": [
                   "m",
@@ -638,14 +743,14 @@
           "prompt": "What is $4 - 2$?",
           "choices": [
             {
-              "text": "$6$",
-              "isCorrect": false,
-              "misconceptionTag": "added_instead_of_subtracted"
-            },
-            {
               "text": "$2$",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "$6$",
+              "isCorrect": false,
+              "misconceptionTag": "added_instead_of_subtracted"
             },
             {
               "text": "$-2$",
@@ -674,9 +779,9 @@
           "prompt": "What is the slope, with its units?",
           "choices": [
             {
-              "text": "$40$ miles per hour",
-              "isCorrect": true,
-              "misconceptionTag": null
+              "text": "$\\dfrac{1}{40}$ miles per hour",
+              "isCorrect": false,
+              "misconceptionTag": "run_over_rise"
             },
             {
               "text": "$40$ hours per mile",
@@ -684,9 +789,9 @@
               "misconceptionTag": "flipped_the_units"
             },
             {
-              "text": "$\\dfrac{1}{40}$ miles per hour",
-              "isCorrect": false,
-              "misconceptionTag": "run_over_rise"
+              "text": "$40$ miles per hour",
+              "isCorrect": true,
+              "misconceptionTag": null
             }
           ],
           "explanationOnCorrect": "$\\dfrac{80}{2} = 40$. The miles change by $40$ for every hour."

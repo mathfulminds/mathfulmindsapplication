@@ -1,10 +1,10 @@
 // Slope with the formula: from two points, a table, or a word problem.
 // (Slope from a graph is drawn on the grid instead - components/slope.)
 //
-//   (2, 5) and (6, -3)          each number labeled x1, y1, x2, y2
+//   (2, 5) and (6, -3)          each number labeled x1, y1, x2, y2 above it
 //   m = (y2 - y1)/(x2 - x1)     the formula
-//   m = (-3 - 5)/(6 - 2)        the numbers put in
-//   m = -8/4                    top, then bottom
+//   m = (-3 - 5)/(6 - 2)        the numbers put in: top, then bottom
+//   m = -8/4                    worked out on a new line: top, then bottom
 //   m = -2                      simplified
 //
 // (x1, y1) is the first point given. A negative number being subtracted
@@ -37,9 +37,12 @@ export type SlopeProblem =
 const n = (v: number) => `${v}`;
 // a - b, with a negative b in parentheses
 const minus = (a: number, b: number) => `${n(a)} - ${b < 0 ? `(${n(b)})` : n(b)}`;
+const plus = (a: number, b: number) => `${n(a)} + ${b < 0 ? `(${n(b)})` : n(b)}`;
 const frac = (top: string, bottom: string) => `\\dfrac{${top}}{${bottom}}`;
 const pairTex = (p: Pt) => `(${n(p.x)},\\ ${n(p.y)})`;
-const labeled = (p: Pt, i: 1 | 2) => `(\\underset{x_${i}}{${n(p.x)}},\\ \\underset{y_${i}}{${n(p.y)}})`;
+const labeled = (p: Pt, i: 1 | 2) => `(\\overset{x_${i}}{${n(p.x)}},\\ \\overset{y_${i}}{${n(p.y)}})`;
+// room kept for a number still to come, so nothing moves when it arrives
+const room = (tex: string) => `\\phantom{${tex}}`;
 
 // The slope, written the way the answer is: -2, 3/4, -3/4, undefined.
 export function slopeTex(dy: number, dx: number): string {
@@ -127,27 +130,42 @@ export function buildSlopeInstance(prob: SlopeProblem): SolverInstance {
     explanationOnCorrect: "Slope is rise over run: the change in $y$ over the change in $x$.",
   });
 
-  // ---------- 2. the numbers put in ----------
+  // ---------- 2. the numbers put in: the top, then the bottom ----------
   const top = minus(p2.y, p1.y);
   const bottom = minus(p2.x, p1.x);
-  const put = `$m = ${frac(top, bottom)}$`;
-  const negatives = p1.y < 0 || p1.x < 0;
+  const parens = (a: number) => (a < 0 ? " A negative number being subtracted keeps its parentheses." : "");
+  const putChoices = (right: string, wrong: { text: string; tag: string }[]) =>
+    choicesWith(`$${right}$`, dedup(`$${right}$`, wrong.map((w) => ({ ...w, text: `$${w.text}$` })), 2));
   steps.push({
-    stepId: "substitute",
+    stepId: "top_numbers",
+    rowUpdates: [{ slotId: "work", row: row("m", frac(top, room(bottom))) }],
+    prompt: "Put the numbers into the top, $y_2 - y_1$. Which is right?",
+    choices: putChoices(top, [
+      { text: minus(p1.y, p2.y), tag: "subtracts_backward" },
+      { text: minus(p2.x, p1.x), tag: "used_x_on_top" },
+      { text: minus(p2.y, p2.x), tag: "mixes_x_and_y" },
+      { text: minus(p1.y, p1.x), tag: "mixes_x_and_y" },
+      { text: plus(p2.y, p1.y), tag: "added_instead_of_subtracted" },
+      { text: minus(p2.y, p1.x), tag: "mixes_x_and_y" },
+    ]),
+    explanationOnCorrect: `$y_2 = ${p2.y}$ and $y_1 = ${p1.y}$, so the top is $${top}$.` + parens(p1.y),
+  });
+  steps.push({
+    stepId: "bottom_numbers",
     rowUpdates: [{ slotId: "work", row: row("m", frac(top, bottom)) }],
-    prompt: "Put the numbers into the formula. Which is right?",
-    choices: choicesWith(put, dedup(put, [
-      { text: `$m = ${frac(top, minus(p1.x, p2.x))}$`, tag: "subtracts_in_different_orders" },
-      { text: `$m = ${frac(bottom, top)}$`, tag: "run_over_rise" },
-      { text: `$m = ${frac(minus(p1.y, p2.y), bottom)}$`, tag: "subtracts_in_different_orders" },
-      { text: `$m = ${frac(minus(p2.y, p2.x), minus(p1.y, p1.x))}$`, tag: "mixes_x_and_y" },
-    ], 2)),
-    explanationOnCorrect:
-      `$y_2 = ${p2.y}$ and $y_1 = ${p1.y}$ go on top, and $x_2 = ${p2.x}$ and $x_1 = ${p1.x}$ go on the bottom.` +
-      (negatives ? " A negative number being subtracted keeps its parentheses." : ""),
+    prompt: "Put the numbers into the bottom, $x_2 - x_1$. Which is right?",
+    choices: putChoices(bottom, [
+      { text: minus(p1.x, p2.x), tag: "subtracts_backward" },
+      { text: minus(p2.y, p1.y), tag: "used_y_on_bottom" },
+      { text: minus(p2.x, p2.y), tag: "mixes_x_and_y" },
+      { text: minus(p1.x, p1.y), tag: "mixes_x_and_y" },
+      { text: plus(p2.x, p1.x), tag: "added_instead_of_subtracted" },
+      { text: minus(p2.x, p1.y), tag: "mixes_x_and_y" },
+    ]),
+    explanationOnCorrect: `$x_2 = ${p2.x}$ and $x_1 = ${p1.x}$, so the bottom is $${bottom}$.` + parens(p1.x),
   });
 
-  // ---------- 3. the top, then the bottom ----------
+  // ---------- 3. the top, then the bottom, worked out on a new line ----------
   const diffChoices = (a: number, b: number) => {
     const r = a - b;
     return choicesWith(`$${r}$`, dedup(`$${r}$`, [
@@ -159,14 +177,14 @@ export function buildSlopeInstance(prob: SlopeProblem): SolverInstance {
   };
   steps.push({
     stepId: "top",
-    rowUpdates: [{ slotId: "work", row: row("m", frac(n(dy), bottom)) }],
+    rowUpdates: [{ slotId: "result", row: row("m", frac(n(dy), room(n(dx)))) }],
     prompt: `What is $${top}$?`,
     choices: diffChoices(p2.y, p1.y),
     explanationOnCorrect: subtractWhy(p2.y, p1.y),
   });
   steps.push({
     stepId: "bottom",
-    rowUpdates: [{ slotId: "work", row: row("m", frac(n(dy), n(dx))) }],
+    rowUpdates: [{ slotId: "result", row: row("m", frac(n(dy), n(dx))) }],
     prompt: `What is $${bottom}$?`,
     choices: diffChoices(p2.x, p1.x),
     explanationOnCorrect: subtractWhy(p2.x, p1.x),

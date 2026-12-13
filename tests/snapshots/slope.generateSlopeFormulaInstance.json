@@ -20,10 +20,10 @@
               "slotId": "points",
               "row": {
                 "cells": [
-                  "(\\underset{x_1}{-1},\\ \\underset{y_1}{-7})",
+                  "(\\overset{x_1}{-1},\\ \\overset{y_1}{-7})",
                   "\\phantom{0}",
                   "\\text{and}",
-                  "(\\underset{x_2}{2},\\ \\underset{y_2}{-1})"
+                  "(\\overset{x_2}{2},\\ \\overset{y_2}{-1})"
                 ],
                 "marginBottom": 8
               }
@@ -85,7 +85,42 @@
           "explanationOnCorrect": "Slope is rise over run: the change in $y$ over the change in $x$."
         },
         {
-          "stepId": "substitute",
+          "stepId": "top_numbers",
+          "rowUpdates": [
+            {
+              "slotId": "work",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{-1 - (-7)}{\\phantom{2 - (-1)}}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Put the numbers into the top, $y_2 - y_1$. Which is right?",
+          "choices": [
+            {
+              "text": "$-7 - (-1)$",
+              "isCorrect": false,
+              "misconceptionTag": "subtracts_backward"
+            },
+            {
+              "text": "$2 - (-1)$",
+              "isCorrect": false,
+              "misconceptionTag": "used_x_on_top"
+            },
+            {
+              "text": "$-1 - (-7)$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$y_2 = -1$ and $y_1 = -7$, so the top is $-1 - (-7)$. A negative number being subtracted keeps its parentheses."
+        },
+        {
+          "stepId": "bottom_numbers",
           "rowUpdates": [
             {
               "slotId": "work",
@@ -99,37 +134,37 @@
               }
             }
           ],
-          "prompt": "Put the numbers into the formula. Which is right?",
+          "prompt": "Put the numbers into the bottom, $x_2 - x_1$. Which is right?",
           "choices": [
             {
-              "text": "$m = \\dfrac{-1 - (-7)}{-1 - 2}$",
+              "text": "$-1 - 2$",
               "isCorrect": false,
-              "misconceptionTag": "subtracts_in_different_orders"
+              "misconceptionTag": "subtracts_backward"
             },
             {
-              "text": "$m = \\dfrac{2 - (-1)}{-1 - (-7)}$",
-              "isCorrect": false,
-              "misconceptionTag": "run_over_rise"
-            },
-            {
-              "text": "$m = \\dfrac{-1 - (-7)}{2 - (-1)}$",
+              "text": "$2 - (-1)$",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "$-1 - (-7)$",
+              "isCorrect": false,
+              "misconceptionTag": "used_y_on_bottom"
             }
           ],
-          "explanationOnCorrect": "$y_2 = -1$ and $y_1 = -7$ go on top, and $x_2 = 2$ and $x_1 = -1$ go on the bottom. A negative number being subtracted keeps its parentheses."
+          "explanationOnCorrect": "$x_2 = 2$ and $x_1 = -1$, so the bottom is $2 - (-1)$. A negative number being subtracted keeps its parentheses."
         },
         {
           "stepId": "top",
           "rowUpdates": [
             {
-              "slotId": "work",
+              "slotId": "result",
               "row": {
                 "cells": [
                   "m",
                   "\\phantom{0}",
                   "=",
-                  "\\dfrac{6}{2 - (-1)}"
+                  "\\dfrac{6}{\\phantom{3}}"
                 ]
               }
             }
@@ -142,14 +177,14 @@
               "misconceptionTag": "added_instead_of_subtracted"
             },
             {
-              "text": "$6$",
-              "isCorrect": true,
-              "misconceptionTag": null
-            },
-            {
               "text": "$-6$",
               "isCorrect": false,
               "misconceptionTag": "subtracted_backward"
+            },
+            {
+              "text": "$6$",
+              "isCorrect": true,
+              "misconceptionTag": null
             }
           ],
           "explanationOnCorrect": "Subtracting $-7$ is the same as adding $7$, so $-1 - (-7) = 6$."
@@ -158,7 +193,7 @@
           "stepId": "bottom",
           "rowUpdates": [
             {
-              "slotId": "work",
+              "slotId": "result",
               "row": {
                 "cells": [
                   "m",
@@ -172,9 +207,9 @@
           "prompt": "What is $2 - (-1)$?",
           "choices": [
             {
-              "text": "$1$",
-              "isCorrect": false,
-              "misconceptionTag": "added_instead_of_subtracted"
+              "text": "$3$",
+              "isCorrect": true,
+              "misconceptionTag": null
             },
             {
               "text": "$-3$",
@@ -182,9 +217,9 @@
               "misconceptionTag": "subtracted_backward"
             },
             {
-              "text": "$3$",
-              "isCorrect": true,
-              "misconceptionTag": null
+              "text": "$1$",
+              "isCorrect": false,
+              "misconceptionTag": "added_instead_of_subtracted"
             }
           ],
           "explanationOnCorrect": "Subtracting $-1$ is the same as adding $1$, so $2 - (-1) = 3$."
@@ -208,6 +243,11 @@
           "prompt": "What is $\\dfrac{6}{3}$ simplified?",
           "choices": [
             {
+              "text": "$\\dfrac{1}{2}$",
+              "isCorrect": false,
+              "misconceptionTag": "run_over_rise"
+            },
+            {
               "text": "$2$",
               "isCorrect": true,
               "misconceptionTag": null
@@ -216,11 +256,6 @@
               "text": "$-2$",
               "isCorrect": false,
               "misconceptionTag": "wrong_sign"
-            },
-            {
-              "text": "$\\dfrac{1}{2}$",
-              "isCorrect": false,
-              "misconceptionTag": "run_over_rise"
             }
           ],
           "explanationOnCorrect": "$\\dfrac{6}{3} = 2$. Any two rows of the table give the same slope."
@@ -253,10 +288,10 @@
               "slotId": "points",
               "row": {
                 "cells": [
-                  "(\\underset{x_1}{4},\\ \\underset{y_1}{9})",
+                  "(\\overset{x_1}{4},\\ \\overset{y_1}{9})",
                   "\\phantom{0}",
                   "\\text{and}",
-                  "(\\underset{x_2}{8},\\ \\underset{y_2}{13})"
+                  "(\\overset{x_2}{8},\\ \\overset{y_2}{13})"
                 ],
                 "marginBottom": 8
               }
@@ -318,7 +353,42 @@
           "explanationOnCorrect": "Slope is rise over run: the change in $y$ over the change in $x$."
         },
         {
-          "stepId": "substitute",
+          "stepId": "top_numbers",
+          "rowUpdates": [
+            {
+              "slotId": "work",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{13 - 9}{\\phantom{8 - 4}}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Put the numbers into the top, $y_2 - y_1$. Which is right?",
+          "choices": [
+            {
+              "text": "$9 - 13$",
+              "isCorrect": false,
+              "misconceptionTag": "subtracts_backward"
+            },
+            {
+              "text": "$13 - 9$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$8 - 4$",
+              "isCorrect": false,
+              "misconceptionTag": "used_x_on_top"
+            }
+          ],
+          "explanationOnCorrect": "$y_2 = 13$ and $y_1 = 9$, so the top is $13 - 9$."
+        },
+        {
+          "stepId": "bottom_numbers",
           "rowUpdates": [
             {
               "slotId": "work",
@@ -332,37 +402,37 @@
               }
             }
           ],
-          "prompt": "Put the numbers into the formula. Which is right?",
+          "prompt": "Put the numbers into the bottom, $x_2 - x_1$. Which is right?",
           "choices": [
             {
-              "text": "$m = \\dfrac{13 - 9}{4 - 8}$",
-              "isCorrect": false,
-              "misconceptionTag": "subtracts_in_different_orders"
-            },
-            {
-              "text": "$m = \\dfrac{13 - 9}{8 - 4}$",
+              "text": "$8 - 4$",
               "isCorrect": true,
               "misconceptionTag": null
             },
             {
-              "text": "$m = \\dfrac{8 - 4}{13 - 9}$",
+              "text": "$13 - 9$",
               "isCorrect": false,
-              "misconceptionTag": "run_over_rise"
+              "misconceptionTag": "used_y_on_bottom"
+            },
+            {
+              "text": "$4 - 8$",
+              "isCorrect": false,
+              "misconceptionTag": "subtracts_backward"
             }
           ],
-          "explanationOnCorrect": "$y_2 = 13$ and $y_1 = 9$ go on top, and $x_2 = 8$ and $x_1 = 4$ go on the bottom."
+          "explanationOnCorrect": "$x_2 = 8$ and $x_1 = 4$, so the bottom is $8 - 4$."
         },
         {
           "stepId": "top",
           "rowUpdates": [
             {
-              "slotId": "work",
+              "slotId": "result",
               "row": {
                 "cells": [
                   "m",
                   "\\phantom{0}",
                   "=",
-                  "\\dfrac{4}{8 - 4}"
+                  "\\dfrac{4}{\\phantom{4}}"
                 ]
               }
             }
@@ -370,14 +440,14 @@
           "prompt": "What is $13 - 9$?",
           "choices": [
             {
-              "text": "$4$",
-              "isCorrect": true,
-              "misconceptionTag": null
-            },
-            {
               "text": "$-4$",
               "isCorrect": false,
               "misconceptionTag": "subtracted_backward"
+            },
+            {
+              "text": "$4$",
+              "isCorrect": true,
+              "misconceptionTag": null
             },
             {
               "text": "$22$",
@@ -391,7 +461,7 @@
           "stepId": "bottom",
           "rowUpdates": [
             {
-              "slotId": "work",
+              "slotId": "result",
               "row": {
                 "cells": [
                   "m",
@@ -405,9 +475,9 @@
           "prompt": "What is $8 - 4$?",
           "choices": [
             {
-              "text": "$-4$",
+              "text": "$12$",
               "isCorrect": false,
-              "misconceptionTag": "subtracted_backward"
+              "misconceptionTag": "added_instead_of_subtracted"
             },
             {
               "text": "$4$",
@@ -415,9 +485,9 @@
               "misconceptionTag": null
             },
             {
-              "text": "$12$",
+              "text": "$-4$",
               "isCorrect": false,
-              "misconceptionTag": "added_instead_of_subtracted"
+              "misconceptionTag": "subtracted_backward"
             }
           ],
           "explanationOnCorrect": "$8 - 4 = 4$."
@@ -486,10 +556,10 @@
               "slotId": "points",
               "row": {
                 "cells": [
-                  "(\\underset{x_1}{1},\\ \\underset{y_1}{16})",
+                  "(\\overset{x_1}{1},\\ \\overset{y_1}{16})",
                   "\\phantom{0}",
                   "\\text{and}",
-                  "(\\underset{x_2}{5},\\ \\underset{y_2}{8})"
+                  "(\\overset{x_2}{5},\\ \\overset{y_2}{8})"
                 ],
                 "marginBottom": 8
               }
@@ -551,7 +621,42 @@
           "explanationOnCorrect": "Slope is rise over run: the change in $y$ over the change in $x$."
         },
         {
-          "stepId": "substitute",
+          "stepId": "top_numbers",
+          "rowUpdates": [
+            {
+              "slotId": "work",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{8 - 16}{\\phantom{5 - 1}}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Put the numbers into the top, $y_2 - y_1$. Which is right?",
+          "choices": [
+            {
+              "text": "$16 - 8$",
+              "isCorrect": false,
+              "misconceptionTag": "subtracts_backward"
+            },
+            {
+              "text": "$5 - 1$",
+              "isCorrect": false,
+              "misconceptionTag": "used_x_on_top"
+            },
+            {
+              "text": "$8 - 16$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$y_2 = 8$ and $y_1 = 16$, so the top is $8 - 16$."
+        },
+        {
+          "stepId": "bottom_numbers",
           "rowUpdates": [
             {
               "slotId": "work",
@@ -565,37 +670,37 @@
               }
             }
           ],
-          "prompt": "Put the numbers into the formula. Which is right?",
+          "prompt": "Put the numbers into the bottom, $x_2 - x_1$. Which is right?",
           "choices": [
             {
-              "text": "$m = \\dfrac{8 - 16}{1 - 5}$",
+              "text": "$1 - 5$",
               "isCorrect": false,
-              "misconceptionTag": "subtracts_in_different_orders"
+              "misconceptionTag": "subtracts_backward"
             },
             {
-              "text": "$m = \\dfrac{5 - 1}{8 - 16}$",
-              "isCorrect": false,
-              "misconceptionTag": "run_over_rise"
-            },
-            {
-              "text": "$m = \\dfrac{8 - 16}{5 - 1}$",
+              "text": "$5 - 1$",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "$8 - 16$",
+              "isCorrect": false,
+              "misconceptionTag": "used_y_on_bottom"
             }
           ],
-          "explanationOnCorrect": "$y_2 = 8$ and $y_1 = 16$ go on top, and $x_2 = 5$ and $x_1 = 1$ go on the bottom."
+          "explanationOnCorrect": "$x_2 = 5$ and $x_1 = 1$, so the bottom is $5 - 1$."
         },
         {
           "stepId": "top",
           "rowUpdates": [
             {
-              "slotId": "work",
+              "slotId": "result",
               "row": {
                 "cells": [
                   "m",
                   "\\phantom{0}",
                   "=",
-                  "\\dfrac{-8}{5 - 1}"
+                  "\\dfrac{-8}{\\phantom{4}}"
                 ]
               }
             }
@@ -603,14 +708,14 @@
           "prompt": "What is $8 - 16$?",
           "choices": [
             {
-              "text": "$24$",
-              "isCorrect": false,
-              "misconceptionTag": "added_instead_of_subtracted"
-            },
-            {
               "text": "$-8$",
               "isCorrect": true,
               "misconceptionTag": null
+            },
+            {
+              "text": "$24$",
+              "isCorrect": false,
+              "misconceptionTag": "added_instead_of_subtracted"
             },
             {
               "text": "$8$",
@@ -624,7 +729,7 @@
           "stepId": "bottom",
           "rowUpdates": [
             {
-              "slotId": "work",
+              "slotId": "result",
               "row": {
                 "cells": [
                   "m",
@@ -638,9 +743,9 @@
           "prompt": "What is $5 - 1$?",
           "choices": [
             {
-              "text": "$4$",
-              "isCorrect": true,
-              "misconceptionTag": null
+              "text": "$-4$",
+              "isCorrect": false,
+              "misconceptionTag": "subtracted_backward"
             },
             {
               "text": "$6$",
@@ -648,9 +753,9 @@
               "misconceptionTag": "added_instead_of_subtracted"
             },
             {
-              "text": "$-4$",
-              "isCorrect": false,
-              "misconceptionTag": "subtracted_backward"
+              "text": "$4$",
+              "isCorrect": true,
+              "misconceptionTag": null
             }
           ],
           "explanationOnCorrect": "$5 - 1 = 4$."

@@ -132,3 +132,6 @@ span.katex span.overline span.overline-line {
   display: inline-block;
   width: 100%;
 }
+/* and a thicker outline, so a table reads clearly */
+.katex .hline { border-bottom-width: 2px !important; }
+.katex .vertical-separator { border-right-width: 2px !important; margin: 0 -1px !important; }

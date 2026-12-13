@@ -38,7 +38,7 @@ describe("slope with the formula", () => {
   });
   it("keeps parentheses on a negative number being subtracted", () => {
     const inst = buildSlopeInstance({ kind: "points", p1: { x: -1, y: -3 }, p2: { x: 4, y: 5 } });
-    const sub = inst.steps.find((s) => s.stepId === "substitute")!;
+    const sub = inst.steps.find((s) => s.stepId === "bottom_numbers")!;
     expect((sub.rowUpdates[0].row as { cells: string[] }).cells[3]).toBe("\\dfrac{5 - (-3)}{4 - (-1)}");
   });
   it("word problems end with units", () => {
