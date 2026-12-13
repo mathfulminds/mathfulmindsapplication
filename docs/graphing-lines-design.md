@@ -1,4 +1,4 @@
-# Graphing lines (y = mx + b): design (draft, December 2026)
+# Graphing lines (y = mx + b): design (approved, December 2026)
 
 This is the plan from our conversation. Typing your own line in Solve your own problem comes later.
 
@@ -35,16 +35,14 @@ The graph has ← Previous step, ↺ Start over and Next step →, like the slop
 
 The problem starts exactly as written: 2x + y = 5 stays 2x + y = 5 on the first line.
 
-1. The steps to get y alone run in the step-by-step solver, like your other skills. For example: subtract 2x from both sides, then divide both sides by −2 if needed. They end in y = mx + b with the x term first, like y = −2x + 5.
-2. Then the graph opens under the work, with the same steps as the first kind.
+1. Multiple-choice steps get y alone. For example: subtract 2x from both sides, then divide both sides by −2 if needed. Each new line appears under the problem, ending in y = mx + b with the x term first, like y = −2x + 5.
+2. Then the student names m and b and graphs, the same as the first kind, with the same buttons.
 
 ## Colors
 
-These match the slope skill:
-
-- In y = mx + b, the top of the slope (the rise) is blue and the bottom (the run) is red. A whole-number slope like 3 is shown as 3 over 1 in the Why? so the run of 1 is visible.
-- On the graph, the rise arrow is blue and the run arrow is red.
-- b and its point on the y-axis are green.
+- The slope, m, is blue: in the equation once it's named, and both arrows on the graph (the rise and the run).
+- The y-intercept, b, is red: in the equation once it's named, and its point on the y-axis.
+- A whole-number slope like 3 is explained as 3 over 1 in the Why?, so the run of 1 is visible.
 
 ## Where it goes
 
@@ -52,7 +50,7 @@ These match the slope skill:
 - A link on the Skills page under Graphing.
 - The grid is −10 to 10, and both points always land on the grid.
 
-## Check with you
+## Decided
 
-1. Coloring b green: you might prefer another color.
-2. After the line is drawn, should there be a last question like "Which point is also on the line?" to check the graph? I'd leave it out for now.
+1. The slope is blue and b is red.
+2. No check question after the line is drawn, for now.

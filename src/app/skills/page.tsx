@@ -73,6 +73,7 @@ const groups: SkillGroup[] = [
     skills: [
       { title: 'Graphing Points', description: 'Plot points from a list, a table, a story, or inputs and outputs, then check them.', href: '/solve/graphing-points' },
       { title: 'Slope', description: 'Find the slope from a graph, two points, a table, or a word problem.', href: '/solve/slope' },
+      { title: 'Graphing Lines', description: 'Graph y = mx + b from the y-intercept and the slope, including flat and vertical lines.', href: '/solve/graphing-lines' },
     ],
   },
   {
