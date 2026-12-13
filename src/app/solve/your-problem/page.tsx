@@ -12,6 +12,9 @@ import type { RouteResult, SkillInfo } from "@/lib/input/routeEquation";
 import { SKILL_GROUPS, exampleLatex } from "@/lib/input/skillExamples";
 import type { SkillExample } from "@/lib/input/skillExamples";
 import type { SolverInstance } from "@/lib/skills/types";
+import GraphingActivity from "@/components/graph/GraphingActivity";
+import { type GraphProblem, makeGraphingProblem } from "@/lib/graph/graphingPoints";
+import { parseNumber, parsePointList, pointsProblem } from "@/lib/input/parsePoints";
 
 // "Solve your own problem": a student types (or, later, photographs) any
 // equation, inequality, or system, and it's routed to the matching skill's
@@ -60,6 +63,18 @@ function MathBit({ latex }: { latex: string }) {
   );
 }
 
+// Points to graph, from the math field or the table.
+interface Graphed {
+  id: number;
+  problem: GraphProblem;
+}
+type TableKind = "table" | "io";
+type Row = { x: string; y: string };
+const emptyRows = (): Row[] => [{ x: "", y: "" }, { x: "", y: "" }, { x: "", y: "" }];
+const GRAPH_SKILL = { name: "Graphing points", href: "/solve/graphing-points" };
+// a number the way it's typed in the math field or the table
+const typed = (v: number) => String(+v.toFixed(4));
+
 interface Solved {
   id: number; // bumps on every solve, so StepSolver remounts fresh
   result: Extract<RouteResult, { ok: true }>;
@@ -78,11 +93,81 @@ export default function YourProblemPage() {
   const mathRef = useRef<MathInputHandle>(null);
   const latexRef = useRef("");
   const solveCount = useRef(0);
+  const [graphed, setGraphed] = useState<Graphed | null>(null);
+  // the table editor: closed, or open for x and y / input and output
+  const [table, setTable] = useState<TableKind | null>(null);
+  const [rows, setRows] = useState<Row[]>(emptyRows);
+  const [tableError, setTableError] = useState<string | null>(null);
+  const [graphPicker, setGraphPicker] = useState(false);
+
+  function showGraph(problem: GraphProblem) {
+    solveCount.current += 1;
+    setGraphed({ id: solveCount.current, problem });
+    setSolved(null);
+  }
+  function graphTable() {
+    if (!table) return;
+    const filled = rows.filter((r) => r.x.trim() || r.y.trim());
+    const points = [];
+    for (const r of filled) {
+      const n = rows.indexOf(r) + 1;
+      const x = parseNumber(r.x);
+      const y = parseNumber(r.y);
+      if (x === null || y === null) {
+        setTableError(`Row ${n} needs a number in both boxes, like 3, −2, 1.5 or 1/2.`);
+        setGraphed(null);
+        return;
+      }
+      points.push({ x, y });
+    }
+    const result = pointsProblem(points, table);
+    if (!result.ok) {
+      setTableError(result.error);
+      setGraphed(null);
+      return;
+    }
+    setTableError(null);
+    showGraph(result.problem);
+  }
+  // an example from the Graphing picker: points go in the math field, a
+  // table or inputs and outputs go in the table
+  function loadGraphExample(kind: "list" | TableKind) {
+    const ex = makeGraphingProblem(kind);
+    if (kind !== "list") {
+      openTable(kind, ex);
+      return;
+    }
+    const text = ex.points.map((q) => `(${typed(q.x)},${typed(q.y)})`).join(",");
+    latexRef.current = mathRef.current?.setValue(text) ?? text;
+    setLatex(latexRef.current);
+    setExample(null);
+    setTable(null);
+    setError(null);
+    mathRef.current?.focus();
+  }
+  function openTable(kind: TableKind, example?: GraphProblem) {
+    setTable(kind);
+    setRows(example ? example.points.map((q) => ({ x: typed(q.x), y: typed(q.y) })) : emptyRows());
+    setTableError(null);
+  }
 
   const isEmpty = (l: string) => l.replace(/\\placeholder\{[^}]*\}|\s|\\[,;: ]/g, "") === "";
 
   function solve(input: string) {
     if (isEmpty(input)) return;
+    // points to graph: "(3, -2), (0, 4)"
+    const pts = parsePointList(input);
+    if (pts) {
+      if (pts.ok) {
+        showGraph(pts.problem);
+        setError(null);
+      } else {
+        setGraphed(null);
+        setSolved(null);
+        setError(pts.error);
+      }
+      return;
+    }
     const result: RouteResult =
       // (a fractions example is routed like a typed problem, so both of its
       // methods are offered)
@@ -95,11 +180,13 @@ export default function YourProblemPage() {
         : routeInput(input);
     if (result.ok) {
       solveCount.current += 1;
+      setGraphed(null);
       setSolved({ id: solveCount.current, result });
       setOptionIndex(0);
       setError(null);
     } else {
       setSolved(null);
+      setGraphed(null);
       setError(result.error);
     }
   }
@@ -134,8 +221,8 @@ export default function YourProblemPage() {
           Solve your own problem
         </h1>
         <p style={{ color: "var(--ink-soft)", fontSize: 15, marginBottom: 24 }}>
-          Type an equation, an inequality, or a system of two equations. You&apos;ll work through it one step at a
-          time, the same way as the practice skills.
+          Type an equation, an inequality, a system of two equations, or points to graph. You&apos;ll work through
+          it one step at a time, the same way as the practice skills.
         </p>
 
         {/* INPUT CARD */}
@@ -219,7 +306,17 @@ export default function YourProblemPage() {
               <p style={{ margin: "0 0 8px" }}>
                 Use <Key>^</Key> for an exponent. Example: for <MathBit latex="x^2" />, type <Key>x^2</Key>
               </p>
-              <p style={{ margin: 0 }}>For a system, put a comma between the two equations. Press Enter to solve.</p>
+              <p style={{ margin: "0 0 8px" }}>For a system, put a comma between the two equations. Press Enter to solve.</p>
+              <p style={{ margin: 0 }}>
+                To graph points, type them with commas between them: <Key>(3, -2), (0, 4)</Key>. Have a table instead?{" "}
+                <button
+                  type="button"
+                  onClick={() => (table ? setTable(null) : openTable("table"))}
+                  style={{ border: "none", background: "none", padding: 0, fontSize: 13.5, fontWeight: 700, color: "var(--blue)", cursor: "pointer" }}
+                >
+                  {table ? "Close the table" : "Enter a table"}
+                </button>
+              </p>
             </div>
             <button
               type="button"
@@ -243,6 +340,99 @@ export default function YourProblemPage() {
             </button>
           </div>
 
+          {/* Table of points: x and y, or input and output */}
+          {table && (
+            <div style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid var(--line)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
+                {(["table", "io"] as TableKind[]).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => setTable(k)}
+                    style={{
+                      border: "1px solid var(--line)", borderRadius: 999, padding: "6px 14px", fontSize: 13, fontWeight: 700, cursor: "pointer",
+                      background: table === k ? "var(--blue)" : "var(--card)", color: table === k ? "#fff" : "var(--ink)",
+                    }}
+                  >
+                    {k === "table" ? "x and y" : "Input and output"}
+                  </button>
+                ))}
+              </div>
+              <table style={{ borderCollapse: "collapse", fontSize: 14 }}>
+                <thead>
+                  <tr>
+                    {(table === "io" ? ["input", "output"] : ["x", "y"]).map((h) => (
+                      <th key={h} style={{ border: "1px solid var(--line)", padding: "4px 10px", fontWeight: 700 }}>
+                        {h.length === 1 ? <InlineMath math={h} /> : h}
+                      </th>
+                    ))}
+                    <th />
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((r, i) => (
+                    <tr key={i}>
+                      {(["x", "y"] as const).map((c) => (
+                        <td key={c} style={{ border: "1px solid var(--line)", padding: 0 }}>
+                          <input
+                            value={r[c]}
+                            aria-label={`Row ${i + 1}, ${table === "io" ? (c === "x" ? "input" : "output") : c}`}
+                            onChange={(e) => {
+                              const next = rows.map((q, j) => (j === i ? { ...q, [c]: e.target.value } : q));
+                              setRows(next);
+                              setTableError(null);
+                            }}
+                            onKeyDown={(e) => e.key === "Enter" && graphTable()}
+                            style={{ width: 90, border: "none", padding: "6px 10px", fontSize: 15, textAlign: "center", background: "transparent", color: "var(--ink)" }}
+                          />
+                        </td>
+                      ))}
+                      <td style={{ paddingLeft: 6 }}>
+                        {rows.length > 1 && (
+                          <button
+                            type="button"
+                            aria-label={`Remove row ${i + 1}`}
+                            onClick={() => setRows(rows.filter((_, j) => j !== i))}
+                            style={{ border: "none", background: "none", color: "var(--ink-soft)", fontSize: 16, cursor: "pointer" }}
+                          >
+                            ×
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 10, flexWrap: "wrap" }}>
+                {rows.length < 20 && (
+                  <button
+                    type="button"
+                    onClick={() => setRows([...rows, { x: "", y: "" }])}
+                    style={{ border: "1px solid var(--line)", background: "var(--card)", borderRadius: 999, padding: "6px 14px", fontSize: 13, fontWeight: 700, cursor: "pointer" }}
+                  >
+                    + Add a row
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="yp-solve"
+                  onClick={graphTable}
+                  style={{ background: "var(--blue)", color: "#fff", border: "none", borderRadius: 999, padding: "10px 22px", fontSize: 14, fontWeight: 700, cursor: "pointer" }}
+                >
+                  Graph it →
+                </button>
+              </div>
+              {tableError && (
+                <div
+                  role="alert"
+                  style={{ marginTop: 12, background: "rgba(226,87,76,0.07)", border: "1px solid rgba(226,87,76,0.35)", borderRadius: 10, padding: "10px 14px", fontSize: 14, lineHeight: 1.55 }}
+                >
+                  {tableError}
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Skill picker: topic -> category -> skill */}
           <div style={{ marginTop: 22, paddingTop: 18, borderTop: "1px solid var(--line)" }}>
             <p style={{ margin: "0 0 10px", fontSize: 13, color: "var(--ink-soft)" }}>
@@ -252,7 +442,10 @@ export default function YourProblemPage() {
               type="button"
               className="yp-topic"
               aria-expanded={picker !== "closed"}
-              onClick={() => setPicker(picker === "closed" ? "categories" : "closed")}
+              onClick={() => {
+                setPicker(picker === "closed" ? "categories" : "closed");
+                setGraphPicker(false);
+              }}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -280,6 +473,54 @@ export default function YourProblemPage() {
                 ▼
               </span>
             </button>
+
+            <button
+              type="button"
+              className="yp-topic"
+              aria-expanded={graphPicker}
+              onClick={() => {
+                setGraphPicker(!graphPicker);
+                setPicker("closed");
+              }}
+              style={{
+                display: "inline-flex", alignItems: "center", gap: 8, marginLeft: 8,
+                border: "1.5px solid var(--blue)",
+                background: graphPicker ? "var(--blue)" : "var(--card)",
+                color: graphPicker ? "#fff" : "var(--blue)",
+                borderRadius: 999, padding: "8px 18px", fontSize: 14, fontWeight: 700, cursor: "pointer",
+              }}
+            >
+              Graphing
+              <span aria-hidden="true" style={{ display: "inline-block", transition: "transform 0.15s ease", transform: graphPicker ? "rotate(180deg)" : "none", fontSize: 11 }}>
+                ▼
+              </span>
+            </button>
+
+            {graphPicker && (
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 14 }}>
+                {(
+                  [
+                    ["Points", "list"],
+                    ["Table of values", "table"],
+                    ["Inputs and outputs", "io"],
+                  ] as const
+                ).map(([label, kind]) => (
+                  <button
+                    key={label}
+                    type="button"
+                    className="yp-skill"
+                    onClick={() => loadGraphExample(kind)}
+                    style={{
+                      ["--group-color" as string]: "var(--ink-soft)",
+                      border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)",
+                      borderRadius: 999, padding: "7px 14px", fontSize: 13, fontWeight: 700, cursor: "pointer",
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
 
             {picker === "categories" && (
               <div
@@ -379,6 +620,21 @@ export default function YourProblemPage() {
           </div>
         </div>
       </div>
+
+      {/* GRAPH */}
+      {graphed && (
+        <section>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 14 }}>
+            <span style={{ fontSize: 14, color: "var(--ink-soft)" }}>
+              Skill: <strong style={{ color: "var(--ink)" }}>{GRAPH_SKILL.name}</strong>
+            </span>
+            <Link href={GRAPH_SKILL.href} style={{ fontSize: 14, fontWeight: 700, color: "var(--blue)", textDecoration: "none" }}>
+              Practice more like this →
+            </Link>
+          </div>
+          <GraphingActivity key={graphed.id} problem={graphed.problem} />
+        </section>
+      )}
 
       {/* SOLVER */}
       {solved && option && (

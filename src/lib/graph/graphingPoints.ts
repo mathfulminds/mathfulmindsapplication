@@ -186,6 +186,11 @@ function storyProblem(): GraphProblem {
 const MAKERS: Record<ProblemKind, () => GraphProblem> = { list: listProblem, table: tableProblem, story: storyProblem, io: ioProblem };
 export const KINDS: ProblemKind[] = ["list", "table", "story", "io"];
 
+// A problem of one kind (the examples on "Solve your own problem").
+export function makeGraphingProblem(kind: ProblemKind): GraphProblem {
+  return MAKERS[kind]();
+}
+
 // A new problem, a different kind from the last one.
 export function generateGraphingProblem(last?: ProblemKind): GraphProblem {
   const kinds = KINDS.filter((k) => k !== last);

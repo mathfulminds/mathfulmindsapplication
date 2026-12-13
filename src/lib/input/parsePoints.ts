@@ -1,0 +1,105 @@
+// "Solve your own problem" for Graphing Points: points typed in the math
+// field ("(3, -2), (0, 4)") or entered in the table (x and y, or input and
+// output) become a graphing problem, in the order the student gave them.
+
+import { type GraphProblem, type Pt } from "@/lib/graph/graphingPoints";
+import { type Axis, fitAxis } from "@/lib/graph/scale";
+
+export type PointsResult = { ok: true; problem: GraphProblem } | { ok: false; error: string };
+
+const MAX_POINTS = 20;
+
+// One number: 3, -2, 1.5, .5, 1/2, \frac{1}{2}, -\frac{3}{4}
+export function parseNumber(raw: string): number | null {
+  const t = raw
+    .replace(/\\(left|right|mleft|mright|displaystyle)/g, "")
+    .replace(/\\[,;: !]|\s/g, "")
+    .replace(/[−–]/g, "-")
+    .replace(/\\[dt]?frac\{([^{}]+)\}\{([^{}]+)\}/g, "$1/$2")
+    .replace(/\\[dt]?frac(\d)(\d)/g, "$1/$2");
+  const m = t.match(/^([+-]?)(\d+(?:\.\d*)?|\.\d+)(?:\/(\d+(?:\.\d*)?))?$/);
+  if (!m) return null;
+  const v = Number(m[2]) / (m[3] ? Number(m[3]) : 1);
+  if (!Number.isFinite(v)) return null;
+  return m[1] === "-" ? -v : v;
+}
+
+// Points typed in the math field. null when it isn't a list of points at
+// all (so it goes on to the equation skills); an error when it looks like
+// points but something is off.
+export function parsePointList(latex: string): PointsResult | null {
+  const t = latex
+    .replace(/\\(left|right|mleft|mright|displaystyle)/g, "")
+    .replace(/\\[,;: !]|\s|~/g, "")
+    .replace(/\\lparen/g, "(")
+    .replace(/\\rparen/g, ")");
+  if (!/^\(/.test(t)) return null;
+  const pairs = [...t.matchAll(/\(([^()]*)\)/g)];
+  const rest = t.replace(/\(([^()]*)\)/g, "").replace(/[,;]|\\text\{and\}/g, "");
+  if (!pairs.length || rest !== "") return null;
+  const points: Pt[] = [];
+  for (const [whole, inside] of pairs) {
+    const parts = inside.split(/[,;]/);
+    if (parts.length !== 2) return { ok: false, error: `Each point needs two numbers, like (3, −2). Check ${pretty(whole)}.` };
+    const [x, y] = parts.map(parseNumber);
+    if (x === null || y === null) return { ok: false, error: `Each point needs two numbers, like (3, −2). Check ${pretty(whole)}.` };
+    points.push({ x, y });
+  }
+  return pointsProblem(points, "list");
+}
+
+const pretty = (s: string) => s.replace(/-/g, "−").replace(/,/g, ", ");
+const fmt = (v: number) => String(+v.toFixed(4)).replace("-", "−");
+
+// A graphing problem from the student's points, with a grid that fits them.
+export function pointsProblem(points: Pt[], kind: "list" | "table" | "io"): PointsResult {
+  if (points.length === 0) return { ok: false, error: "Add at least one point to graph." };
+  if (points.length > MAX_POINTS) return { ok: false, error: `That's ${points.length} points. A graph here can show up to ${MAX_POINTS} at once.` };
+  for (let i = 0; i < points.length; i++) {
+    for (let j = 0; j < i; j++) {
+      if (points[i].x === points[j].x && points[i].y === points[j].y) {
+        return { ok: false, error: `The point (${fmt(points[i].x)}, ${fmt(points[i].y)}) is listed twice.` };
+      }
+    }
+  }
+  const axes = axesFor(points);
+  if (!axes) {
+    return {
+      ok: false,
+      error:
+        "These points can't all fit on one graph here. Each axis counts by 1, 2, 5, 10, 25 and so on (or by halves or quarters) with up to 20 boxes, and every point has to sit on a grid corner.",
+    };
+  }
+  const prompt = kind === "list" ? "Plot these points:" : kind === "table" ? "Plot the points from the table:" : "Plot each input and output as a point (input, output):";
+  return {
+    ok: true,
+    problem: {
+      kind,
+      prompt,
+      points,
+      ...axes,
+      table: kind === "list" ? undefined : { xHead: kind === "io" ? "input" : "x", yHead: kind === "io" ? "output" : "y", showY: true },
+      io: kind === "io" || undefined,
+    },
+  };
+}
+
+// The same grids as the practice problems when the points allow it (-10 to
+// 10 by 1s, -5 to 5 by halves, -2.5 to 2.5 by quarters); otherwise each
+// axis is scaled to its own numbers, only the first quadrant when nothing is
+// negative.
+function axesFor(points: Pt[]): { xAxis: Axis; yAxis: Axis } | null {
+  const xs = points.map((p) => p.x);
+  const ys = points.map((p) => p.y);
+  const all = [...xs, ...ys];
+  for (const step of [1, 0.5, 0.25]) {
+    if (all.every((v) => Number.isInteger(v / step) && Math.abs(v) <= 9 * step)) {
+      const a: Axis = { min: -10 * step, max: 10 * step, step, labelStep: step === 1 ? 2 : 1 };
+      return { xAxis: a, yAxis: { ...a } };
+    }
+  }
+  const firstQuadrant = all.every((v) => v >= 0);
+  const xAxis = fitAxis(xs, { firstQuadrant });
+  const yAxis = fitAxis(ys, { firstQuadrant });
+  return xAxis && yAxis ? { xAxis, yAxis } : null;
+}
