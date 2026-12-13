@@ -86,6 +86,31 @@
         },
         {
           "stepId": "top_numbers",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "points",
+              "row": {
+                "cells": [
+                  "(\\overset{x_1\\rule[-0.3em]{0pt}{0.3em}}{-1},\\ \\textcolor{#2e6fa3}{\\overset{y_1\\rule[-0.3em]{0pt}{0.3em}}{-7}})",
+                  "\\phantom{0}",
+                  "\\text{and}",
+                  "(\\overset{x_2\\rule[-0.3em]{0pt}{0.3em}}{2},\\ \\textcolor{#2e6fa3}{\\overset{y_2\\rule[-0.3em]{0pt}{0.3em}}{-1}})"
+                ],
+                "marginBottom": 8
+              }
+            },
+            {
+              "slotId": "formula",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{\\textcolor{#2e6fa3}{y_2 - y_1}}{x_2 - x_1}"
+                ]
+              }
+            }
+          ],
           "rowUpdates": [
             {
               "slotId": "work",
@@ -94,7 +119,7 @@
                   "m",
                   "\\phantom{0}",
                   "=",
-                  "\\dfrac{-1 - (-7)}{\\phantom{2 - (-1)}}"
+                  "\\dfrac{\\textcolor{#2e6fa3}{-1 - (-7)}}{\\phantom{2 - (-1)}}"
                 ]
               }
             }
@@ -121,6 +146,31 @@
         },
         {
           "stepId": "bottom_numbers",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "points",
+              "row": {
+                "cells": [
+                  "(\\textcolor{#e2574c}{\\overset{x_1\\rule[-0.3em]{0pt}{0.3em}}{-1}},\\ \\textcolor{#2e6fa3}{\\overset{y_1\\rule[-0.3em]{0pt}{0.3em}}{-7}})",
+                  "\\phantom{0}",
+                  "\\text{and}",
+                  "(\\textcolor{#e2574c}{\\overset{x_2\\rule[-0.3em]{0pt}{0.3em}}{2}},\\ \\textcolor{#2e6fa3}{\\overset{y_2\\rule[-0.3em]{0pt}{0.3em}}{-1}})"
+                ],
+                "marginBottom": 8
+              }
+            },
+            {
+              "slotId": "formula",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{\\textcolor{#2e6fa3}{y_2 - y_1}}{\\textcolor{#e2574c}{x_2 - x_1}}"
+                ]
+              }
+            }
+          ],
           "rowUpdates": [
             {
               "slotId": "work",
@@ -129,7 +179,7 @@
                   "m",
                   "\\phantom{0}",
                   "=",
-                  "\\dfrac{-1 - (-7)}{2 - (-1)}"
+                  "\\dfrac{\\textcolor{#2e6fa3}{-1 - (-7)}}{\\textcolor{#e2574c}{2 - (-1)}}"
                 ]
               }
             }
@@ -164,7 +214,7 @@
                   "m",
                   "\\phantom{0}",
                   "=",
-                  "\\dfrac{6}{\\phantom{3}}"
+                  "\\dfrac{\\textcolor{#2e6fa3}{6}}{\\phantom{3}}"
                 ]
               }
             }
@@ -199,7 +249,7 @@
                   "m",
                   "\\phantom{0}",
                   "=",
-                  "\\dfrac{6}{3}"
+                  "\\dfrac{\\textcolor{#2e6fa3}{6}}{\\textcolor{#e2574c}{3}}"
                 ]
               }
             }
@@ -354,6 +404,31 @@
         },
         {
           "stepId": "top_numbers",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "points",
+              "row": {
+                "cells": [
+                  "(\\overset{x_1\\rule[-0.3em]{0pt}{0.3em}}{4},\\ \\textcolor{#2e6fa3}{\\overset{y_1\\rule[-0.3em]{0pt}{0.3em}}{9}})",
+                  "\\phantom{0}",
+                  "\\text{and}",
+                  "(\\overset{x_2\\rule[-0.3em]{0pt}{0.3em}}{8},\\ \\textcolor{#2e6fa3}{\\overset{y_2\\rule[-0.3em]{0pt}{0.3em}}{13}})"
+                ],
+                "marginBottom": 8
+              }
+            },
+            {
+              "slotId": "formula",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{\\textcolor{#2e6fa3}{y_2 - y_1}}{x_2 - x_1}"
+                ]
+              }
+            }
+          ],
           "rowUpdates": [
             {
               "slotId": "work",
@@ -362,7 +437,7 @@
                   "m",
                   "\\phantom{0}",
                   "=",
-                  "\\dfrac{13 - 9}{\\phantom{8 - 4}}"
+                  "\\dfrac{\\textcolor{#2e6fa3}{13 - 9}}{\\phantom{8 - 4}}"
                 ]
               }
             }
@@ -389,6 +464,31 @@
         },
         {
           "stepId": "bottom_numbers",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "points",
+              "row": {
+                "cells": [
+                  "(\\textcolor{#e2574c}{\\overset{x_1\\rule[-0.3em]{0pt}{0.3em}}{4}},\\ \\textcolor{#2e6fa3}{\\overset{y_1\\rule[-0.3em]{0pt}{0.3em}}{9}})",
+                  "\\phantom{0}",
+                  "\\text{and}",
+                  "(\\textcolor{#e2574c}{\\overset{x_2\\rule[-0.3em]{0pt}{0.3em}}{8}},\\ \\textcolor{#2e6fa3}{\\overset{y_2\\rule[-0.3em]{0pt}{0.3em}}{13}})"
+                ],
+                "marginBottom": 8
+              }
+            },
+            {
+              "slotId": "formula",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{\\textcolor{#2e6fa3}{y_2 - y_1}}{\\textcolor{#e2574c}{x_2 - x_1}}"
+                ]
+              }
+            }
+          ],
           "rowUpdates": [
             {
               "slotId": "work",
@@ -397,7 +497,7 @@
                   "m",
                   "\\phantom{0}",
                   "=",
-                  "\\dfrac{13 - 9}{8 - 4}"
+                  "\\dfrac{\\textcolor{#2e6fa3}{13 - 9}}{\\textcolor{#e2574c}{8 - 4}}"
                 ]
               }
             }
@@ -432,7 +532,7 @@
                   "m",
                   "\\phantom{0}",
                   "=",
-                  "\\dfrac{4}{\\phantom{4}}"
+                  "\\dfrac{\\textcolor{#2e6fa3}{4}}{\\phantom{4}}"
                 ]
               }
             }
@@ -467,7 +567,7 @@
                   "m",
                   "\\phantom{0}",
                   "=",
-                  "\\dfrac{4}{4}"
+                  "\\dfrac{\\textcolor{#2e6fa3}{4}}{\\textcolor{#e2574c}{4}}"
                 ]
               }
             }
@@ -622,6 +722,31 @@
         },
         {
           "stepId": "top_numbers",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "points",
+              "row": {
+                "cells": [
+                  "(\\overset{x_1\\rule[-0.3em]{0pt}{0.3em}}{1},\\ \\textcolor{#2e6fa3}{\\overset{y_1\\rule[-0.3em]{0pt}{0.3em}}{16}})",
+                  "\\phantom{0}",
+                  "\\text{and}",
+                  "(\\overset{x_2\\rule[-0.3em]{0pt}{0.3em}}{5},\\ \\textcolor{#2e6fa3}{\\overset{y_2\\rule[-0.3em]{0pt}{0.3em}}{8}})"
+                ],
+                "marginBottom": 8
+              }
+            },
+            {
+              "slotId": "formula",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{\\textcolor{#2e6fa3}{y_2 - y_1}}{x_2 - x_1}"
+                ]
+              }
+            }
+          ],
           "rowUpdates": [
             {
               "slotId": "work",
@@ -630,7 +755,7 @@
                   "m",
                   "\\phantom{0}",
                   "=",
-                  "\\dfrac{8 - 16}{\\phantom{5 - 1}}"
+                  "\\dfrac{\\textcolor{#2e6fa3}{8 - 16}}{\\phantom{5 - 1}}"
                 ]
               }
             }
@@ -657,6 +782,31 @@
         },
         {
           "stepId": "bottom_numbers",
+          "rowUpdatesOnShow": [
+            {
+              "slotId": "points",
+              "row": {
+                "cells": [
+                  "(\\textcolor{#e2574c}{\\overset{x_1\\rule[-0.3em]{0pt}{0.3em}}{1}},\\ \\textcolor{#2e6fa3}{\\overset{y_1\\rule[-0.3em]{0pt}{0.3em}}{16}})",
+                  "\\phantom{0}",
+                  "\\text{and}",
+                  "(\\textcolor{#e2574c}{\\overset{x_2\\rule[-0.3em]{0pt}{0.3em}}{5}},\\ \\textcolor{#2e6fa3}{\\overset{y_2\\rule[-0.3em]{0pt}{0.3em}}{8}})"
+                ],
+                "marginBottom": 8
+              }
+            },
+            {
+              "slotId": "formula",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{\\textcolor{#2e6fa3}{y_2 - y_1}}{\\textcolor{#e2574c}{x_2 - x_1}}"
+                ]
+              }
+            }
+          ],
           "rowUpdates": [
             {
               "slotId": "work",
@@ -665,7 +815,7 @@
                   "m",
                   "\\phantom{0}",
                   "=",
-                  "\\dfrac{8 - 16}{5 - 1}"
+                  "\\dfrac{\\textcolor{#2e6fa3}{8 - 16}}{\\textcolor{#e2574c}{5 - 1}}"
                 ]
               }
             }
@@ -700,7 +850,7 @@
                   "m",
                   "\\phantom{0}",
                   "=",
-                  "\\dfrac{-8}{\\phantom{4}}"
+                  "\\dfrac{\\textcolor{#2e6fa3}{-8}}{\\phantom{4}}"
                 ]
               }
             }
@@ -735,7 +885,7 @@
                   "m",
                   "\\phantom{0}",
                   "=",
-                  "\\dfrac{-8}{4}"
+                  "\\dfrac{\\textcolor{#2e6fa3}{-8}}{\\textcolor{#e2574c}{4}}"
                 ]
               }
             }

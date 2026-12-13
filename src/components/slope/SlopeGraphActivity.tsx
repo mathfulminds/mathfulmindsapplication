@@ -42,9 +42,13 @@ const btn = { padding: "10px 16px", borderRadius: 10, fontSize: 14, cursor: "poi
 const goldBox = { border: "1px solid var(--gold)", background: "#fdf6e3", borderRadius: 10, padding: "10px 12px", fontSize: 14, lineHeight: 1.55 };
 const same = (a: Pt, b: Pt) => a.x === b.x && a.y === b.y;
 const RISE = "var(--blue)";
-const RUN = "var(--gold)";
+const RUN = "var(--coral)"; // y's are blue and x's are red, as in the formula
 
-type Phase = "start" | "rise" | "run" | "questions";
+// The problem, one step at a time, like the other skills: the taps (no
+// rise to tap on a flat line, no run on a vertical one), then the rise, the
+// run and the slope. A step is answered, then Next step moves on; Previous
+// step looks back; Start over begins again.
+type Step = { kind: "start" | "rise" | "run" } | { kind: "question"; i: number };
 
 export default function SlopeGraphActivity({ problem: p, onNew }: { problem: SlopeGraphProblem; onNew?: () => void }) {
   const clip = "slope" + useId().replace(/[^a-zA-Z0-9]/g, "");
@@ -52,72 +56,91 @@ export default function SlopeGraphActivity({ problem: p, onNew }: { problem: Slo
   const run = runOf(p);
   const corner = cornerOf(p);
   const qs = useMemo(() => questions(p).map((q) => ({ ...q, choices: [q.right, ...q.wrong].sort(() => Math.random() - 0.5) })), [p]);
+  const steps = useMemo<Step[]>(
+    () => [
+      { kind: "start" },
+      ...(rise !== 0 ? [{ kind: "rise" as const }] : []),
+      ...(run !== 0 ? [{ kind: "run" as const }] : []),
+      ...qs.map((_, i) => ({ kind: "question" as const, i })),
+    ],
+    [rise, run, qs]
+  );
 
-  const [phase, setPhase] = useState<Phase>("start");
+  const [stepIndex, setStepIndex] = useState(0);
+  const [revealed, setRevealed] = useState(false); // this step is answered
+  const [furthest, setFurthest] = useState(0);
   const [note, setNote] = useState<string | null>(null); // "Not quite..." after a wrong tap
   const [hint, setHint] = useState(false);
-  const [q, setQ] = useState(0); // which question
   const [wrongPicks, setWrongPicks] = useState<string[]>([]);
-  const [done, setDone] = useState(false);
   const [showWhy, setShowWhy] = useState(false);
+  const [confirmRestart, setConfirmRestart] = useState(false);
 
-  // a flat line has no rise to tap: straight to the run
-  const afterStart = (): Phase => (rise === 0 ? "run" : "rise");
+  const step = steps[stepIndex];
+  const isLast = stepIndex === steps.length - 1;
+  const done = isLast && revealed;
+  // a step counts once it's answered
+  const earned = (kind: Step["kind"], i = 0) => {
+    const k = steps.findIndex((st) => st.kind === kind && (st.kind !== "question" || st.i === i));
+    return k >= 0 && (k < stepIndex || (k === stepIndex && revealed));
+  };
 
-  function tap(c: Pt) {
-    if (phase === "start") {
-      if (same(c, p.a)) {
-        setPhase(afterStart());
-        setNote(rise === 0 ? "The two points are level, so the rise is 0." : null);
-      } else setNote(run === 0 ? "Start from the lower point." : "Start from the point on the left.");
-      setHint(false);
-    } else if (phase === "rise") {
-      if (same(c, corner)) {
-        // a vertical line: the corner is the other point, and there's no run
-        setPhase(run === 0 ? "questions" : "run");
-        setNote(run === 0 ? "That's the other point, so the run is 0." : null);
-        setHint(false);
-      } else if (same(c, p.b)) setNote("Not quite. First go straight up or down, until you're level with the other point.");
-      else setNote("Not quite.");
-    } else if (phase === "run") {
-      if (same(c, p.b)) {
-        setPhase("questions");
-        setNote(null);
-        setHint(false);
-      } else setNote("Not quite. Click or tap the other point.");
-    }
-  }
-
-  // one step back: the last question, or the last tap
-  function back() {
+  function goTo(k: number) {
+    setStepIndex(k);
+    setRevealed(k < furthest || (k === furthest && revealed && k === stepIndex));
     setNote(null);
     setHint(false);
     setWrongPicks([]);
-    if (phase === "questions" && q > 0) setQ(q - 1);
-    else if (phase === "questions") setPhase(run === 0 ? "rise" : "run");
-    else if (phase === "run" && rise !== 0) setPhase("rise");
-    else setPhase("start");
-    // a flat line skips the rise, so its run still says why
-    if (phase === "questions" && q === 0 && run !== 0 && rise === 0) setNote("The two points are level, so the rise is 0.");
+  }
+  function answered() {
+    setRevealed(true);
+    setHint(false);
+    setFurthest((f) => Math.max(f, stepIndex + 1));
+  }
+  function startOver() {
+    setStepIndex(0);
+    setRevealed(false);
+    setFurthest(0);
+    setNote(null);
+    setHint(false);
+    setWrongPicks([]);
+    setShowWhy(false);
+    setConfirmRestart(false);
+  }
+
+  function tap(c: Pt) {
+    if (revealed || step.kind === "question") return;
+    if (step.kind === "start") {
+      if (same(c, p.a)) {
+        answered();
+        setNote(rise === 0 ? "The two points are level, so the rise is 0." : null);
+      } else setNote(run === 0 ? "Start from the lower point." : "Start from the point on the left.");
+    } else if (step.kind === "rise") {
+      if (same(c, corner)) {
+        answered();
+        // a vertical line: the corner is the other point, and there's no run
+        setNote(run === 0 ? "That's the other point, so the run is 0." : null);
+      } else if (same(c, p.b)) setNote("Not quite. First go straight up or down, until you're level with the other point.");
+      else setNote("Not quite.");
+    } else if (same(c, p.b)) {
+      answered();
+      setNote(null);
+    } else setNote("Not quite. Click or tap the other point.");
   }
 
   function pick(choice: string) {
-    const cur = qs[q];
-    if (choice !== cur.right) {
+    if (step.kind !== "question" || revealed) return;
+    if (choice !== qs[step.i].right) {
       setWrongPicks((w) => [...w, choice]);
       return;
     }
     setWrongPicks([]);
-    if (q < qs.length - 1) setQ(q + 1);
-    else {
-      setDone(true);
-      setNote(null);
-    }
+    answered();
   }
 
   // what's drawn: the line, then the rise and run arrows as they're made
-  const showRise = phase === "run" || phase === "questions";
-  const showRun = phase === "questions";
+  const showStart = earned("start");
+  const showRise = earned("rise") || (rise === 0 && showStart);
+  const showRun = earned("run") || (run === 0 && earned("rise"));
   const points: PlacedPoint[] = [
     { ...p.a, status: "placed" },
     { ...p.b, status: "placed" },
@@ -157,19 +180,19 @@ export default function SlopeGraphActivity({ problem: p, onNew }: { problem: Slo
         </defs>
         <line {...line} stroke="var(--ink-soft)" strokeWidth={2} clipPath={`url(#${clip})`} />
         {/* the start, once it's tapped */}
-        {phase !== "start" && <circle cx={ax} cy={ay} r={12} fill="none" stroke={RISE} strokeWidth={2.5} />}
+        {showStart && <circle cx={ax} cy={ay} r={12} fill="none" stroke={RISE} strokeWidth={2.5} />}
         {showRise && rise !== 0 && (
           <g>
             <line x1={ax} y1={ay} x2={cx} y2={cy + (rise > 0 ? 8 : -8)} stroke={RISE} strokeWidth={3} />
             {arrowHead(cx, cy, 0, cy - ay, RISE)}
-            {labelAt(ax - 8, (ay + cy) / 2 + font * 0.35, `rise${done || q > 0 ? ` = ${rise}` : ""}`, RISE, "end")}
+            {labelAt(ax - 8, (ay + cy) / 2 + font * 0.35, `rise${earned("question", 0) ? ` = ${rise}` : ""}`, RISE, "end")}
           </g>
         )}
         {showRun && run !== 0 && (
           <g>
             <line x1={cx} y1={cy} x2={bx - 8} y2={by} stroke={RUN} strokeWidth={3} />
             {arrowHead(bx, by, bx - cx, 0, RUN)}
-            {labelAt((cx + bx) / 2, cy + (rise > 0 ? -10 : font + 8), `run${done || q > 1 ? ` = ${run}` : ""}`, "#9a7408", "middle")}
+            {labelAt((cx + bx) / 2, cy + (rise > 0 ? -10 : font + 8), `run${earned("question", 1) ? ` = ${run}` : ""}`, RUN, "middle")}
           </g>
         )}
       </g>
@@ -177,7 +200,10 @@ export default function SlopeGraphActivity({ problem: p, onNew }: { problem: Slo
   };
 
   const prompt =
-    phase === "start" ? (run === 0 ? PROMPTS.startVertical : PROMPTS.start) : phase === "rise" ? PROMPTS.rise : phase === "run" ? PROMPTS.run : null;
+    step.kind === "start" ? (run === 0 ? PROMPTS.startVertical : PROMPTS.start) : step.kind === "rise" ? PROMPTS.rise : step.kind === "run" ? PROMPTS.run : null;
+  const pill = { borderRadius: 999, padding: "9px 16px", fontSize: 14, fontWeight: 700, whiteSpace: "nowrap" as const, cursor: "pointer" };
+  const showPrevious = stepIndex > 0;
+  const showStartOver = stepIndex > 0 || revealed;
 
   return (
     <div>
@@ -198,6 +224,30 @@ export default function SlopeGraphActivity({ problem: p, onNew }: { problem: Slo
           .sl-graph { padding: 12px 6px 10px 2px; }
         }
       `}</style>
+      {confirmRestart && (
+        <div
+          onClick={() => setConfirmRestart(false)}
+          style={{ position: "fixed", inset: 0, zIndex: 50, background: "rgba(20, 24, 40, 0.35)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}
+        >
+          <div
+            role="alertdialog"
+            aria-modal="true"
+            onClick={(e) => e.stopPropagation()}
+            style={{ background: "var(--card)", border: "1px solid var(--line)", borderTop: "3px solid var(--coral)", borderRadius: 14, padding: "22px 24px", maxWidth: 380, width: "100%" }}
+          >
+            <div style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 18, color: "var(--ink)", marginBottom: 6 }}>Are you sure?</div>
+            <div style={{ fontSize: 15, color: "var(--ink-soft)", lineHeight: 1.5, marginBottom: 18 }}>Your progress will be lost.</div>
+            <div style={{ display: "flex", gap: 10, justifyContent: "flex-end", flexWrap: "wrap" }}>
+              <button autoFocus onClick={() => setConfirmRestart(false)} style={{ ...pill, background: "var(--paper)", color: "var(--ink)", border: "1.5px solid var(--line)" }}>
+                Keep going
+              </button>
+              <button onClick={startOver} style={{ ...pill, background: "var(--coral)", color: "#fff", border: "none" }}>
+                Start over
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       <div className="sl-wrap">
         <div className="sl-card">
           <div className="sl-graph">
@@ -207,7 +257,7 @@ export default function SlopeGraphActivity({ problem: p, onNew }: { problem: Slo
               points={points}
               onChange={() => {}}
               maxPoints={2}
-              disabled={phase === "questions"}
+              disabled={step.kind === "question" || revealed}
               onTap={tap}
               extra={extra}
             />
@@ -222,7 +272,7 @@ export default function SlopeGraphActivity({ problem: p, onNew }: { problem: Slo
             {note && (
               <div style={{ color: note.startsWith("Not quite") || note.startsWith("Start") ? "var(--coral)" : "var(--ink)", fontWeight: 700, marginBottom: 10 }}>{note}</div>
             )}
-            {phase === "rise" && note?.startsWith("Not quite") && (
+            {step.kind === "rise" && !revealed && note?.startsWith("Not quite") && (
               <div style={{ marginBottom: 12 }}>
                 {!hint ? (
                   <button onClick={() => setHint(true)} style={{ ...btn, padding: "7px 14px", border: "1px solid var(--gold)", background: "#fdf6e3", fontWeight: 700 }}>
@@ -236,25 +286,27 @@ export default function SlopeGraphActivity({ problem: p, onNew }: { problem: Slo
               </div>
             )}
 
-            {phase === "questions" && !done && (
+            {step.kind === "question" && (
               <div>
-                <div style={{ fontSize: 15, fontWeight: 700, marginBottom: 10 }}>{qs[q].prompt}</div>
+                <div style={{ fontSize: 15, fontWeight: 700, marginBottom: 10 }}>{qs[step.i].prompt}</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 10 }}>
-                  {qs[q].choices.map((c) => {
-                    const wrong = wrongPicks.includes(c);
+                  {qs[step.i].choices.map((c) => {
+                    const wrong = !revealed && wrongPicks.includes(c);
+                    const right = revealed && c === qs[step.i].right;
                     return (
                       <button
                         key={c}
                         onClick={() => pick(c)}
-                        disabled={wrong}
+                        disabled={wrong || revealed}
                         style={{
                           ...btn,
                           textAlign: "left",
                           fontSize: 16,
-                          border: `1.5px solid ${wrong ? "var(--coral)" : "var(--line)"}`,
-                          background: wrong ? "#fdecea" : "var(--card)",
+                          border: `1.5px solid ${right ? "var(--green)" : wrong ? "var(--coral)" : "var(--line)"}`,
+                          background: right ? "rgba(76,155,108,0.1)" : wrong ? "#fdecea" : "var(--card)",
                           color: "var(--ink)",
-                          cursor: wrong ? "default" : "pointer",
+                          opacity: revealed && !right ? 0.5 : 1,
+                          cursor: wrong || revealed ? "default" : "pointer",
                         }}
                       >
                         <Mixed text={c} />
@@ -262,7 +314,7 @@ export default function SlopeGraphActivity({ problem: p, onNew }: { problem: Slo
                     );
                   })}
                 </div>
-                {wrongPicks.length > 0 && <div style={{ color: "var(--coral)", fontWeight: 700, marginBottom: 8 }}>Not quite. Try again.</div>}
+                {!revealed && wrongPicks.length > 0 && <div style={{ color: "var(--coral)", fontWeight: 700, marginBottom: 8 }}>Not quite. Try again.</div>}
               </div>
             )}
 
@@ -286,16 +338,36 @@ export default function SlopeGraphActivity({ problem: p, onNew }: { problem: Slo
                 )}
               </div>
             )}
-            {phase !== "start" && !done && (
-              <button onClick={back} style={{ ...btn, padding: "7px 14px", border: "1px solid var(--line)", background: "var(--card)", fontWeight: 700, color: "var(--ink)" }}>
+
+            {/* the same buttons as the other skills */}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 14 }}>
+              <button
+                onClick={() => goTo(stepIndex - 1)}
+                tabIndex={showPrevious ? 0 : -1}
+                aria-hidden={!showPrevious}
+                style={{ ...pill, visibility: showPrevious ? "visible" : "hidden", background: "var(--paper)", color: "var(--ink)", border: "1.5px solid var(--line)" }}
+              >
                 ← Previous step
               </button>
-            )}
-            {done && onNew && (
-              <button onClick={onNew} style={{ ...btn, border: 0, fontWeight: 700, background: "var(--blue)", color: "#fff" }}>
-                New problem
+              <button
+                onClick={() => setConfirmRestart(true)}
+                tabIndex={showStartOver ? 0 : -1}
+                aria-hidden={!showStartOver}
+                style={{ ...pill, visibility: showStartOver ? "visible" : "hidden", background: "var(--coral)", color: "#fff", border: "1.5px solid var(--coral)" }}
+              >
+                ↺ Start over
               </button>
-            )}
+              {revealed && !isLast && (
+                <button onClick={() => goTo(stepIndex + 1)} style={{ ...pill, background: "var(--green)", color: "#fff", border: "1.5px solid var(--green)" }}>
+                  Next step →
+                </button>
+              )}
+              {done && onNew && (
+                <button onClick={onNew} style={{ ...pill, background: "var(--blue)", color: "#fff", border: "1.5px solid var(--blue)" }}>
+                  New problem →
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>

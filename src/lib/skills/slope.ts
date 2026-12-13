@@ -42,7 +42,16 @@ const frac = (top: string, bottom: string) => `\\dfrac{${top}}{${bottom}}`;
 const pairTex = (p: Pt) => `(${n(p.x)},\\ ${n(p.y)})`;
 // (a little room under each label lifts it off the number)
 const label = (v: string) => `${v}\\rule[-0.3em]{0pt}{0.3em}`;
-const labeled = (p: Pt, i: 1 | 2) => `(\\overset{${label(`x_${i}`)}}{${n(p.x)}},\\ \\overset{${label(`y_${i}`)}}{${n(p.y)}})`;
+// The y's are blue and the x's red, in the points and the formula, from the
+// moment they're put into the formula: the top, then the bottom.
+type Colors = { y?: boolean; x?: boolean };
+const Y_BLUE = "#2e6fa3"; // var(--blue)
+const X_RED = "#e2574c"; // var(--coral)
+const paint = (on: boolean | undefined, color: string, tex: string) => (on ? `\\textcolor{${color}}{${tex}}` : tex);
+const yPaint = (c: Colors, tex: string) => paint(c.y, Y_BLUE, tex);
+const xPaint = (c: Colors, tex: string) => paint(c.x, X_RED, tex);
+const labeled = (p: Pt, i: 1 | 2, c: Colors = {}) =>
+  `(${xPaint(c, `\\overset{${label(`x_${i}`)}}{${n(p.x)}}`)},\\ ${yPaint(c, `\\overset{${label(`y_${i}`)}}{${n(p.y)}}`)})`;
 // room kept for a number still to come, so nothing moves when it arrives
 const room = (tex: string) => `\\phantom{${tex}}`;
 
@@ -71,7 +80,11 @@ export function buildSlopeInstance(prob: SlopeProblem): SolverInstance {
   const dy = p2.y - p1.y;
   const dx = p2.x - p1.x;
   const steps: SolverStep[] = [];
-  const pointsRow: GridRow = { cells: [labeled(p1, 1), BLANK, "\\text{and}", labeled(p2, 2)], marginBottom: 8 };
+  const pointsRowIn = (c: Colors = {}): GridRow => ({ cells: [labeled(p1, 1, c), BLANK, "\\text{and}", labeled(p2, 2, c)], marginBottom: 8 });
+  const pointsRow = pointsRowIn();
+  // (two points are the problem's first line; a table or a story writes them below)
+  const pointsSlot = prob.kind === "points" ? "__initial__" : "points";
+  const formulaIn = (c: Colors = {}) => row("m", frac(yPaint(c, "y_2 - y_1"), xPaint(c, "x_2 - x_1")));
 
   // ---------- the problem ----------
   let initialRow: GridRow;
@@ -122,7 +135,7 @@ export function buildSlopeInstance(prob: SlopeProblem): SolverInstance {
   // ---------- 1. the formula ----------
   steps.push({
     stepId: "formula",
-    rowUpdates: [{ slotId: "formula", row: row("m", frac("y_2 - y_1", "x_2 - x_1")) }],
+    rowUpdates: [{ slotId: "formula", row: formulaIn() }],
     prompt: "Which formula finds the slope?",
     choices: shuffle([
       { text: `$m = ${frac("y_2 - y_1", "x_2 - x_1")}$`, isCorrect: true, misconceptionTag: null },
@@ -140,7 +153,11 @@ export function buildSlopeInstance(prob: SlopeProblem): SolverInstance {
     choicesWith(`$${right}$`, dedup(`$${right}$`, wrong.map((w) => ({ ...w, text: `$${w.text}$` })), 2));
   steps.push({
     stepId: "top_numbers",
-    rowUpdates: [{ slotId: "work", row: row("m", frac(top, room(bottom))) }],
+    rowUpdatesOnShow: [
+      { slotId: pointsSlot, row: pointsRowIn({ y: true }) },
+      { slotId: "formula", row: formulaIn({ y: true }) },
+    ],
+    rowUpdates: [{ slotId: "work", row: row("m", frac(yPaint({ y: true }, top), room(bottom))) }],
     prompt: "Place the numbers on the top of the fraction. Which option is correct?",
     choices: putChoices(top, [
       { text: minus(p1.y, p2.y), tag: "subtracts_backward" },
@@ -154,7 +171,11 @@ export function buildSlopeInstance(prob: SlopeProblem): SolverInstance {
   });
   steps.push({
     stepId: "bottom_numbers",
-    rowUpdates: [{ slotId: "work", row: row("m", frac(top, bottom)) }],
+    rowUpdatesOnShow: [
+      { slotId: pointsSlot, row: pointsRowIn({ y: true, x: true }) },
+      { slotId: "formula", row: formulaIn({ y: true, x: true }) },
+    ],
+    rowUpdates: [{ slotId: "work", row: row("m", frac(yPaint({ y: true }, top), xPaint({ x: true }, bottom))) }],
     prompt: "Place the numbers on the bottom of the fraction. Which option is correct?",
     choices: putChoices(bottom, [
       { text: minus(p1.x, p2.x), tag: "subtracts_backward" },
@@ -179,14 +200,14 @@ export function buildSlopeInstance(prob: SlopeProblem): SolverInstance {
   };
   steps.push({
     stepId: "top",
-    rowUpdates: [{ slotId: "result", row: row("m", frac(n(dy), room(n(dx)))) }],
+    rowUpdates: [{ slotId: "result", row: row("m", frac(yPaint({ y: true }, n(dy)), room(n(dx)))) }],
     prompt: `What is $${top}$?`,
     choices: diffChoices(p2.y, p1.y),
     explanationOnCorrect: subtractWhy(p2.y, p1.y),
   });
   steps.push({
     stepId: "bottom",
-    rowUpdates: [{ slotId: "result", row: row("m", frac(n(dy), n(dx))) }],
+    rowUpdates: [{ slotId: "result", row: row("m", frac(yPaint({ y: true }, n(dy)), xPaint({ x: true }, n(dx)))) }],
     prompt: `What is $${bottom}$?`,
     choices: diffChoices(p2.x, p1.x),
     explanationOnCorrect: subtractWhy(p2.x, p1.x),
