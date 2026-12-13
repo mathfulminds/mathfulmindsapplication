@@ -2,7 +2,8 @@
 // oval on the right, and an arrow from each x to its y. Each number is
 // listed once, smallest at the top.
 
-import { type Pt, num, setOf } from "@/lib/graph/graphingPoints";
+import { type Pt, setOf } from "@/lib/graph/graphingPoints";
+import { type NumStyle, numText } from "@/lib/graph/scale";
 
 const ROW = 30; // space for each number
 const W = 250;
@@ -10,9 +11,8 @@ const LX = 55; // middle of the domain oval
 const RX = 195; // middle of the range oval
 const TOP = 26; // room for "Domain" and "Range"
 
-const show = (v: number) => num(v).replace("-", "−");
-
-export default function MappingDiagram({ points }: { points: Pt[] }) {
+export default function MappingDiagram({ points, style }: { points: Pt[]; style?: NumStyle }) {
+  const show = (v: number) => numText(v, style);
   const dom = setOf(points.map((p) => p.x));
   const ran = setOf(points.map((p) => p.y));
   const rows = Math.max(dom.length, ran.length);

@@ -79,6 +79,9 @@ const typed = (v: number) => String(+v.toFixed(4));
 // A typed table number as math: -3 -> −3, 1/2 -> a fraction, 1.5 stays.
 // null when it isn't a number yet (it's shown as typed).
 function cellTex(raw: string): string | null {
+  // a mixed number: "1 1/2"
+  const mixed = raw.replace(/[−–]/g, "-").match(/^\s*([+-]?)\s*(\d+)\s+(\d+)\s*\/\s*(\d+)\s*$/);
+  if (mixed) return `${mixed[1] === "-" ? "-" : ""}${mixed[2]}\\dfrac{${mixed[3]}}{${mixed[4]}}`;
   const t = raw.replace(/\s/g, "").replace(/[−–]/g, "-");
   const m = t.match(/^([+-]?)(\d+(?:\.\d*)?|\.\d+)(?:\/(\d+(?:\.\d*)?))?$/);
   if (!m) return null;
@@ -176,7 +179,7 @@ export default function YourProblemPage() {
       }
       points.push({ x, y });
     }
-    const result = pointsProblem(points, table);
+    const result = pointsProblem(points, table, filled.flatMap((r) => [r.x, r.y]));
     if (!result.ok) {
       setTableError(result.error);
       setGraphed(null);

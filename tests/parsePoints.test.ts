@@ -13,6 +13,11 @@ describe("typed points", () => {
     expect(parseNumber("1/2")).toBe(0.5);
     expect(parseNumber("\\frac{3}{4}")).toBe(0.75);
     expect(parseNumber("-\\frac{1}{4}")).toBe(-0.25);
+    expect(parseNumber("1 1/2")).toBe(1.5);
+    expect(parseNumber("-2 3/4")).toBe(-2.75);
+    expect(parseNumber("−1 1/4")).toBe(-1.25);
+    expect(parseNumber("1\\frac{1}{2}")).toBe(1.5);
+    expect(parseNumber("-1\\frac{1}{2}")).toBe(-1.5);
     expect(parseNumber("x")).toBeNull();
     expect(parseNumber("")).toBeNull();
   });

@@ -63,6 +63,20 @@ describe("graphing points", () => {
     }
   });
 
+  it("writes numbers that aren't whole as decimals, mixed numbers or fractions, the same way everywhere", () => {
+    const styled = problems.filter((q) => q.points.some((pt) => !Number.isInteger(pt.x) || !Number.isInteger(pt.y)));
+    expect(new Set(styled.map((q) => q.style))).toEqual(new Set(["decimal", "mixed", "improper"]));
+    for (const p of problems) {
+      const words = texts(p).join(" ");
+      if (p.style === "decimal" || !p.style) expect(words).not.toMatch(/\\frac/);
+      else if (styled.includes(p)) {
+        expect(words).toMatch(/\\frac/);
+        expect(words).not.toMatch(/\d\.\d/);
+      }
+      if (p.xAxis.step !== 1 || p.yAxis.step !== 1) expect(whyPoint(p, p.points[0])).toMatch(/Each box/);
+    }
+  });
+
   it("keeps stories in the first quadrant with axis titles", () => {
     for (const p of problems.filter((q) => q.kind === "story")) {
       expect(p.xAxis.min).toBe(0);

@@ -18,6 +18,7 @@ import {
   missing,
   num,
   pairTex,
+  boxNote,
   domainOf,
   rangeOf,
   samePoint,
@@ -192,7 +193,22 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
       <div className="gp-wrap">
         <div className="gp-card">
           <div className="gp-graph">
-            <PointGraph key={round} xAxis={p.xAxis} yAxis={p.yAxis} points={points} onChange={change} maxPoints={p.points.length} disabled={!tableDone} />
+            {/* a grid that doesn't count by 1 says so before anything is plotted */}
+            {boxNote(p) && (
+              <div style={{ textAlign: "center", fontSize: 15, fontWeight: 700, color: "var(--ink)", marginBottom: 6 }}>
+                <Mixed text={boxNote(p)!} />
+              </div>
+            )}
+            <PointGraph
+              key={round}
+              xAxis={p.xAxis}
+              yAxis={p.yAxis}
+              points={points}
+              onChange={change}
+              maxPoints={p.points.length}
+              disabled={!tableDone}
+              numStyle={p.style}
+            />
           </div>
 
           {/* the problem */}
@@ -204,14 +220,14 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
               <div style={{ fontSize: 17, lineHeight: 1.8, marginBottom: 6 }}>
                 {p.points.map((q, i) => (
                   <span key={i} style={{ whiteSpace: "nowrap", marginRight: 12 }}>
-                    <InlineMath math={pairTex(q) + (i < p.points.length - 1 ? "," : "")} />
+                    <InlineMath math={pairTex(q, p.style) + (i < p.points.length - 1 ? "," : "")} />
                   </span>
                 ))}
               </div>
             )}
             {p.domain?.form === "map" && (
               <div style={{ marginBottom: 6 }}>
-                <MappingDiagram points={p.points} />
+                <MappingDiagram points={p.points} style={p.style} />
               </div>
             )}
             {/* a relation: it can wrap between points */}
@@ -219,7 +235,7 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
               <div style={{ fontSize: 17, lineHeight: 1.8, marginBottom: 6 }}>
                 {p.points.map((q, i) => (
                   <span key={i} style={{ whiteSpace: "nowrap", marginRight: 6 }}>
-                    <InlineMath math={(i === 0 ? "\\{" : "") + pairTex(q) + (i < p.points.length - 1 ? "," : "\\}")} />
+                    <InlineMath math={(i === 0 ? "\\{" : "") + pairTex(q, p.style) + (i < p.points.length - 1 ? "," : "\\}")} />
                   </span>
                 ))}
               </div>
@@ -248,14 +264,14 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
                   {p.points.map((q, i) => (
                     <tr key={i}>
                       <td style={cell}>
-                        <InlineMath math={num(q.x)} />
+                        <InlineMath math={num(q.x, p.style)} />
                       </td>
                       <td style={{ ...cell, ...(fillTable && !tableDone ? { padding: 0 } : {}) }}>
                         {p.table!.showY ? (
-                          <InlineMath math={num(q.y)} />
+                          <InlineMath math={num(q.y, p.style)} />
                         ) : tableDone ? (
                           <span style={{ color: "var(--green)" }}>
-                            <InlineMath math={num(q.y)} />
+                            <InlineMath math={num(q.y, p.style)} />
                           </span>
                         ) : (
                           <input
@@ -308,7 +324,7 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
                   <div style={goldBox}>
                     <div style={{ fontWeight: 700, marginBottom: 4 }}>
                       {/* a story's hint doesn't give the point away in its title */}
-                      Hint for <Mixed text={p.story ? p.story.xWord(hintFor.x) : p.domain && p.domain.form !== "relation" ? `$x = ${num(hintFor.x)}$` : `$${pairTex(hintFor)}$`} />
+                      Hint for <Mixed text={p.story ? p.story.xWord(hintFor.x) : p.domain && p.domain.form !== "relation" ? `$x = ${num(hintFor.x, p.style)}$` : `$${pairTex(hintFor, p.style)}$`} />
                     </div>
                     {hintSteps(p, hintFor).map((t, i) => (
                       <div key={i}>

@@ -12,7 +12,7 @@
 // Text has math between $ signs (shown with KaTeX), the same as the other
 // skills. Money is written in words ("dollars") so a $ is always math.
 
-import { type Axis, fitAxis } from "./scale";
+import { type Axis, type NumStyle, fitAxis, numTex } from "./scale";
 
 export type Pt = { x: number; y: number };
 export type ProblemKind = "list" | "table" | "story" | "domain" | "io";
@@ -34,15 +34,24 @@ export type GraphProblem = {
   domain?: { form: DomainForm };
   // the two letters, when they aren't x and y ("t" and "d")
   vars?: { x: string; y: string };
+  // how numbers that aren't whole are written (decimal if not given)
+  style?: NumStyle;
 };
 
 const varsOf = (p: GraphProblem) => p.vars ?? { x: "x", y: "y" };
 
 const rnd = (n: number) => Math.floor(Math.random() * n);
 const pick = <T,>(a: readonly T[]): T => a[rnd(a.length)];
-const tex = (v: number) => String(+v.toFixed(4));
-export const num = (v: number) => tex(v);
-export const pairTex = (p: Pt) => `(${tex(p.x)},\\ ${tex(p.y)})`;
+const tex = (v: number, style?: NumStyle) => numTex(v, style);
+export const num = (v: number, style?: NumStyle) => tex(v, style);
+export const pairTex = (p: Pt, style?: NumStyle) => `(${tex(p.x, style)},\\ ${tex(p.y, style)})`;
+
+// Numbers that aren't whole are written as decimals, mixed numbers or
+// improper fractions; a problem picks one way and keeps it.
+const STYLES: NumStyle[] = ["decimal", "mixed", "improper"];
+function styleFor(values: number[], styles: NumStyle[] = STYLES): NumStyle | undefined {
+  return values.every(Number.isInteger) ? undefined : pick(styles);
+}
 const same = (a: Pt, b: Pt) => Math.abs(a.x - b.x) < 1e-9 && Math.abs(a.y - b.y) < 1e-9;
 
 // "1, 2, 3 and 4"
@@ -89,10 +98,12 @@ function plainAxes(pts: Pt[]): { xAxis: Axis; yAxis: Axis } {
   return { xAxis: a, yAxis: { ...a } };
 }
 
+const coords = (pts: Pt[]) => pts.flatMap((p) => [p.x, p.y]);
+
 function listProblem(): GraphProblem {
   const points = coordinatePoints();
   const ax = plainAxes(points);
-  return { kind: "list", prompt: "Plot these points:", points, ...ax };
+  return { kind: "list", prompt: "Plot these points:", points, ...ax, style: styleFor(coords(points)) };
 }
 
 // Letters a table can use besides x and y (the first one goes across).
@@ -103,7 +114,11 @@ function tableProblem(): GraphProblem {
   const ax = plainAxes(points);
   // usually x and y, sometimes other letters
   const [vx, vy] = Math.random() < 0.6 ? ["x", "y"] : pick(LETTER_PAIRS);
-  return withLetters({ kind: "table", prompt: "Plot the points from the table:", points, ...ax, table: { xHead: vx, yHead: vy, showY: true } }, vx, vy);
+  return withLetters(
+    { kind: "table", prompt: "Plot the points from the table:", points, ...ax, table: { xHead: vx, yHead: vy, showY: true }, style: styleFor(coords(points)) },
+    vx,
+    vy
+  );
 }
 
 // A problem whose two letters are vx and vy: the axes, hints and Why? use them.
@@ -129,7 +144,7 @@ function ioProblem(): GraphProblem {
 
 // Each number once, smallest first: the domain or the range.
 export const setOf = (vs: number[]) => [...new Set(vs.map((v) => +v.toFixed(6)))].sort((a, b) => a - b);
-export const setTex = (vs: number[]) => `\\{${vs.map(tex).join(",\\ ")}\\}`;
+export const setTex = (vs: number[], style?: NumStyle) => `\\{${vs.map((v) => tex(v, style)).join(",\\ ")}\\}`;
 export const domainOf = (p: GraphProblem) => setOf(p.points.map((q) => q.x));
 export const rangeOf = (p: GraphProblem) => setOf(p.points.map((q) => q.y));
 
@@ -140,16 +155,17 @@ export function domainProblem(form: DomainForm = pick(DOMAIN_FORMS)): GraphProbl
   // matched in order: no number repeats in either set
   while (form === "sets" && new Set(points.map((q) => q.y)).size < points.length) points = coordinatePoints(true);
   const ax = plainAxes(points);
-  const base = { kind: "domain" as const, points, ...ax, domain: { form } };
+  const style = styleFor(coords(points));
+  const base = { kind: "domain" as const, points, ...ax, domain: { form }, style };
   if (form === "map") return { ...base, prompt: "Plot each point from the mapping diagram:" };
   if (form === "sets")
     return {
       ...base,
       prompt:
         "Plot the points. The first number in the domain goes with the first number in the range, the second with the second, and so on.\n" +
-        `Domain: $${setTex(points.map((q) => q.x))}$\nRange: $${setTex(points.map((q) => q.y))}$`,
+        `Domain: $${setTex(points.map((q) => q.x), style)}$\nRange: $${setTex(points.map((q) => q.y), style)}$`,
     };
-  return { ...base, prompt: `Plot the relation, then write its domain and range:\n$\\{${points.map(pairTex).join(",\\ ")}\\}$` };
+  return { ...base, prompt: `Plot the relation, then write its domain and range:\n$\\{${points.map((q) => pairTex(q, style)).join(",\\ ")}\\}$` };
 }
 
 // --- stories -----------------------------------------------------------------
@@ -368,8 +384,10 @@ export function storyFrom(t: Template): GraphProblem | null {
     const yAxis = fitAxis(points.map((p) => p.y), { firstQuadrant: true, title: t.yTitle });
     if (!xAxis || !yAxis) continue;
     if ((yAxis.max - yAxis.min) / yAxis.step > 16) continue; // keep it readable
-    const m = (v: number) => `$${tex(v)}$`;
+    const style = styleFor([rate, start, ...points.map((q) => q.y)], ["decimal", "mixed"]);
+    const m = (v: number) => `$${tex(v, style)}$`;
     return {
+      style,
       kind: "story",
       prompt: t.text(m(rate), m(start), andList(xs.map((x) => m(x)))),
       points,
@@ -406,47 +424,59 @@ export function generateGraphingProblem(last?: ProblemKind): GraphProblem {
 
 // --- hints and Why? ----------------------------------------------------------
 
-const lines = (v: number, step: number) => {
-  if (step === 1) return "";
-  const n = Math.abs(v) / step;
-  return ` ($${tex(n)}$ ${n === 1 ? "box" : "boxes"} of $${tex(step)}$)`;
-};
+// "Each box is $0.5$" or, when the two axes count differently, "Each box
+// up is $25$". Only for an axis that doesn't count by 1.
+function boxSize(p: GraphProblem, axis: "x" | "y") {
+  const step = axis === "x" ? p.xAxis.step : p.yAxis.step;
+  const same = p.xAxis.step === p.yAxis.step;
+  return `Each box${same ? "" : axis === "x" ? " across" : " up"} is $${tex(step, p.style)}$`;
+}
+const boxes = (n: number) => `$${tex(n)}$ ${n === 1 ? "box" : "boxes"}`;
 
-// how a story's y is worked out: "$3$ potions give $3 \cdot 75 = 225$ health points"
+// how a story's y is worked out: "$3$ potions: $3 \cdot 75 = 225$ health points"
 function storyWork(p: GraphProblem, pt: Pt) {
   const s = p.story!;
-  const product = `${tex(pt.x)} \\cdot ${tex(s.rate)}`;
-  const sum = s.start ? `${tex(s.start)} ${s.down ? "-" : "+"} ${product}` : product;
-  return `${s.xWord(pt.x)}: $${sum} = ${tex(pt.y)}$ ${s.yWord}`;
+  const t = (v: number) => tex(v, p.style);
+  const product = `${t(pt.x)} \\cdot ${t(s.rate)}`;
+  const sum = s.start ? `${t(s.start)} ${s.down ? "-" : "+"} ${product}` : product;
+  return `${s.xWord(pt.x)}: $${sum} = ${t(pt.y)}$ ${s.yWord}`;
 }
 
 // The hint for one row of a story's table: the work, without the answer.
 // "$3$ hours: $100 - 3 \cdot 10 = ?$"
 export function tableHint(p: GraphProblem, pt: Pt): string {
   const s = p.story!;
-  const product = `${tex(pt.x)} \\cdot ${tex(s.rate)}`;
-  const sum = s.start ? `${tex(s.start)} ${s.down ? "-" : "+"} ${product}` : product;
+  const t = (v: number) => tex(v, p.style);
+  const product = `${t(pt.x)} \\cdot ${t(s.rate)}`;
+  const sum = s.start ? `${t(s.start)} ${s.down ? "-" : "+"} ${product}` : product;
   return `${s.xWord(pt.x)}: $${sum} = ?$ ${s.yWord}`;
 }
 
 // The hint (Leo's three steps) for one point that isn't right yet, with its
-// own numbers. A story first works out the point.
+// own numbers. A story first works out the point. On an axis that doesn't
+// count by 1 the move is counted in boxes: "Each box is $0.5$, so move
+// right $3$ boxes."
 export function hintSteps(p: GraphProblem, pt: Pt): string[] {
-  const move = (letter: string, v: number, step: number, pos: string, neg: string, still: string) =>
-    v === 0
-      ? `$${letter}$ is $0$, so don't move ${still}.`
-      : `$${letter}$ is $${tex(v)}$, which is ${v > 0 ? "positive" : "negative"}, so move ${v > 0 ? pos : neg} $${tex(Math.abs(v))}$${lines(v, step)}.`;
+  const t = (v: number) => tex(v, p.style);
+  const move = (axis: "x" | "y", letter: string, v: number, step: number, pos: string, neg: string, still: string) => {
+    if (v === 0) return `$${letter}$ is $0$, so don't move ${still}.`;
+    const sign = v > 0 ? "positive" : "negative";
+    const dir = v > 0 ? pos : neg;
+    if (step === 1) return `$${letter}$ is $${t(v)}$, which is ${sign}, so move ${dir} $${t(Math.abs(v))}$.`;
+    return `$${letter}$ is $${t(v)}$, which is ${sign}. ${boxSize(p, axis)}, so move ${dir} ${boxes(Math.abs(v) / step)}.`;
+  };
   const v = varsOf(p);
   const steps = [
     "Start at the origin, $(0,\\ 0)$.",
-    move(v.x, pt.x, p.xAxis.step, "right", "left", "left or right"),
-    move(v.y, pt.y, p.yAxis.step, "up", "down", "up or down"),
+    move("x", v.x, pt.x, p.xAxis.step, "right", "left", "left or right"),
+    move("y", v.y, pt.y, p.yAxis.step, "up", "down", "up or down"),
   ];
-  if (p.story) steps.unshift(`Find the point. ${cap(storyWork(p, pt))}, so the point is $${pairTex(pt)}$.`);
-  if (p.domain?.form === "map") steps.unshift(`Find the point. Follow the arrow from $${tex(pt.x)}$ to $${tex(pt.y)}$, so the point is $${pairTex(pt)}$.`);
+  const pair = `$${pairTex(pt, p.style)}$`;
+  if (p.story) steps.unshift(`Find the point. ${cap(storyWork(p, pt))}, so the point is ${pair}.`);
+  if (p.domain?.form === "map") steps.unshift(`Find the point. Follow the arrow from $${t(pt.x)}$ to $${t(pt.y)}$, so the point is ${pair}.`);
   if (p.domain?.form === "sets") {
     const k = p.points.findIndex((q) => same(q, pt)) + 1;
-    steps.unshift(`Find the point. $${tex(pt.x)}$ is number $${k}$ in the domain, and number $${k}$ in the range is $${tex(pt.y)}$, so the point is $${pairTex(pt)}$.`);
+    steps.unshift(`Find the point. $${t(pt.x)}$ is number $${k}$ in the domain, and number $${k}$ in the range is $${t(pt.y)}$, so the point is ${pair}.`);
   }
   return steps;
 }
@@ -455,13 +485,38 @@ const cap = (t: string) => (t.startsWith("$") ? t : t[0].toUpperCase() + t.slice
 
 // Why? for one point, in one short line (Leo's wording):
 // "For (2, -6) x = 2 and y = -6 so you go right 2 and down 6."
+// On a grid that doesn't count by 1, the moves are in boxes:
+// "For (1.5, -2), x = 1.5 and y = -2. Each box is 0.5, so you go right 3
+// boxes and down 4 boxes."
 export function whyPoint(p: GraphProblem, pt: Pt): string {
   const v = varsOf(p);
-  const go = (n: number, step: number, pos: string, neg: string) => (n === 0 ? null : `${n > 0 ? pos : neg} $${tex(Math.abs(n))}$${lines(n, step)}`);
-  const moves = [go(pt.x, p.xAxis.step, "right", "left"), go(pt.y, p.yAxis.step, "up", "down")].filter(Boolean);
-  const so = moves.length ? `you go ${moves.join(" and ")}` : "it's the origin";
-  const line = `For $${pairTex(pt)}$ $${v.x} = ${tex(pt.x)}$ and $${v.y} = ${tex(pt.y)}$ so ${so}.`;
+  const t = (n: number) => tex(n, p.style);
+  const pair = `$${pairTex(pt, p.style)}$`;
+  const ones = p.xAxis.step === 1 && p.yAxis.step === 1;
+  let line: string;
+  if (ones) {
+    const go = (n: number, pos: string, neg: string) => (n === 0 ? null : `${n > 0 ? pos : neg} $${t(Math.abs(n))}$`);
+    const moves = [go(pt.x, "right", "left"), go(pt.y, "up", "down")].filter(Boolean);
+    const so = moves.length ? `you go ${moves.join(" and ")}` : "it's the origin";
+    line = `For ${pair} $${v.x} = ${t(pt.x)}$ and $${v.y} = ${t(pt.y)}$ so ${so}.`;
+  } else {
+    const go = (n: number, step: number, pos: string, neg: string) => (n === 0 ? null : `${n > 0 ? pos : neg} ${boxes(Math.abs(n) / step)}`);
+    const moves = [go(pt.x, p.xAxis.step, "right", "left"), go(pt.y, p.yAxis.step, "up", "down")].filter(Boolean);
+    const size =
+      p.xAxis.step === p.yAxis.step
+        ? `Each box is $${t(p.xAxis.step)}$`
+        : `Each box across is $${t(p.xAxis.step)}$ and each box up is $${t(p.yAxis.step)}$`;
+    line = `For ${pair}, $${v.x} = ${t(pt.x)}$ and $${v.y} = ${t(pt.y)}$. ${size}, so you go ${moves.join(" and ")}.`;
+  }
   return p.story ? `${cap(storyWork(p, pt))}. ${line}` : line;
+}
+
+// The note above a grid that doesn't count by 1: "Each box is $0.5$."
+export function boxNote(p: GraphProblem): string | null {
+  if (p.xAxis.step === 1 && p.yAxis.step === 1) return null;
+  const t = (n: number) => tex(n, p.style);
+  if (p.xAxis.step === p.yAxis.step) return `Each box is $${t(p.xAxis.step)}$.`;
+  return `Each box across is $${t(p.xAxis.step)}$. Each box up is $${t(p.yAxis.step)}$.`;
 }
 
 // Said once, above the points' Why? lines.
@@ -470,7 +525,7 @@ export function whyIntro(p: GraphProblem): string | null {
   if (p.domain?.form === "map") return "Each arrow goes from a number in the domain, $x$, to a number in the range, $y$.";
   if (p.domain?.form === "sets") return "The domain gives each $x$ and the range gives each $y$, matched in order.";
   if (p.domain?.form === "relation")
-    return `The domain is every $x$, listed once: $${setTex(domainOf(p))}$. The range is every $y$, listed once: $${setTex(rangeOf(p))}$.`;
+    return `The domain is every $x$, listed once: $${setTex(domainOf(p), p.style)}$. The range is every $y$, listed once: $${setTex(rangeOf(p), p.style)}$.`;
   return null;
 }
 

@@ -90,3 +90,43 @@ export function formatNumber(v: number): string {
   const s = String(+v.toFixed(4));
   return s.startsWith("-") ? `−${s.slice(1)}` : s;
 }
+
+// --- how numbers are written -------------------------------------------------
+
+// A problem's numbers that aren't whole are written one way throughout:
+// 1.5, 1 1/2 (mixed) or 3/2 (improper). Whole numbers are always plain.
+export type NumStyle = "decimal" | "mixed" | "improper";
+
+// v as a fraction n/d in lowest terms (d up to 64), or null
+function asFraction(v: number): { n: number; d: number } | null {
+  for (let d = 1; d <= 64; d++) {
+    const n = Math.round(v * d);
+    if (Math.abs(n / d - v) < 1e-9) return { n, d };
+  }
+  return null;
+}
+
+// For KaTeX: "1.5", "1\frac{1}{2}" or "\frac{3}{2}" (with a leading - when negative)
+export function numTex(v: number, style: NumStyle = "decimal"): string {
+  const f = style === "decimal" ? null : asFraction(v);
+  if (!f || f.d === 1) return String(+v.toFixed(4));
+  const sign = f.n < 0 ? "-" : "";
+  const n = Math.abs(f.n);
+  const whole = Math.floor(n / f.d);
+  if (style === "mixed" && whole > 0) return `${sign}${whole}\\frac{${n % f.d}}{${f.d}}`;
+  return `${sign}\\frac{${n}}{${f.d}}`;
+}
+
+// For plain text on the graph: "1.5", "1 1/2" or "3/2", with a real minus sign
+export function numText(v: number, style: NumStyle = "decimal"): string {
+  const f = style === "decimal" ? null : asFraction(v);
+  if (!f || f.d === 1) return formatNumber(v);
+  const sign = f.n < 0 ? "−" : "";
+  const n = Math.abs(f.n);
+  const whole = Math.floor(n / f.d);
+  if (style === "mixed") {
+    const part = `${n % f.d}/${f.d}`;
+    return `${sign}${whole > 0 ? `${whole} ` : ""}${part}`;
+  }
+  return `${sign}${n}/${f.d}`;
+}
