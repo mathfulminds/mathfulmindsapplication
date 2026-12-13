@@ -52,6 +52,23 @@ export default function MathCell({
         }
         cb.current.onChange(field!.value);
       });
+      // One space is all a mixed number needs ("6 1/2"): a space at the
+      // start, or right after another space, is ignored.
+      field.addEventListener(
+        "keydown",
+        (e: Event) => {
+          const ke = e as KeyboardEvent;
+          if (ke.key !== " ") return;
+          const f = field as unknown as { position: number; getValue: (a: number, b: number, format: string) => string };
+          const pos = f.position;
+          const before = pos > 0 ? f.getValue(pos - 1, pos, "latex").trim() : "";
+          if (pos === 0 || before === "\\," || before === "") {
+            ke.preventDefault();
+            ke.stopImmediatePropagation();
+          }
+        },
+        { capture: true }
+      );
       hostRef.current.appendChild(field);
       // options can only be set once the field is on the page
       requestAnimationFrame(() => {

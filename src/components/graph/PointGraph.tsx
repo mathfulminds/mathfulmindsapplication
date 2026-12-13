@@ -12,7 +12,7 @@
 
 import { useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import "katex/dist/katex.min.css";
-import { type Axis, type NumStyle, gridValues, labelStepFor, numText } from "@/lib/graph/scale";
+import { type Axis, gridValues, labelStepFor, numText } from "@/lib/graph/scale";
 
 // Numbers in the same font as the math everywhere else (KaTeX), letters in
 // its italic math font.
@@ -29,15 +29,15 @@ type Props = {
   onChange: (points: PlacedPoint[]) => void;
   maxPoints: number;
   disabled?: boolean;
-  numStyle?: NumStyle; // numbers as decimals, mixed numbers or fractions
+  formatNum?: (v: number) => string; // how a point's numbers are written (1.5, 1 1/2, 3/2)
 };
 
 const COLOR: Record<PointStatus, string> = { placed: "var(--ink)", right: "var(--green)", wrong: "var(--coral)" };
 const PREVIEW = "rgba(82, 96, 122, 0.35)";
 const same = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.abs(a.x - b.x) < 1e-9 && Math.abs(a.y - b.y) < 1e-9;
 
-export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, disabled, numStyle }: Props) {
-  const formatNumber = (v: number) => numText(v, numStyle);
+export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, disabled, formatNum }: Props) {
+  const formatNumber = (v: number) => (formatNum ? formatNum(v) : numText(v));
   const wrapRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [hover, setHover] = useState<{ x: number; y: number } | null>(null);

@@ -36,6 +36,23 @@ export type GraphProblem = {
   vars?: { x: string; y: string };
   // how numbers that aren't whole are written (decimal if not given)
   style?: NumStyle;
+  // typed problems: how each number was typed, when it differs ("1 1/2"
+  // stays a mixed number and "3/2" a fraction in the same problem)
+  forms?: Record<string, NumStyle>;
+};
+
+const formKey = (v: number) => String(+v.toFixed(6));
+// how one number of a problem is written
+export const styleAt = (p: GraphProblem, v: number): NumStyle | undefined => p.forms?.[formKey(v)] ?? p.style;
+export const numOf = (p: GraphProblem, v: number) => numTex(v, styleAt(p, v));
+export const pairOf = (p: GraphProblem, pt: Pt) => `(${numOf(p, pt.x)},\\ ${numOf(p, pt.y)})`;
+export const formsFor = (values: number[], styles: (NumStyle | undefined)[]) => {
+  const forms: Record<string, NumStyle> = {};
+  values.forEach((v, i) => {
+    const st = styles[i];
+    if (st && !(formKey(v) in forms)) forms[formKey(v)] = st;
+  });
+  return forms;
 };
 
 const varsOf = (p: GraphProblem) => p.vars ?? { x: "x", y: "y" };
@@ -436,7 +453,7 @@ const boxes = (n: number) => `$${tex(n)}$ ${n === 1 ? "box" : "boxes"}`;
 // how a story's y is worked out: "$3$ potions: $3 \cdot 75 = 225$ health points"
 function storyWork(p: GraphProblem, pt: Pt) {
   const s = p.story!;
-  const t = (v: number) => tex(v, p.style);
+  const t = (v: number) => numOf(p, v);
   const product = `${t(pt.x)} \\cdot ${t(s.rate)}`;
   const sum = s.start ? `${t(s.start)} ${s.down ? "-" : "+"} ${product}` : product;
   return `${s.xWord(pt.x)}: $${sum} = ${t(pt.y)}$ ${s.yWord}`;
@@ -446,7 +463,7 @@ function storyWork(p: GraphProblem, pt: Pt) {
 // "$3$ hours: $100 - 3 \cdot 10 = ?$"
 export function tableHint(p: GraphProblem, pt: Pt): string {
   const s = p.story!;
-  const t = (v: number) => tex(v, p.style);
+  const t = (v: number) => numOf(p, v);
   const product = `${t(pt.x)} \\cdot ${t(s.rate)}`;
   const sum = s.start ? `${t(s.start)} ${s.down ? "-" : "+"} ${product}` : product;
   return `${s.xWord(pt.x)}: $${sum} = ?$ ${s.yWord}`;
@@ -457,7 +474,7 @@ export function tableHint(p: GraphProblem, pt: Pt): string {
 // count by 1 the move is counted in boxes: "Each box is $0.5$, so move
 // right $3$ boxes."
 export function hintSteps(p: GraphProblem, pt: Pt): string[] {
-  const t = (v: number) => tex(v, p.style);
+  const t = (v: number) => numOf(p, v);
   const move = (axis: "x" | "y", letter: string, v: number, step: number, pos: string, neg: string, still: string) => {
     if (v === 0) return `$${letter}$ is $0$, so don't move ${still}.`;
     const sign = v > 0 ? "positive" : "negative";
@@ -471,7 +488,7 @@ export function hintSteps(p: GraphProblem, pt: Pt): string[] {
     move("x", v.x, pt.x, p.xAxis.step, "right", "left", "left or right"),
     move("y", v.y, pt.y, p.yAxis.step, "up", "down", "up or down"),
   ];
-  const pair = `$${pairTex(pt, p.style)}$`;
+  const pair = `$${pairOf(p, pt)}$`;
   if (p.story) steps.unshift(`Find the point. ${cap(storyWork(p, pt))}, so the point is ${pair}.`);
   if (p.domain?.form === "map") steps.unshift(`Find the point. Follow the arrow from $${t(pt.x)}$ to $${t(pt.y)}$, so the point is ${pair}.`);
   if (p.domain?.form === "sets") {
@@ -490,8 +507,8 @@ const cap = (t: string) => (t.startsWith("$") ? t : t[0].toUpperCase() + t.slice
 // boxes and down 4 boxes."
 export function whyPoint(p: GraphProblem, pt: Pt): string {
   const v = varsOf(p);
-  const t = (n: number) => tex(n, p.style);
-  const pair = `$${pairTex(pt, p.style)}$`;
+  const t = (n: number) => numOf(p, n);
+  const pair = `$${pairOf(p, pt)}$`;
   const ones = p.xAxis.step === 1 && p.yAxis.step === 1;
   let line: string;
   if (ones) {
@@ -514,7 +531,7 @@ export function whyPoint(p: GraphProblem, pt: Pt): string {
 // The note above a grid that doesn't count by 1: "Each box is $0.5$."
 export function boxNote(p: GraphProblem): string | null {
   if (p.xAxis.step === 1 && p.yAxis.step === 1) return null;
-  const t = (n: number) => tex(n, p.style);
+  const t = (n: number) => numOf(p, n);
   if (p.xAxis.step === p.yAxis.step) return `Each box is $${t(p.xAxis.step)}$.`;
   return `Each box across is $${t(p.xAxis.step)}$. Each box up is $${t(p.yAxis.step)}$.`;
 }
@@ -525,7 +542,7 @@ export function whyIntro(p: GraphProblem): string | null {
   if (p.domain?.form === "map") return "Each arrow goes from a number in the domain, $x$, to a number in the range, $y$.";
   if (p.domain?.form === "sets") return "The domain gives each $x$ and the range gives each $y$, matched in order.";
   if (p.domain?.form === "relation")
-    return `The domain is every $x$, listed once: $${setTex(domainOf(p), p.style)}$. The range is every $y$, listed once: $${setTex(rangeOf(p), p.style)}$.`;
+    return `The domain is every $x$, listed once: $\\{${domainOf(p).map((v) => numOf(p, v)).join(",\\ ")}\\}$. The range is every $y$, listed once: $\\{${rangeOf(p).map((v) => numOf(p, v)).join(",\\ ")}\\}$.`;
   return null;
 }
 

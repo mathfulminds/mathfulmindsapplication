@@ -2,7 +2,7 @@
 // field ("(3, -2), (0, 4)") or entered in the table (x and y, or input and
 // output) become a graphing problem, in the order the student gave them.
 
-import { type GraphProblem, type Pt } from "@/lib/graph/graphingPoints";
+import { type GraphProblem, type Pt, formsFor } from "@/lib/graph/graphingPoints";
 import { type Axis, type NumStyle, fitAxis } from "@/lib/graph/scale";
 
 export type PointsResult = { ok: true; problem: GraphProblem } | { ok: false; error: string };
@@ -80,6 +80,10 @@ const fmt = (v: number) => String(+v.toFixed(4)).replace("-", "−");
 // A graphing problem from the student's points, with a grid that fits them.
 // The problem keeps the way its numbers were typed: mixed numbers, fractions
 // (shown as improper fractions) or decimals.
+const formOf = (raw: string): NumStyle | undefined => {
+  const f = numberForm(raw);
+  return f === "mixed" ? "mixed" : f === "fraction" ? "improper" : f === "decimal" ? "decimal" : undefined;
+};
 function styleOf(raws: string[]): NumStyle | undefined {
   const forms = raws.map(numberForm);
   if (forms.includes("mixed")) return "mixed";
@@ -116,6 +120,7 @@ export function pointsProblem(points: Pt[], kind: "list" | "table" | "io", raws:
       table: kind === "list" ? undefined : { xHead: kind === "io" ? "Input" : "x", yHead: kind === "io" ? "Output" : "y", showY: true },
       io: kind === "io" || undefined,
       style: styleOf(raws),
+      forms: raws.length ? formsFor(points.flatMap((q) => [q.x, q.y]), raws.map(formOf)) : undefined,
     },
   };
 }

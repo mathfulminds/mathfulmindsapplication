@@ -10,14 +10,16 @@ import "katex/dist/katex.min.css";
 import { InlineMath } from "react-katex";
 import PointGraph, { type PlacedPoint } from "@/components/graph/PointGraph";
 import MappingDiagram from "@/components/graph/MappingDiagram";
+import { numText } from "@/lib/graph/scale";
 import { parseNumber } from "@/lib/input/parsePoints";
 import {
   type GraphProblem,
   type Pt,
   hintSteps,
   missing,
-  num,
-  pairTex,
+  numOf,
+  pairOf,
+  styleAt,
   boxNote,
   domainOf,
   rangeOf,
@@ -28,6 +30,18 @@ import {
   whyPoint,
 } from "@/lib/graph/graphingPoints";
 
+// Math in a line of text. Fractions are full size (not the tiny in-line
+// kind), and the math sits in its own box so a tall fraction makes its line
+// taller instead of running into the lines above and below.
+function Tex({ math }: { math: string }) {
+  if (!/\\frac/.test(math)) return <InlineMath math={math} />;
+  return (
+    <span style={{ display: "inline-block", verticalAlign: "middle", lineHeight: 1.2, margin: "3px 1px", whiteSpace: "nowrap" }}>
+      <InlineMath math={math.replace(/\\frac/g, "\\dfrac")} />
+    </span>
+  );
+}
+
 // Text with math between $ signs.
 function Mixed({ text }: { text: string }) {
   return (
@@ -35,7 +49,7 @@ function Mixed({ text }: { text: string }) {
       {text.split("$").map((part, i) =>
         i % 2 ? (
           <span key={i} style={{ whiteSpace: "nowrap" }}>
-            <InlineMath math={part} />
+            <Tex math={part} />
           </span>
         ) : (
           <span key={i}>{part}</span>
@@ -207,7 +221,7 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
               onChange={change}
               maxPoints={p.points.length}
               disabled={!tableDone}
-              numStyle={p.style}
+              formatNum={(v) => numText(v, styleAt(p, v))}
             />
           </div>
 
@@ -220,7 +234,7 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
               <div style={{ fontSize: 17, lineHeight: 1.8, marginBottom: 6 }}>
                 {p.points.map((q, i) => (
                   <span key={i} style={{ whiteSpace: "nowrap", marginRight: 12 }}>
-                    <InlineMath math={pairTex(q, p.style) + (i < p.points.length - 1 ? "," : "")} />
+                    <Tex math={pairOf(p, q) + (i < p.points.length - 1 ? "," : "")} />
                   </span>
                 ))}
               </div>
@@ -235,7 +249,7 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
               <div style={{ fontSize: 17, lineHeight: 1.8, marginBottom: 6 }}>
                 {p.points.map((q, i) => (
                   <span key={i} style={{ whiteSpace: "nowrap", marginRight: 6 }}>
-                    <InlineMath math={(i === 0 ? "\\{" : "") + pairTex(q, p.style) + (i < p.points.length - 1 ? "," : "\\}")} />
+                    <Tex math={(i === 0 ? "\\{" : "") + pairOf(p, q) + (i < p.points.length - 1 ? "," : "\\}")} />
                   </span>
                 ))}
               </div>
@@ -255,7 +269,7 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
                   <tr>
                     {[p.table.xHead, p.table.yHead].map((h, i) => (
                       <th key={i} style={{ ...cell, fontWeight: 700 }}>
-                        {h.length === 1 ? <InlineMath math={h} /> : h}
+                        {h.length === 1 ? <Tex math={h} /> : h}
                       </th>
                     ))}
                   </tr>
@@ -264,14 +278,14 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
                   {p.points.map((q, i) => (
                     <tr key={i}>
                       <td style={cell}>
-                        <InlineMath math={num(q.x, p.style)} />
+                        <Tex math={numOf(p, q.x)} />
                       </td>
                       <td style={{ ...cell, ...(fillTable && !tableDone ? { padding: 0 } : {}) }}>
                         {p.table!.showY ? (
-                          <InlineMath math={num(q.y, p.style)} />
+                          <Tex math={numOf(p, q.y)} />
                         ) : tableDone ? (
                           <span style={{ color: "var(--green)" }}>
-                            <InlineMath math={num(q.y, p.style)} />
+                            <Tex math={numOf(p, q.y)} />
                           </span>
                         ) : (
                           <input
@@ -324,7 +338,7 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
                   <div style={goldBox}>
                     <div style={{ fontWeight: 700, marginBottom: 4 }}>
                       {/* a story's hint doesn't give the point away in its title */}
-                      Hint for <Mixed text={p.story ? p.story.xWord(hintFor.x) : p.domain && p.domain.form !== "relation" ? `$x = ${num(hintFor.x, p.style)}$` : `$${pairTex(hintFor, p.style)}$`} />
+                      Hint for <Mixed text={p.story ? p.story.xWord(hintFor.x) : p.domain && p.domain.form !== "relation" ? `$x = ${numOf(p, hintFor.x)}$` : `$${pairOf(p, hintFor)}$`} />
                     </div>
                     {hintSteps(p, hintFor).map((t, i) => (
                       <div key={i}>
@@ -341,7 +355,7 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
                 {(["domain", "range"] as const).map((k) => (
                   <label key={k} style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 8, fontSize: 15 }}>
                     <span style={{ width: 62 }}>{k === "domain" ? "Domain:" : "Range:"}</span>
-                    <InlineMath math={"\\{"} />
+                    <Tex math={"\\{"} />
                     <input
                       value={sets[k]}
                       aria-label={k === "domain" ? "Domain" : "Range"}
@@ -359,7 +373,7 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
                         background: setsMarks[k] === false ? "#fdecea" : "var(--card)",
                       }}
                     />
-                    <InlineMath math={"\\}"} />
+                    <Tex math={"\\}"} />
                   </label>
                 ))}
                 <div style={{ fontSize: 13, color: "var(--ink-soft)", marginBottom: 8 }}>Put commas between the numbers, and list each number once.</div>
