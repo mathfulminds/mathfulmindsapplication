@@ -4,10 +4,10 @@
     "instance": {
       "initialRow": {
         "cells": [
-          "(\\overset{x_1}{-9},\\ \\overset{y_1}{1})",
+          "(\\overset{x_1\\rule[-0.3em]{0pt}{0.3em}}{-9},\\ \\overset{y_1\\rule[-0.3em]{0pt}{0.3em}}{1})",
           "\\phantom{0}",
           "\\text{and}",
-          "(\\overset{x_2}{9},\\ \\overset{y_2}{9})"
+          "(\\overset{x_2\\rule[-0.3em]{0pt}{0.3em}}{9},\\ \\overset{y_2\\rule[-0.3em]{0pt}{0.3em}}{9})"
         ],
         "marginBottom": 8
       },
@@ -62,7 +62,7 @@
               }
             }
           ],
-          "prompt": "Put the numbers into the top, $y_2 - y_1$. Which is right?",
+          "prompt": "Place the numbers on the top of the fraction. Which option is correct?",
           "choices": [
             {
               "text": "$1 - 9$",
@@ -97,7 +97,7 @@
               }
             }
           ],
-          "prompt": "Put the numbers into the bottom, $x_2 - x_1$. Which is right?",
+          "prompt": "Place the numbers on the bottom of the fraction. Which option is correct?",
           "choices": [
             {
               "text": "$-9 - 9$",
@@ -235,10 +235,10 @@
     "instance": {
       "initialRow": {
         "cells": [
-          "(\\overset{x_1}{-3},\\ \\overset{y_1}{-4})",
+          "(\\overset{x_1\\rule[-0.3em]{0pt}{0.3em}}{-3},\\ \\overset{y_1\\rule[-0.3em]{0pt}{0.3em}}{-4})",
           "\\phantom{0}",
           "\\text{and}",
-          "(\\overset{x_2}{1},\\ \\overset{y_2}{7})"
+          "(\\overset{x_2\\rule[-0.3em]{0pt}{0.3em}}{1},\\ \\overset{y_2\\rule[-0.3em]{0pt}{0.3em}}{7})"
         ],
         "marginBottom": 8
       },
@@ -293,7 +293,7 @@
               }
             }
           ],
-          "prompt": "Put the numbers into the top, $y_2 - y_1$. Which is right?",
+          "prompt": "Place the numbers on the top of the fraction. Which option is correct?",
           "choices": [
             {
               "text": "$7 - (-4)$",
@@ -328,7 +328,7 @@
               }
             }
           ],
-          "prompt": "Put the numbers into the bottom, $x_2 - x_1$. Which is right?",
+          "prompt": "Place the numbers on the bottom of the fraction. Which option is correct?",
           "choices": [
             {
               "text": "$7 - (-4)$",
@@ -466,10 +466,10 @@
     "instance": {
       "initialRow": {
         "cells": [
-          "(\\overset{x_1}{-9},\\ \\overset{y_1}{-1})",
+          "(\\overset{x_1\\rule[-0.3em]{0pt}{0.3em}}{-9},\\ \\overset{y_1\\rule[-0.3em]{0pt}{0.3em}}{-1})",
           "\\phantom{0}",
           "\\text{and}",
-          "(\\overset{x_2}{-8},\\ \\overset{y_2}{5})"
+          "(\\overset{x_2\\rule[-0.3em]{0pt}{0.3em}}{-8},\\ \\overset{y_2\\rule[-0.3em]{0pt}{0.3em}}{5})"
         ],
         "marginBottom": 8
       },
@@ -524,7 +524,7 @@
               }
             }
           ],
-          "prompt": "Put the numbers into the top, $y_2 - y_1$. Which is right?",
+          "prompt": "Place the numbers on the top of the fraction. Which option is correct?",
           "choices": [
             {
               "text": "$-1 - 5$",
@@ -559,7 +559,7 @@
               }
             }
           ],
-          "prompt": "Put the numbers into the bottom, $x_2 - x_1$. Which is right?",
+          "prompt": "Place the numbers on the bottom of the fraction. Which option is correct?",
           "choices": [
             {
               "text": "$5 - (-1)$",

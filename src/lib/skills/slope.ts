@@ -40,7 +40,9 @@ const minus = (a: number, b: number) => `${n(a)} - ${b < 0 ? `(${n(b)})` : n(b)}
 const plus = (a: number, b: number) => `${n(a)} + ${b < 0 ? `(${n(b)})` : n(b)}`;
 const frac = (top: string, bottom: string) => `\\dfrac{${top}}{${bottom}}`;
 const pairTex = (p: Pt) => `(${n(p.x)},\\ ${n(p.y)})`;
-const labeled = (p: Pt, i: 1 | 2) => `(\\overset{x_${i}}{${n(p.x)}},\\ \\overset{y_${i}}{${n(p.y)}})`;
+// (a little room under each label lifts it off the number)
+const label = (v: string) => `${v}\\rule[-0.3em]{0pt}{0.3em}`;
+const labeled = (p: Pt, i: 1 | 2) => `(\\overset{${label(`x_${i}`)}}{${n(p.x)}},\\ \\overset{${label(`y_${i}`)}}{${n(p.y)}})`;
 // room kept for a number still to come, so nothing moves when it arrives
 const room = (tex: string) => `\\phantom{${tex}}`;
 
@@ -139,7 +141,7 @@ export function buildSlopeInstance(prob: SlopeProblem): SolverInstance {
   steps.push({
     stepId: "top_numbers",
     rowUpdates: [{ slotId: "work", row: row("m", frac(top, room(bottom))) }],
-    prompt: "Put the numbers into the top, $y_2 - y_1$. Which is right?",
+    prompt: "Place the numbers on the top of the fraction. Which option is correct?",
     choices: putChoices(top, [
       { text: minus(p1.y, p2.y), tag: "subtracts_backward" },
       { text: minus(p2.x, p1.x), tag: "used_x_on_top" },
@@ -153,7 +155,7 @@ export function buildSlopeInstance(prob: SlopeProblem): SolverInstance {
   steps.push({
     stepId: "bottom_numbers",
     rowUpdates: [{ slotId: "work", row: row("m", frac(top, bottom)) }],
-    prompt: "Put the numbers into the bottom, $x_2 - x_1$. Which is right?",
+    prompt: "Place the numbers on the bottom of the fraction. Which option is correct?",
     choices: putChoices(bottom, [
       { text: minus(p1.x, p2.x), tag: "subtracts_backward" },
       { text: minus(p2.y, p1.y), tag: "used_y_on_bottom" },
