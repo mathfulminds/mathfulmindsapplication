@@ -322,6 +322,10 @@ export interface SolverInstance {
   // lib/display/numberForms.ts). For problems worked with a calculator,
   // where 9/2, 4 1/2 and 4.5 are all the same answer.
   switchableNumbers?: boolean;
+  // Optional: the answer stays written the way the skill writes it - the
+  // student isn't offered a mixed number or a decimal instead (a slope is
+  // always a fraction).
+  fixedNumberForm?: boolean;
   // Optional: every line shares one set of columns, so a symbol in the
   // middle of a line (like a compound inequality's second sign) stays in the
   // same spot on every line. Lines usually size their own columns.

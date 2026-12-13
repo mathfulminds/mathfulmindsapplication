@@ -124,3 +124,11 @@ span.katex span.overline span.overline-line {
 .katex .clap > .inner {
   left: 0;
 }
+
+/* Lines across a math table (\hline). The math renderer names them "hline"
+   while the KaTeX stylesheet styles "katex-hline", so they had no width. */
+.katex .hline {
+  border-bottom-style: solid;
+  display: inline-block;
+  width: 100%;
+}

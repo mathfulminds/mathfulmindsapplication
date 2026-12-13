@@ -10,7 +10,7 @@
 //   up, so it can be placed somewhere else.
 // Points only ever sit on grid corners. Every line is faint except the axes.
 
-import { useId, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useId, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import "katex/dist/katex.min.css";
 import { type Axis, gridValues, labelStepFor, numText } from "@/lib/graph/scale";
 
@@ -40,13 +40,19 @@ type Props = {
   maxPoints: number;
   disabled?: boolean;
   formatNum?: (v: number) => string; // how a point's numbers are written (1.5, 1 1/2, 3/2)
+  // Tap mode (slope): a tap (or click) on a corner is reported here instead
+  // of placing a point; the points shown can't be moved.
+  onTap?: (corner: { x: number; y: number }) => void;
+  // Drawn on the grid under the points (a line, arrows), given where a grid
+  // value is on the screen.
+  extra?: (at: { sx: (x: number) => number; sy: (y: number) => number; font: number }) => ReactNode;
 };
 
 const COLOR: Record<PointStatus, string> = { placed: "var(--ink)", right: "var(--green)", wrong: "var(--coral)" };
 const PREVIEW = "rgba(82, 96, 122, 0.35)";
 const same = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.abs(a.x - b.x) < 1e-9 && Math.abs(a.y - b.y) < 1e-9;
 
-export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, disabled, formatNum }: Props) {
+export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, disabled, formatNum, onTap, extra }: Props) {
   const formatNumber = (v: number) => (formatNum ? formatNum(v) : numText(v));
   const wrapRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
@@ -168,8 +174,8 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
     if (disabled || e.button > 0) return;
     const c = corner(e, false);
     if (!c) return;
-    const near = pointAt(c.x, c.y);
-    if (near < 0 && points.length >= maxPoints) return;
+    const near = onTap ? -1 : pointAt(c.x, c.y);
+    if (!onTap && near < 0 && points.length >= maxPoints) return;
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* keep going without capture */ }
     e.preventDefault();
     setHover(null);
@@ -191,6 +197,10 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
     if (!drag || drag.pointerId !== e.pointerId) return;
     const { from, at, moved } = drag;
     setDrag(null);
+    if (onTap) {
+      onTap({ x: at.x, y: at.y });
+      return;
+    }
     if (from !== null && !moved) {
       // a tap on a placed point picks it up
       onChange(points.filter((_, i) => i !== from));
@@ -202,7 +212,7 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
     if (e.pointerType === "mouse") setHover({ x: at.x, y: at.y });
   }
 
-  const full = points.length >= maxPoints;
+  const full = !onTap && points.length >= maxPoints;
   // the magnifier: a circle above the finger (below it near the top),
   // showing the boxes around the corner three or more times bigger
   const LOUPE_R = 46;
@@ -220,7 +230,7 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
   // a spot on the graph, in the magnifier
   const LX = (x: number) => (loupe ? loupe.cx + loupe.zoom * (x - loupe.px) : 0);
   const LY = (y: number) => (loupe ? loupe.cy + loupe.zoom * (y - loupe.py) : 0);
-  const hoverOnPoint = hover && points.some((p) => same(p, hover));
+  const hoverOnPoint = !onTap && hover && points.some((p) => same(p, hover));
   const preview = drag ? drag.at : hover && !full && !hoverOnPoint ? hover : null;
   const arrow = (x: number, y: number, dir: "r" | "l" | "u" | "d") => {
     const s = 7;
@@ -421,6 +431,8 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
           {yAxis.title && (
             <text transform={`translate(${16}, ${MT + ph / 2}) rotate(-90)`} textAnchor="middle" fontFamily="var(--font-body)" fontSize={font + 1} fill="var(--ink-soft)">{yAxis.title}</text>
           )}
+
+          {extra?.({ sx, sy, font })}
 
           {/* the points */}
           {points.map((p, i) =>

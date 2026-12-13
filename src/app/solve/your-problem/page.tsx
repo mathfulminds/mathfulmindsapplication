@@ -18,6 +18,7 @@ import DomainMenu, { type DomainChoice } from "@/components/graph/DomainMenu";
 import MathCell from "@/components/graph/MathCell";
 import { numTex } from "@/lib/graph/scale";
 import { parseNumber, parsePointList, pointsProblem } from "@/lib/input/parsePoints";
+import { type SlopeProblem, buildSlopeInstance, randomPoints } from "@/lib/skills/slope";
 
 // "Solve your own problem": a student types (or, later, photographs) any
 // equation, inequality, or system, and it's routed to the matching skill's
@@ -70,6 +71,25 @@ function MathBit({ latex }: { latex: string }) {
 interface Graphed {
   id: number;
   problem: GraphProblem;
+  // Two points, or a table on one line, can also be a slope problem: the
+  // student picks graphing them or finding the slope.
+  slope: SlopeProblem | null;
+  mode: "graph" | "slope";
+}
+const SLOPE_SKILL = { name: "Slope", href: "/solve/slope" };
+
+// The slope problem a list of two points, or a table whose rows are all on
+// one line, also is - whole numbers only, in the order typed.
+function slopeFor(problem: GraphProblem): SlopeProblem | null {
+  const pts = problem.points;
+  if (pts.length < 2 || pts.some((q) => !Number.isInteger(q.x) || !Number.isInteger(q.y))) return null;
+  if (problem.kind === "list") return pts.length === 2 ? { kind: "points", p1: pts[0], p2: pts[1] } : null;
+  // (the formula is written with x and y)
+  if (problem.kind !== "table" || (problem.vars && (problem.vars.x !== "x" || problem.vars.y !== "y"))) return null;
+  const [a, b] = pts;
+  const onLine = pts.every((q) => (q.y - a.y) * (b.x - a.x) === (b.y - a.y) * (q.x - a.x));
+  if (!onLine || a.x === b.x) return null;
+  return { kind: "table", rows: pts };
 }
 type TableKind = "table" | "io";
 type Row = { x: string; y: string };
@@ -104,10 +124,24 @@ export default function YourProblemPage() {
   const [letters, setLetters] = useState({ x: "x", y: "y" }); // the table's two letters
   const [graphPicker, setGraphPicker] = useState(false);
 
-  function showGraph(problem: GraphProblem) {
+  function showGraph(problem: GraphProblem, mode: Graphed["mode"] = "graph") {
     solveCount.current += 1;
-    setGraphed({ id: solveCount.current, problem });
+    const slope = slopeFor(problem);
+    setGraphed({ id: solveCount.current, problem, slope, mode: slope ? mode : "graph" });
     setSolved(null);
+  }
+  // A slope example from the Graphing picker: two points in the math field,
+  // and their slope, step by step.
+  function showSlopeExample() {
+    const { p1, p2 } = randomPoints();
+    const text = `(${p1.x},${p1.y}),(${p2.x},${p2.y})`;
+    latexRef.current = mathRef.current?.setValue(text) ?? text;
+    setLatex(latexRef.current);
+    setExample(null);
+    setTable(null);
+    setError(null);
+    const pts = parsePointList(latexRef.current);
+    if (pts?.ok) showGraph(pts.problem, "slope");
   }
   function graphTable() {
     if (!table) return;
@@ -566,6 +600,7 @@ export default function YourProblemPage() {
                     ["Table", "table"],
                     ["Domain and Range", "domain"],
                     ["Word Problems", "story"],
+                    ["Slope", "slope"],
                   ] as const
                 ).map(([label, kind]) => {
                   const style = {
@@ -581,7 +616,7 @@ export default function YourProblemPage() {
                       key={label}
                       type="button"
                       className="yp-skill"
-                      onClick={() => (kind === "story" ? showMadeProblem() : loadGraphExample(kind))}
+                      onClick={() => (kind === "story" ? showMadeProblem() : kind === "slope" ? showSlopeExample() : loadGraphExample(kind))}
                       style={style}
                     >
                       {label}
@@ -694,13 +729,50 @@ export default function YourProblemPage() {
       {graphed && (
         <section>
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 14 }}>
-            <span style={{ fontSize: 14, color: "var(--ink-soft)" }}>
-              Skill: <strong style={{ color: "var(--ink)" }}>{GRAPH_SKILL.name}</strong>
-            </span>
-            <Link href={GRAPH_SKILL.href} style={{ fontSize: 14, fontWeight: 700, color: "var(--blue)", textDecoration: "none" }}>
+            {graphed.slope ? (
+              <div role="radiogroup" aria-label="What to do" style={{ display: "flex", gap: 6 }}>
+                {(
+                  [
+                    ["graph", graphed.problem.kind === "table" ? "Graph the table" : "Graph the points"],
+                    ["slope", "Find the slope"],
+                  ] as const
+                ).map(([m, label]) => (
+                  <button
+                    key={m}
+                    type="button"
+                    role="radio"
+                    aria-checked={graphed.mode === m}
+                    onClick={() => setGraphed({ ...graphed, mode: m })}
+                    style={{
+                      border: "1px solid var(--line)", borderRadius: 999, padding: "6px 16px", fontSize: 13, fontWeight: 700, cursor: "pointer",
+                      background: graphed.mode === m ? "var(--blue)" : "var(--card)",
+                      color: graphed.mode === m ? "#fff" : "var(--ink)",
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <span style={{ fontSize: 14, color: "var(--ink-soft)" }}>
+                Skill: <strong style={{ color: "var(--ink)" }}>{GRAPH_SKILL.name}</strong>
+              </span>
+            )}
+            <Link
+              href={graphed.mode === "slope" ? SLOPE_SKILL.href : GRAPH_SKILL.href}
+              style={{ fontSize: 14, fontWeight: 700, color: "var(--blue)", textDecoration: "none" }}
+            >
               Practice more like this →
             </Link>
           </div>
+          {graphed.mode === "slope" && graphed.slope ? (
+            <StepSolver
+              key={`${graphed.id}-slope`}
+              generate={() => buildSlopeInstance(graphed.slope!)}
+              skillName={SLOPE_SKILL.name}
+              finalButtonLabel="Start this problem over ↺"
+            />
+          ) : (
           <GraphingActivity
             key={graphed.id}
             problem={graphed.problem}
@@ -713,6 +785,7 @@ export default function YourProblemPage() {
             }
             newLabel={graphed.problem.kind === "story" ? "Another word problem" : "Another domain and range problem"}
           />
+          )}
         </section>
       )}
 

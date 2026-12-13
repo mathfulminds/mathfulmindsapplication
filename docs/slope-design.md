@@ -1,6 +1,6 @@
-# Slope: design (draft, December 2026)
+# Slope: design (approved, December 2026)
 
-Nothing is built yet. This is the plan from our conversation. Graphing y = mx + b comes after this, as its own skill.
+This is the plan we agreed on in conversation. Graphing y = mx + b comes after this, as its own skill.
 
 ## Four kinds of problems
 
@@ -11,7 +11,7 @@ Nothing is built yet. This is the plan from our conversation. Graphing y = mx + 
 | From a table | An x column and a y column, 3 or 4 rows | The formula, using two rows of the table |
 | Word problem | A candle is 10 inches tall after 2 hours and 4 inches tall after 5 hours. How fast does it burn? | The formula, and the answer has units: −2 inches per hour |
 
-Zero slope (a flat line) and undefined slope (a vertical line) are mixed in now and then, in every kind.
+Zero slope (a flat line) and undefined slope (a vertical line) are mixed in now and then. Tables and word problems only get zero slope: a vertical line isn't a table of a function, and it doesn't fit a story.
 
 ## From a graph: drawing the steps
 
@@ -45,9 +45,13 @@ These work like your other step-by-step skills (multiple choice, each answer rev
 
 Students can type two points, like (2, 5), (6, −3), or a table, and find the slope step by step. Typed problems use the points exactly as typed, in the order typed.
 
-## Check with you
+- When the typed points are exactly two points, or a table whose rows are all on one line, the student picks **Graph the points** or **Find the slope**.
+- The Graphing picker has a **Slope** button that loads two points and goes straight to the slope.
+- For now, slope is offered only for whole numbers, and only for tables with x and y (the formula is written with x and y).
 
-1. **From a graph: start from the left point?** Then the run always goes right and is positive, and the rise is up (positive) or down (negative). This is the usual way to teach it, and I recommend it. The other way lets students start from either point.
-2. **How the slope is written:** as a simplified fraction with the sign in front (−3/2), never a mixed number. A whole number stays whole: 2, not 2/1.
-3. **Which point is (x₁, y₁):** the first point given in the problem.
-4. **Numbers in the first version:** whole numbers only in the points. Fractions and decimals come later.
+## Decided
+
+1. **From a graph, start from the left point.** The run always goes right and is positive. The rise is up (positive) or down (negative).
+2. **How the slope is written:** a simplified fraction with the sign in front (−3/2), never a mixed number. A whole number stays whole: 2, not 2/1.
+3. **(x₁, y₁) is the first point given** in the problem.
+4. **Whole numbers only** in the points for now. Fractions and decimals come later.

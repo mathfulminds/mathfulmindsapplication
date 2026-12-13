@@ -1,0 +1,701 @@
+[
+  {
+    "seed": 1,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "\\begin{array}{|c|c|}\\hline x & y \\\\ \\hline -1 & -7 \\\\ 2 & -1 \\\\ 5 & 5 \\\\ \\hline\\end{array}",
+          "\\phantom{0}",
+          "",
+          "\\phantom{0}"
+        ],
+        "firstCellSpans": 4,
+        "marginBottom": 8
+      },
+      "steps": [
+        {
+          "stepId": "points_from_table",
+          "rowUpdates": [
+            {
+              "slotId": "points",
+              "row": {
+                "cells": [
+                  "(\\underset{x_1}{-1},\\ \\underset{y_1}{-7})",
+                  "\\phantom{0}",
+                  "\\text{and}",
+                  "(\\underset{x_2}{2},\\ \\underset{y_2}{-1})"
+                ],
+                "marginBottom": 8
+              }
+            }
+          ],
+          "prompt": "Each row of the table is a point. Which two points are the first two rows?",
+          "choices": [
+            {
+              "text": "$(-1,\\ 2)$ and $(-7,\\ -1)$",
+              "isCorrect": false,
+              "misconceptionTag": "read_down_a_column"
+            },
+            {
+              "text": "$(-1,\\ -7)$ and $(2,\\ -1)$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$(-7,\\ -1)$ and $(-1,\\ 2)$",
+              "isCorrect": false,
+              "misconceptionTag": "swapped_x_and_y"
+            }
+          ],
+          "explanationOnCorrect": "Each row is a point $(x,\\ y)$: the first row is $(-1,\\ -7)$ and the second is $(2,\\ -1)$."
+        },
+        {
+          "stepId": "formula",
+          "rowUpdates": [
+            {
+              "slotId": "formula",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{y_2 - y_1}{x_2 - x_1}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Which formula finds the slope?",
+          "choices": [
+            {
+              "text": "$m = \\dfrac{x_2 - x_1}{y_2 - y_1}$",
+              "isCorrect": false,
+              "misconceptionTag": "run_over_rise"
+            },
+            {
+              "text": "$m = \\dfrac{y_2 - x_2}{y_1 - x_1}$",
+              "isCorrect": false,
+              "misconceptionTag": "mixes_x_and_y"
+            },
+            {
+              "text": "$m = \\dfrac{y_2 - y_1}{x_2 - x_1}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Slope is rise over run: the change in $y$ over the change in $x$."
+        },
+        {
+          "stepId": "substitute",
+          "rowUpdates": [
+            {
+              "slotId": "work",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{-1 - (-7)}{2 - (-1)}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Put the numbers into the formula. Which is right?",
+          "choices": [
+            {
+              "text": "$m = \\dfrac{-1 - (-7)}{-1 - 2}$",
+              "isCorrect": false,
+              "misconceptionTag": "subtracts_in_different_orders"
+            },
+            {
+              "text": "$m = \\dfrac{2 - (-1)}{-1 - (-7)}$",
+              "isCorrect": false,
+              "misconceptionTag": "run_over_rise"
+            },
+            {
+              "text": "$m = \\dfrac{-1 - (-7)}{2 - (-1)}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$y_2 = -1$ and $y_1 = -7$ go on top, and $x_2 = 2$ and $x_1 = -1$ go on the bottom. A negative number being subtracted keeps its parentheses."
+        },
+        {
+          "stepId": "top",
+          "rowUpdates": [
+            {
+              "slotId": "work",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{6}{2 - (-1)}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $-1 - (-7)$?",
+          "choices": [
+            {
+              "text": "$-8$",
+              "isCorrect": false,
+              "misconceptionTag": "added_instead_of_subtracted"
+            },
+            {
+              "text": "$6$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-6$",
+              "isCorrect": false,
+              "misconceptionTag": "subtracted_backward"
+            }
+          ],
+          "explanationOnCorrect": "Subtracting $-7$ is the same as adding $7$, so $-1 - (-7) = 6$."
+        },
+        {
+          "stepId": "bottom",
+          "rowUpdates": [
+            {
+              "slotId": "work",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{6}{3}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $2 - (-1)$?",
+          "choices": [
+            {
+              "text": "$1$",
+              "isCorrect": false,
+              "misconceptionTag": "added_instead_of_subtracted"
+            },
+            {
+              "text": "$-3$",
+              "isCorrect": false,
+              "misconceptionTag": "subtracted_backward"
+            },
+            {
+              "text": "$3$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Subtracting $-1$ is the same as adding $1$, so $2 - (-1) = 3$."
+        },
+        {
+          "stepId": "slope",
+          "rowUpdates": [
+            {
+              "slotId": "answer",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "2"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What is $\\dfrac{6}{3}$ simplified?",
+          "choices": [
+            {
+              "text": "$2$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-2$",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_sign"
+            },
+            {
+              "text": "$\\dfrac{1}{2}$",
+              "isCorrect": false,
+              "misconceptionTag": "run_over_rise"
+            }
+          ],
+          "explanationOnCorrect": "$\\dfrac{6}{3} = 2$. Any two rows of the table give the same slope."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right",
+      "problemText": "Find the slope of the line from the table.",
+      "fixedNumberForm": true
+    }
+  },
+  {
+    "seed": 2,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "x = \\text{days},\\quad y = \\text{centimeters}",
+          "\\phantom{0}",
+          "",
+          "\\phantom{0}"
+        ],
+        "firstCellSpans": 4,
+        "marginBottom": 8
+      },
+      "steps": [
+        {
+          "stepId": "points_from_story",
+          "rowUpdates": [
+            {
+              "slotId": "points",
+              "row": {
+                "cells": [
+                  "(\\underset{x_1}{4},\\ \\underset{y_1}{9})",
+                  "\\phantom{0}",
+                  "\\text{and}",
+                  "(\\underset{x_2}{8},\\ \\underset{y_2}{13})"
+                ],
+                "marginBottom": 8
+              }
+            }
+          ],
+          "prompt": "Each point is (days, centimeters). Which two points does the story give?",
+          "choices": [
+            {
+              "text": "$(4,\\ 8)$ and $(9,\\ 13)$",
+              "isCorrect": false,
+              "misconceptionTag": "mixed_up_the_points"
+            },
+            {
+              "text": "$(4,\\ 9)$ and $(8,\\ 13)$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$(9,\\ 4)$ and $(13,\\ 8)$",
+              "isCorrect": false,
+              "misconceptionTag": "swapped_x_and_y"
+            }
+          ],
+          "explanationOnCorrect": "The days are $x$ and the centimeters are $y$, so the points are $(4,\\ 9)$ and $(8,\\ 13)$."
+        },
+        {
+          "stepId": "formula",
+          "rowUpdates": [
+            {
+              "slotId": "formula",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{y_2 - y_1}{x_2 - x_1}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Which formula finds the slope?",
+          "choices": [
+            {
+              "text": "$m = \\dfrac{x_2 - x_1}{y_2 - y_1}$",
+              "isCorrect": false,
+              "misconceptionTag": "run_over_rise"
+            },
+            {
+              "text": "$m = \\dfrac{y_2 - y_1}{x_2 - x_1}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$m = \\dfrac{y_2 - x_2}{y_1 - x_1}$",
+              "isCorrect": false,
+              "misconceptionTag": "mixes_x_and_y"
+            }
+          ],
+          "explanationOnCorrect": "Slope is rise over run: the change in $y$ over the change in $x$."
+        },
+        {
+          "stepId": "substitute",
+          "rowUpdates": [
+            {
+              "slotId": "work",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{13 - 9}{8 - 4}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Put the numbers into the formula. Which is right?",
+          "choices": [
+            {
+              "text": "$m = \\dfrac{13 - 9}{4 - 8}$",
+              "isCorrect": false,
+              "misconceptionTag": "subtracts_in_different_orders"
+            },
+            {
+              "text": "$m = \\dfrac{13 - 9}{8 - 4}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$m = \\dfrac{8 - 4}{13 - 9}$",
+              "isCorrect": false,
+              "misconceptionTag": "run_over_rise"
+            }
+          ],
+          "explanationOnCorrect": "$y_2 = 13$ and $y_1 = 9$ go on top, and $x_2 = 8$ and $x_1 = 4$ go on the bottom."
+        },
+        {
+          "stepId": "top",
+          "rowUpdates": [
+            {
+              "slotId": "work",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{4}{8 - 4}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $13 - 9$?",
+          "choices": [
+            {
+              "text": "$4$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-4$",
+              "isCorrect": false,
+              "misconceptionTag": "subtracted_backward"
+            },
+            {
+              "text": "$22$",
+              "isCorrect": false,
+              "misconceptionTag": "added_instead_of_subtracted"
+            }
+          ],
+          "explanationOnCorrect": "$13 - 9 = 4$."
+        },
+        {
+          "stepId": "bottom",
+          "rowUpdates": [
+            {
+              "slotId": "work",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{4}{4}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $8 - 4$?",
+          "choices": [
+            {
+              "text": "$-4$",
+              "isCorrect": false,
+              "misconceptionTag": "subtracted_backward"
+            },
+            {
+              "text": "$4$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$12$",
+              "isCorrect": false,
+              "misconceptionTag": "added_instead_of_subtracted"
+            }
+          ],
+          "explanationOnCorrect": "$8 - 4 = 4$."
+        },
+        {
+          "stepId": "slope",
+          "rowUpdates": [
+            {
+              "slotId": "answer",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "1\\ \\text{centimeter per day}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What is the slope, with its units?",
+          "choices": [
+            {
+              "text": "$1$ day per centimeter",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_units"
+            },
+            {
+              "text": "$1$ centimeter per day",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$-1$ centimeter per day",
+              "isCorrect": false,
+              "misconceptionTag": "wrong_sign"
+            }
+          ],
+          "explanationOnCorrect": "$\\dfrac{4}{4} = 1$. The centimeters change by $1$ for every day."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right",
+      "problemText": "A plant is 9 centimeters tall on day 4 and 13 centimeters tall on day 8. How fast is the plant growing?",
+      "fixedNumberForm": true
+    }
+  },
+  {
+    "seed": 3,
+    "instance": {
+      "initialRow": {
+        "cells": [
+          "x = \\text{hours},\\quad y = \\text{inches}",
+          "\\phantom{0}",
+          "",
+          "\\phantom{0}"
+        ],
+        "firstCellSpans": 4,
+        "marginBottom": 8
+      },
+      "steps": [
+        {
+          "stepId": "points_from_story",
+          "rowUpdates": [
+            {
+              "slotId": "points",
+              "row": {
+                "cells": [
+                  "(\\underset{x_1}{1},\\ \\underset{y_1}{16})",
+                  "\\phantom{0}",
+                  "\\text{and}",
+                  "(\\underset{x_2}{5},\\ \\underset{y_2}{8})"
+                ],
+                "marginBottom": 8
+              }
+            }
+          ],
+          "prompt": "Each point is (hours, inches). Which two points does the story give?",
+          "choices": [
+            {
+              "text": "$(1,\\ 5)$ and $(16,\\ 8)$",
+              "isCorrect": false,
+              "misconceptionTag": "mixed_up_the_points"
+            },
+            {
+              "text": "$(1,\\ 16)$ and $(5,\\ 8)$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$(16,\\ 1)$ and $(8,\\ 5)$",
+              "isCorrect": false,
+              "misconceptionTag": "swapped_x_and_y"
+            }
+          ],
+          "explanationOnCorrect": "The hours are $x$ and the inches are $y$, so the points are $(1,\\ 16)$ and $(5,\\ 8)$."
+        },
+        {
+          "stepId": "formula",
+          "rowUpdates": [
+            {
+              "slotId": "formula",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{y_2 - y_1}{x_2 - x_1}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Which formula finds the slope?",
+          "choices": [
+            {
+              "text": "$m = \\dfrac{y_2 - x_2}{y_1 - x_1}$",
+              "isCorrect": false,
+              "misconceptionTag": "mixes_x_and_y"
+            },
+            {
+              "text": "$m = \\dfrac{x_2 - x_1}{y_2 - y_1}$",
+              "isCorrect": false,
+              "misconceptionTag": "run_over_rise"
+            },
+            {
+              "text": "$m = \\dfrac{y_2 - y_1}{x_2 - x_1}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "Slope is rise over run: the change in $y$ over the change in $x$."
+        },
+        {
+          "stepId": "substitute",
+          "rowUpdates": [
+            {
+              "slotId": "work",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{8 - 16}{5 - 1}"
+                ]
+              }
+            }
+          ],
+          "prompt": "Put the numbers into the formula. Which is right?",
+          "choices": [
+            {
+              "text": "$m = \\dfrac{8 - 16}{1 - 5}$",
+              "isCorrect": false,
+              "misconceptionTag": "subtracts_in_different_orders"
+            },
+            {
+              "text": "$m = \\dfrac{5 - 1}{8 - 16}$",
+              "isCorrect": false,
+              "misconceptionTag": "run_over_rise"
+            },
+            {
+              "text": "$m = \\dfrac{8 - 16}{5 - 1}$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$y_2 = 8$ and $y_1 = 16$ go on top, and $x_2 = 5$ and $x_1 = 1$ go on the bottom."
+        },
+        {
+          "stepId": "top",
+          "rowUpdates": [
+            {
+              "slotId": "work",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{-8}{5 - 1}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $8 - 16$?",
+          "choices": [
+            {
+              "text": "$24$",
+              "isCorrect": false,
+              "misconceptionTag": "added_instead_of_subtracted"
+            },
+            {
+              "text": "$-8$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$8$",
+              "isCorrect": false,
+              "misconceptionTag": "subtracted_backward"
+            }
+          ],
+          "explanationOnCorrect": "$8 - 16 = -8$."
+        },
+        {
+          "stepId": "bottom",
+          "rowUpdates": [
+            {
+              "slotId": "work",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "\\dfrac{-8}{4}"
+                ]
+              }
+            }
+          ],
+          "prompt": "What is $5 - 1$?",
+          "choices": [
+            {
+              "text": "$4$",
+              "isCorrect": true,
+              "misconceptionTag": null
+            },
+            {
+              "text": "$6$",
+              "isCorrect": false,
+              "misconceptionTag": "added_instead_of_subtracted"
+            },
+            {
+              "text": "$-4$",
+              "isCorrect": false,
+              "misconceptionTag": "subtracted_backward"
+            }
+          ],
+          "explanationOnCorrect": "$5 - 1 = 4$."
+        },
+        {
+          "stepId": "slope",
+          "rowUpdates": [
+            {
+              "slotId": "answer",
+              "row": {
+                "cells": [
+                  "m",
+                  "\\phantom{0}",
+                  "=",
+                  "-2\\ \\text{inches per hour}"
+                ],
+                "highlight": "success"
+              }
+            }
+          ],
+          "prompt": "What is the slope, with its units?",
+          "choices": [
+            {
+              "text": "$-\\dfrac{1}{2}$ inches per hour",
+              "isCorrect": false,
+              "misconceptionTag": "run_over_rise"
+            },
+            {
+              "text": "$-2$ hours per inch",
+              "isCorrect": false,
+              "misconceptionTag": "flipped_the_units"
+            },
+            {
+              "text": "$-2$ inches per hour",
+              "isCorrect": true,
+              "misconceptionTag": null
+            }
+          ],
+          "explanationOnCorrect": "$\\dfrac{-8}{4} = -2$. The inches change by $-2$ for every hour."
+        }
+      ],
+      "eqColumnIndex": 2,
+      "termAlign": "right",
+      "problemText": "A candle is 16 inches tall after 1 hours. After 5 hours, it is 8 inches tall. How fast is the candle's height changing?",
+      "fixedNumberForm": true
+    }
+  }
+]

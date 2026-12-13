@@ -130,6 +130,7 @@ function switchRow<T extends GridRow | PairedGridRow>(row: T, preferred: NumberF
 export type NumberScope = "all" | "answers";
 
 export function applyNumberForms(instance: SolverInstance, preferred: NumberForm | null, scope: NumberScope = "all"): SolverInstance {
+  if (instance.fixedNumberForm) return instance;
   if (scope === "answers") {
     const answer = <T extends GridRow | PairedGridRow>(row: T): T => ((row as GridRow).highlight === "success" ? switchRow(row, preferred) : row);
     const answers = (us: RowUpdate[] | undefined) => us?.map((u) => ({ ...u, row: answer(u.row) }));

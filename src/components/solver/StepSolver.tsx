@@ -4027,11 +4027,15 @@ export default function StepSolver({
   skillName,
   finalButtonLabel = "Try a new problem →",
   celebrateOnComplete = true,
+  onNewProblem,
 }: {
   generate: () => SolverInstance;
   skillName: string;
   finalButtonLabel?: string;
   celebrateOnComplete?: boolean;
+  // Optional: the page decides what "new problem" does (a practice page that
+  // mixes this kind of problem with another kind shown some other way).
+  onNewProblem?: () => void;
 }) {
   // Start as null - don't generate a random instance during server-side
   // render, since Math.random() would produce a DIFFERENT equation on the
@@ -4642,6 +4646,10 @@ export default function StepSolver({
   }
 
   function handleNewProblem() {
+    if (onNewProblem) {
+      onNewProblem();
+      return;
+    }
     setOpenWhy(null);
     setInstance(signChoices(generate()));
     setStepIndex(0);
