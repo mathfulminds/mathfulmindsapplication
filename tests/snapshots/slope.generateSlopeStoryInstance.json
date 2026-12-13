@@ -314,7 +314,7 @@
       "eqColumnIndex": 2,
       "termAlign": "right",
       "problemText": "After 2 hours, a car has gone 80 miles. After 6 hours, it has gone 240 miles. How fast is the car going?",
-      "fixedNumberForm": true
+      "noMixedNumbers": true
     }
   },
   {
@@ -632,7 +632,7 @@
       "eqColumnIndex": 2,
       "termAlign": "right",
       "problemText": "After 1 hours, a car has gone 45 miles. After 4 hours, it has gone 180 miles. How fast is the car going?",
-      "fixedNumberForm": true
+      "noMixedNumbers": true
     }
   },
   {
@@ -950,7 +950,7 @@
       "eqColumnIndex": 2,
       "termAlign": "right",
       "problemText": "After 2 hours, a car has gone 80 miles. After 4 hours, it has gone 160 miles. How fast is the car going?",
-      "fixedNumberForm": true
+      "noMixedNumbers": true
     }
   }
 ]

@@ -314,7 +314,7 @@
       "eqColumnIndex": 2,
       "termAlign": "right",
       "problemText": "Find the slope of the line from the table.",
-      "fixedNumberForm": true
+      "noMixedNumbers": true
     }
   },
   {
@@ -632,7 +632,7 @@
       "eqColumnIndex": 2,
       "termAlign": "right",
       "problemText": "Find the slope of the line from the table.",
-      "fixedNumberForm": true
+      "noMixedNumbers": true
     }
   },
   {
@@ -950,7 +950,7 @@
       "eqColumnIndex": 2,
       "termAlign": "right",
       "problemText": "Find the slope of the line from the table.",
-      "fixedNumberForm": true
+      "noMixedNumbers": true
     }
   }
 ]

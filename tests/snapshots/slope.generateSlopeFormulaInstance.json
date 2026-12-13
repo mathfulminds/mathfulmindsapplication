@@ -314,7 +314,7 @@
       "eqColumnIndex": 2,
       "termAlign": "right",
       "problemText": "Find the slope of the line from the table.",
-      "fixedNumberForm": true
+      "noMixedNumbers": true
     }
   },
   {
@@ -632,7 +632,7 @@
       "eqColumnIndex": 2,
       "termAlign": "right",
       "problemText": "A plant is 9 centimeters tall on day 4 and 13 centimeters tall on day 8. How fast is the plant growing?",
-      "fixedNumberForm": true
+      "noMixedNumbers": true
     }
   },
   {
@@ -950,7 +950,7 @@
       "eqColumnIndex": 2,
       "termAlign": "right",
       "problemText": "A candle is 16 inches tall after 1 hours. After 5 hours, it is 8 inches tall. How fast is the candle's height changing?",
-      "fixedNumberForm": true
+      "noMixedNumbers": true
     }
   }
 ]

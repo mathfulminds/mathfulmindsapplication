@@ -277,7 +277,7 @@
       "eqColumnIndex": 2,
       "termAlign": "right",
       "problemText": "Find the slope of the line through $(-9,\\ 1)$ and $(9,\\ 9)$.",
-      "fixedNumberForm": true
+      "noMixedNumbers": true
     }
   },
   {
@@ -558,7 +558,7 @@
       "eqColumnIndex": 2,
       "termAlign": "right",
       "problemText": "Find the slope of the line through $(-3,\\ -4)$ and $(1,\\ 7)$.",
-      "fixedNumberForm": true
+      "noMixedNumbers": true
     }
   },
   {
@@ -839,7 +839,7 @@
       "eqColumnIndex": 2,
       "termAlign": "right",
       "problemText": "Find the slope of the line through $(-9,\\ -1)$ and $(-8,\\ 5)$.",
-      "fixedNumberForm": true
+      "noMixedNumbers": true
     }
   }
 ]

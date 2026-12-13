@@ -260,7 +260,7 @@ export function buildSlopeInstance(prob: SlopeProblem): SolverInstance {
     explanationOnCorrect: why,
   });
 
-  return { initialRow, steps, eqColumnIndex: 2, termAlign: "right", problemText, fixedNumberForm: true };
+  return { initialRow, steps, eqColumnIndex: 2, termAlign: "right", problemText, noMixedNumbers: true };
 }
 
 // ---------- making problems ----------

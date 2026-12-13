@@ -35,10 +35,11 @@ function decimalOf(n: number, d: number): { whole: number; fixed: string; repeat
   return repeat.length > MAX_REPEAT ? null : { whole, fixed: digits.slice(0, start), repeat };
 }
 
-// The ways n/d (in lowest terms, not whole) can be written.
-function formsFor(n: number, d: number): NumberForm[] {
+// The ways n/d (in lowest terms, not whole) can be written. (noMixed: a
+// problem whose numbers are never mixed numbers - a slope)
+function formsFor(n: number, d: number, noMixed = false): NumberForm[] {
   const out: NumberForm[] = ["improper"];
-  if (n > d) out.push("mixed");
+  if (n > d && !noMixed) out.push("mixed");
   if (decimalOf(n, d)) out.push("decimal");
   return out;
 }
@@ -53,20 +54,22 @@ function texFor(n: number, d: number, form: NumberForm): string {
   return `\\dfrac{${n}}{${d}}`;
 }
 
-// A number's tag: "5-3" for 5/3, "n5-3" for -5/3.
-const tagOf = (negative: boolean, n: number, d: number) => `${negative ? "n" : ""}${n}-${d}`;
+// A number's tag: "5-3" for 5/3, "n5-3" for -5/3, and "f5-3" or "fn5-3"
+// when it's never a mixed number.
+const tagOf = (negative: boolean, n: number, d: number, noMixed = false) => `${noMixed ? "f" : ""}${negative ? "n" : ""}${n}-${d}`;
 
 // The ways one number (by its tag) can be written, each with its math -
 // what the pop-up offers. A negative number keeps its sign in every one.
 export function formsOfNumber(tag: string): { form: NumberForm; label: string; tex: string }[] {
-  const negative = tag.startsWith("n");
-  const [n, d] = tag.replace(/^n/, "").split("-").map(Number);
+  const noMixed = tag.startsWith("f");
+  const negative = tag.replace(/^f/, "").startsWith("n");
+  const [n, d] = tag.replace(/^f?n?/, "").split("-").map(Number);
   if (!n || !d) return [];
   // (a decimal that goes on forever is named as one: the bar over its
   // digits marks the part that repeats)
   const repeats = !!decimalOf(n, d)?.repeat;
   const label: Record<NumberForm, string> = { improper: "Fraction", mixed: "Mixed number", decimal: repeats ? "Repeating decimal" : "Decimal" };
-  return formsFor(n, d).map((form) => ({ form, label: label[form], tex: `${negative ? "-" : ""}${texFor(n, d, form)}` }));
+  return formsFor(n, d, noMixed).map((form) => ({ form, label: label[form], tex: `${negative ? "-" : ""}${texFor(n, d, form)}` }));
 }
 
 // A fraction of two whole numbers, with a whole number right in front of it
@@ -77,11 +80,11 @@ const NUMBER = /(-)?(\d+)?\\dfrac\{(\d+)\}\{(\d+)\}/g;
 
 // The first number in a piece of math that can be written more than one
 // way, as its tag - null when there isn't one.
-export function firstSwitchableNumber(tex: string): string | null {
+export function firstSwitchableNumber(tex: string, noMixed = false): string | null {
   let found: string | null = null;
   switchNumbers(tex, null, false, (tag) => {
     found ??= tag;
-  });
+  }, noMixed);
   return found;
 }
 
@@ -90,7 +93,7 @@ export function firstSwitchableNumber(tex: string): string | null {
 // a mixed number - is left as written too. With `tag`, every number that can
 // be switched is also wrapped so a click on it can be recognised (data-nf =
 // its tag).
-export function switchNumbers(tex: string, preferred: NumberForm | null, tag: boolean, seen?: (tag: string) => void): string {
+export function switchNumbers(tex: string, preferred: NumberForm | null, tag: boolean, seen?: (tag: string) => void, noMixed = false): string {
   return tex.replace(NUMBER, (match, minus: string | undefined, whole: string | undefined, a: string, b: string) => {
     const den = Number(b);
     if (!den) return match;
@@ -100,11 +103,11 @@ export function switchNumbers(tex: string, preferred: NumberForm | null, tag: bo
     const d = den / g;
     if (d === 1) return match; // a whole number written as a fraction
     const written: NumberForm = whole ? "mixed" : "improper";
-    const forms = formsFor(n, d);
+    const forms = formsFor(n, d, noMixed);
     const form = preferred && forms.includes(preferred) ? preferred : written;
     // (left exactly as it was written unless the student changed it)
     const body = form === written ? match.slice(minus ? 1 : 0) : texFor(n, d, form);
-    const key = tagOf(!!minus, n, d);
+    const key = tagOf(!!minus, n, d, noMixed);
     if (forms.length > 1) seen?.(key);
     // (the minus sign stays outside the tag, where it was)
     return `${minus ?? ""}${tag && forms.length > 1 ? `\\htmlData{nf=${key}}{${body}}` : body}`;
@@ -116,10 +119,10 @@ export function switchNumbers(tex: string, preferred: NumberForm | null, tag: bo
 const DIVISION_TOP = /^\\dfrac\{-?\d+[a-zA-Z]\}\{-?\d+\}$/;
 const isDivisionLine = (cells: readonly string[]) => cells.some((c) => DIVISION_TOP.test(c) || c.startsWith("MARKEDFRACTION:"));
 
-function switchRow<T extends GridRow | PairedGridRow>(row: T, preferred: NumberForm | null): T {
+function switchRow<T extends GridRow | PairedGridRow>(row: T, preferred: NumberForm | null, noMixed = false): T {
   const cells = (row as GridRow).cells;
   if (!Array.isArray(cells) || isDivisionLine(cells)) return row;
-  return { ...row, cells: cells.map((c) => switchNumbers(c, preferred, true)) };
+  return { ...row, cells: cells.map((c) => switchNumbers(c, preferred, true, undefined, noMixed)) };
 }
 
 // "all": every number in the problem follows the student's choice (problems
@@ -130,9 +133,9 @@ function switchRow<T extends GridRow | PairedGridRow>(row: T, preferred: NumberF
 export type NumberScope = "all" | "answers";
 
 export function applyNumberForms(instance: SolverInstance, preferred: NumberForm | null, scope: NumberScope = "all"): SolverInstance {
-  if (instance.fixedNumberForm) return instance;
+  const noMixed = !!instance.noMixedNumbers;
   if (scope === "answers") {
-    const answer = <T extends GridRow | PairedGridRow>(row: T): T => ((row as GridRow).highlight === "success" ? switchRow(row, preferred) : row);
+    const answer = <T extends GridRow | PairedGridRow>(row: T): T => ((row as GridRow).highlight === "success" ? switchRow(row, preferred, noMixed) : row);
     const answers = (us: RowUpdate[] | undefined) => us?.map((u) => ({ ...u, row: answer(u.row) }));
     return {
       ...instance,
@@ -143,10 +146,10 @@ export function applyNumberForms(instance: SolverInstance, preferred: NumberForm
       })),
     };
   }
-  const updates = (us: RowUpdate[] | undefined) => us?.map((u) => ({ ...u, row: switchRow(u.row, preferred) }));
+  const updates = (us: RowUpdate[] | undefined) => us?.map((u) => ({ ...u, row: switchRow(u.row, preferred, noMixed) }));
   return {
     ...instance,
-    initialRow: switchRow(instance.initialRow, preferred),
+    initialRow: switchRow(instance.initialRow, preferred, noMixed),
     steps: instance.steps.map((st) => ({
       ...st,
       rowUpdates: updates(st.rowUpdates) ?? [],
@@ -167,7 +170,7 @@ export function lastSwitchableTag(rows: readonly (GridRow | PairedGridRow)[]): s
   for (const row of rows) {
     const cells = (row as GridRow).cells;
     if (!Array.isArray(cells)) continue;
-    for (const c of cells) for (const m of c.matchAll(/\\htmlData\{nf=([n\d-]+)\}/g)) found = m[1];
+    for (const c of cells) for (const m of c.matchAll(/\\htmlData\{nf=([fn\d-]+)\}/g)) found = m[1];
   }
   return found;
 }

@@ -4592,7 +4592,7 @@ export default function StepSolver({
       const answerText = currentStep.choices[i].text;
       const writesAnswer = currentStep.rowUpdates.some((u) => (u.row as GridRow).highlight === "success");
       if ((instance!.switchableNumbers || writesAnswer) && !formPromptedRef.current && /^\$[^$]+\$$/.test(answerText)) {
-        const key = firstSwitchableNumber(answerText);
+        const key = firstSwitchableNumber(answerText, !!instance!.noMixedNumbers);
         if (key) {
           formPromptedRef.current = true;
           setFormPopup(key);
@@ -4815,7 +4815,8 @@ export default function StepSolver({
               }}
             >
               <span aria-hidden="true">⇄</span>
-              {instance.switchableNumbers ? "Change how numbers are written: fraction, mixed number or decimal" : "Change how the answer is written: fraction, mixed number or decimal"}
+              {instance.switchableNumbers ? "Change how numbers are written: " : "Change how the answer is written: "}
+              {instance.noMixedNumbers ? "fraction or decimal" : "fraction, mixed number or decimal"}
             </button>
           </div>
         )}
