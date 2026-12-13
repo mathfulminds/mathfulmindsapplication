@@ -55,7 +55,9 @@ export const standardTex = ({ A, B, C }: Standard) => `${term(A, "x")} ${nextTer
 // sits right under the x term and under the right side. Each piece shows
 // once its question is answered (its stage: the how-many-th of the
 // solving questions).
-export type WorkCell = { col: 1 | 2 | 3 | 4; tex: string; stage: number };
+// crossed: the stage at which it's crossed out in red (it canceled).
+// divided: y's coefficient over itself, written so each one can be crossed out.
+export type WorkCell = { col: 1 | 2 | 3 | 4; tex: string; stage: number; crossed?: number; divided?: { coef: string; v: string; den: string } };
 export type WorkRow = { kind: "line" | "op" | "answer"; cells: WorkCell[] };
 type Solving = LineProblem & { kind: "slope"; start: Standard };
 
@@ -89,13 +91,13 @@ export function solveWork(prob: Solving): WorkRow[] {
     {
       kind: "line",
       cells: [
-        { col: 1, tex: w.xTerm, stage: 0 },
+        { col: 1, tex: w.xTerm, stage: 0, crossed: 2 },
         { col: 2, tex: `{}${nextTerm(w.B, "y")}`, stage: 0 },
         { col: 3, tex: "=", stage: 0 },
         { col: 4, tex: `${w.C}`, stage: 0 },
       ],
     },
-    { kind: "op", cells: [{ col: 1, tex: w.op, stage: 1 }, { col: 4, tex: w.op, stage: 1 }] },
+    { kind: "op", cells: [{ col: 1, tex: w.op, stage: 1, crossed: 2 }, { col: 4, tex: w.op, stage: 1 }] },
     {
       kind: w.B === 1 ? "answer" : "line",
       cells: [{ col: 2, tex: w.yTerm, stage: 2 }, { col: 3, tex: "=", stage: 2 }, { col: 4, tex: w.moved, stage: 3 }],
@@ -105,7 +107,13 @@ export function solveWork(prob: Solving): WorkRow[] {
     rows.push({
       kind: "line",
       cells: [
-        { col: 2, tex: `\\frac{${w.yTerm}}{${w.B}}`, stage: 4 },
+        {
+          col: 2,
+          tex: `\\frac{${w.yTerm}}{${w.B}}`,
+          stage: 4,
+          crossed: 5,
+          divided: { coef: w.B === -1 ? "-" : `${w.B}`, v: "y", den: `${w.B}` },
+        },
         { col: 3, tex: "=", stage: 4 },
         { col: 4, tex: `\\frac{${w.moved}}{${w.B}}`, stage: 4 },
       ],

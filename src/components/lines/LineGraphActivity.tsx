@@ -43,6 +43,24 @@ function Mixed({ text }: { text: string }) {
 
 const btn = { padding: "10px 16px", borderRadius: 10, fontSize: 14, cursor: "pointer" };
 const goldBox = { border: "1px solid var(--gold)", background: "#fdf6e3", borderRadius: 10, padding: "10px 12px", fontSize: 14, lineHeight: 1.55 };
+// Two red lines crossing over something that canceled, as in the other skills.
+function XMark({ on, children }: { on: boolean; children: ReactNode }) {
+  const bar = (deg: number) => (
+    <span style={{ position: "absolute", left: -4, right: -4, top: "50%", height: 2.5, background: "var(--coral)", transform: `translateY(-50%) rotate(${deg}deg)` }} />
+  );
+  return (
+    <span style={{ position: "relative", display: "inline-block" }}>
+      {children}
+      {on && (
+        <span style={{ position: "absolute", inset: 0, pointerEvents: "none" }} aria-hidden="true">
+          {bar(-20)}
+          {bar(20)}
+        </span>
+      )}
+    </span>
+  );
+}
+
 const pill = { borderRadius: 999, padding: "9px 16px", fontSize: 14, fontWeight: 700, whiteSpace: "nowrap" as const, cursor: "pointer" };
 
 export default function LineGraphActivity({ problem: prob, onNew }: { problem: LineProblem; onNew?: () => void }) {
@@ -270,10 +288,28 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
                         visibility: c.stage <= stage ? "visible" : "hidden",
                         textAlign: c.col === 4 ? "left" : c.col === 3 ? "center" : "right",
                         padding: c.col === 3 ? "0 8px" : c.col === 2 ? "0 0 0 4px" : 0,
-                        color: r.kind === "op" ? "var(--ink-soft)" : r.kind === "answer" ? "var(--green)" : "var(--ink)",
+                        color: "var(--ink)",
                       }}
                     >
-                      <InlineMath math={c.tex.replace(/\\frac/g, "\\dfrac")} />
+                      {c.divided ? (
+                        // y's coefficient over itself, each one crossed out once they cancel
+                        <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", verticalAlign: "middle" }}>
+                          <span>
+                            <XMark on={!!c.crossed && c.crossed <= stage}>
+                              <InlineMath math={c.divided.coef} />
+                            </XMark>
+                            <InlineMath math={c.divided.v} />
+                          </span>
+                          <span style={{ alignSelf: "stretch", borderTop: "1.5px solid currentColor", margin: "2px 0" }} />
+                          <XMark on={!!c.crossed && c.crossed <= stage}>
+                            <InlineMath math={c.divided.den} />
+                          </XMark>
+                        </span>
+                      ) : (
+                        <XMark on={!!c.crossed && c.crossed <= stage}>
+                          <InlineMath math={c.tex.replace(/\\frac/g, "\\dfrac")} />
+                        </XMark>
+                      )}
                     </div>
                   ))
                 )}
