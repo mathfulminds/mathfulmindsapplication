@@ -113,22 +113,17 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
     j = Math.min(Math.max(j, 0), ys.length - 1);
     return { x: xs[i], y: ys[j], px, py };
   }
-  function pointNear(px: number, py: number, touch: boolean) {
-    const R = touch ? 24 : 14;
-    let best = -1;
-    let bestD = R;
-    points.forEach((p, i) => {
-      const d = Math.hypot(sx(p.x) - px, sy(p.y) - py);
-      if (d <= bestD) { best = i; bestD = d; }
-    });
-    return best;
+  // A press grabs a point only when it snaps to that point's own corner, so
+  // on a small grid the corner right next to a point can still get a new one.
+  function pointAt(x: number, y: number) {
+    return points.findIndex((p) => same(p, { x, y }));
   }
 
   function onPointerDown(e: ReactPointerEvent<SVGSVGElement>) {
     if (disabled || e.button > 0) return;
     const c = corner(e, false);
     if (!c) return;
-    const near = pointNear(c.px, c.py, e.pointerType !== "mouse");
+    const near = pointAt(c.x, c.y);
     if (near < 0 && points.length >= maxPoints) return;
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* keep going without capture */ }
     e.preventDefault();
@@ -170,6 +165,118 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
     return <polygon points={pts.map((p) => p.join(",")).join(" ")} fill="var(--ink)" />;
   };
   const font = narrow ? 13 : 15;
+  // Dots are 7 across the middle, smaller when the boxes are small (on a
+  // phone) so two points side by side never touch.
+  const box = Math.min(pw / Math.max(1, nx), ph / Math.max(1, ny));
+  const DOT = Math.max(4.5, Math.min(7, box * 0.34));
+
+  // Where each green "(x, y)" label goes: the first spot around its point
+  // (above right, above left, below right, ...) that covers no point, no
+  // other label, and stays on the grid. If every spot is crowded, the one
+  // that covers the least.
+  type Box = { l: number; t: number; r: number; b: number };
+  const overlap = (a: Box, b: Box) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
+  const visible = points.filter((_, i) => drag?.from !== i);
+  const D = DOT + 2;
+  const dots: (Box & { of: PlacedPoint | null })[] = visible.map((p) => ({ of: p, l: sx(p.x) - D, t: sy(p.y) - D, r: sx(p.x) + D, b: sy(p.y) + D }));
+  if (drag) dots.push({ of: null, l: sx(drag.at.x) - D - 1, t: sy(drag.at.y) - D - 1, r: sx(drag.at.x) + D + 1, b: sy(drag.at.y) + D + 1 });
+  // the axis numbers and the axes themselves are in the way too
+  const numW = (t: string) => t.length * (font + 1) * 0.55 + 4;
+  const numbers: Box[] = [
+    ...xs.filter((x) => labeled(x, xLabelStep) && x !== 0).map((x) => {
+      const w = numW(formatNumber(x));
+      return { l: sx(x) - w / 2, t: oy + 4, r: sx(x) + w / 2, b: oy + font + 10 };
+    }),
+    ...ys.filter((y) => labeled(y, yLabelStep) && y !== 0).map((y) => {
+      const w = numW(formatNumber(y));
+      return { l: ox - 8 - w, t: sy(y) - font * 0.65, r: ox - 6, b: sy(y) + font * 0.65 };
+    }),
+    { l: ox - 8 - numW("0"), t: oy + 4, r: ox - 6, b: oy + font + 10 },
+  ];
+  const axes: Box[] = [
+    { l: ML - 10, t: oy - 1.5, r: ML + pw + 12, b: oy + 1.5 },
+    { l: ox - 1.5, t: MT - 12, r: ox + 1.5, b: MT + ph + 10 },
+  ];
+  const area: Box = { l: ML, t: MT - 4, r: ML + pw + MR - 4, b: MT + ph + 4 };
+  // Every spot each label could take, nearest first.
+  const G = 3; // breathing room around each label
+  const choices = new Map<PlacedPoint, Box[]>();
+  for (const p of visible) {
+    if (p.status !== "right") continue;
+    const text = `(${formatNumber(p.x)}, ${formatNumber(p.y)})`;
+    const w = text.length * font * 0.47 + 6; // measured: about 0.44 of the font size per character
+    const h = font * 1.3;
+    const cx = sx(p.x);
+    const cy = sy(p.y);
+    const spots: Box[] = [];
+    for (const d of [0, 10, 20]) {
+      spots.push(
+        { l: cx + 8 + d, t: cy - 6 - h - d, r: cx + 8 + w + d, b: cy - 6 - d }, // above right
+        { l: cx - 8 - w - d, t: cy - 6 - h - d, r: cx - 8 - d, b: cy - 6 - d }, // above left
+        { l: cx + 8 + d, t: cy + 6 + d, r: cx + 8 + w + d, b: cy + 6 + h + d }, // below right
+        { l: cx - 8 - w - d, t: cy + 6 + d, r: cx - 8 - d, b: cy + 6 + h + d }, // below left
+        { l: cx + 11 + d, t: cy - h / 2, r: cx + 11 + w + d, b: cy + h / 2 }, // right
+        { l: cx - 11 - w - d, t: cy - h / 2, r: cx - 11 - d, b: cy + h / 2 }, // left
+        { l: cx - w / 2, t: cy - 10 - h - d, r: cx + w / 2, b: cy - 10 - d }, // above
+        { l: cx - w / 2, t: cy + 10 + d, r: cx + w / 2, b: cy + 10 + h + d }, // below
+      );
+    }
+    choices.set(p, spots);
+  }
+  // how far a point is from the middle of a label
+  const away = (b: Box, x: number, y: number) => Math.hypot((b.l + b.r) / 2 - x, (b.t + b.b) / 2 - y);
+  const centers = visible.map((q) => ({ q, x: sx(q.x), y: sy(q.y) }));
+  if (drag) centers.push({ q: null as unknown as PlacedPoint, x: sx(drag.at.x), y: sy(drag.at.y) });
+  const pad = (b: Box): Box => ({ l: b.l - G, t: b.t - G, r: b.r + G, b: b.b + G });
+  const cost = (p: PlacedPoint, b: Box, others: Box[], k: number) => {
+    const q = pad(b);
+    return (
+      dots.reduce((n, d) => n + overlap(d.of === p ? b : q, d), 0) * 4 + // its own dot: no breathing room needed
+      others.reduce((n, o) => n + overlap(q, o), 0) * 4 +
+      numbers.reduce((n, o) => n + overlap(q, o), 0) * 8 +
+      axes.reduce((n, o) => n + overlap(b, o), 0) * 2 +
+      ((b.r - b.l) * (b.b - b.t) - overlap(b, area)) * 4 +
+      // a label has to read as belonging to its own point: no other point
+      // may be as close to it
+      centers.reduce((n, c) => (c.q !== p && away(b, c.x, c.y) < away(b, sx(p.x), sy(p.y)) + 6 ? n + 2000 : n), 0) +
+      Math.floor(k / 8) * 60 + k * 0.5 // the nearer, usual spots first
+    );
+  };
+  // Place them one by one, then let each label move again now that it
+  // knows where the others are, until nothing changes.
+  const labels = new Map<PlacedPoint, Box>();
+  const pick = (p: PlacedPoint): Box => {
+    const others = [...labels.entries()].filter(([o]) => o !== p).map(([, b]) => b);
+    let best = choices.get(p)![0];
+    let bestCost = Infinity;
+    choices.get(p)!.forEach((b, k) => {
+      const c = cost(p, b, others, k);
+      if (c < bestCost - 1e-6) { best = b; bestCost = c; }
+    });
+    return best;
+  };
+  for (const p of choices.keys()) labels.set(p, pick(p));
+  for (let round = 0; round < 6; round++) {
+    let changed = false;
+    for (const p of choices.keys()) {
+      const b = pick(p);
+      if (b !== labels.get(p)) { labels.set(p, b); changed = true; }
+    }
+    if (!changed) break;
+  }
+  // A label that had to go farther out, or that still sits as near another
+  // point, gets a thin line to its own point so it's clear whose it is.
+  const leader = new Map<PlacedPoint, { x: number; y: number }>();
+  for (const [p, b] of labels) {
+    const k = choices.get(p)!.indexOf(b);
+    const others = [...labels.entries()].filter(([o]) => o !== p).map(([, o]) => o);
+    const unclear = centers.some((c) => c.q !== p && away(b, c.x, c.y) < away(b, sx(p.x), sy(p.y)) + 6);
+    if (k >= 8 || unclear || cost(p, b, others, 0) > 2000) {
+      const px = sx(p.x);
+      const py = sy(p.y);
+      leader.set(p, { x: Math.min(Math.max(px, b.l), b.r), y: Math.min(Math.max(py, b.t), b.b) });
+    }
+  }
 
   return (
     <div ref={wrapRef} style={{ width: "100%", userSelect: "none", WebkitUserSelect: "none" }}>
@@ -229,12 +336,23 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
           {points.map((p, i) =>
             drag?.from === i ? null : (
               <g key={`p${i}`}>
-                <circle cx={sx(p.x)} cy={sy(p.y)} r={7} fill={COLOR[p.status]} stroke="#fff" strokeWidth={2} />
-                {p.status === "right" && (
+                {leader.has(p) && (
+                  <line
+                    x1={sx(p.x)}
+                    y1={sy(p.y)}
+                    x2={leader.get(p)!.x}
+                    y2={leader.get(p)!.y}
+                    stroke="var(--green)"
+                    strokeWidth={1.2}
+                    pointerEvents="none"
+                  />
+                )}
+                <circle cx={sx(p.x)} cy={sy(p.y)} r={DOT} fill={COLOR[p.status]} stroke="#fff" strokeWidth={2} />
+                {labels.has(p) && (
                   <text
-                    x={sx(p.x) + (sx(p.x) > ML + pw - 80 ? -10 : 10)}
-                    y={sy(p.y) - 10}
-                    textAnchor={sx(p.x) > ML + pw - 80 ? "end" : "start"}
+                    x={labels.get(p)!.l + 2}
+                    y={labels.get(p)!.b - font * 0.3}
+                    textAnchor="start"
                     fontFamily={NUM_FONT}
                     fontSize={font}
                     fontWeight={700}
@@ -251,7 +369,7 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
           )}
 
           {/* the grey preview */}
-          {preview && <circle cx={sx(preview.x)} cy={sy(preview.y)} r={drag ? 9 : 7} fill={PREVIEW} pointerEvents="none" />}
+          {preview && <circle cx={sx(preview.x)} cy={sy(preview.y)} r={drag ? DOT + 2 : DOT} fill={PREVIEW} pointerEvents="none" />}
         </svg>
       )}
     </div>

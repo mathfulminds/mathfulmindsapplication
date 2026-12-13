@@ -31,6 +31,7 @@ const SAMPLES: Sample[] = [
   ),
   sample("Halves", "Plot these points:", [{ x: 1.5, y: 2 }, { x: -2, y: -0.5 }, { x: 3, y: 2.5 }]),
   sample("Quarters", "Plot these points:", [{ x: 0.25, y: 1 }, { x: 1.75, y: 0.5 }, { x: 2.5, y: 2.25 }]),
+  sample("Close together", "Plot these points:", [{ x: 1, y: 1 }, { x: 2, y: 1 }, { x: 1, y: 2 }, { x: 2, y: 2 }, { x: 3, y: 2 }]),
 ];
 
 const tex = (v: number) => String(+v.toFixed(4));
@@ -62,6 +63,9 @@ export default function GraphingPointsPage() {
   const [points, setPoints] = useState<PlacedPoint[]>([]);
   const [checked, setChecked] = useState<null | "right" | "wrong">(null);
   const [hintFor, setHintFor] = useState<{ x: number; y: number } | null>(null);
+  // Hints open up after the first Check with a mistake, and a hint stays on
+  // screen while points are moved - until its point is right.
+  const [hintsOpen, setHintsOpen] = useState(false);
   const s = SAMPLES[which];
   const isStory = !!s.xAxis.title;
 
@@ -70,6 +74,7 @@ export default function GraphingPointsPage() {
     setPoints([]);
     setChecked(null);
     setHintFor(null);
+    setHintsOpen(false);
   }
   function change(next: PlacedPoint[]) {
     setPoints(next);
@@ -84,8 +89,13 @@ export default function GraphingPointsPage() {
       return { ...p, status: (k >= 0 ? "right" : "wrong") as PlacedPoint["status"] };
     });
     setPoints(marked);
-    setChecked(marked.every((p) => p.status === "right") ? "right" : "wrong");
-    setHintFor(null);
+    const allRight = marked.every((p) => p.status === "right");
+    setChecked(allRight ? "right" : "wrong");
+    if (allRight) setHintFor(null);
+    else {
+      setHintsOpen(true);
+      if (hintFor && marked.some((p) => p.status === "right" && Math.abs(p.x - hintFor.x) < 1e-9 && Math.abs(p.y - hintFor.y) < 1e-9)) setHintFor(null);
+    }
   }
   // a point the student hasn't got right yet
   function showHint() {
@@ -167,8 +177,10 @@ export default function GraphingPointsPage() {
               {points.length === s.points.length && !checked ? ". Tap a point to pick it up." : ""}
             </div>
             {checked === "wrong" && (
+              <div style={{ color: "var(--coral)", fontWeight: 700, marginBottom: 8 }}>Not quite. Move the red points and check again.</div>
+            )}
+            {hintsOpen && checked !== "right" && (
               <div style={{ marginBottom: 12 }}>
-                <div style={{ color: "var(--coral)", fontWeight: 700, marginBottom: 8 }}>Not quite. Move the red points and check again.</div>
                 {!hintFor ? (
                   <button
                     onClick={showHint}
@@ -201,7 +213,7 @@ export default function GraphingPointsPage() {
                 Check
               </button>
               <button
-                onClick={() => change([])}
+                onClick={() => choose(which)}
                 style={{ padding: "10px 14px", borderRadius: 10, border: "1px solid var(--line)", background: "var(--card)", fontSize: 14, cursor: "pointer" }}
               >
                 Start over
