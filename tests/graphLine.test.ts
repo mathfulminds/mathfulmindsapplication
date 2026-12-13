@@ -56,3 +56,18 @@ describe("solve for y first", () => {
     }
   });
 });
+
+describe("the work that gets y alone", () => {
+  it("ends in the line's y = mx + b", async () => {
+    const { solveWork } = await import("@/lib/lines/graphLine");
+    for (let i = 0; i < 300; i++) {
+      const prob = randomSolveForY();
+      if (prob.kind !== "slope" || !prob.start) continue;
+      const rows = solveWork(prob.start);
+      const last = rows[rows.length - 1];
+      expect(last.kind).toBe("answer");
+      expect(`${last.left} = ${last.right}`).toBe(slopeInterceptTex(prob.p, prob.q, prob.b));
+      for (const r of rows) expect(`${r.left}${r.right}`).not.toMatch(/NaN|\f/);
+    }
+  });
+});

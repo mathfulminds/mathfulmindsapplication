@@ -51,6 +51,32 @@ export const standardTex = ({ A, B, C }: Standard) => `${term(A, "x")} ${nextTer
 // after the x term moves: "-2y = -3x + 6"
 const movedTex = ({ A, B, C }: Standard) => `${term(B, "y")} = ${term(-A, "x")}${C === 0 ? "" : ` ${C < 0 ? "-" : "+"} ${Math.abs(C)}`}`;
 
+// The work that gets y alone, written the way the other skills write it:
+// what's done to both sides under each side, then the new line. Each row
+// shows once its step is answered (stage 1: the x term moved, stage 2:
+// both sides divided).
+export type WorkRow = { left: string; right: string; kind: "line" | "op" | "answer"; stage: number };
+export function solveWork(s: Standard): WorkRow[] {
+  const { A, B, C } = s;
+  const yTerm = term(B, "y");
+  const moved = `${term(-A, "x")}${C === 0 ? "" : ` ${C < 0 ? "-" : "+"} ${Math.abs(C)}`}`;
+  const op = A > 0 ? `-${term(A, "x")}` : `+${term(-A, "x")}`;
+  const rows: WorkRow[] = [
+    { left: `${term(A, "x")} ${nextTerm(B, "y")}`, right: `${C}`, kind: "line", stage: 0 },
+    { left: op, right: op, kind: "op", stage: 1 },
+    { left: yTerm, right: moved, kind: B === 1 ? "answer" : "line", stage: 1 },
+  ];
+  if (B !== 1) {
+    const p = -A / B;
+    const b = C / B;
+    rows.push({ left: `\\frac{${yTerm}}{${B}}`, right: `\\frac{${moved}}{${B}}`, kind: "op", stage: 2 });
+    // (p/B may not be in lowest terms as A/B: write it from the line itself)
+    const g = gcd(Math.round(p * Math.abs(B)), Math.abs(B));
+    rows.push({ left: "y", right: slopeInterceptTex(Math.round(p * Math.abs(B)) / g, Math.abs(B) / g, b).replace(/^y = /, ""), kind: "answer", stage: 2 });
+  }
+  return rows;
+}
+
 export function equationTex(prob: LineProblem): string {
   if (prob.kind === "flat") return `y = ${prob.k}`;
   if (prob.kind === "vertical") return `x = ${prob.k}`;

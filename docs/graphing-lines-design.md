@@ -35,14 +35,14 @@ The graph has ← Previous step, ↺ Start over and Next step →, like the slop
 
 The problem starts exactly as written: 2x + y = 5 stays 2x + y = 5 on the first line.
 
-1. Multiple-choice steps get y alone. For example: subtract 2x from both sides, then divide both sides by −2 if needed. Each new line appears under the problem, ending in y = mx + b with the x term first, like y = −2x + 5.
+1. Multiple-choice steps get y alone. For example: subtract 2x from both sides, then divide both sides by −2 if needed. The work shows in its own column between the graph and the questions (under the graph on a phone), the way the other skills show it: what's done to both sides, then the new line, ending in y = mx + b in green.
 2. Then the student names m and b and graphs, the same as the first kind, with the same buttons.
 
 ## Colors
 
-- The slope, m, is blue: in the equation once it's named, and both arrows on the graph (the rise and the run).
-- The y-intercept, b, is red: in the equation once it's named, and its point on the y-axis.
-- A whole-number slope like 3 is explained as 3 over 1 in the Why?, so the run of 1 is visible.
+- No colors in the equation: it's written plainly, the way the student sees it.
+- The rise and run arrows on the graph are blue. The points the student taps are dark.
+- Red is only for mistakes: a wrong tap leaves a red dot where it landed until the next right tap.
 
 ## Where it goes
 
@@ -52,5 +52,5 @@ The problem starts exactly as written: 2x + y = 5 stays 2x + y = 5 on the first 
 
 ## Decided
 
-1. The slope is blue and b is red.
+1. No colors in the equation; red only for mistakes.
 2. No check question after the line is drawn, for now.

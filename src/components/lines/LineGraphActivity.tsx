@@ -13,13 +13,12 @@ import {
   type LineProblem,
   type Pt,
   type Step,
-  B_RED,
   GRID,
   M_BLUE,
   equationTex,
   lineSteps,
   slopeInterceptTex,
-  standardTex,
+  solveWork,
   tapCheck,
   tapHint,
   whyLines,
@@ -58,6 +57,7 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
   const [furthest, setFurthest] = useState(0);
   const [taps, setTaps] = useState<Record<number, Pt>>({}); // where each tap step was answered
   const [note, setNote] = useState<string | null>(null);
+  const [wrongTap, setWrongTap] = useState<Pt | null>(null); // shown in red until the next right tap
   const [hint, setHint] = useState(false);
   const [wrongPicks, setWrongPicks] = useState<string[]>([]);
   const [showWhy, setShowWhy] = useState(false);
@@ -81,8 +81,10 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
     setNote(null);
     setHint(false);
     setWrongPicks([]);
+    setWrongTap(null);
   }
   function answered() {
+    setWrongTap(null);
     setRevealed(true);
     setHint(false);
     setNote(null);
@@ -93,6 +95,7 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
     setRevealed(false);
     setFurthest(0);
     setTaps({});
+    setWrongTap(null);
     setNote(null);
     setHint(false);
     setWrongPicks([]);
@@ -106,7 +109,10 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
     if (r.ok) {
       setTaps((t) => ({ ...t, [stepIndex]: c }));
       answered();
-    } else setNote(r.note);
+    } else {
+      setNote(r.note);
+      setWrongTap(c);
+    }
   }
   function pick(choice: string) {
     if (step.kind !== "choice" || revealed) return;
@@ -118,19 +124,9 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
     answered();
   }
 
-  // ---------- the equation, line by line ----------
-  const mNamed = earned((st) => st.kind === "choice" && st.role === "m");
-  const bNamed = earned((st) => st.kind === "choice" && st.role === "b");
-  const lines: string[] = [];
-  if (prob.kind === "slope" && prob.start) {
-    lines.push(standardTex(prob.start));
-    steps.forEach((st, k) => {
-      if (st.kind === "choice" && st.line && earnedAt(k)) lines.push(st.line);
-    });
-  } else lines.push(equationTex(prob));
-  // y = mx + b, colored as m and b are named
-  if (prob.kind === "slope" && lines[lines.length - 1] === slopeInterceptTex(prob.p, prob.q, prob.b))
-    lines[lines.length - 1] = slopeInterceptTex(prob.p, prob.q, prob.b, { m: mNamed, b: bNamed });
+  // ---------- the work that gets y alone ----------
+  const work = prob.kind === "slope" && prob.start ? solveWork(prob.start) : null;
+  const stage = earned((st) => st.kind === "choice" && st.role === "divide") ? 2 : earned((st) => st.kind === "choice" && st.role === "move") ? 1 : 0;
 
   // ---------- the graph ----------
   const extra = ({ sx, sy, font }: { sx: (x: number) => number; sy: (y: number) => number; font: number }) => {
@@ -169,13 +165,13 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
         out.push(<g key="runLabel">{labelAt((sx(0) + sx(q)) / 2, sy(b + p) + (p > 0 ? -10 : font + 8), `run = ${q}`, M_BLUE, "middle")}</g>);
         out.push(<g key="runDot">{dot(N, "var(--ink)")}</g>);
       }
-      if (B) out.push(<g key="b">{dot(B, B_RED)}</g>);
+      if (B) out.push(<g key="b">{dot(B, "var(--ink)")}</g>);
     } else if (prob.kind === "flat") {
       const B = tapAt("b");
       const O = tapAt("flatOther");
       if (done) line = { x1: sx(lo), y1: sy(prob.k), x2: sx(hi), y2: sy(prob.k) };
       if (O) out.push(<g key="o">{dot(O, "var(--ink)")}</g>);
-      if (B) out.push(<g key="b">{dot(B, B_RED)}</g>);
+      if (B) out.push(<g key="b">{dot(B, "var(--ink)")}</g>);
     } else {
       const X = tapAt("cross");
       const O = tapAt("verticalOther");
@@ -192,6 +188,7 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
         </defs>
         {line && <line {...line} stroke="var(--ink-soft)" strokeWidth={2.5} clipPath={`url(#${clip})`} />}
         {out}
+        {wrongTap && dot(wrongTap, "var(--coral)")}
       </g>
     );
   };
@@ -203,6 +200,11 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
     <div>
       <style>{`
         .ln-wrap { container-type: inline-size; }
+        .ln-card.ln-has-work {
+          grid-template-columns: minmax(0, 1fr) auto minmax(0, 28%);
+          grid-template-areas: "graph work prob" "graph work act";
+        }
+        .ln-work { grid-area: work; border-left: 1px solid var(--line); padding: 24px 18px; }
         .ln-card {
           display: grid; grid-template-columns: minmax(0, 72fr) minmax(0, 28fr);
           grid-template-areas: "graph prob" "graph act"; grid-template-rows: auto 1fr;
@@ -212,7 +214,8 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
         .ln-prob { grid-area: prob; border-left: 1px solid var(--line); padding: 24px 22px 8px; }
         .ln-act { grid-area: act; border-left: 1px solid var(--line); padding: 8px 22px 24px; }
         @container (max-width: 819px) {
-          .ln-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "prob" "graph" "act"; grid-template-rows: auto; }
+          .ln-card, .ln-card.ln-has-work { grid-template-columns: minmax(0, 1fr); grid-template-areas: "prob" "graph" "work" "act"; grid-template-rows: auto; }
+          .ln-work { border-left: 0; border-top: 1px solid var(--line); padding: 14px 16px; }
           .ln-prob { border-left: 0; border-bottom: 1px solid var(--line); padding: 14px 16px; }
           .ln-act { border-left: 0; border-top: 1px solid var(--line); padding: 14px 16px; }
           .ln-graph { padding: 12px 6px 10px 2px; }
@@ -243,19 +246,42 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
         </div>
       )}
       <div className="ln-wrap">
-        <div className="ln-card">
+        <div className={work ? "ln-card ln-has-work" : "ln-card"}>
           <div className="ln-graph">
             <PointGraph xAxis={GRID} yAxis={GRID} points={[]} onChange={() => {}} maxPoints={0} disabled={step.kind !== "tap" || revealed} onTap={tap} extra={extra} />
           </div>
 
+          {work && (
+            // Every line keeps its room from the start, so nothing moves as
+            // the work fills in.
+            <div className="ln-work">
+              <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--ink-soft)", marginBottom: 12 }}>
+                Get y alone
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "auto auto auto", justifyContent: "start", columnGap: 8, rowGap: 8, alignItems: "center", fontSize: 18, whiteSpace: "nowrap" }}>
+                {work.map((r, i) => {
+                  const shown = r.stage <= stage;
+                  const cell = (tex: string, align: "right" | "left") => (
+                    <div style={{ textAlign: align, color: r.kind === "op" ? "var(--ink-soft)" : r.kind === "answer" ? "var(--green)" : "var(--ink)", fontSize: r.kind === "op" && !tex.startsWith("\\frac") ? 15 : 18 }}>
+                      <InlineMath math={tex.replace(/\\frac/g, "\\dfrac")} />
+                    </div>
+                  );
+                  return (
+                    <div key={i} style={{ display: "contents" }}>
+                      <div style={{ visibility: shown ? "visible" : "hidden", gridColumn: 1 }}>{cell(r.left, "right")}</div>
+                      <div style={{ visibility: shown ? "visible" : "hidden", gridColumn: 2, textAlign: "center", color: r.kind === "answer" ? "var(--green)" : undefined }}>{r.kind === "op" && !r.left.startsWith("\\frac") ? "" : <InlineMath math="=" />}</div>
+                      <div style={{ visibility: shown ? "visible" : "hidden", gridColumn: 3 }}>{cell(r.right, "left")}</div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           <div className="ln-prob">
             <div style={{ fontSize: 15, lineHeight: 1.6 }}>Graph the line.</div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 6, margin: "10px 0 4px", fontSize: 20 }}>
-              {lines.map((l, i) => (
-                <div key={i}>
-                  <InlineMath math={l.replace(/\\frac/g, "\\dfrac")} />
-                </div>
-              ))}
+            <div style={{ margin: "10px 0 4px", fontSize: 20 }}>
+              <InlineMath math={equationTex(prob).replace(/\\frac/g, "\\dfrac")} />
             </div>
             {step.kind === "tap" && !done && <div style={{ fontSize: 15, lineHeight: 1.6, fontWeight: 700, marginTop: 10 }}>{step.prompt}</div>}
           </div>
