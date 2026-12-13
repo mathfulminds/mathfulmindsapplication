@@ -13,7 +13,8 @@ import { SKILL_GROUPS, exampleLatex } from "@/lib/input/skillExamples";
 import type { SkillExample } from "@/lib/input/skillExamples";
 import type { SolverInstance } from "@/lib/skills/types";
 import GraphingActivity from "@/components/graph/GraphingActivity";
-import { type GraphProblem, makeGraphingProblem, withLetters } from "@/lib/graph/graphingPoints";
+import { type GraphProblem, domainProblem, makeGraphingProblem, withLetters } from "@/lib/graph/graphingPoints";
+import DomainMenu, { type DomainChoice } from "@/components/graph/DomainMenu";
 import { parseNumber, parsePointList, pointsProblem } from "@/lib/input/parsePoints";
 
 // "Solve your own problem": a student types (or, later, photographs) any
@@ -206,10 +207,17 @@ export default function YourProblemPage() {
   }
   // A word problem or a domain and range problem from the Graphing picker
   // goes straight to the graph.
-  function showMadeProblem(kind: "story" | "domain") {
+  const [domainForm, setDomainForm] = useState<DomainChoice>("mixed");
+  function showMadeProblem() {
     setTable(null);
     setError(null);
-    showGraph(makeGraphingProblem(kind));
+    showGraph(makeGraphingProblem("story"));
+  }
+  function showDomainProblem(form: DomainChoice) {
+    setDomainForm(form);
+    setTable(null);
+    setError(null);
+    showGraph(domainProblem(form === "mixed" ? undefined : form));
   }
   function openTable(kind: TableKind, example?: GraphProblem) {
     setTable(kind);
@@ -590,21 +598,27 @@ export default function YourProblemPage() {
                     ["Domain and Range", "domain"],
                     ["Word Problems", "story"],
                   ] as const
-                ).map(([label, kind]) => (
-                  <button
-                    key={label}
-                    type="button"
-                    className="yp-skill"
-                    onClick={() => (kind === "story" || kind === "domain" ? showMadeProblem(kind) : loadGraphExample(kind))}
-                    style={{
-                      ["--group-color" as string]: "var(--ink-soft)",
-                      border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)",
-                      borderRadius: 999, padding: "7px 14px", fontSize: 13, fontWeight: 700, cursor: "pointer",
-                    }}
-                  >
-                    {label}
-                  </button>
-                ))}
+                ).map(([label, kind]) => {
+                  const style = {
+                    ["--group-color" as string]: "var(--ink-soft)",
+                    border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)",
+                    borderRadius: 999, padding: "7px 14px", fontSize: 13, fontWeight: 700, cursor: "pointer",
+                  };
+                  // Domain and Range opens a menu of its kinds
+                  if (kind === "domain")
+                    return <DomainMenu key={label} label={label} className="yp-skill" buttonStyle={style} onPick={showDomainProblem} />;
+                  return (
+                    <button
+                      key={label}
+                      type="button"
+                      className="yp-skill"
+                      onClick={() => (kind === "story" ? showMadeProblem() : loadGraphExample(kind))}
+                      style={style}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
               </div>
             )}
 
@@ -722,9 +736,11 @@ export default function YourProblemPage() {
             key={graphed.id}
             problem={graphed.problem}
             onNew={
-              graphed.problem.kind === "story" || graphed.problem.kind === "domain"
-                ? () => showMadeProblem(graphed.problem.kind as "story" | "domain")
-                : undefined
+              graphed.problem.kind === "story"
+                ? showMadeProblem
+                : graphed.problem.kind === "domain"
+                  ? () => showDomainProblem(domainForm)
+                  : undefined
             }
             newLabel={graphed.problem.kind === "story" ? "Another word problem" : "Another domain and range problem"}
           />
