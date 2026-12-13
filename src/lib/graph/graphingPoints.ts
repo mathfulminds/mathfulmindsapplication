@@ -4,7 +4,9 @@
 //   list   - "Plot these points: (3, -2), (0, 4), ..."
 //   table  - an x column and a y column
 //   story  - "Each potion gives 75 health points..." with a table to finish
-//   io     - "When the input is 2, the output is 7."
+//   domain - a domain and range: a mapping diagram, two sets matched in
+//            order, or a relation to graph and then name its domain and range
+//   io     - an input and output table typed on "Solve your own problem"
 // The student plots every point; order doesn't matter.
 //
 // Text has math between $ signs (shown with KaTeX), the same as the other
@@ -13,7 +15,8 @@
 import { type Axis, fitAxis } from "./scale";
 
 export type Pt = { x: number; y: number };
-export type ProblemKind = "list" | "table" | "story" | "io";
+export type ProblemKind = "list" | "table" | "story" | "domain" | "io";
+export type DomainForm = "map" | "sets" | "relation";
 
 export type GraphProblem = {
   kind: ProblemKind;
@@ -27,6 +30,8 @@ export type GraphProblem = {
   table?: { xHead: string; yHead: string; showY: boolean };
   // inputs and outputs
   io?: boolean;
+  // a domain and range problem, and how it's shown
+  domain?: { form: DomainForm };
   // the two letters, when they aren't x and y ("t" and "d")
   vars?: { x: string; y: string };
 };
@@ -118,6 +123,33 @@ function ioProblem(): GraphProblem {
     ...ax,
     io: true,
   };
+}
+
+// --- domain and range ----------------------------------------------------------
+
+// Each number once, smallest first: the domain or the range.
+export const setOf = (vs: number[]) => [...new Set(vs.map((v) => +v.toFixed(6)))].sort((a, b) => a - b);
+export const setTex = (vs: number[]) => `\\{${vs.map(tex).join(",\\ ")}\\}`;
+export const domainOf = (p: GraphProblem) => setOf(p.points.map((q) => q.x));
+export const rangeOf = (p: GraphProblem) => setOf(p.points.map((q) => q.y));
+
+const DOMAIN_FORMS: DomainForm[] = ["map", "sets", "relation"];
+
+export function domainProblem(form: DomainForm = pick(DOMAIN_FORMS)): GraphProblem {
+  let points = coordinatePoints(form === "sets");
+  // matched in order: no number repeats in either set
+  while (form === "sets" && new Set(points.map((q) => q.y)).size < points.length) points = coordinatePoints(true);
+  const ax = plainAxes(points);
+  const base = { kind: "domain" as const, points, ...ax, domain: { form } };
+  if (form === "map") return { ...base, prompt: "Plot each point from the mapping diagram:" };
+  if (form === "sets")
+    return {
+      ...base,
+      prompt:
+        "Plot the points. The first number in the domain goes with the first number in the range, the second with the second, and so on.\n" +
+        `Domain: $${setTex(points.map((q) => q.x))}$\nRange: $${setTex(points.map((q) => q.y))}$`,
+    };
+  return { ...base, prompt: `Plot the relation, then write its domain and range:\n$\\{${points.map(pairTex).join(",\\ ")}\\}$` };
 }
 
 // --- stories -----------------------------------------------------------------
@@ -357,8 +389,9 @@ export function storySamples(): string[] {
 
 // --- one problem -------------------------------------------------------------
 
-const MAKERS: Record<ProblemKind, () => GraphProblem> = { list: listProblem, table: tableProblem, story: storyProblem, io: ioProblem };
-export const KINDS: ProblemKind[] = ["list", "table", "story", "io"];
+const MAKERS: Record<ProblemKind, () => GraphProblem> = { list: listProblem, table: tableProblem, story: storyProblem, domain: () => domainProblem(), io: ioProblem };
+// the kinds the practice page makes (io is only for typed tables)
+export const KINDS: ProblemKind[] = ["list", "table", "domain", "story"];
 
 // A problem of one kind (the examples on "Solve your own problem").
 export function makeGraphingProblem(kind: ProblemKind): GraphProblem {
@@ -410,6 +443,11 @@ export function hintSteps(p: GraphProblem, pt: Pt): string[] {
     move(v.y, pt.y, p.yAxis.step, "up", "down", "up or down"),
   ];
   if (p.story) steps.unshift(`Find the point. ${cap(storyWork(p, pt))}, so the point is $${pairTex(pt)}$.`);
+  if (p.domain?.form === "map") steps.unshift(`Find the point. Follow the arrow from $${tex(pt.x)}$ to $${tex(pt.y)}$, so the point is $${pairTex(pt)}$.`);
+  if (p.domain?.form === "sets") {
+    const k = p.points.findIndex((q) => same(q, pt)) + 1;
+    steps.unshift(`Find the point. $${tex(pt.x)}$ is number $${k}$ in the domain, and number $${k}$ in the range is $${tex(pt.y)}$, so the point is $${pairTex(pt)}$.`);
+  }
   return steps;
 }
 
@@ -428,7 +466,12 @@ export function whyPoint(p: GraphProblem, pt: Pt): string {
 
 // Said once, above the points' Why? lines.
 export function whyIntro(p: GraphProblem): string | null {
-  return p.io ? "Each point is (input, output), so the input is $x$ and the output is $y$." : null;
+  if (p.io) return "Each point is (input, output), so the input is $x$ and the output is $y$.";
+  if (p.domain?.form === "map") return "Each arrow goes from a number in the domain, $x$, to a number in the range, $y$.";
+  if (p.domain?.form === "sets") return "The domain gives each $x$ and the range gives each $y$, matched in order.";
+  if (p.domain?.form === "relation")
+    return `The domain is every $x$, listed once: $${setTex(domainOf(p))}$. The range is every $y$, listed once: $${setTex(rangeOf(p))}$.`;
+  return null;
 }
 
 // Which answers are still missing, given the student's right points.

@@ -9,6 +9,7 @@ import { useState } from "react";
 import "katex/dist/katex.min.css";
 import { InlineMath } from "react-katex";
 import PointGraph, { type PlacedPoint } from "@/components/graph/PointGraph";
+import MappingDiagram from "@/components/graph/MappingDiagram";
 import { parseNumber } from "@/lib/input/parsePoints";
 import {
   type GraphProblem,
@@ -17,7 +18,10 @@ import {
   missing,
   num,
   pairTex,
+  domainOf,
+  rangeOf,
   samePoint,
+  setOf,
   tableHint,
   whyIntro,
   whyPoint,
@@ -59,6 +63,11 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
   const [marks, setMarks] = useState<(null | "right" | "wrong")[]>(() => p.points.map(() => null));
   const [tableDone, setTableDone] = useState(!fillTable);
   const [tableHintRow, setTableHintRow] = useState<number | null>(null);
+  // A relation: after the points, write its domain and range.
+  const needSets = p.domain?.form === "relation";
+  const [sets, setSets] = useState({ domain: "", range: "" });
+  const [setsMarks, setSetsMarks] = useState<{ domain: null | boolean; range: null | boolean }>({ domain: null, range: null });
+  const setsDone = !needSets || (setsMarks.domain === true && setsMarks.range === true);
 
   function checkTable() {
     const m = p.points.map((q, i) => {
@@ -70,6 +79,17 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
       setTableDone(true);
       setTableHintRow(null);
     } else if (tableHintRow !== null && m[tableHintRow] === "right") setTableHintRow(null);
+  }
+
+  // "{-3, 1, 4}" or "1, 4, -3": the same numbers, any order
+  function checkSets() {
+    const read = (t: string) => {
+      const parts = t.replace(/[{}]/g, "").split(",").map((x) => x.trim()).filter(Boolean);
+      const vs = parts.map((x) => parseNumber(x));
+      return vs.some((v) => v === null) ? null : setOf(vs as number[]);
+    };
+    const same = (a: number[] | null, b: number[]) => !!a && a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 1e-6);
+    setSetsMarks({ domain: same(read(sets.domain), domainOf(p)), range: same(read(sets.range), rangeOf(p)) });
   }
 
   function reset() {
@@ -189,7 +209,22 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
                 ))}
               </div>
             )}
-            {p.kind === "io" && (
+            {p.domain?.form === "map" && (
+              <div style={{ marginBottom: 6 }}>
+                <MappingDiagram points={p.points} />
+              </div>
+            )}
+            {/* a relation: it can wrap between points */}
+            {p.domain?.form === "relation" && (
+              <div style={{ fontSize: 17, lineHeight: 1.8, marginBottom: 6 }}>
+                {p.points.map((q, i) => (
+                  <span key={i} style={{ whiteSpace: "nowrap", marginRight: 6 }}>
+                    <InlineMath math={(i === 0 ? "\\{" : "") + pairTex(q) + (i < p.points.length - 1 ? "," : "\\}")} />
+                  </span>
+                ))}
+              </div>
+            )}
+            {(p.kind === "io" || p.domain?.form === "sets") && (
               <div style={{ fontSize: 15, lineHeight: 1.8, marginBottom: 6 }}>
                 {promptLines.slice(1).map((t, i) => (
                   <div key={i}>
@@ -273,7 +308,7 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
                   <div style={goldBox}>
                     <div style={{ fontWeight: 700, marginBottom: 4 }}>
                       {/* a story's hint doesn't give the point away in its title */}
-                      Hint for <Mixed text={p.story ? p.story.xWord(hintFor.x) : `$${pairTex(hintFor)}$`} />
+                      Hint for <Mixed text={p.story ? p.story.xWord(hintFor.x) : p.domain && p.domain.form !== "relation" ? `$x = ${num(hintFor.x)}$` : `$${pairTex(hintFor)}$`} />
                     </div>
                     {hintSteps(p, hintFor).map((t, i) => (
                       <div key={i}>
@@ -284,7 +319,53 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
                 )}
               </div>
             )}
-            {checked === "right" && (
+            {checked === "right" && !setsDone && (
+              <div style={{ marginBottom: 12 }}>
+                <div style={{ color: "var(--green)", fontWeight: 700, marginBottom: 8 }}>The points are right. Now write the domain and range.</div>
+                {(["domain", "range"] as const).map((k) => (
+                  <label key={k} style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 8, fontSize: 15 }}>
+                    <span style={{ width: 62 }}>{k === "domain" ? "Domain:" : "Range:"}</span>
+                    <InlineMath math={"\\{"} />
+                    <input
+                      value={sets[k]}
+                      aria-label={k === "domain" ? "Domain" : "Range"}
+                      inputMode="decimal"
+                      onChange={(e) => {
+                        setSets({ ...sets, [k]: e.target.value });
+                        setSetsMarks({ ...setsMarks, [k]: null });
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && sets.domain.trim() && sets.range.trim()) checkSets();
+                      }}
+                      style={{
+                        width: 130, padding: "5px 8px", fontSize: 14, color: "var(--ink)", borderRadius: 6,
+                        border: `2px solid ${setsMarks[k] === false ? "var(--coral)" : setsMarks[k] === true ? "var(--green)" : "var(--line)"}`,
+                        background: setsMarks[k] === false ? "#fdecea" : "var(--card)",
+                      }}
+                    />
+                    <InlineMath math={"\\}"} />
+                  </label>
+                ))}
+                <div style={{ fontSize: 13, color: "var(--ink-soft)", marginBottom: 8 }}>Put commas between the numbers, and list each number once.</div>
+                {(setsMarks.domain === false || setsMarks.range === false) && (
+                  <div style={{ ...goldBox, marginBottom: 8 }}>
+                    <Mixed text="Not quite. The domain is every $x$ in the relation, and the range is every $y$." />
+                  </div>
+                )}
+                <button
+                  onClick={checkSets}
+                  disabled={!sets.domain.trim() || !sets.range.trim()}
+                  style={{
+                    ...btn, border: 0, fontWeight: 700,
+                    background: sets.domain.trim() && sets.range.trim() ? "var(--green)" : "var(--line)",
+                    color: sets.domain.trim() && sets.range.trim() ? "#fff" : "var(--ink-soft)",
+                  }}
+                >
+                  Check
+                </button>
+              </div>
+            )}
+            {checked === "right" && setsDone && (
               <div style={{ marginBottom: 12 }}>
                 <div style={{ color: "var(--green)", fontWeight: 700, marginBottom: 8 }}>All right!</div>
                 {!showWhy ? (
@@ -308,7 +389,7 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
               </div>
             )}
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              {checked === "right" && onNew ? (
+              {checked === "right" && !setsDone ? null : checked === "right" && onNew ? (
                 <button onClick={onNew} style={{ ...btn, border: 0, fontWeight: 700, background: "var(--blue)", color: "#fff" }}>
                   {newLabel}
                 </button>

@@ -204,11 +204,12 @@ export default function YourProblemPage() {
     setError(null);
     mathRef.current?.focus();
   }
-  // A word problem from the Graphing picker goes straight to the graph.
-  function showWordProblem() {
+  // A word problem or a domain and range problem from the Graphing picker
+  // goes straight to the graph.
+  function showMadeProblem(kind: "story" | "domain") {
     setTable(null);
     setError(null);
-    showGraph(makeGraphingProblem("story"));
+    showGraph(makeGraphingProblem(kind));
   }
   function openTable(kind: TableKind, example?: GraphProblem) {
     setTable(kind);
@@ -586,7 +587,7 @@ export default function YourProblemPage() {
                   [
                     ["Points", "list"],
                     ["Table", "table"],
-                    ["Inputs and outputs", "io"],
+                    ["Domain and Range", "domain"],
                     ["Word Problems", "story"],
                   ] as const
                 ).map(([label, kind]) => (
@@ -594,7 +595,7 @@ export default function YourProblemPage() {
                     key={label}
                     type="button"
                     className="yp-skill"
-                    onClick={() => (kind === "story" ? showWordProblem() : loadGraphExample(kind))}
+                    onClick={() => (kind === "story" || kind === "domain" ? showMadeProblem(kind) : loadGraphExample(kind))}
                     style={{
                       ["--group-color" as string]: "var(--ink-soft)",
                       border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)",
@@ -720,8 +721,12 @@ export default function YourProblemPage() {
           <GraphingActivity
             key={graphed.id}
             problem={graphed.problem}
-            onNew={graphed.problem.kind === "story" ? showWordProblem : undefined}
-            newLabel="Another word problem"
+            onNew={
+              graphed.problem.kind === "story" || graphed.problem.kind === "domain"
+                ? () => showMadeProblem(graphed.problem.kind as "story" | "domain")
+                : undefined
+            }
+            newLabel={graphed.problem.kind === "story" ? "Another word problem" : "Another domain and range problem"}
           />
         </section>
       )}

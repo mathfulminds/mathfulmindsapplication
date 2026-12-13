@@ -54,9 +54,12 @@ describe("graphing points", () => {
     }
   });
 
-  it("gives each input only one output", () => {
-    for (const p of problems.filter((q) => q.kind === "io")) {
+  it("makes all three domain and range forms, and sets matched in order never repeat a number", () => {
+    const d = problems.filter((q) => q.kind === "domain");
+    expect(new Set(d.map((q) => q.domain!.form)).size).toBe(3);
+    for (const p of d.filter((q) => q.domain!.form === "sets")) {
       expect(new Set(p.points.map((q) => q.x)).size).toBe(p.points.length);
+      expect(new Set(p.points.map((q) => q.y)).size).toBe(p.points.length);
     }
   });
 

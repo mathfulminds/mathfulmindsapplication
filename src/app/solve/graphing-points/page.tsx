@@ -1,7 +1,7 @@
 "use client";
 
 // Graphing Points: plot every point the problem asks for, then Check.
-// Problems come four ways (a list, a table, a story, inputs and outputs);
+// Problems come four ways (a list, a table, a domain and range, a story);
 // see docs/graphing-points-design.md. The buttons at the top pick one kind,
 // or All for a mix.
 
@@ -14,7 +14,7 @@ const CHOICES: [Choice, string][] = [
   ["all", "All"],
   ["list", "Points"],
   ["table", "Tables"],
-  ["io", "Inputs and outputs"],
+  ["domain", "Domain and Range"],
   ["story", "Word problems"],
 ];
 
