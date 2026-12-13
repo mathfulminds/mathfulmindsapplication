@@ -127,8 +127,8 @@ export function solveWork(prob: Solving): WorkRow[] {
         crossed: 5,
         divided: { coef: w.B === -1 ? "-" : `${w.B}`, v: "y", den: `${w.B}` },
       },
-      { col: 3, tex: "\\frac{=}{\\phantom{=}}", stage: 2, until: 4, numOnly: true },
-      { col: 3, tex: "=", stage: 4 },
+      // the = stays level with the terms, before and after the divide
+      { col: 3, tex: "\\frac{=}{\\phantom{=}}", stage: 2, numOnly: true },
       { col: 4, tex: `\\frac{${w.moved}}{\\phantom{${w.B}}}`, stage: 3, until: 4, numOnly: true },
       { col: 4, tex: `\\frac{${w.moved}}{${w.B}}`, stage: 4 },
     ],
