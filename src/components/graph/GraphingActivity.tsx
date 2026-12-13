@@ -207,12 +207,6 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
       <div className="gp-wrap">
         <div className="gp-card">
           <div className="gp-graph">
-            {/* a grid that doesn't count by 1 says so before anything is plotted */}
-            {boxNote(p) && (
-              <div style={{ textAlign: "center", fontSize: 15, fontWeight: 700, color: "var(--ink)", marginBottom: 6 }}>
-                <Mixed text={boxNote(p)!} />
-              </div>
-            )}
             <PointGraph
               key={round}
               xAxis={p.xAxis}
@@ -311,6 +305,12 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
                   ))}
                 </tbody>
               </table>
+            )}
+            {/* a grid that doesn't count by 1 says so with the question */}
+            {boxNote(p) && (
+              <div style={{ fontSize: 15, fontWeight: 700, color: "var(--ink)", marginTop: 12 }}>
+                <Mixed text={boxNote(p)!} />
+              </div>
             )}
           </div>
 

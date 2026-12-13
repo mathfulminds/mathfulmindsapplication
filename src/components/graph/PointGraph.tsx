@@ -17,6 +17,15 @@ import { type Axis, gridValues, labelStepFor, numText } from "@/lib/graph/scale"
 // Numbers in the same font as the math everywhere else (KaTeX), letters in
 // its italic math font.
 const NUM_FONT = "KaTeX_Main, Times New Roman, serif";
+
+// How wide a bit of bold label text is, measured in the real font.
+let measurer: CanvasRenderingContext2D | null = null;
+function textWidth(t: string, size: number): number {
+  if (typeof document !== "undefined" && !measurer) measurer = document.createElement("canvas").getContext("2d");
+  if (!measurer) return t.length * size * 0.56;
+  measurer.font = `700 ${size}px ${NUM_FONT}`;
+  return measurer.measureText(t).width;
+}
 const VAR_FONT = "KaTeX_Math, Times New Roman, serif";
 
 export type PointStatus = "placed" | "right" | "wrong";
@@ -202,12 +211,41 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
   const area: Box = { l: ML, t: MT - 4, r: ML + pw + MR - 4, b: MT + ph + 4 };
   // Every spot each label could take, nearest first.
   const G = 3; // breathing room around each label
+  // A label is pieces of text and stacked fractions: (−7½, 2).
+  type Piece = { kind: "t"; s: string; x: number; w: number } | { kind: "f"; n: string; d: string; x: number; w: number };
+  const fs = font * 0.9; // fraction digits
+  const layout = (p: PlacedPoint) => {
+    const parts: Piece[] = [];
+    let x = 0;
+    const text = (t: string) => {
+      const w = textWidth(t, font);
+      parts.push({ kind: "t", s: t, x, w });
+      x += w;
+    };
+    const number = (v: number) => {
+      const m = /^([−-]?)(?:(\d+) )?(\d+)\/(\d+)$/.exec(formatNumber(v));
+      if (!m) return text(formatNumber(v));
+      if (m[1] || m[2]) text(m[1] + (m[2] ?? ""));
+      if (m[2]) x += 1;
+      const w = Math.max(textWidth(m[3], fs), textWidth(m[4], fs)) + 4;
+      parts.push({ kind: "f", n: m[3], d: m[4], x, w });
+      x += w;
+    };
+    text("(");
+    number(p.x);
+    text(", ");
+    number(p.y);
+    text(")");
+    const tall = parts.some((q) => q.kind === "f");
+    return { parts, w: x + 6, h: tall ? fs * 2.2 + 4 : font * 1.3 };
+  };
+  const looks = new Map<PlacedPoint, ReturnType<typeof layout>>();
   const choices = new Map<PlacedPoint, Box[]>();
   for (const p of visible) {
     if (p.status !== "right") continue;
-    const text = `(${formatNumber(p.x)}, ${formatNumber(p.y)})`;
-    const w = text.length * font * 0.47 + 6; // measured: about 0.44 of the font size per character
-    const h = font * 1.3;
+    const look = layout(p);
+    looks.set(p, look);
+    const { w, h } = look;
     const cx = sx(p.x);
     const cy = sy(p.y);
     const spots: Box[] = [];
@@ -350,22 +388,27 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
                   />
                 )}
                 <circle cx={sx(p.x)} cy={sy(p.y)} r={DOT} fill={COLOR[p.status]} stroke="#fff" strokeWidth={2} />
-                {labels.has(p) && (
-                  <text
-                    x={labels.get(p)!.l + 2}
-                    y={labels.get(p)!.b - font * 0.3}
-                    textAnchor="start"
-                    fontFamily={NUM_FONT}
-                    fontSize={font}
-                    fontWeight={700}
-                    fill="var(--green)"
-                    stroke="#fff"
-                    strokeWidth={4}
-                    paintOrder="stroke"
-                  >
-                    ({formatNumber(p.x)}, {formatNumber(p.y)})
-                  </text>
-                )}
+                {labels.has(p) && (() => {
+                  const b = labels.get(p)!;
+                  const look = looks.get(p)!;
+                  const mid = (b.t + b.b) / 2;
+                  return (
+                    <g fontFamily={NUM_FONT} fontWeight={700} fill="var(--green)" pointerEvents="none">
+                      <rect x={b.l} y={b.t} width={b.r - b.l} height={b.b - b.t} rx={4} fill="#fff" fillOpacity={0.92} />
+                      {look.parts.map((q, k) =>
+                        q.kind === "t" ? (
+                          <text key={k} x={b.l + 3 + q.x} y={mid + font * 0.35} fontSize={font} style={{ whiteSpace: "pre" }}>{q.s}</text>
+                        ) : (
+                          <g key={k}>
+                            <line x1={b.l + 3 + q.x + 1} x2={b.l + 3 + q.x + q.w - 1} y1={mid} y2={mid} stroke="var(--green)" strokeWidth={1.4} />
+                            <text x={b.l + 3 + q.x + q.w / 2} y={mid - 3} fontSize={fs} textAnchor="middle">{q.n}</text>
+                            <text x={b.l + 3 + q.x + q.w / 2} y={mid + 3 + fs * 0.75} fontSize={fs} textAnchor="middle">{q.d}</text>
+                          </g>
+                        )
+                      )}
+                    </g>
+                  );
+                })()}
               </g>
             )
           )}
