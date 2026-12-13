@@ -75,6 +75,48 @@ const GRAPH_SKILL = { name: "Graphing points", href: "/solve/graphing-points" };
 // a number the way it's typed in the math field or the table
 const typed = (v: number) => String(+v.toFixed(4));
 
+// A typed table number as math: -3 -> −3, 1/2 -> a fraction, 1.5 stays.
+// null when it isn't a number yet (it's shown as typed).
+function cellTex(raw: string): string | null {
+  const t = raw.replace(/\s/g, "").replace(/[−–]/g, "-");
+  const m = t.match(/^([+-]?)(\d+(?:\.\d*)?|\.\d+)(?:\/(\d+(?:\.\d*)?))?$/);
+  if (!m) return null;
+  const sign = m[1] === "-" ? "-" : "";
+  return m[3] ? `${sign}\\dfrac{${m[2]}}{${m[3]}}` : `${sign}${m[2]}`;
+}
+
+// One box of the table: the number is shown as math, and turns back into
+// the typed text while it's being edited.
+function NumberCell(props: { value: string; label: string; onChange: (v: string) => void; onEnter: () => void }) {
+  const [editing, setEditing] = useState(false);
+  const tex = cellTex(props.value);
+  const showMath = !editing && tex !== null;
+  return (
+    <div style={{ position: "relative", width: 90, minHeight: 40 }}>
+      <input
+        value={props.value}
+        aria-label={props.label}
+        onFocus={() => setEditing(true)}
+        onBlur={() => setEditing(false)}
+        onChange={(e) => props.onChange(e.target.value)}
+        onKeyDown={(e) => e.key === "Enter" && props.onEnter()}
+        style={{
+          width: "100%", height: "100%", minHeight: 40, border: "none", padding: "6px 10px", fontSize: 15, textAlign: "center",
+          background: "transparent", color: showMath ? "transparent" : "var(--ink)", caretColor: "var(--ink)",
+        }}
+      />
+      {showMath && (
+        <span
+          aria-hidden="true"
+          style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none", fontSize: 15, color: "var(--ink)" }}
+        >
+          <InlineMath math={tex} />
+        </span>
+      )}
+    </div>
+  );
+}
+
 interface Solved {
   id: number; // bumps on every solve, so StepSolver remounts fresh
   result: Extract<RouteResult, { ok: true }>;
@@ -361,7 +403,7 @@ export default function YourProblemPage() {
               <table style={{ borderCollapse: "collapse", fontSize: 14 }}>
                 <thead>
                   <tr>
-                    {(table === "io" ? ["input", "output"] : ["x", "y"]).map((h) => (
+                    {(table === "io" ? ["Input", "Output"] : ["x", "y"]).map((h) => (
                       <th key={h} style={{ border: "1px solid var(--line)", padding: "4px 10px", fontWeight: 700 }}>
                         {h.length === 1 ? <InlineMath math={h} /> : h}
                       </th>
@@ -374,16 +416,14 @@ export default function YourProblemPage() {
                     <tr key={i}>
                       {(["x", "y"] as const).map((c) => (
                         <td key={c} style={{ border: "1px solid var(--line)", padding: 0 }}>
-                          <input
+                          <NumberCell
                             value={r[c]}
-                            aria-label={`Row ${i + 1}, ${table === "io" ? (c === "x" ? "input" : "output") : c}`}
-                            onChange={(e) => {
-                              const next = rows.map((q, j) => (j === i ? { ...q, [c]: e.target.value } : q));
-                              setRows(next);
+                            label={`Row ${i + 1}, ${table === "io" ? (c === "x" ? "input" : "output") : c}`}
+                            onChange={(v) => {
+                              setRows(rows.map((q, j) => (j === i ? { ...q, [c]: v } : q)));
                               setTableError(null);
                             }}
-                            onKeyDown={(e) => e.key === "Enter" && graphTable()}
-                            style={{ width: 90, border: "none", padding: "6px 10px", fontSize: 15, textAlign: "center", background: "transparent", color: "var(--ink)" }}
+                            onEnter={graphTable}
                           />
                         </td>
                       ))}

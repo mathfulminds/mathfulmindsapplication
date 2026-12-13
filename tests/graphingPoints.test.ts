@@ -44,6 +44,12 @@ describe("graphing points", () => {
     }
   });
 
+  it("gives each input only one output", () => {
+    for (const p of problems.filter((q) => q.kind === "io")) {
+      expect(new Set(p.points.map((q) => q.x)).size).toBe(p.points.length);
+    }
+  });
+
   it("keeps stories in the first quadrant with axis titles", () => {
     for (const p of problems.filter((q) => q.kind === "story")) {
       expect(p.xAxis.min).toBe(0);

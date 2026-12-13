@@ -78,7 +78,7 @@ export function pointsProblem(points: Pt[], kind: "list" | "table" | "io"): Poin
       prompt,
       points,
       ...axes,
-      table: kind === "list" ? undefined : { xHead: kind === "io" ? "input" : "x", yHead: kind === "io" ? "output" : "y", showY: true },
+      table: kind === "list" ? undefined : { xHead: kind === "io" ? "Input" : "x", yHead: kind === "io" ? "Output" : "y", showY: true },
       io: kind === "io" || undefined,
     },
   };

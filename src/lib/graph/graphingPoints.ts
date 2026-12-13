@@ -45,7 +45,7 @@ function andList(items: string[]) {
 
 // 3 to 5 different points, in more than one quadrant, sometimes one on an
 // axis. Mostly whole numbers; sometimes halves or quarters.
-function coordinatePoints(): Pt[] {
+function coordinatePoints(differentInputs = false): Pt[] {
   const r = Math.random();
   const unit = r < 0.7 ? 1 : r < 0.88 ? 0.5 : 0.25;
   const reach = unit === 1 ? 9 : unit === 0.5 ? 9 : 9; // in steps of unit: 9, 4.5, 2.25
@@ -56,6 +56,8 @@ function coordinatePoints(): Pt[] {
       const v = () => (rnd(2 * reach + 1) - reach) * unit;
       const p = { x: v(), y: v() };
       if (pts.some((q) => same(p, q))) continue;
+      // an input has only one output
+      if (differentInputs && pts.some((q) => q.x === p.x)) continue;
       if (p.x === 0 && p.y === 0) continue;
       pts.push(p);
     }
@@ -91,7 +93,7 @@ function tableProblem(): GraphProblem {
 }
 
 function ioProblem(): GraphProblem {
-  const points = coordinatePoints();
+  const points = coordinatePoints(true);
   const ax = plainAxes(points);
   const lines = points.map((p) => `When the input is $${tex(p.x)}$, the output is $${tex(p.y)}$.`);
   return {
