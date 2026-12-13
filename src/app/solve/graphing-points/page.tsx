@@ -1,180 +1,189 @@
 "use client";
 
-// Graphing Points - part 1: the graph itself, tried on four sample problems.
-// (Generated problems, hints and Why? come in part 2.)
+// Graphing Points: plot every point the problem asks for, then Check.
+// Problems come four ways (a list, a table, a story, inputs and outputs);
+// see docs/graphing-points-design.md.
 
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import "katex/dist/katex.min.css";
 import { InlineMath } from "react-katex";
 import PointGraph, { type PlacedPoint } from "@/components/graph/PointGraph";
-import { type Axis, fitAxis, standardAxis } from "@/lib/graph/scale";
-
-type Sample = { name: string; prompt: string; points: { x: number; y: number }[]; xAxis: Axis; yAxis: Axis };
-
-function sample(name: string, prompt: string, points: { x: number; y: number }[], story?: { x: string; y: string }): Sample {
-  const xv = points.map((p) => p.x);
-  const yv = points.map((p) => p.y);
-  const xAxis = story ? fitAxis(xv, { firstQuadrant: true, title: story.x }) : standardAxis(xv);
-  const yAxis = story ? fitAxis(yv, { firstQuadrant: true, title: story.y }) : standardAxis(yv);
-  if (!xAxis || !yAxis) throw new Error(`${name}: points don't fit on one grid`);
-  // a plain coordinate problem uses the same grid both ways
-  return { name, prompt, points, xAxis, yAxis };
-}
-
-const SAMPLES: Sample[] = [
-  sample("Coordinate plane", "Plot these points:", [{ x: 3, y: -2 }, { x: 0, y: 4 }, { x: -5, y: 1 }, { x: -6, y: -7 }]),
-  sample(
-    "Potions story",
-    "Each potion gives 75 health points. Plot the health points for 1, 2, 3 and 4 potions.",
-    [{ x: 1, y: 75 }, { x: 2, y: 150 }, { x: 3, y: 225 }, { x: 4, y: 300 }],
-    { x: "potions", y: "health points" }
-  ),
-  sample("Halves", "Plot these points:", [{ x: 1.5, y: 2 }, { x: -2, y: -0.5 }, { x: 3, y: 2.5 }]),
-  sample("Quarters", "Plot these points:", [{ x: 0.25, y: 1 }, { x: 1.75, y: 0.5 }, { x: 2.5, y: 2.25 }]),
-  sample("Close together", "Plot these points:", [{ x: 1, y: 1 }, { x: 2, y: 1 }, { x: 1, y: 2 }, { x: 2, y: 2 }, { x: 3, y: 2 }]),
-];
-
-const tex = (v: number) => String(+v.toFixed(4));
-const pairTex = (p: { x: number; y: number }) => `(${tex(p.x)},\\ ${tex(p.y)})`;
-
-// The hint (Leo's three steps), with the numbers of one point that isn't
-// right yet. Math goes between $ signs. On a grid that doesn't count by 1s
-// it also says how many lines that is ("3 lines of 25").
-function hintSteps(p: { x: number; y: number }, xStep: number, yStep: number): string[] {
-  const lines = (v: number, step: number) => (step === 1 ? "" : ` ($${tex(Math.abs(v) / step)}$ lines of $${tex(step)}$)`);
-  const move = (letter: string, v: number, step: number, pos: string, neg: string, still: string) =>
-    v === 0
-      ? `$${letter}$ is $0$, so don't move ${still}.`
-      : `$${letter}$ is $${tex(v)}$, which is ${v > 0 ? "positive" : "negative"}, so move ${v > 0 ? pos : neg} $${tex(Math.abs(v))}$${lines(v, step)}.`;
-  return [
-    "Start at the origin, $(0,\\ 0)$.",
-    move("x", p.x, xStep, "right", "left", "left or right"),
-    move("y", p.y, yStep, "up", "down", "up or down"),
-  ];
-}
+import {
+  type GraphProblem,
+  type Pt,
+  generateGraphingProblem,
+  hintSteps,
+  missing,
+  num,
+  pairTex,
+  samePoint,
+  whyIntro,
+  whyPoint,
+} from "@/lib/graph/graphingPoints";
 
 // Text with math between $ signs.
 function Mixed({ text }: { text: string }) {
-  return <>{text.split("$").map((part, i) => (i % 2 ? <span key={i} style={{ whiteSpace: "nowrap" }}><InlineMath math={part} /></span> : <span key={i}>{part}</span>))}</>;
+  return (
+    <>
+      {text.split("$").map((part, i) =>
+        i % 2 ? (
+          <span key={i} style={{ whiteSpace: "nowrap" }}>
+            <InlineMath math={part} />
+          </span>
+        ) : (
+          <span key={i}>{part}</span>
+        )
+      )}
+    </>
+  );
 }
 
+const cell = { border: "1px solid var(--line)", padding: "4px 14px", textAlign: "center" as const };
+const btn = { padding: "10px 16px", borderRadius: 10, fontSize: 14, cursor: "pointer" };
+const goldBox = { border: "1px solid var(--gold)", background: "#fdf6e3", borderRadius: 10, padding: "10px 12px", fontSize: 14, lineHeight: 1.55 };
+
 export default function GraphingPointsPage() {
-  const [which, setWhich] = useState(0);
+  const [problem, setProblem] = useState<GraphProblem | null>(null);
+  const [round, setRound] = useState(0); // a fresh graph for each problem
   const [points, setPoints] = useState<PlacedPoint[]>([]);
   const [checked, setChecked] = useState<null | "right" | "wrong">(null);
-  const [hintFor, setHintFor] = useState<{ x: number; y: number } | null>(null);
+  const [hintFor, setHintFor] = useState<Pt | null>(null);
   // Hints open up after the first Check with a mistake, and a hint stays on
   // screen while points are moved - until its point is right.
   const [hintsOpen, setHintsOpen] = useState(false);
-  const s = SAMPLES[which];
-  const isStory = !!s.xAxis.title;
+  const [showWhy, setShowWhy] = useState(false);
 
-  function choose(i: number) {
-    setWhich(i);
+  function reset() {
     setPoints([]);
     setChecked(null);
     setHintFor(null);
     setHintsOpen(false);
+    setShowWhy(false);
+    setRound((r) => r + 1);
   }
-  function change(next: PlacedPoint[]) {
-    setPoints(next);
+  function next() {
+    setProblem((p) => generateGraphingProblem(p?.kind));
+    reset();
+  }
+  // made in the browser only, so the page and the server agree
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- random, so made after the page loads
+    setProblem(generateGraphingProblem());
+  }, []);
+
+  if (!problem) return <div style={{ minHeight: 600 }} />;
+  const p = problem;
+
+  function change(nextPoints: PlacedPoint[]) {
+    setPoints(nextPoints);
     setChecked(null);
   }
   // order doesn't matter: each placed point is matched to an answer it equals
   function check() {
-    const left = [...s.points];
-    const marked = points.map((p) => {
-      const k = left.findIndex((a) => Math.abs(a.x - p.x) < 1e-9 && Math.abs(a.y - p.y) < 1e-9);
+    const left = [...p.points];
+    const marked = points.map((q) => {
+      const k = left.findIndex((a) => samePoint(a, q));
       if (k >= 0) left.splice(k, 1);
-      return { ...p, status: (k >= 0 ? "right" : "wrong") as PlacedPoint["status"] };
+      return { ...q, status: (k >= 0 ? "right" : "wrong") as PlacedPoint["status"] };
     });
     setPoints(marked);
-    const allRight = marked.every((p) => p.status === "right");
+    const allRight = marked.every((q) => q.status === "right");
     setChecked(allRight ? "right" : "wrong");
     if (allRight) setHintFor(null);
     else {
       setHintsOpen(true);
-      if (hintFor && marked.some((p) => p.status === "right" && Math.abs(p.x - hintFor.x) < 1e-9 && Math.abs(p.y - hintFor.y) < 1e-9)) setHintFor(null);
+      if (hintFor && marked.some((q) => q.status === "right" && samePoint(q, hintFor))) setHintFor(null);
     }
   }
-  // a point the student hasn't got right yet
   function showHint() {
-    const left = [...s.points];
-    points.filter((p) => p.status === "right").forEach((p) => {
-      const k = left.findIndex((a) => Math.abs(a.x - p.x) < 1e-9 && Math.abs(a.y - p.y) < 1e-9);
-      if (k >= 0) left.splice(k, 1);
-    });
-    setHintFor(left[0] ?? null);
+    setHintFor(missing(p, points.filter((q) => q.status === "right"))[0] ?? null);
   }
 
-  const table = useMemo(() => isStory, [isStory]);
+  const allPlaced = points.length === p.points.length;
+  const canCheck = allPlaced && checked !== "right";
+  const promptLines = p.prompt.split("\n");
 
   return (
     <div style={{ maxWidth: 1300, margin: "0 auto", padding: "48px 24px 80px" }}>
       <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 30, marginBottom: 8 }}>Graphing points</h1>
-      <p style={{ color: "var(--ink-soft)", fontSize: 15, marginBottom: 20 }}>
-        Plot every point, then press Check. (Trial version: the graph only.)
-      </p>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
-        {SAMPLES.map((x, i) => (
-          <button
-            key={x.name}
-            onClick={() => choose(i)}
-            style={{
-              padding: "6px 12px", borderRadius: 999, fontSize: 13, cursor: "pointer",
-              border: `1px solid ${i === which ? "var(--blue)" : "var(--line)"}`,
-              background: i === which ? "var(--blue)" : "var(--card)",
-              color: i === which ? "#fff" : "var(--ink)",
-            }}
-          >
-            {x.name}
-          </button>
-        ))}
-      </div>
+      <p style={{ color: "var(--ink-soft)", fontSize: 15, marginBottom: 24 }}>Plot every point on the graph, then press Check.</p>
 
       <style>{`
         .gp-wrap { container-type: inline-size; }
-        .gp-card { display: grid; grid-template-columns: minmax(0, 72fr) minmax(0, 28fr); border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
-        .gp-graph { padding: 20px 16px 16px 12px; min-width: 0; }
-        .gp-side { border-left: 1px solid var(--line); padding: 24px 22px; }
+        .gp-card {
+          display: grid; grid-template-columns: minmax(0, 72fr) minmax(0, 28fr);
+          grid-template-areas: "graph prob" "graph act"; grid-template-rows: auto 1fr;
+          border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+        }
+        .gp-graph { grid-area: graph; padding: 20px 16px 16px 12px; min-width: 0; }
+        .gp-prob { grid-area: prob; border-left: 1px solid var(--line); padding: 24px 22px 8px; }
+        .gp-act { grid-area: act; border-left: 1px solid var(--line); padding: 8px 22px 24px; }
         @container (max-width: 819px) {
-          .gp-card { display: flex; flex-direction: column; }
-          .gp-side { order: -1; border-left: 0; border-bottom: 1px solid var(--line); padding: 14px 16px; }
+          .gp-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "prob" "graph" "act"; grid-template-rows: auto; }
+          .gp-prob { border-left: 0; border-bottom: 1px solid var(--line); padding: 14px 16px; }
+          .gp-act { border-left: 0; border-top: 1px solid var(--line); padding: 14px 16px; }
           .gp-graph { padding: 12px 6px 10px 2px; }
         }
       `}</style>
       <div className="gp-wrap">
         <div className="gp-card">
           <div className="gp-graph">
-            <PointGraph key={which} xAxis={s.xAxis} yAxis={s.yAxis} points={points} onChange={change} maxPoints={s.points.length} />
+            <PointGraph key={round} xAxis={p.xAxis} yAxis={p.yAxis} points={points} onChange={change} maxPoints={p.points.length} />
           </div>
-          <div className="gp-side">
-            <div style={{ fontSize: 15, lineHeight: 1.5, marginBottom: 12 }}>{s.prompt}</div>
-            {table ? (
-              <table style={{ borderCollapse: "collapse", fontSize: 14, marginBottom: 14 }}>
+
+          {/* the problem */}
+          <div className="gp-prob">
+            <div style={{ fontSize: 15, lineHeight: 1.6, marginBottom: 12 }}>
+              <Mixed text={promptLines[0]} />
+            </div>
+            {p.kind === "list" && (
+              <div style={{ fontSize: 17, lineHeight: 1.8, marginBottom: 6 }}>
+                {p.points.map((q, i) => (
+                  <span key={i} style={{ whiteSpace: "nowrap", marginRight: 12 }}>
+                    <InlineMath math={pairTex(q) + (i < p.points.length - 1 ? "," : "")} />
+                  </span>
+                ))}
+              </div>
+            )}
+            {p.kind === "io" && (
+              <div style={{ fontSize: 15, lineHeight: 1.8, marginBottom: 6 }}>
+                {promptLines.slice(1).map((t, i) => (
+                  <div key={i}>
+                    <Mixed text={t} />
+                  </div>
+                ))}
+              </div>
+            )}
+            {p.table && (
+              <table style={{ borderCollapse: "collapse", fontSize: 14, marginBottom: 6 }}>
                 <thead>
                   <tr>
-                    <th style={{ border: "1px solid var(--line)", padding: "4px 12px" }}>{s.xAxis.title}</th>
-                    <th style={{ border: "1px solid var(--line)", padding: "4px 12px" }}>{s.yAxis.title}</th>
+                    {[p.table.xHead, p.table.yHead].map((h, i) => (
+                      <th key={i} style={{ ...cell, fontWeight: 700 }}>
+                        {h.length === 1 ? <InlineMath math={h} /> : h}
+                      </th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {s.points.map((p) => (
-                    <tr key={`${p.x}`}>
-                      <td style={{ border: "1px solid var(--line)", padding: "4px 12px", textAlign: "center" }}><InlineMath math={tex(p.x)} /></td>
-                      <td style={{ border: "1px solid var(--line)", padding: "4px 12px", textAlign: "center" }}>?</td>
+                  {p.points.map((q, i) => (
+                    <tr key={i}>
+                      <td style={cell}>
+                        <InlineMath math={num(q.x)} />
+                      </td>
+                      <td style={cell}>{p.table!.showY ? <InlineMath math={num(q.y)} /> : "?"}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-            ) : (
-              <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 14, lineHeight: 1.7 }}>{s.points.map((p, i) => (
-                  <span key={i} style={{ whiteSpace: "nowrap", marginRight: 12 }}><InlineMath math={pairTex(p) + (i < s.points.length - 1 ? "," : "")} /></span>
-                ))}</div>
             )}
+          </div>
+
+          {/* Check, Hint, Why? */}
+          <div className="gp-act">
             <div style={{ fontSize: 13, color: "var(--ink-soft)", marginBottom: 12 }}>
-              {points.length} of {s.points.length} points placed
-              {points.length === s.points.length && !checked ? ". Tap a point to pick it up." : ""}
+              {points.length} of {p.points.length} points placed
+              {allPlaced && !checked ? ". Tap a point to pick it up." : ""}
             </div>
             {checked === "wrong" && (
               <div style={{ color: "var(--coral)", fontWeight: 700, marginBottom: 8 }}>Not quite. Move the red points and check again.</div>
@@ -182,40 +191,72 @@ export default function GraphingPointsPage() {
             {hintsOpen && checked !== "right" && (
               <div style={{ marginBottom: 12 }}>
                 {!hintFor ? (
-                  <button
-                    onClick={showHint}
-                    style={{ padding: "7px 14px", borderRadius: 10, border: "1px solid var(--gold)", background: "#fdf6e3", fontSize: 14, fontWeight: 700, cursor: "pointer" }}
-                  >
+                  <button onClick={showHint} style={{ ...btn, padding: "7px 14px", border: "1px solid var(--gold)", background: "#fdf6e3", fontWeight: 700 }}>
                     Hint
                   </button>
                 ) : (
-                  <div style={{ border: "1px solid var(--gold)", background: "#fdf6e3", borderRadius: 10, padding: "10px 12px", fontSize: 14, lineHeight: 1.5 }}>
-                    <div style={{ fontWeight: 700, marginBottom: 4 }}>Hint for <InlineMath math={pairTex(hintFor)} /></div>
-                    {hintSteps(hintFor, s.xAxis.step, s.yAxis.step).map((t, i) => (
-                      <div key={i}><b>Step {i + 1}:</b> <Mixed text={t} /></div>
+                  <div style={goldBox}>
+                    <div style={{ fontWeight: 700, marginBottom: 4 }}>
+                      {/* a story's hint doesn't give the point away in its title */}
+                      Hint for <Mixed text={p.story ? p.story.xWord(hintFor.x) : `$${pairTex(hintFor)}$`} />
+                    </div>
+                    {hintSteps(p, hintFor).map((t, i) => (
+                      <div key={i}>
+                        <b>Step {i + 1}:</b> <Mixed text={t} />
+                      </div>
                     ))}
                   </div>
                 )}
               </div>
             )}
-            {checked === "right" && <div style={{ color: "var(--green)", fontWeight: 700, marginBottom: 10 }}>All right!</div>}
-            <div style={{ display: "flex", gap: 8 }}>
-              <button
-                onClick={check}
-                disabled={points.length < s.points.length || checked === "right"}
-                style={{
-                  padding: "10px 18px", borderRadius: 10, border: 0, fontWeight: 700, fontSize: 14,
-                  background: points.length < s.points.length || checked === "right" ? "var(--line)" : "var(--green)",
-                  color: points.length < s.points.length || checked === "right" ? "var(--ink-soft)" : "#fff",
-                  cursor: points.length < s.points.length || checked === "right" ? "default" : "pointer",
-                }}
-              >
-                Check
-              </button>
-              <button
-                onClick={() => choose(which)}
-                style={{ padding: "10px 14px", borderRadius: 10, border: "1px solid var(--line)", background: "var(--card)", fontSize: 14, cursor: "pointer" }}
-              >
+            {checked === "right" && (
+              <div style={{ marginBottom: 12 }}>
+                <div style={{ color: "var(--green)", fontWeight: 700, marginBottom: 8 }}>All right!</div>
+                {!showWhy ? (
+                  <button onClick={() => setShowWhy(true)} style={{ ...btn, padding: "7px 14px", border: "1px solid var(--line)", background: "var(--card)", fontWeight: 700 }}>
+                    Why?
+                  </button>
+                ) : (
+                  <div style={{ ...goldBox, border: "1px solid var(--line)", background: "var(--paper)" }}>
+                    {whyIntro(p) && (
+                      <div style={{ marginBottom: 8 }}>
+                        <Mixed text={whyIntro(p)!} />
+                      </div>
+                    )}
+                    {p.points.map((q, i) => (
+                      <div key={i} style={{ marginBottom: i < p.points.length - 1 ? 8 : 0 }}>
+                        <b>
+                          <InlineMath math={pairTex(q)} />
+                        </b>{" "}
+                        <Mixed text={whyPoint(p, q)} />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              {checked === "right" ? (
+                <button onClick={next} style={{ ...btn, border: 0, fontWeight: 700, background: "var(--blue)", color: "#fff" }}>
+                  New problem
+                </button>
+              ) : (
+                <button
+                  onClick={check}
+                  disabled={!canCheck}
+                  style={{
+                    ...btn,
+                    border: 0,
+                    fontWeight: 700,
+                    background: canCheck ? "var(--green)" : "var(--line)",
+                    color: canCheck ? "#fff" : "var(--ink-soft)",
+                    cursor: canCheck ? "pointer" : "default",
+                  }}
+                >
+                  Check
+                </button>
+              )}
+              <button onClick={reset} style={{ ...btn, border: "1px solid var(--line)", background: "var(--card)" }}>
                 Start over
               </button>
             </div>

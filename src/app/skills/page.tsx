@@ -68,6 +68,13 @@ const groups: SkillGroup[] = [
     ],
   },
   {
+    label: 'Graphing',
+    color: 'var(--ink-soft)',
+    skills: [
+      { title: 'Graphing Points', description: 'Plot points from a list, a table, a story, or inputs and outputs, then check them.', href: '/solve/graphing-points' },
+    ],
+  },
+  {
     label: 'Quadratics',
     color: 'var(--gold)',
     skills: [

@@ -1,0 +1,64 @@
+// Graphing Points: every problem the app makes fits its grid, and its text
+// follows the wording rules.
+import { describe, expect, it } from "vitest";
+import { KINDS, generateGraphingProblem, hintSteps, whyIntro, whyPoint, type GraphProblem } from "@/lib/graph/graphingPoints";
+import { MAX_VALUES } from "@/lib/graph/scale";
+
+const RUNS = 3000;
+const onStep = (v: number, s: number) => Math.abs(v / s - Math.round(v / s)) < 1e-9;
+const prose = (t: string) => t.replace(/\$[^$]*\$/g, " § ");
+
+function texts(p: GraphProblem) {
+  return [p.prompt, whyIntro(p) ?? "", ...p.points.flatMap((q) => [...hintSteps(p, q), whyPoint(p, q)])];
+}
+
+describe("graphing points", () => {
+  const problems = Array.from({ length: RUNS }, (_, i) => generateGraphingProblem(KINDS[i % 4]));
+
+  it("makes all four kinds", () => {
+    expect(new Set(problems.map((p) => p.kind)).size).toBe(4);
+  });
+
+  it("puts every point on a grid corner, with room to spare", () => {
+    for (const p of problems) {
+      for (const a of [p.xAxis, p.yAxis]) {
+        expect(Math.round((a.max - a.min) / a.step) + 1).toBeLessThanOrEqual(MAX_VALUES);
+        expect(a.min).toBeLessThanOrEqual(0);
+        expect(a.max).toBeGreaterThanOrEqual(0);
+      }
+      for (const q of p.points) {
+        expect(onStep(q.x, p.xAxis.step) && onStep(q.y, p.yAxis.step)).toBe(true);
+        expect(q.x).toBeGreaterThanOrEqual(p.xAxis.min);
+        expect(q.x).toBeLessThan(p.xAxis.max);
+        expect(q.y).toBeGreaterThanOrEqual(p.yAxis.min);
+        expect(q.y).toBeLessThan(p.yAxis.max);
+      }
+    }
+  });
+
+  it("never asks for the same point twice", () => {
+    for (const p of problems) {
+      const keys = p.points.map((q) => `${q.x},${q.y}`);
+      expect(new Set(keys).size).toBe(keys.length);
+      expect(p.points.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("keeps stories in the first quadrant with axis titles", () => {
+    for (const p of problems.filter((q) => q.kind === "story")) {
+      expect(p.xAxis.min).toBe(0);
+      expect(p.yAxis.min).toBe(0);
+      expect(p.xAxis.title && p.yAxis.title).toBeTruthy();
+    }
+  });
+
+  it("follows the wording rules", () => {
+    for (const p of problems) {
+      for (const t of texts(p)) {
+        expect(t.split("$").length % 2).toBe(1); // math is closed
+        const words = prose(t);
+        expect(words).not.toMatch(/\bwe\b|×|·|\d/i); // numbers are math, multiplication is \cdot
+      }
+    }
+  });
+});
