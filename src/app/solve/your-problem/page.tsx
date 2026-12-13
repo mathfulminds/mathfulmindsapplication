@@ -204,6 +204,12 @@ export default function YourProblemPage() {
     setError(null);
     mathRef.current?.focus();
   }
+  // A word problem from the Graphing picker goes straight to the graph.
+  function showWordProblem() {
+    setTable(null);
+    setError(null);
+    showGraph(makeGraphingProblem("story"));
+  }
   function openTable(kind: TableKind, example?: GraphProblem) {
     setTable(kind);
     setRows(example ? example.points.map((q) => ({ x: typed(q.x), y: typed(q.y) })) : emptyRows());
@@ -579,15 +585,16 @@ export default function YourProblemPage() {
                 {(
                   [
                     ["Points", "list"],
-                    ["Table of values", "table"],
+                    ["Table", "table"],
                     ["Inputs and outputs", "io"],
+                    ["Word Problems", "story"],
                   ] as const
                 ).map(([label, kind]) => (
                   <button
                     key={label}
                     type="button"
                     className="yp-skill"
-                    onClick={() => loadGraphExample(kind)}
+                    onClick={() => (kind === "story" ? showWordProblem() : loadGraphExample(kind))}
                     style={{
                       ["--group-color" as string]: "var(--ink-soft)",
                       border: "1px solid var(--line)", background: "var(--paper)", color: "var(--ink)",
@@ -710,7 +717,12 @@ export default function YourProblemPage() {
               Practice more like this →
             </Link>
           </div>
-          <GraphingActivity key={graphed.id} problem={graphed.problem} />
+          <GraphingActivity
+            key={graphed.id}
+            problem={graphed.problem}
+            onNew={graphed.problem.kind === "story" ? showWordProblem : undefined}
+            newLabel="Another word problem"
+          />
         </section>
       )}
 

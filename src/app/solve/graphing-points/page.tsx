@@ -14,8 +14,8 @@ const CHOICES: [Choice, string][] = [
   ["all", "All"],
   ["list", "Points"],
   ["table", "Tables"],
-  ["story", "Word problems"],
   ["io", "Inputs and outputs"],
+  ["story", "Word problems"],
 ];
 
 export default function GraphingPointsPage() {

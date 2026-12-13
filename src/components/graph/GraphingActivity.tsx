@@ -9,6 +9,7 @@ import { useState } from "react";
 import "katex/dist/katex.min.css";
 import { InlineMath } from "react-katex";
 import PointGraph, { type PlacedPoint } from "@/components/graph/PointGraph";
+import { parseNumber } from "@/lib/input/parsePoints";
 import {
   type GraphProblem,
   type Pt,
@@ -17,6 +18,7 @@ import {
   num,
   pairTex,
   samePoint,
+  tableHint,
   whyIntro,
   whyPoint,
 } from "@/lib/graph/graphingPoints";
@@ -51,6 +53,24 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
   // screen while points are moved - until its point is right.
   const [hintsOpen, setHintsOpen] = useState(false);
   const [showWhy, setShowWhy] = useState(false);
+  // A word problem's table is filled in first, then graphed.
+  const fillTable = !!p.story && !!p.table && !p.table.showY;
+  const [ys, setYs] = useState<string[]>(() => p.points.map(() => ""));
+  const [marks, setMarks] = useState<(null | "right" | "wrong")[]>(() => p.points.map(() => null));
+  const [tableDone, setTableDone] = useState(!fillTable);
+  const [tableHintRow, setTableHintRow] = useState<number | null>(null);
+
+  function checkTable() {
+    const m = p.points.map((q, i) => {
+      const v = parseNumber(ys[i]);
+      return v !== null && Math.abs(v - q.y) < 1e-6 ? ("right" as const) : ("wrong" as const);
+    });
+    setMarks(m);
+    if (m.every((x) => x === "right")) {
+      setTableDone(true);
+      setTableHintRow(null);
+    } else if (tableHintRow !== null && m[tableHintRow] === "right") setTableHintRow(null);
+  }
 
   function reset() {
     setPoints([]);
@@ -90,6 +110,46 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
   const canCheck = allPlaced && checked !== "right";
   const promptLines = p.prompt.split("\n");
 
+  // Before graphing a word problem: fill in the table, Check, Hint.
+  const tableFilled = ys.every((y) => y.trim());
+  const tableWrong = marks.some((m) => m === "wrong");
+  const tablePhase = (
+    <>
+      <div style={{ fontSize: 14, color: "var(--ink-soft)", marginBottom: 12 }}>Fill in the table first, then plot the points.</div>
+      {tableWrong && <div style={{ color: "var(--coral)", fontWeight: 700, marginBottom: 8 }}>Not quite. Fix the red boxes and check again.</div>}
+      {tableWrong && (
+        <div style={{ marginBottom: 12 }}>
+          {tableHintRow === null ? (
+            <button
+              onClick={() => setTableHintRow(marks.findIndex((m) => m === "wrong"))}
+              style={{ ...btn, padding: "7px 14px", border: "1px solid var(--gold)", background: "#fdf6e3", fontWeight: 700 }}
+            >
+              Hint
+            </button>
+          ) : (
+            <div style={goldBox}>
+              <Mixed text={tableHint(p, p.points[tableHintRow])} />
+            </div>
+          )}
+        </div>
+      )}
+      <button
+        onClick={checkTable}
+        disabled={!tableFilled}
+        style={{
+          ...btn,
+          border: 0,
+          fontWeight: 700,
+          background: tableFilled ? "var(--green)" : "var(--line)",
+          color: tableFilled ? "#fff" : "var(--ink-soft)",
+          cursor: tableFilled ? "pointer" : "default",
+        }}
+      >
+        Check
+      </button>
+    </>
+  );
+
   return (
     <div>
       <style>{`
@@ -112,7 +172,7 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
       <div className="gp-wrap">
         <div className="gp-card">
           <div className="gp-graph">
-            <PointGraph key={round} xAxis={p.xAxis} yAxis={p.yAxis} points={points} onChange={change} maxPoints={p.points.length} />
+            <PointGraph key={round} xAxis={p.xAxis} yAxis={p.yAxis} points={points} onChange={change} maxPoints={p.points.length} disabled={!tableDone} />
           </div>
 
           {/* the problem */}
@@ -155,7 +215,33 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
                       <td style={cell}>
                         <InlineMath math={num(q.x)} />
                       </td>
-                      <td style={cell}>{p.table!.showY ? <InlineMath math={num(q.y)} /> : "?"}</td>
+                      <td style={{ ...cell, ...(fillTable && !tableDone ? { padding: 0 } : {}) }}>
+                        {p.table!.showY ? (
+                          <InlineMath math={num(q.y)} />
+                        ) : tableDone ? (
+                          <span style={{ color: "var(--green)" }}>
+                            <InlineMath math={num(q.y)} />
+                          </span>
+                        ) : (
+                          <input
+                            value={ys[i]}
+                            inputMode="decimal"
+                            aria-label={`Row ${i + 1}, ${p.table!.yHead}`}
+                            onChange={(e) => {
+                              setYs(ys.map((y, k) => (k === i ? e.target.value : y)));
+                              setMarks(marks.map((x, k) => (k === i ? null : x)));
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" && tableFilled) checkTable();
+                            }}
+                            style={{
+                              width: 80, padding: "4px 6px", textAlign: "center", fontSize: 14, color: "var(--ink)",
+                              border: `2px solid ${marks[i] === "wrong" ? "var(--coral)" : marks[i] === "right" ? "var(--green)" : "transparent"}`,
+                              background: marks[i] === "wrong" ? "#fdecea" : "#f4f7fb",
+                            }}
+                          />
+                        )}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -165,6 +251,11 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
 
           {/* Check, Hint, Why? */}
           <div className="gp-act">
+            {!tableDone ? (
+              tablePhase
+            ) : (
+            <>
+            {fillTable && <div style={{ color: "var(--green)", fontWeight: 700, marginBottom: 8 }}>The table is right. Now plot the points.</div>}
             <div style={{ fontSize: 13, color: "var(--ink-soft)", marginBottom: 12 }}>
               {points.length} of {p.points.length} points placed
               {allPlaced && !checked ? ". Tap a point to pick it up." : ""}
@@ -209,9 +300,6 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
                     )}
                     {p.points.map((q, i) => (
                       <div key={i} style={{ marginBottom: i < p.points.length - 1 ? 8 : 0 }}>
-                        <b>
-                          <InlineMath math={pairTex(q)} />
-                        </b>{" "}
                         <Mixed text={whyPoint(p, q)} />
                       </div>
                     ))}
@@ -244,6 +332,8 @@ export default function GraphingActivity({ problem: p, onNew, newLabel = "New pr
                 Start over
               </button>
             </div>
+            </>
+            )}
           </div>
         </div>
       </div>

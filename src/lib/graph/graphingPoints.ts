@@ -387,6 +387,15 @@ function storyWork(p: GraphProblem, pt: Pt) {
   return `${s.xWord(pt.x)}: $${sum} = ${tex(pt.y)}$ ${s.yWord}`;
 }
 
+// The hint for one row of a story's table: the work, without the answer.
+// "$3$ hours: $100 - 3 \cdot 10 = ?$"
+export function tableHint(p: GraphProblem, pt: Pt): string {
+  const s = p.story!;
+  const product = `${tex(pt.x)} \\cdot ${tex(s.rate)}`;
+  const sum = s.start ? `${tex(s.start)} ${s.down ? "-" : "+"} ${product}` : product;
+  return `${s.xWord(pt.x)}: $${sum} = ?$ ${s.yWord}`;
+}
+
 // The hint (Leo's three steps) for one point that isn't right yet, with its
 // own numbers. A story first works out the point.
 export function hintSteps(p: GraphProblem, pt: Pt): string[] {
@@ -406,19 +415,15 @@ export function hintSteps(p: GraphProblem, pt: Pt): string[] {
 
 const cap = (t: string) => (t.startsWith("$") ? t : t[0].toUpperCase() + t.slice(1));
 
-// Why? for one point: a reason, not a command.
+// Why? for one point, in one short line (Leo's wording):
+// "For (2, -6) x = 2 and y = -6 so you go right 2 and down 6."
 export function whyPoint(p: GraphProblem, pt: Pt): string {
-  const where = (letter: string, v: number, step: number, pos: string, neg: string, axis: string) =>
-    v === 0
-      ? `$${letter}$ is $0$, so it's on the $${axis}$-axis.`
-      : `$${letter}$ is $${tex(v)}$, so it's $${tex(Math.abs(v))}$ ${v > 0 ? pos : neg}${lines(v, step)}.`;
   const v = varsOf(p);
-  const parts = [
-    where(v.x, pt.x, p.xAxis.step, "to the right of the origin", "to the left of the origin", v.y),
-    where(v.y, pt.y, p.yAxis.step, "up", "down", v.x),
-  ];
-  if (p.story) parts.unshift(`${cap(storyWork(p, pt))}.`);
-  return parts.join(" ");
+  const go = (n: number, step: number, pos: string, neg: string) => (n === 0 ? null : `${n > 0 ? pos : neg} $${tex(Math.abs(n))}$${lines(n, step)}`);
+  const moves = [go(pt.x, p.xAxis.step, "right", "left"), go(pt.y, p.yAxis.step, "up", "down")].filter(Boolean);
+  const so = moves.length ? `you go ${moves.join(" and ")}` : "it's the origin";
+  const line = `For $${pairTex(pt)}$ $${v.x} = ${tex(pt.x)}$ and $${v.y} = ${tex(pt.y)}$ so ${so}.`;
+  return p.story ? `${cap(storyWork(p, pt))}. ${line}` : line;
 }
 
 // Said once, above the points' Why? lines.
