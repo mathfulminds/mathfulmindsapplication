@@ -409,7 +409,7 @@ export function generateGraphingProblem(last?: ProblemKind): GraphProblem {
 const lines = (v: number, step: number) => {
   if (step === 1) return "";
   const n = Math.abs(v) / step;
-  return ` ($${tex(n)}$ ${n === 1 ? "line" : "lines"} of $${tex(step)}$)`;
+  return ` ($${tex(n)}$ ${n === 1 ? "box" : "boxes"} of $${tex(step)}$)`;
 };
 
 // how a story's y is worked out: "$3$ potions give $3 \cdot 75 = 225$ health points"
