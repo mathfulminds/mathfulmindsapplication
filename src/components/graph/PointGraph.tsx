@@ -303,10 +303,10 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
           <line y1={yAxis.min < 0 ? MT + ph + 10 : oy} y2={MT - 12} x1={ox} x2={ox} stroke="var(--ink)" strokeWidth={2} />
           {/* x and y at the arrow ends (a story graph has its own titles) */}
           {!xAxis.title && (
-            <text x={ML + pw + 16} y={oy - 12} fontFamily={VAR_FONT} fontStyle="italic" fontSize={font + 5} fill="var(--ink)">x</text>
+            <text x={ML + pw + 16} y={oy - 12} fontFamily={VAR_FONT} fontStyle="italic" fontSize={font + 5} fill="var(--ink)">{xAxis.letter ?? "x"}</text>
           )}
           {!yAxis.title && (
-            <text x={ox + 12} y={MT - 2} fontFamily={VAR_FONT} fontStyle="italic" fontSize={font + 5} fill="var(--ink)">y</text>
+            <text x={ox + 12} y={MT - 2} fontFamily={VAR_FONT} fontStyle="italic" fontSize={font + 5} fill="var(--ink)">{yAxis.letter ?? "y"}</text>
           )}
           {arrow(ML + pw + 14, oy, "r")}
           {arrow(ox, MT - 14, "u")}

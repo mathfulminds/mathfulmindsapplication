@@ -22,12 +22,16 @@ export type GraphProblem = {
   xAxis: Axis;
   yAxis: Axis;
   // a story: how y is worked out from x, for hints and Why?
-  story?: { xWord: (x: number) => string; yWord: string; rate: number; start: number };
+  story?: { xWord: (x: number) => string; yWord: string; rate: number; start: number; down?: boolean };
   // what the table shows (table and story kinds)
   table?: { xHead: string; yHead: string; showY: boolean };
   // inputs and outputs
   io?: boolean;
+  // the two letters, when they aren't x and y ("t" and "d")
+  vars?: { x: string; y: string };
 };
+
+const varsOf = (p: GraphProblem) => p.vars ?? { x: "x", y: "y" };
 
 const rnd = (n: number) => Math.floor(Math.random() * n);
 const pick = <T,>(a: readonly T[]): T => a[rnd(a.length)];
@@ -86,10 +90,21 @@ function listProblem(): GraphProblem {
   return { kind: "list", prompt: "Plot these points:", points, ...ax };
 }
 
+// Letters a table can use besides x and y (the first one goes across).
+const LETTER_PAIRS: [string, string][] = [["a", "b"], ["m", "n"], ["p", "q"], ["r", "s"], ["t", "d"], ["u", "v"], ["c", "d"], ["h", "k"]];
+
 function tableProblem(): GraphProblem {
   const points = coordinatePoints();
   const ax = plainAxes(points);
-  return { kind: "table", prompt: "Plot the points from the table:", points, ...ax, table: { xHead: "x", yHead: "y", showY: true } };
+  // usually x and y, sometimes other letters
+  const [vx, vy] = Math.random() < 0.6 ? ["x", "y"] : pick(LETTER_PAIRS);
+  return withLetters({ kind: "table", prompt: "Plot the points from the table:", points, ...ax, table: { xHead: vx, yHead: vy, showY: true } }, vx, vy);
+}
+
+// A problem whose two letters are vx and vy: the axes, hints and Why? use them.
+export function withLetters(p: GraphProblem, vx: string, vy: string): GraphProblem {
+  if (vx === "x" && vy === "y") return p;
+  return { ...p, vars: { x: vx, y: vy }, xAxis: { ...p.xAxis, letter: vx }, yAxis: { ...p.yAxis, letter: vy } };
 }
 
 function ioProblem(): GraphProblem {
@@ -108,64 +123,215 @@ function ioProblem(): GraphProblem {
 // --- stories -----------------------------------------------------------------
 
 type Template = {
-  xTitle: string;
-  yTitle: string;
-  rates: number[];
-  starts: number[]; // 0 = no starting amount
+  xTitle: string; // across: "potions"
+  yTitle: string; // up: "health points"
+  rates: number[]; // how much y changes for each 1 of x
+  starts: number[]; // y when x is 0 (0 = no starting amount)
+  down?: boolean; // y goes down by the rate (a battery draining)
   text: (rate: string, start: string, xs: string) => string;
   xWord: (x: number) => string; // "3 potions"
   yWord: string; // "health points"
 };
 
 const plural = (one: string, many: string) => (x: number) => `$${tex(x)}$ ${x === 1 ? one : many}`;
+const T = (t: Template) => t;
 
-const TEMPLATES: Template[] = [
-  {
-    xTitle: "potions", yTitle: "health points", rates: [25, 50, 75, 100], starts: [0],
+// Every story the app can tell. The numbers come from rates and starts, and
+// a story is only used when its points fit a friendly grid.
+export const TEMPLATES: Template[] = [
+  // --- so much for each one --------------------------------------------------
+  T({ xTitle: "potions", yTitle: "health points", rates: [25, 50, 75, 100], starts: [0],
     text: (r, _s, xs) => `Each potion gives ${r} health points. Plot the health points for ${xs} potions.`,
-    xWord: plural("potion", "potions"), yWord: "health points",
-  },
-  {
-    xTitle: "tickets", yTitle: "cost (dollars)", rates: [5, 6, 8, 10, 12, 15], starts: [0],
+    xWord: plural("potion", "potions"), yWord: "health points" }),
+  T({ xTitle: "tickets", yTitle: "cost (dollars)", rates: [5, 6, 8, 10, 15], starts: [0],
     text: (r, _s, xs) => `Movie tickets cost ${r} dollars each. Plot the cost of ${xs} tickets.`,
-    xWord: plural("ticket", "tickets"), yWord: "dollars",
-  },
-  {
-    xTitle: "weeks", yTitle: "savings (dollars)", rates: [5, 10, 20, 25], starts: [10, 20, 50],
-    text: (r, s, xs) => `A class has ${s} dollars saved and adds ${r} dollars each week. Plot the savings after ${xs} weeks.`,
-    xWord: plural("week", "weeks"), yWord: "dollars",
-  },
-  {
-    xTitle: "days", yTitle: "pages read", rates: [10, 15, 20, 25, 30], starts: [0],
+    xWord: plural("ticket", "tickets"), yWord: "dollars" }),
+  T({ xTitle: "days", yTitle: "pages read", rates: [10, 15, 20, 25, 30], starts: [0],
     text: (r, _s, xs) => `A student reads ${r} pages each day. Plot the pages read after ${xs} days.`,
-    xWord: plural("day", "days"), yWord: "pages",
-  },
-  {
-    xTitle: "hours", yTitle: "miles", rates: [40, 50, 60, 75], starts: [0],
+    xWord: plural("day", "days"), yWord: "pages" }),
+  T({ xTitle: "hours", yTitle: "miles", rates: [40, 50, 60, 75], starts: [0],
     text: (r, _s, xs) => `A train travels ${r} miles each hour. Plot the miles traveled after ${xs} hours.`,
-    xWord: plural("hour", "hours"), yWord: "miles",
-  },
-  {
-    xTitle: "batches", yTitle: "cups of sugar", rates: [0.5, 0.25, 1.5], starts: [0],
+    xWord: plural("hour", "hours"), yWord: "miles" }),
+  T({ xTitle: "batches", yTitle: "cups of sugar", rates: [0.5, 0.25, 1.5], starts: [0],
     text: (r, _s, xs) => `Each batch of cookies uses ${r} cups of sugar. Plot the cups of sugar for ${xs} batches.`,
-    xWord: plural("batch", "batches"), yWord: "cups",
-  },
-  {
-    xTitle: "weeks", yTitle: "height (inches)", rates: [1, 2, 3], starts: [2, 4, 5],
+    xWord: plural("batch", "batches"), yWord: "cups" }),
+  T({ xTitle: "pizzas", yTitle: "slices", rates: [6, 8, 10], starts: [0],
+    text: (r, _s, xs) => `Each pizza is cut into ${r} slices. Plot the number of slices for ${xs} pizzas.`,
+    xWord: plural("pizza", "pizzas"), yWord: "slices" }),
+  T({ xTitle: "tricycles", yTitle: "wheels", rates: [3], starts: [0],
+    text: (r, _s, xs) => `Each tricycle has ${r} wheels. Plot the number of wheels for ${xs} tricycles.`,
+    xWord: plural("tricycle", "tricycles"), yWord: "wheels" }),
+  T({ xTitle: "spiders", yTitle: "legs", rates: [8], starts: [0],
+    text: (r, _s, xs) => `Each spider has ${r} legs. Plot the number of legs for ${xs} spiders.`,
+    xWord: plural("spider", "spiders"), yWord: "legs" }),
+  T({ xTitle: "hours worked", yTitle: "pay (dollars)", rates: [10, 15, 20, 25], starts: [0],
+    text: (r, _s, xs) => `A lifeguard earns ${r} dollars each hour. Plot the pay for ${xs} hours of work.`,
+    xWord: plural("hour", "hours"), yWord: "dollars" }),
+  T({ xTitle: "laps", yTitle: "meters", rates: [100, 200, 400], starts: [0],
+    text: (r, _s, xs) => `One lap around the track is ${r} meters. Plot the meters run for ${xs} laps.`,
+    xWord: plural("lap", "laps"), yWord: "meters" }),
+  T({ xTitle: "minutes", yTitle: "pages printed", rates: [10, 20, 25, 30], starts: [0],
+    text: (r, _s, xs) => `A printer prints ${r} pages each minute. Plot the pages printed after ${xs} minutes.`,
+    xWord: plural("minute", "minutes"), yWord: "pages" }),
+  T({ xTitle: "minutes", yTitle: "water (gallons)", rates: [2, 3, 4, 5], starts: [0],
+    text: (r, _s, xs) => `A hose fills a tub with ${r} gallons of water each minute. Plot the gallons after ${xs} minutes.`,
+    xWord: plural("minute", "minutes"), yWord: "gallons" }),
+  T({ xTitle: "levels", yTitle: "coins", rates: [25, 50, 100], starts: [0],
+    text: (r, _s, xs) => `A video game gives ${r} coins for each level. Plot the coins for ${xs} levels.`,
+    xWord: plural("level", "levels"), yWord: "coins" }),
+  T({ xTitle: "packs", yTitle: "stickers", rates: [4, 5, 6, 8, 10], starts: [0],
+    text: (r, _s, xs) => `Each pack has ${r} stickers. Plot the number of stickers in ${xs} packs.`,
+    xWord: plural("pack", "packs"), yWord: "stickers" }),
+  T({ xTitle: "cartons", yTitle: "eggs", rates: [6], starts: [0],
+    text: (r, _s, xs) => `Each carton holds ${r} eggs. Plot the number of eggs in ${xs} cartons.`,
+    xWord: plural("carton", "cartons"), yWord: "eggs" }),
+  T({ xTitle: "songs", yTitle: "minutes", rates: [2, 3, 4, 5], starts: [0],
+    text: (r, _s, xs) => `Each song on a playlist is ${r} minutes long. Plot the minutes of music for ${xs} songs.`,
+    xWord: plural("song", "songs"), yWord: "minutes" }),
+  T({ xTitle: "buses", yTitle: "students", rates: [25, 30, 40, 50], starts: [0],
+    text: (r, _s, xs) => `Each bus holds ${r} students. Plot the number of students on ${xs} buses.`,
+    xWord: plural("bus", "buses"), yWord: "students" }),
+  T({ xTitle: "gallons of gas", yTitle: "miles", rates: [20, 25, 30, 40], starts: [0],
+    text: (r, _s, xs) => `A car goes ${r} miles on each gallon of gas. Plot the miles for ${xs} gallons.`,
+    xWord: plural("gallon", "gallons"), yWord: "miles" }),
+  T({ xTitle: "granola bars", yTitle: "calories", rates: [100, 150, 200, 250], starts: [0],
+    text: (r, _s, xs) => `Each granola bar has ${r} calories. Plot the calories in ${xs} bars.`,
+    xWord: plural("bar", "bars"), yWord: "calories" }),
+  T({ xTitle: "minutes", yTitle: "jumping jacks", rates: [10, 15, 20, 25, 30], starts: [0],
+    text: (r, _s, xs) => `A student does ${r} jumping jacks each minute. Plot the jumping jacks after ${xs} minutes.`,
+    xWord: plural("minute", "minutes"), yWord: "jumping jacks" }),
+  T({ xTitle: "hours", yTitle: "snow (inches)", rates: [0.5, 1, 2, 3], starts: [0],
+    text: (r, _s, xs) => `Snow falls ${r} inches each hour. Plot the inches of snow after ${xs} hours.`,
+    xWord: plural("hour", "hours"), yWord: "inches" }),
+  T({ xTitle: "minutes", yTitle: "words typed", rates: [30, 40, 50, 60], starts: [0],
+    text: (r, _s, xs) => `A student types ${r} words each minute. Plot the words typed after ${xs} minutes.`,
+    xWord: plural("minute", "minutes"), yWord: "words" }),
+  T({ xTitle: "bags", yTitle: "cans", rates: [20, 25, 50], starts: [0],
+    text: (r, _s, xs) => `Each recycling bag holds ${r} cans. Plot the number of cans in ${xs} bags.`,
+    xWord: plural("bag", "bags"), yWord: "cans" }),
+  T({ xTitle: "minutes", yTitle: "heartbeats", rates: [60, 75, 80], starts: [0],
+    text: (r, _s, xs) => `A heart beats ${r} times each minute. Plot the heartbeats after ${xs} minutes.`,
+    xWord: plural("minute", "minutes"), yWord: "heartbeats" }),
+  T({ xTitle: "trays", yTitle: "muffins", rates: [6], starts: [0],
+    text: (r, _s, xs) => `Each tray holds ${r} muffins. Plot the number of muffins on ${xs} trays.`,
+    xWord: plural("tray", "trays"), yWord: "muffins" }),
+  T({ xTitle: "chores", yTitle: "money (dollars)", rates: [2, 3, 5, 10], starts: [0],
+    text: (r, _s, xs) => `A student earns ${r} dollars for each chore. Plot the money earned for ${xs} chores.`,
+    xWord: plural("chore", "chores"), yWord: "dollars" }),
+  T({ xTitle: "baskets", yTitle: "points", rates: [2, 3], starts: [0],
+    text: (r, _s, xs) => `Each basket is worth ${r} points. Plot the points scored for ${xs} baskets.`,
+    xWord: plural("basket", "baskets"), yWord: "points" }),
+  T({ xTitle: "seconds", yTitle: "height (feet)", rates: [5, 10, 20], starts: [0],
+    text: (r, _s, xs) => `An elevator rises ${r} feet each second. Plot how high it has risen after ${xs} seconds.`,
+    xWord: plural("second", "seconds"), yWord: "feet" }),
+  T({ xTitle: "hours", yTitle: "miles", rates: [10, 15, 20], starts: [0],
+    text: (r, _s, xs) => `A cyclist rides ${r} miles each hour. Plot the miles ridden after ${xs} hours.`,
+    xWord: plural("hour", "hours"), yWord: "miles" }),
+  T({ xTitle: "boxes", yTitle: "crayons", rates: [8], starts: [0],
+    text: (r, _s, xs) => `Each box has ${r} crayons. Plot the number of crayons in ${xs} boxes.`,
+    xWord: plural("box", "boxes"), yWord: "crayons" }),
+  T({ xTitle: "hours", yTitle: "minutes", rates: [60], starts: [0],
+    text: (r, _s, xs) => `Each hour has ${r} minutes. Plot the number of minutes in ${xs} hours.`,
+    xWord: plural("hour", "hours"), yWord: "minutes" }),
+  T({ xTitle: "teams", yTitle: "players", rates: [5], starts: [0],
+    text: (r, _s, xs) => `Each basketball team has ${r} players. Plot the number of players on ${xs} teams.`,
+    xWord: plural("team", "teams"), yWord: "players" }),
+  T({ xTitle: "hours", yTitle: "cars washed", rates: [4, 5, 6, 8], starts: [0],
+    text: (r, _s, xs) => `A car wash cleans ${r} cars each hour. Plot the cars washed after ${xs} hours.`,
+    xWord: plural("hour", "hours"), yWord: "cars" }),
+  T({ xTitle: "bags", yTitle: "apples", rates: [5, 6, 8, 10], starts: [0],
+    text: (r, _s, xs) => `Each bag holds ${r} apples. Plot the number of apples in ${xs} bags.`,
+    xWord: plural("bag", "bags"), yWord: "apples" }),
+
+  // --- a starting amount, then so much more each time ---------------------------
+  T({ xTitle: "weeks", yTitle: "savings (dollars)", rates: [5, 10, 20, 25], starts: [10, 20, 50],
+    text: (r, s, xs) => `A class has ${s} dollars saved and adds ${r} dollars each week. Plot the savings after ${xs} weeks.`,
+    xWord: plural("week", "weeks"), yWord: "dollars" }),
+  T({ xTitle: "weeks", yTitle: "height (inches)", rates: [1, 2, 3], starts: [2, 4, 5],
     text: (r, s, xs) => `A plant is ${s} inches tall and grows ${r} inches each week. Plot its height after ${xs} weeks.`,
-    xWord: plural("week", "weeks"), yWord: "inches",
-  },
+    xWord: plural("week", "weeks"), yWord: "inches" }),
+  T({ xTitle: "months", yTitle: "cost (dollars)", rates: [10, 15, 20, 25], starts: [20, 25, 50],
+    text: (r, s, xs) => `A gym charges ${s} dollars to join and ${r} dollars each month. Plot the total cost after ${xs} months.`,
+    xWord: plural("month", "months"), yWord: "dollars" }),
+  T({ xTitle: "miles", yTitle: "fare (dollars)", rates: [2, 3, 4], starts: [3, 4, 5],
+    text: (r, s, xs) => `A taxi charges ${s} dollars to start and ${r} dollars for each mile. Plot the fare for ${xs} miles.`,
+    xWord: plural("mile", "miles"), yWord: "dollars" }),
+  T({ xTitle: "games", yTitle: "cost (dollars)", rates: [5, 6], starts: [4, 5],
+    text: (r, s, xs) => `Bowling shoes cost ${s} dollars and each game costs ${r} dollars. Plot the total cost for ${xs} games.`,
+    xWord: plural("game", "games"), yWord: "dollars" }),
+  T({ xTitle: "weeks", yTitle: "weight (pounds)", rates: [1, 2, 3], starts: [4, 5, 6],
+    text: (r, s, xs) => `A puppy weighs ${s} pounds and gains ${r} pounds each week. Plot its weight after ${xs} weeks.`,
+    xWord: plural("week", "weeks"), yWord: "pounds" }),
+  T({ xTitle: "weeks", yTitle: "stamps", rates: [5, 10], starts: [10, 20, 30],
+    text: (r, s, xs) => `A collector has ${s} stamps and adds ${r} stamps each week. Plot the number of stamps after ${xs} weeks.`,
+    xWord: plural("week", "weeks"), yWord: "stamps" }),
+  T({ xTitle: "minutes", yTitle: "water (gallons)", rates: [25, 50], starts: [50, 100],
+    text: (r, s, xs) => `A pool has ${s} gallons of water and fills ${r} gallons each minute. Plot the gallons after ${xs} minutes.`,
+    xWord: plural("minute", "minutes"), yWord: "gallons" }),
+  T({ xTitle: "years", yTitle: "height (feet)", rates: [1, 2, 3], starts: [4, 6, 8],
+    text: (r, s, xs) => `A tree is ${s} feet tall and grows ${r} feet each year. Plot its height after ${xs} years.`,
+    xWord: plural("year", "years"), yWord: "feet" }),
+  T({ xTitle: "games", yTitle: "cost (dollars)", rates: [1, 2], starts: [5, 10],
+    text: (r, s, xs) => `An arcade card costs ${s} dollars and each game costs ${r} dollars more. Plot the total cost for ${xs} games.`,
+    xWord: plural("game", "games"), yWord: "dollars" }),
+  T({ xTitle: "days", yTitle: "followers", rates: [10, 20, 25], starts: [50, 100],
+    text: (r, s, xs) => `A school club page has ${s} followers and gains ${r} followers each day. Plot the followers after ${xs} days.`,
+    xWord: plural("day", "days"), yWord: "followers" }),
+
+  // --- a starting amount that goes down -------------------------------------------
+  T({ xTitle: "hours", yTitle: "battery (percent)", rates: [10, 20, 25], starts: [100], down: true,
+    text: (r, s, xs) => `A phone battery is at ${s} percent and drops ${r} percent each hour. Plot the battery after ${xs} hours.`,
+    xWord: plural("hour", "hours"), yWord: "percent" }),
+  T({ xTitle: "hours", yTitle: "height (inches)", rates: [1, 2, 3], starts: [10, 12], down: true,
+    text: (r, s, xs) => `A candle is ${s} inches tall and burns down ${r} inches each hour. Plot its height after ${xs} hours.`,
+    xWord: plural("hour", "hours"), yWord: "inches" }),
+  T({ xTitle: "smoothies", yTitle: "money left (dollars)", rates: [5, 10], starts: [40, 50, 60], down: true,
+    text: (r, s, xs) => `A gift card has ${s} dollars, and each smoothie costs ${r} dollars. Plot the money left after ${xs} smoothies.`,
+    xWord: plural("smoothie", "smoothies"), yWord: "dollars" }),
+  T({ xTitle: "hours", yTitle: "water left (ounces)", rates: [2, 4, 5], starts: [16, 20, 24], down: true,
+    text: (r, s, xs) => `A water bottle holds ${s} ounces, and a hiker drinks ${r} ounces each hour. Plot the water left after ${xs} hours.`,
+    xWord: plural("hour", "hours"), yWord: "ounces" }),
+  T({ xTitle: "days", yTitle: "pages left", rates: [20, 25, 50], starts: [150, 200, 250], down: true,
+    text: (r, s, xs) => `A book has ${s} pages left, and a student reads ${r} pages each day. Plot the pages left after ${xs} days.`,
+    xWord: plural("day", "days"), yWord: "pages" }),
+  T({ xTitle: "hours", yTitle: "height (inches)", rates: [5, 10], starts: [50, 60], down: true,
+    text: (r, s, xs) => `A snowman is ${s} inches tall and melts ${r} inches each hour. Plot its height after ${xs} hours.`,
+    xWord: plural("hour", "hours"), yWord: "inches" }),
+  T({ xTitle: "hours", yTitle: "gas left (gallons)", rates: [2, 3], starts: [12, 15], down: true,
+    text: (r, s, xs) => `A car has ${s} gallons of gas and uses ${r} gallons each hour. Plot the gas left after ${xs} hours.`,
+    xWord: plural("hour", "hours"), yWord: "gallons" }),
+  T({ xTitle: "hours", yTitle: "height (feet)", rates: [250, 500], starts: [2000, 2500, 3000], down: true,
+    text: (r, s, xs) => `A hiker is ${s} feet up a mountain and walks down ${r} feet each hour. Plot the hiker's height after ${xs} hours.`,
+    xWord: plural("hour", "hours"), yWord: "feet" }),
+  T({ xTitle: "weeks", yTitle: "money left (dollars)", rates: [5, 10, 20], starts: [60, 80, 100], down: true,
+    text: (r, s, xs) => `A student has ${s} dollars and spends ${r} dollars each week. Plot the money left after ${xs} weeks.`,
+    xWord: plural("week", "weeks"), yWord: "dollars" }),
+  T({ xTitle: "days", yTitle: "cookies left", rates: [2, 3, 4], starts: [12, 20, 24], down: true,
+    text: (r, s, xs) => `A jar has ${s} cookies, and a family eats ${r} cookies each day. Plot the cookies left after ${xs} days.`,
+    xWord: plural("day", "days"), yWord: "cookies" }),
+  T({ xTitle: "minutes", yTitle: "water (gallons)", rates: [5, 10], starts: [40, 50, 60], down: true,
+    text: (r, s, xs) => `A tub has ${s} gallons of water and drains ${r} gallons each minute. Plot the water left after ${xs} minutes.`,
+    xWord: plural("minute", "minutes"), yWord: "gallons" }),
 ];
 
 function storyProblem(): GraphProblem {
   for (;;) {
-    const t = pick(TEMPLATES);
+    const p = storyFrom(pick(TEMPLATES));
+    if (p) return p;
+  }
+}
+
+// A problem from one story, or null if its numbers didn't fit a grid after
+// many tries.
+export function storyFrom(t: Template): GraphProblem | null {
+  for (let tries = 0; tries < 200; tries++) {
     const rate = pick(t.rates);
     const start = pick(t.starts);
     const n = 3 + rnd(3);
     const first = start > 0 ? 0 : 1;
     const xs = Array.from({ length: n }, (_, i) => first + i);
-    const points = xs.map((x) => ({ x, y: +(start + rate * x).toFixed(6) }));
+    const points = xs.map((x) => ({ x, y: +(start + (t.down ? -1 : 1) * rate * x).toFixed(6) }));
+    if (points.some((p) => p.y < 0)) continue; // nothing left to take away
     const xAxis = fitAxis(xs, { firstQuadrant: true, title: t.xTitle });
     const yAxis = fitAxis(points.map((p) => p.y), { firstQuadrant: true, title: t.yTitle });
     if (!xAxis || !yAxis) continue;
@@ -177,10 +343,16 @@ function storyProblem(): GraphProblem {
       points,
       xAxis,
       yAxis,
-      story: { xWord: t.xWord, yWord: t.yWord, rate, start },
+      story: { xWord: t.xWord, yWord: t.yWord, rate, start, down: !!t.down },
       table: { xHead: t.xTitle, yHead: t.yTitle, showY: false },
     };
   }
+  return null;
+}
+
+// Every story, with sample numbers (for the review list).
+export function storySamples(): string[] {
+  return TEMPLATES.map((t) => t.text(`$${tex(t.rates[0])}$`, `$${tex(t.starts[t.starts.length - 1])}$`, andList((t.starts.some((v) => v > 0) ? [0, 1, 2, 3] : [1, 2, 3, 4]).map((x) => `$${x}$`))));
 }
 
 // --- one problem -------------------------------------------------------------
@@ -211,7 +383,7 @@ const lines = (v: number, step: number) => {
 function storyWork(p: GraphProblem, pt: Pt) {
   const s = p.story!;
   const product = `${tex(pt.x)} \\cdot ${tex(s.rate)}`;
-  const sum = s.start ? `${tex(s.start)} + ${product}` : product;
+  const sum = s.start ? `${tex(s.start)} ${s.down ? "-" : "+"} ${product}` : product;
   return `${s.xWord(pt.x)}: $${sum} = ${tex(pt.y)}$ ${s.yWord}`;
 }
 
@@ -222,10 +394,11 @@ export function hintSteps(p: GraphProblem, pt: Pt): string[] {
     v === 0
       ? `$${letter}$ is $0$, so don't move ${still}.`
       : `$${letter}$ is $${tex(v)}$, which is ${v > 0 ? "positive" : "negative"}, so move ${v > 0 ? pos : neg} $${tex(Math.abs(v))}$${lines(v, step)}.`;
+  const v = varsOf(p);
   const steps = [
     "Start at the origin, $(0,\\ 0)$.",
-    move("x", pt.x, p.xAxis.step, "right", "left", "left or right"),
-    move("y", pt.y, p.yAxis.step, "up", "down", "up or down"),
+    move(v.x, pt.x, p.xAxis.step, "right", "left", "left or right"),
+    move(v.y, pt.y, p.yAxis.step, "up", "down", "up or down"),
   ];
   if (p.story) steps.unshift(`Find the point. ${cap(storyWork(p, pt))}, so the point is $${pairTex(pt)}$.`);
   return steps;
@@ -239,9 +412,10 @@ export function whyPoint(p: GraphProblem, pt: Pt): string {
     v === 0
       ? `$${letter}$ is $0$, so it's on the $${axis}$-axis.`
       : `$${letter}$ is $${tex(v)}$, so it's $${tex(Math.abs(v))}$ ${v > 0 ? pos : neg}${lines(v, step)}.`;
+  const v = varsOf(p);
   const parts = [
-    where("x", pt.x, p.xAxis.step, "to the right of the origin", "to the left of the origin", "y"),
-    where("y", pt.y, p.yAxis.step, "up", "down", "x"),
+    where(v.x, pt.x, p.xAxis.step, "to the right of the origin", "to the left of the origin", v.y),
+    where(v.y, pt.y, p.yAxis.step, "up", "down", v.x),
   ];
   if (p.story) parts.unshift(`${cap(storyWork(p, pt))}.`);
   return parts.join(" ");

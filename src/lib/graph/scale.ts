@@ -13,6 +13,7 @@ export type Axis = {
   step: number; // distance between grid lines (also where points snap)
   labelStep: number; // which lines get a number
   title?: string; // "potions", "health points"
+  letter?: string; // the letter at the end of the axis when it has no title (x if not given)
 };
 
 export const MAX_VALUES = 21; // grid lines on one axis (-10 to 10)

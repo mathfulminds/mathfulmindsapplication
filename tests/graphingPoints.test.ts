@@ -1,7 +1,7 @@
 // Graphing Points: every problem the app makes fits its grid, and its text
 // follows the wording rules.
 import { describe, expect, it } from "vitest";
-import { KINDS, generateGraphingProblem, hintSteps, whyIntro, whyPoint, type GraphProblem } from "@/lib/graph/graphingPoints";
+import { KINDS, TEMPLATES, storyFrom, generateGraphingProblem, hintSteps, whyIntro, whyPoint, type GraphProblem } from "@/lib/graph/graphingPoints";
 import { MAX_VALUES } from "@/lib/graph/scale";
 
 const RUNS = 3000;
@@ -41,6 +41,16 @@ describe("graphing points", () => {
       const keys = p.points.map((q) => `${q.x},${q.y}`);
       expect(new Set(keys).size).toBe(keys.length);
       expect(p.points.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("can tell every story", () => {
+    for (const t of TEMPLATES) {
+      // every number in the story fits a grid
+      for (const r of t.rates) expect(storyFrom({ ...t, rates: [r] }), `${t.text(String(r), "s", "xs")}`).not.toBeNull();
+      const p = storyFrom(t);
+      for (const q of p!.points) expect(q.y).toBeGreaterThanOrEqual(0);
+      for (const line of texts(p!)) expect(prose(line)).not.toMatch(/\bwe\b|×|·|\d/i);
     }
   });
 

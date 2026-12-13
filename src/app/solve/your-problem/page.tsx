@@ -13,7 +13,7 @@ import { SKILL_GROUPS, exampleLatex } from "@/lib/input/skillExamples";
 import type { SkillExample } from "@/lib/input/skillExamples";
 import type { SolverInstance } from "@/lib/skills/types";
 import GraphingActivity from "@/components/graph/GraphingActivity";
-import { type GraphProblem, makeGraphingProblem } from "@/lib/graph/graphingPoints";
+import { type GraphProblem, makeGraphingProblem, withLetters } from "@/lib/graph/graphingPoints";
 import { parseNumber, parsePointList, pointsProblem } from "@/lib/input/parsePoints";
 
 // "Solve your own problem": a student types (or, later, photographs) any
@@ -140,6 +140,7 @@ export default function YourProblemPage() {
   const [table, setTable] = useState<TableKind | null>(null);
   const [rows, setRows] = useState<Row[]>(emptyRows);
   const [tableError, setTableError] = useState<string | null>(null);
+  const [letters, setLetters] = useState({ x: "x", y: "y" }); // the table's two letters
   const [graphPicker, setGraphPicker] = useState(false);
 
   function showGraph(problem: GraphProblem) {
@@ -149,6 +150,18 @@ export default function YourProblemPage() {
   }
   function graphTable() {
     if (!table) return;
+    if (table === "table") {
+      if (!/^[a-zA-Z]$/.test(letters.x) || !/^[a-zA-Z]$/.test(letters.y)) {
+        setTableError("Each column needs one letter, like x or t.");
+        setGraphed(null);
+        return;
+      }
+      if (letters.x === letters.y) {
+        setTableError("The two columns need different letters.");
+        setGraphed(null);
+        return;
+      }
+    }
     const filled = rows.filter((r) => r.x.trim() || r.y.trim());
     const points = [];
     for (const r of filled) {
@@ -169,7 +182,11 @@ export default function YourProblemPage() {
       return;
     }
     setTableError(null);
-    showGraph(result.problem);
+    showGraph(
+      table === "table"
+        ? withLetters({ ...result.problem, table: { ...result.problem.table!, xHead: letters.x, yHead: letters.y } }, letters.x, letters.y)
+        : result.problem
+    );
   }
   // an example from the Graphing picker: points go in the math field, a
   // table or inputs and outputs go in the table
@@ -190,6 +207,7 @@ export default function YourProblemPage() {
   function openTable(kind: TableKind, example?: GraphProblem) {
     setTable(kind);
     setRows(example ? example.points.map((q) => ({ x: typed(q.x), y: typed(q.y) })) : emptyRows());
+    setLetters(example?.vars ?? { x: "x", y: "y" });
     setTableError(null);
   }
 
@@ -396,18 +414,38 @@ export default function YourProblemPage() {
                       background: table === k ? "var(--blue)" : "var(--card)", color: table === k ? "#fff" : "var(--ink)",
                     }}
                   >
-                    {k === "table" ? "x and y" : "Input and output"}
+                    {k === "table" ? "Letters" : "Input and output"}
                   </button>
                 ))}
               </div>
               <table style={{ borderCollapse: "collapse", fontSize: 14 }}>
                 <thead>
                   <tr>
-                    {(table === "io" ? ["Input", "Output"] : ["x", "y"]).map((h) => (
-                      <th key={h} style={{ border: "1px solid var(--line)", padding: "4px 10px", fontWeight: 700 }}>
-                        {h.length === 1 ? <InlineMath math={h} /> : h}
-                      </th>
-                    ))}
+                    {table === "io"
+                      ? ["Input", "Output"].map((h) => (
+                          <th key={h} style={{ border: "1px solid var(--line)", padding: "4px 10px", fontWeight: 700 }}>
+                            {h}
+                          </th>
+                        ))
+                      : (["x", "y"] as const).map((c) => (
+                          <th key={c} style={{ border: "1px solid var(--line)", padding: 0 }}>
+                            {/* the column's letter: x and y, or any other letter */}
+                            <input
+                              value={letters[c]}
+                              maxLength={1}
+                              aria-label={c === "x" ? "Letter for the first column (across)" : "Letter for the second column (up)"}
+                              onChange={(e) => {
+                                setLetters({ ...letters, [c]: e.target.value.trim() });
+                                setTableError(null);
+                              }}
+                              onFocus={(e) => e.target.select()}
+                              style={{
+                                width: 90, border: "none", padding: "4px 10px", textAlign: "center", background: "transparent", color: "var(--ink)",
+                                fontFamily: "KaTeX_Math, Times New Roman, serif", fontStyle: "italic", fontSize: 18,
+                              }}
+                            />
+                          </th>
+                        ))}
                     <th />
                   </tr>
                 </thead>
