@@ -11,7 +11,13 @@
 // Points only ever sit on grid corners. Every line is faint except the axes.
 
 import { useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import "katex/dist/katex.min.css";
 import { type Axis, formatNumber, gridValues, labelStepFor } from "@/lib/graph/scale";
+
+// Numbers in the same font as the math everywhere else (KaTeX), letters in
+// its italic math font.
+const NUM_FONT = "KaTeX_Main, Times New Roman, serif";
+const VAR_FONT = "KaTeX_Math, Times New Roman, serif";
 
 export type PointStatus = "placed" | "right" | "wrong";
 export type PlacedPoint = { x: number; y: number; status: PointStatus };
@@ -46,9 +52,9 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
 
   // --- layout (one SVG unit = one screen pixel)
   const narrow = width < 480;
-  const ML = (narrow ? 36 : 48) + (yAxis.title ? 26 : 0);
-  const MR = 22;
-  const MT = 20;
+  const ML = (narrow ? 34 : 44) + (yAxis.title ? 26 : 0);
+  const MR = 34;
+  const MT = 26;
   const MB = (narrow ? 28 : 34) + (xAxis.title ? 28 : 0);
   // The graph fits in the window. A plain coordinate plane (the same step
   // both ways) keeps its squares square; a story graph fills the width.
@@ -59,8 +65,17 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
     window.addEventListener("resize", f);
     return () => window.removeEventListener("resize", f);
   }, []);
-  const nx = Math.round((xAxis.max - xAxis.min) / xAxis.step);
-  const ny = Math.round((yAxis.max - yAxis.min) / yAxis.step);
+  // One extra row of boxes past the numbered part of the grid (on the
+  // outside: past the last number, and below/left of 0 only when the axis
+  // has negatives). Points can't go there.
+  const ex = {
+    x0: xAxis.min < 0 ? xAxis.min - xAxis.step : xAxis.min,
+    x1: xAxis.max + xAxis.step,
+    y0: yAxis.min < 0 ? yAxis.min - yAxis.step : yAxis.min,
+    y1: yAxis.max + yAxis.step,
+  };
+  const nx = Math.round((ex.x1 - ex.x0) / xAxis.step);
+  const ny = Math.round((ex.y1 - ex.y0) / yAxis.step);
   const maxPw = Math.max(0, width - ML - MR);
   const maxPh = Math.max(220, Math.min(560, viewH - 200));
   const square = xAxis.step === yAxis.step;
@@ -69,12 +84,12 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
   const ph = Math.round(square ? cellSq * ny : Math.min(Math.max(maxPw * 0.85, 220), maxPh));
   const H = MT + ph + MB;
   const W = ML + pw + MR;
-  const sx = (x: number) => ML + ((x - xAxis.min) / (xAxis.max - xAxis.min)) * pw;
-  const sy = (y: number) => MT + ph - ((y - yAxis.min) / (yAxis.max - yAxis.min)) * ph;
-  const xs = gridValues(xAxis);
+  const sx = (x: number) => ML + ((x - ex.x0) / (ex.x1 - ex.x0)) * pw;
+  const sy = (y: number) => MT + ph - ((y - ex.y0) / (ex.y1 - ex.y0)) * ph;
+  const xs = gridValues(xAxis); // where points can go
   const ys = gridValues(yAxis);
-  const cellW = pw / Math.max(1, xs.length - 1);
-  const cellH = ph / Math.max(1, ys.length - 1);
+  const gridXs = gridValues({ ...xAxis, min: ex.x0, max: ex.x1 }); // every line drawn
+  const gridYs = gridValues({ ...yAxis, min: ex.y0, max: ex.y1 });
   // labels only as close together as they can be read
   let xLabelStep = labelStepFor(xAxis.min, xAxis.max, xAxis.step, Math.max(2, Math.floor(pw / (narrow ? 30 : 38)) + 1));
   let yLabelStep = labelStepFor(yAxis.min, yAxis.max, yAxis.step, Math.max(2, Math.floor(ph / 24) + 1));
@@ -88,8 +103,10 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
     const r = e.currentTarget.getBoundingClientRect();
     const px = e.clientX - r.left;
     const py = e.clientY - r.top;
-    let i = Math.round((px - ML) / cellW);
-    let j = Math.round((MT + ph - py) / cellH);
+    const gx = ex.x0 + ((px - ML) / pw) * (ex.x1 - ex.x0);
+    const gy = ex.y0 + ((MT + ph - py) / ph) * (ex.y1 - ex.y0);
+    let i = Math.round((gx - xAxis.min) / xAxis.step);
+    let j = Math.round((gy - yAxis.min) / yAxis.step);
     const inside = i >= 0 && i < xs.length && j >= 0 && j < ys.length;
     if (!inside && !clampToGrid) return null;
     i = Math.min(Math.max(i, 0), xs.length - 1);
@@ -171,19 +188,26 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
           onPointerLeave={(e) => { if (e.pointerType === "mouse" && !drag) setHover(null); }}
         >
           {/* faint grid */}
-          {xs.map((x) => <line key={`gx${x}`} x1={sx(x)} x2={sx(x)} y1={MT} y2={MT + ph} stroke="#e3e6eb" strokeWidth={1} />)}
-          {ys.map((y) => <line key={`gy${y}`} y1={sy(y)} y2={sy(y)} x1={ML} x2={ML + pw} stroke="#e3e6eb" strokeWidth={1} />)}
+          {gridXs.map((x) => <line key={`gx${x}`} x1={sx(x)} x2={sx(x)} y1={MT} y2={MT + ph} stroke="#e3e6eb" strokeWidth={1} />)}
+          {gridYs.map((y) => <line key={`gy${y}`} y1={sy(y)} y2={sy(y)} x1={ML} x2={ML + pw} stroke="#e3e6eb" strokeWidth={1} />)}
 
           {/* axes, with arrows on the ends that keep going */}
           <line x1={xAxis.min < 0 ? ML - 10 : ox} x2={ML + pw + 12} y1={oy} y2={oy} stroke="var(--ink)" strokeWidth={2} />
           <line y1={yAxis.min < 0 ? MT + ph + 10 : oy} y2={MT - 12} x1={ox} x2={ox} stroke="var(--ink)" strokeWidth={2} />
+          {/* x and y at the arrow ends (a story graph has its own titles) */}
+          {!xAxis.title && (
+            <text x={ML + pw + 16} y={oy - 12} fontFamily={VAR_FONT} fontStyle="italic" fontSize={font + 5} fill="var(--ink)">x</text>
+          )}
+          {!yAxis.title && (
+            <text x={ox + 12} y={MT - 2} fontFamily={VAR_FONT} fontStyle="italic" fontSize={font + 5} fill="var(--ink)">y</text>
+          )}
           {arrow(ML + pw + 14, oy, "r")}
           {arrow(ox, MT - 14, "u")}
           {xAxis.min < 0 && arrow(ML - 12, oy, "l")}
           {yAxis.min < 0 && arrow(ox, MT + ph + 12, "d")}
 
           {/* numbers */}
-          <g fontFamily="var(--font-body)" fontSize={font} fill="var(--ink)" stroke="#fff" strokeWidth={4} paintOrder="stroke">
+          <g fontFamily={NUM_FONT} fontSize={font + 1} fill="var(--ink)" stroke="#fff" strokeWidth={4} paintOrder="stroke">
             {xs.filter((x) => labeled(x, xLabelStep) && x !== 0).map((x) => (
               <text key={`lx${x}`} x={sx(x)} y={oy + font + 6} textAnchor="middle">{formatNumber(x)}</text>
             ))}
@@ -211,8 +235,8 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
                     x={sx(p.x) + (sx(p.x) > ML + pw - 80 ? -10 : 10)}
                     y={sy(p.y) - 10}
                     textAnchor={sx(p.x) > ML + pw - 80 ? "end" : "start"}
-                    fontFamily="var(--font-body)"
-                    fontSize={font - 1}
+                    fontFamily={NUM_FONT}
+                    fontSize={font}
                     fontWeight={700}
                     fill="var(--green)"
                     stroke="#fff"

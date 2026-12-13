@@ -4,8 +4,10 @@
 // (Generated problems, hints and Why? come in part 2.)
 
 import { useMemo, useState } from "react";
+import "katex/dist/katex.min.css";
+import { InlineMath } from "react-katex";
 import PointGraph, { type PlacedPoint } from "@/components/graph/PointGraph";
-import { type Axis, fitAxis, formatNumber, standardAxis } from "@/lib/graph/scale";
+import { type Axis, fitAxis, standardAxis } from "@/lib/graph/scale";
 
 type Sample = { name: string; prompt: string; points: { x: number; y: number }[]; xAxis: Axis; yAxis: Axis };
 
@@ -31,12 +33,21 @@ const SAMPLES: Sample[] = [
   sample("Quarters", "Plot these points:", [{ x: 0.25, y: 1 }, { x: 1.75, y: 0.5 }, { x: 2.5, y: 2.25 }]),
 ];
 
-const pair = (p: { x: number; y: number }) => `(${formatNumber(p.x)}, ${formatNumber(p.y)})`;
+const tex = (v: number) => String(+v.toFixed(4));
+const pairTex = (p: { x: number; y: number }) => `(${tex(p.x)},\\ ${tex(p.y)})`;
+
+// The hint (Leo's three steps), for one point that isn't right yet.
+const HINT_STEPS = [
+  "Start at the origin.",
+  "Move right for positive numbers or left for negative.",
+  "Move up for positive numbers and down for negative numbers.",
+];
 
 export default function GraphingPointsPage() {
   const [which, setWhich] = useState(0);
   const [points, setPoints] = useState<PlacedPoint[]>([]);
   const [checked, setChecked] = useState<null | "right" | "wrong">(null);
+  const [hintFor, setHintFor] = useState<{ x: number; y: number } | null>(null);
   const s = SAMPLES[which];
   const isStory = !!s.xAxis.title;
 
@@ -44,6 +55,7 @@ export default function GraphingPointsPage() {
     setWhich(i);
     setPoints([]);
     setChecked(null);
+    setHintFor(null);
   }
   function change(next: PlacedPoint[]) {
     setPoints(next);
@@ -59,6 +71,16 @@ export default function GraphingPointsPage() {
     });
     setPoints(marked);
     setChecked(marked.every((p) => p.status === "right") ? "right" : "wrong");
+    setHintFor(null);
+  }
+  // a point the student hasn't got right yet
+  function showHint() {
+    const left = [...s.points];
+    points.filter((p) => p.status === "right").forEach((p) => {
+      const k = left.findIndex((a) => Math.abs(a.x - p.x) < 1e-9 && Math.abs(a.y - p.y) < 1e-9);
+      if (k >= 0) left.splice(k, 1);
+    });
+    setHintFor(left[0] ?? null);
   }
 
   const table = useMemo(() => isStory, [isStory]);
@@ -115,7 +137,7 @@ export default function GraphingPointsPage() {
                 <tbody>
                   {s.points.map((p) => (
                     <tr key={`${p.x}`}>
-                      <td style={{ border: "1px solid var(--line)", padding: "4px 12px", textAlign: "center" }}>{formatNumber(p.x)}</td>
+                      <td style={{ border: "1px solid var(--line)", padding: "4px 12px", textAlign: "center" }}><InlineMath math={tex(p.x)} /></td>
                       <td style={{ border: "1px solid var(--line)", padding: "4px 12px", textAlign: "center" }}>?</td>
                     </tr>
                   ))}
@@ -123,7 +145,7 @@ export default function GraphingPointsPage() {
               </table>
             ) : (
               <div style={{ fontSize: 17, fontWeight: 700, marginBottom: 14, lineHeight: 1.7 }}>{s.points.map((p, i) => (
-                  <span key={i} style={{ whiteSpace: "nowrap", marginRight: 12 }}>{pair(p)}{i < s.points.length - 1 ? "," : ""}</span>
+                  <span key={i} style={{ whiteSpace: "nowrap", marginRight: 12 }}><InlineMath math={pairTex(p) + (i < s.points.length - 1 ? "," : "")} /></span>
                 ))}</div>
             )}
             <div style={{ fontSize: 13, color: "var(--ink-soft)", marginBottom: 12 }}>
@@ -131,7 +153,24 @@ export default function GraphingPointsPage() {
               {points.length === s.points.length && !checked ? ". Tap a point to pick it up." : ""}
             </div>
             {checked === "wrong" && (
-              <div style={{ color: "var(--coral)", fontWeight: 700, marginBottom: 10 }}>Not quite. Move the red points and check again.</div>
+              <div style={{ marginBottom: 12 }}>
+                <div style={{ color: "var(--coral)", fontWeight: 700, marginBottom: 8 }}>Not quite. Move the red points and check again.</div>
+                {!hintFor ? (
+                  <button
+                    onClick={showHint}
+                    style={{ padding: "7px 14px", borderRadius: 10, border: "1px solid var(--gold)", background: "#fdf6e3", fontSize: 14, fontWeight: 700, cursor: "pointer" }}
+                  >
+                    Hint
+                  </button>
+                ) : (
+                  <div style={{ border: "1px solid var(--gold)", background: "#fdf6e3", borderRadius: 10, padding: "10px 12px", fontSize: 14, lineHeight: 1.5 }}>
+                    <div style={{ fontWeight: 700, marginBottom: 4 }}>Hint for <InlineMath math={pairTex(hintFor)} /></div>
+                    {HINT_STEPS.map((t, i) => (
+                      <div key={i}><b>Step {i + 1}:</b> {t}</div>
+                    ))}
+                  </div>
+                )}
+              </div>
             )}
             {checked === "right" && <div style={{ color: "var(--green)", fontWeight: 700, marginBottom: 10 }}>All right!</div>}
             <div style={{ display: "flex", gap: 8 }}>
