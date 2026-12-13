@@ -57,7 +57,15 @@ export const standardTex = ({ A, B, C }: Standard) => `${term(A, "x")} ${nextTer
 // solving questions).
 // crossed: the stage at which it's crossed out in red (it canceled).
 // divided: y's coefficient over itself, written so each one can be crossed out.
-export type WorkCell = { col: 1 | 2 | 3 | 4; tex: string; stage: number; crossed?: number; divided?: { coef: string; v: string; den: string } };
+// until: the stage at which it's replaced by another cell in the same spot.
+export type WorkCell = {
+  col: 1 | 2 | 3 | 4;
+  tex: string;
+  stage: number;
+  until?: number;
+  crossed?: number;
+  divided?: { coef: string; v: string; den: string };
+};
 export type WorkRow = { kind: "line" | "op" | "answer"; cells: WorkCell[] };
 type Solving = LineProblem & { kind: "slope"; start: Standard };
 
@@ -98,28 +106,30 @@ export function solveWork(prob: Solving): WorkRow[] {
       ],
     },
     { kind: "op", cells: [{ col: 1, tex: w.op, stage: 1, crossed: 2 }, { col: 4, tex: w.op, stage: 1 }] },
-    {
-      kind: w.B === 1 ? "answer" : "line",
-      cells: [{ col: 2, tex: w.yTerm, stage: 2 }, { col: 3, tex: "=", stage: 2 }, { col: 4, tex: w.moved, stage: 3 }],
-    },
   ];
-  if (w.B !== 1) {
-    rows.push({
-      kind: "line",
-      cells: [
-        {
-          col: 2,
-          tex: `\\frac{${w.yTerm}}{${w.B}}`,
-          stage: 4,
-          crossed: 5,
-          divided: { coef: w.B === -1 ? "-" : `${w.B}`, v: "y", den: `${w.B}` },
-        },
-        { col: 3, tex: "=", stage: 4 },
-        { col: 4, tex: `\\frac{${w.moved}}{${w.B}}`, stage: 4 },
-      ],
-    });
-    rows.push({ kind: "answer", cells: [{ col: 2, tex: "y", stage: 5 }, { col: 3, tex: "=", stage: 5 }, { col: 4, tex: w.rest, stage: 6 }] });
+  if (w.B === 1) {
+    rows.push({ kind: "answer", cells: [{ col: 2, tex: w.yTerm, stage: 2 }, { col: 3, tex: "=", stage: 2 }, { col: 4, tex: w.moved, stage: 3 }] });
+    return rows;
   }
+  // -3y = 2x - 18, then divided in place: the same line becomes the top of
+  // each fraction, with -3 under each side (it isn't written again).
+  rows.push({
+    kind: "line",
+    cells: [
+      { col: 2, tex: w.yTerm, stage: 2, until: 4 },
+      {
+        col: 2,
+        tex: `\\frac{${w.yTerm}}{${w.B}}`,
+        stage: 4,
+        crossed: 5,
+        divided: { coef: w.B === -1 ? "-" : `${w.B}`, v: "y", den: `${w.B}` },
+      },
+      { col: 3, tex: "=", stage: 2 },
+      { col: 4, tex: w.moved, stage: 3, until: 4 },
+      { col: 4, tex: `\\frac{${w.moved}}{${w.B}}`, stage: 4 },
+    ],
+  });
+  rows.push({ kind: "answer", cells: [{ col: 2, tex: "y", stage: 5 }, { col: 3, tex: "=", stage: 5 }, { col: 4, tex: w.rest, stage: 6 }] });
   return rows;
 }
 

@@ -218,6 +218,9 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
     <div>
       <style>{`
         .ln-wrap { container-type: inline-size; }
+        /* fraction bars as thick as in the other skills' work (0.06em of
+           their bigger text comes to about 1.5px) */
+        .ln-wrap .ln-work .katex .frac-line { border-bottom-width: 1.5px !important; border-bottom-style: solid !important; }
         .ln-card.ln-has-work {
           grid-template-columns: minmax(0, 1fr) auto minmax(0, 28%);
           grid-template-areas: "graph work prob" "graph work act";
@@ -279,13 +282,15 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
               {/* x term | y term | = | right side: each piece under the one it goes with */}
               <div style={{ display: "grid", gridTemplateColumns: "auto auto auto auto", justifyContent: "start", columnGap: 0, rowGap: 10, alignItems: "center", fontSize: 18, whiteSpace: "nowrap" }}>
                 {work.flatMap((r, i) =>
-                  r.cells.map((c) => (
+                  r.cells.map((c, j) => (
+                    // (a cell replaced later shares its spot with the one that
+                    // replaces it, so the spot is the size of the bigger one)
                     <div
-                      key={`${i}-${c.col}`}
+                      key={`${i}-${j}`}
                       style={{
                         gridRow: i + 1,
                         gridColumn: c.col,
-                        visibility: c.stage <= stage ? "visible" : "hidden",
+                        visibility: c.stage <= stage && (c.until === undefined || stage < c.until) ? "visible" : "hidden",
                         textAlign: c.col === 4 ? "left" : c.col === 3 ? "center" : "right",
                         padding: c.col === 3 ? "0 8px" : c.col === 2 ? "0 0 0 4px" : 0,
                         color: "var(--ink)",
