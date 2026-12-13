@@ -15,6 +15,8 @@ import type { SolverInstance } from "@/lib/skills/types";
 import GraphingActivity from "@/components/graph/GraphingActivity";
 import { type GraphProblem, domainProblem, makeGraphingProblem, withLetters } from "@/lib/graph/graphingPoints";
 import DomainMenu, { type DomainChoice } from "@/components/graph/DomainMenu";
+import MathCell from "@/components/graph/MathCell";
+import { numTex } from "@/lib/graph/scale";
 import { parseNumber, parsePointList, pointsProblem } from "@/lib/input/parsePoints";
 
 // "Solve your own problem": a student types (or, later, photographs) any
@@ -75,54 +77,6 @@ const emptyRows = (): Row[] => [{ x: "", y: "" }, { x: "", y: "" }, { x: "", y: 
 const GRAPH_SKILL = { name: "Graphing points", href: "/solve/graphing-points" };
 // a number the way it's typed in the math field or the table
 const typed = (v: number) => String(+v.toFixed(4));
-
-// A typed table number as math: -3 -> −3, 1/2 -> a fraction, 1.5 stays.
-// null when it isn't a number yet (it's shown as typed).
-function cellTex(raw: string): string | null {
-  // a mixed number: "1 1/2"
-  const mixed = raw.replace(/[−–]/g, "-").match(/^\s*([+-]?)\s*(\d+)\s+(\d+)\s*\/\s*(\d+)\s*$/);
-  if (mixed) return `${mixed[1] === "-" ? "-" : ""}${mixed[2]}\\dfrac{${mixed[3]}}{${mixed[4]}}`;
-  const t = raw.replace(/\s/g, "").replace(/[−–]/g, "-");
-  const m = t.match(/^([+-]?)(\d+(?:\.\d*)?|\.\d+)(?:\/(\d+(?:\.\d*)?))?$/);
-  if (!m) return null;
-  const sign = m[1] === "-" ? "-" : "";
-  return m[3] ? `${sign}\\dfrac{${m[2]}}{${m[3]}}` : `${sign}${m[2]}`;
-}
-
-// One box of the table: the number is shown as math, and turns back into
-// the typed text while it's being edited.
-function NumberCell(props: { value: string; label: string; onChange: (v: string) => void; onEnter: () => void }) {
-  const [editing, setEditing] = useState(false);
-  const tex = cellTex(props.value);
-  const showMath = !editing && tex !== null;
-  return (
-    <div style={{ position: "relative", width: 90 }}>
-      {/* the math, in the flow so a fraction makes its row taller; hidden
-          (but still holding the height) while the box is being edited */}
-      <span
-        aria-hidden="true"
-        style={{
-          display: "flex", alignItems: "center", justifyContent: "center", minHeight: 40, padding: "6px 4px",
-          pointerEvents: "none", fontSize: 15, color: "var(--ink)", visibility: showMath ? "visible" : "hidden",
-        }}
-      >
-        {tex !== null ? <InlineMath math={tex} /> : null}
-      </span>
-      <input
-        value={props.value}
-        aria-label={props.label}
-        onFocus={() => setEditing(true)}
-        onBlur={() => setEditing(false)}
-        onChange={(e) => props.onChange(e.target.value)}
-        onKeyDown={(e) => e.key === "Enter" && props.onEnter()}
-        style={{
-          position: "absolute", inset: 0, width: "100%", height: "100%", border: "none", padding: "6px 10px", fontSize: 15, textAlign: "center",
-          background: "transparent", color: showMath ? "transparent" : "var(--ink)", caretColor: "var(--ink)",
-        }}
-      />
-    </div>
-  );
-}
 
 interface Solved {
   id: number; // bumps on every solve, so StepSolver remounts fresh
@@ -227,7 +181,7 @@ export default function YourProblemPage() {
   }
   function openTable(kind: TableKind, example?: GraphProblem) {
     setTable(kind);
-    setRows(example ? example.points.map((q) => ({ x: typed(q.x), y: typed(q.y) })) : emptyRows());
+    setRows(example ? example.points.map((q) => ({ x: numTex(q.x, example.style), y: numTex(q.y, example.style) })) : emptyRows());
     setLetters(example?.vars ?? { x: "x", y: "y" });
     setTableError(null);
   }
@@ -475,7 +429,7 @@ export default function YourProblemPage() {
                     <tr key={i}>
                       {(["x", "y"] as const).map((c) => (
                         <td key={c} style={{ border: "1px solid var(--line)", padding: 0 }}>
-                          <NumberCell
+                          <MathCell
                             value={r[c]}
                             label={`Row ${i + 1}, ${table === "io" ? (c === "x" ? "input" : "output") : c}`}
                             onChange={(v) => {
@@ -503,12 +457,13 @@ export default function YourProblemPage() {
                 </tbody>
               </table>
               {/* how to type a fraction or a mixed number in a box */}
-              <div style={{ fontSize: 13, color: "var(--ink-soft)", marginTop: 8 }}>
-                Use <code style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 4, padding: "0 4px" }}>/</code> for a
-                fraction: type <code style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 4, padding: "0 4px" }}>1/2</code>{" "}
-                for <InlineMath math="\tfrac{1}{2}" />. For a mixed number, put a space before the fraction: type{" "}
-                <code style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 4, padding: "0 4px" }}>-6 1/2</code> for{" "}
-                <InlineMath math="-6\tfrac{1}{2}" />.
+              <div style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.6, marginTop: 10 }}>
+                <p style={{ margin: "0 0 4px" }}>
+                  Use <Key>/</Key> for a fraction. Example: for <MathBit latex={"\\dfrac{1}{2}"} />, type <Key>1/2</Key>
+                </p>
+                <p style={{ margin: 0 }}>
+                  For a mixed number, put a space before the fraction. Example: for <MathBit latex={"-6\\dfrac{1}{2}"} />, type <Key>-6 1/2</Key>
+                </p>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 10, flexWrap: "wrap" }}>
                 {rows.length < 20 && (

@@ -18,6 +18,8 @@ describe("typed points", () => {
     expect(parseNumber("−1 1/4")).toBe(-1.25);
     expect(parseNumber("1\\frac{1}{2}")).toBe(1.5);
     expect(parseNumber("-1\\frac{1}{2}")).toBe(-1.5);
+    expect(parseNumber("-6\\,\\frac12")).toBe(-6.5);
+    expect(parseNumber("\\frac34")).toBe(0.75);
     expect(parseNumber("x")).toBeNull();
     expect(parseNumber("")).toBeNull();
   });

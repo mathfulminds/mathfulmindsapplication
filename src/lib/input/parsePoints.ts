@@ -16,7 +16,9 @@ const tidy = (raw: string) =>
   raw
     .replace(/\\(left|right|mleft|mright|displaystyle)/g, "")
     .replace(/\\[,;: !]|\s/g, "")
-    .replace(/[−–]/g, "-");
+    .replace(/[−–]/g, "-")
+    // the math box writes 1/2 as \frac12
+    .replace(/\\([dt]?)frac(\d)(\d)/g, "\\$1frac{$2}{$3}");
 
 // How a number was written: whole, decimal, fraction (1/2) or mixed (1 1/2).
 export function numberForm(raw: string): "whole" | "decimal" | "fraction" | "mixed" {
