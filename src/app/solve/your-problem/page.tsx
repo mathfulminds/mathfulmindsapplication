@@ -96,7 +96,18 @@ function NumberCell(props: { value: string; label: string; onChange: (v: string)
   const tex = cellTex(props.value);
   const showMath = !editing && tex !== null;
   return (
-    <div style={{ position: "relative", width: 90, minHeight: 40 }}>
+    <div style={{ position: "relative", width: 90 }}>
+      {/* the math, in the flow so a fraction makes its row taller; hidden
+          (but still holding the height) while the box is being edited */}
+      <span
+        aria-hidden="true"
+        style={{
+          display: "flex", alignItems: "center", justifyContent: "center", minHeight: 40, padding: "6px 4px",
+          pointerEvents: "none", fontSize: 15, color: "var(--ink)", visibility: showMath ? "visible" : "hidden",
+        }}
+      >
+        {tex !== null ? <InlineMath math={tex} /> : null}
+      </span>
       <input
         value={props.value}
         aria-label={props.label}
@@ -105,18 +116,10 @@ function NumberCell(props: { value: string; label: string; onChange: (v: string)
         onChange={(e) => props.onChange(e.target.value)}
         onKeyDown={(e) => e.key === "Enter" && props.onEnter()}
         style={{
-          width: "100%", height: "100%", minHeight: 40, border: "none", padding: "6px 10px", fontSize: 15, textAlign: "center",
+          position: "absolute", inset: 0, width: "100%", height: "100%", border: "none", padding: "6px 10px", fontSize: 15, textAlign: "center",
           background: "transparent", color: showMath ? "transparent" : "var(--ink)", caretColor: "var(--ink)",
         }}
       />
-      {showMath && (
-        <span
-          aria-hidden="true"
-          style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none", fontSize: 15, color: "var(--ink)" }}
-        >
-          <InlineMath math={tex} />
-        </span>
-      )}
     </div>
   );
 }
@@ -173,7 +176,7 @@ export default function YourProblemPage() {
       const x = parseNumber(r.x);
       const y = parseNumber(r.y);
       if (x === null || y === null) {
-        setTableError(`Row ${n} needs a number in both boxes, like 3, −2, 1.5 or 1/2.`);
+        setTableError(`Row ${n} needs a number in both boxes, like 3, −2, 1.5, 1/2 or 1 1/2.`);
         setGraphed(null);
         return;
       }
@@ -499,6 +502,14 @@ export default function YourProblemPage() {
                   ))}
                 </tbody>
               </table>
+              {/* how to type a fraction or a mixed number in a box */}
+              <div style={{ fontSize: 13, color: "var(--ink-soft)", marginTop: 8 }}>
+                Use <code style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 4, padding: "0 4px" }}>/</code> for a
+                fraction: type <code style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 4, padding: "0 4px" }}>1/2</code>{" "}
+                for <InlineMath math="\tfrac{1}{2}" />. For a mixed number, put a space before the fraction: type{" "}
+                <code style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 4, padding: "0 4px" }}>-6 1/2</code> for{" "}
+                <InlineMath math="-6\tfrac{1}{2}" />.
+              </div>
               <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 10, flexWrap: "wrap" }}>
                 {rows.length < 20 && (
                   <button

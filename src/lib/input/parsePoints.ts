@@ -100,7 +100,7 @@ export function pointsProblem(points: Pt[], kind: "list" | "table" | "io", raws:
     return {
       ok: false,
       error:
-        "These points can't all fit on one graph here. Each axis counts by 1, 2, 5, 10, 25 and so on (or by halves or quarters) with up to 20 boxes, and every point has to sit on a grid corner.",
+        "These points can't all fit on one graph here. Each axis counts by 1, 2, 5, 10, 25 and so on (or by halves or quarters) with up to 40 boxes, and every point has to sit on a grid corner.",
     };
   }
   const prompt = kind === "list" ? "Plot these points:" : kind === "table" ? "Plot the points from the table:" : "Plot each input and output as a point (input, output):";
@@ -119,21 +119,31 @@ export function pointsProblem(points: Pt[], kind: "list" | "table" | "io", raws:
 }
 
 // The same grids as the practice problems when the points allow it (-10 to
-// 10 by 1s, -5 to 5 by halves, -2.5 to 2.5 by quarters); otherwise each
-// axis is scaled to its own numbers, only the first quadrant when nothing is
-// negative.
+// 10 by 1s, -5 to 5 by halves, -2.5 to 2.5 by quarters), then the bigger
+// ones (-10 to 10 by halves, -5 to 5 by quarters); otherwise each axis is
+// scaled to its own numbers, only the first quadrant when nothing is
+// negative, with up to 40 boxes.
+const TYPED_MAX_VALUES = 41;
+const GRIDS: { step: number; reach: number; labelStep: number }[] = [
+  { step: 1, reach: 10, labelStep: 2 },
+  { step: 0.5, reach: 5, labelStep: 1 },
+  { step: 0.25, reach: 2.5, labelStep: 1 },
+  { step: 0.5, reach: 10, labelStep: 2 },
+  { step: 0.25, reach: 5, labelStep: 1 },
+];
 function axesFor(points: Pt[]): { xAxis: Axis; yAxis: Axis } | null {
   const xs = points.map((p) => p.x);
   const ys = points.map((p) => p.y);
   const all = [...xs, ...ys];
-  for (const step of [1, 0.5, 0.25]) {
-    if (all.every((v) => Number.isInteger(v / step) && Math.abs(v) <= 9 * step)) {
-      const a: Axis = { min: -10 * step, max: 10 * step, step, labelStep: step === 1 ? 2 : 1 };
+  for (const g of GRIDS) {
+    // one box of room past the farthest point
+    if (all.every((v) => Number.isInteger(v / g.step) && Math.abs(v) <= g.reach - g.step)) {
+      const a: Axis = { min: -g.reach, max: g.reach, step: g.step, labelStep: g.labelStep };
       return { xAxis: a, yAxis: { ...a } };
     }
   }
   const firstQuadrant = all.every((v) => v >= 0);
-  const xAxis = fitAxis(xs, { firstQuadrant });
-  const yAxis = fitAxis(ys, { firstQuadrant });
+  const xAxis = fitAxis(xs, { firstQuadrant, maxValues: TYPED_MAX_VALUES });
+  const yAxis = fitAxis(ys, { firstQuadrant, maxValues: TYPED_MAX_VALUES });
   return xAxis && yAxis ? { xAxis, yAxis } : null;
 }

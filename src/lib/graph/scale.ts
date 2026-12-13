@@ -48,15 +48,16 @@ export function labelStepFor(min: number, max: number, step: number, maxLabels =
 }
 
 // null when the points can't share one grid of at most 21 lines.
-export function fitAxis(values: number[], opts: { firstQuadrant?: boolean; title?: string } = {}): Axis | null {
+export function fitAxis(values: number[], opts: { firstQuadrant?: boolean; title?: string; maxValues?: number } = {}): Axis | null {
   const firstQuadrant = !!opts.firstQuadrant;
+  const maxValues = opts.maxValues ?? MAX_VALUES;
   if (firstQuadrant && values.some((v) => v < 0)) return null;
   const steps = FRIENDLY.filter((s) => values.every((v) => isMultiple(v, s)));
   if (!steps.length) return null;
   // the coarsest step the points allow (25s for 75 and 150), made finer
   // while the grid would look bare - but never halves for whole numbers
   let best = steps[steps.length - 1];
-  if (count(span(values, best, firstQuadrant), best) > MAX_VALUES) return null;
+  if (count(span(values, best, firstQuadrant), best) > maxValues) return null;
   for (let i = steps.length - 2; i >= 0; i--) {
     const s = steps[i];
     if (count(span(values, best, firstQuadrant), best) >= 6) break;
