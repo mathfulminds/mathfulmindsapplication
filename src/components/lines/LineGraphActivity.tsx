@@ -6,6 +6,7 @@
 // step like the other skills. Give it a new key for each problem.
 
 import { type ReactNode, useId, useMemo, useState } from "react";
+import katex from "katex";
 import "katex/dist/katex.min.css";
 import { InlineMath } from "react-katex";
 import PointGraph from "@/components/graph/PointGraph";
@@ -43,6 +44,16 @@ function Mixed({ text }: { text: string }) {
 
 const btn = { padding: "10px 16px", borderRadius: 10, fontSize: 14, cursor: "pointer" };
 const goldBox = { border: "1px solid var(--gold)", background: "#fdf6e3", borderRadius: 10, padding: "10px 12px", fontSize: 14, lineHeight: 1.55 };
+// Math in the work, drawn by one renderer so every fraction bar sits at
+// the same height. \htmlClass marks a number to cross out (see .ln-x).
+function WorkMath({ math }: { math: string }) {
+  const html = useMemo(
+    () => katex.renderToString(math.replace(/\\frac/g, "\\dfrac"), { throwOnError: false, strict: false, trust: (c) => c.command === "\\htmlClass" }),
+    [math]
+  );
+  return <span dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
 // Two red lines crossing over something that canceled, as in the other skills.
 function XMark({ on, children }: { on: boolean; children: ReactNode }) {
   const bar = (deg: number) => (
@@ -221,6 +232,13 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
         /* fraction bars as thick as in the other skills' work (0.06em of
            their bigger text comes to about 1.5px) */
         .ln-wrap .ln-work .katex .frac-line { border-bottom-width: 1.5px !important; border-bottom-style: solid !important; }
+        /* a number crossed out inside a fraction: the same two red lines as XMark */
+        .ln-wrap .ln-x { position: relative; display: inline-block; }
+        .ln-wrap .ln-x::before, .ln-wrap .ln-x::after {
+          content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 2.5px; background: var(--coral);
+        }
+        .ln-wrap .ln-x::before { transform: translateY(-50%) rotate(-20deg); }
+        .ln-wrap .ln-x::after { transform: translateY(-50%) rotate(20deg); }
         /* the top of a fraction before it's divided: bar and bottom not shown yet */
         .ln-wrap .ln-numonly .katex .frac-line { border-bottom-color: transparent !important; }
         .ln-card.ln-has-work {
@@ -300,24 +318,15 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
                     >
                       {c.divided ? (
                         // y's coefficient over itself, each one crossed out once they cancel
-                        <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", verticalAlign: "middle" }}>
-                          <span>
-                            <XMark on={!!c.crossed && c.crossed <= stage}>
-                              <InlineMath math={c.divided.coef} />
-                            </XMark>
-                            <InlineMath math={c.divided.v} />
-                          </span>
-                          <span style={{ alignSelf: "stretch", borderTop: `1.5px solid ${c.numOnly ? "transparent" : "currentColor"}`, margin: "2px 0" }} />
-                          <span style={{ visibility: c.numOnly ? "hidden" : undefined }}>
-                            <XMark on={!!c.crossed && c.crossed <= stage}>
-                              <InlineMath math={c.divided.den} />
-                            </XMark>
-                          </span>
-                        </span>
+                        <WorkMath
+                          math={((x: string) => `\\frac{\\htmlClass{${x}}{${c.divided.coef}}${c.divided.v}}{\\htmlClass{${x}}{${c.divided.den}}}`)(
+                            c.crossed && c.crossed <= stage ? "ln-x" : "ln-nox"
+                          )}
+                        />
                       ) : (
                         <span className={c.numOnly ? "ln-numonly" : undefined}>
                           <XMark on={!!c.crossed && c.crossed <= stage}>
-                            <InlineMath math={c.tex.replace(/\\frac/g, "\\dfrac")} />
+                            <WorkMath math={c.tex} />
                           </XMark>
                         </span>
                       )}

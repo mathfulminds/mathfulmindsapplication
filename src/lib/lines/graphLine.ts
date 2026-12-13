@@ -119,7 +119,7 @@ export function solveWork(prob: Solving): WorkRow[] {
   rows.push({
     kind: "line",
     cells: [
-      { col: 2, tex: w.yTerm, stage: 2, until: 4, numOnly: true, divided: { coef: w.B === -1 ? "-" : `${w.B}`, v: "y", den: `${w.B}` } },
+      { col: 2, tex: `\\frac{${w.yTerm}}{\\phantom{${w.B}}}`, stage: 2, until: 4, numOnly: true },
       {
         col: 2,
         tex: `\\frac{${w.yTerm}}{${w.B}}`,
