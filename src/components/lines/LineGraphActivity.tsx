@@ -221,6 +221,8 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
         /* fraction bars as thick as in the other skills' work (0.06em of
            their bigger text comes to about 1.5px) */
         .ln-wrap .ln-work .katex .frac-line { border-bottom-width: 1.5px !important; border-bottom-style: solid !important; }
+        /* the top of a fraction before it's divided: bar and bottom not shown yet */
+        .ln-wrap .ln-numonly .katex .frac-line { border-bottom-color: transparent !important; }
         .ln-card.ln-has-work {
           grid-template-columns: minmax(0, 1fr) auto minmax(0, 28%);
           grid-template-areas: "graph work prob" "graph work act";
@@ -305,15 +307,19 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
                             </XMark>
                             <InlineMath math={c.divided.v} />
                           </span>
-                          <span style={{ alignSelf: "stretch", borderTop: "1.5px solid currentColor", margin: "2px 0" }} />
-                          <XMark on={!!c.crossed && c.crossed <= stage}>
-                            <InlineMath math={c.divided.den} />
-                          </XMark>
+                          <span style={{ alignSelf: "stretch", borderTop: `1.5px solid ${c.numOnly ? "transparent" : "currentColor"}`, margin: "2px 0" }} />
+                          <span style={{ visibility: c.numOnly ? "hidden" : undefined }}>
+                            <XMark on={!!c.crossed && c.crossed <= stage}>
+                              <InlineMath math={c.divided.den} />
+                            </XMark>
+                          </span>
                         </span>
                       ) : (
-                        <XMark on={!!c.crossed && c.crossed <= stage}>
-                          <InlineMath math={c.tex.replace(/\\frac/g, "\\dfrac")} />
-                        </XMark>
+                        <span className={c.numOnly ? "ln-numonly" : undefined}>
+                          <XMark on={!!c.crossed && c.crossed <= stage}>
+                            <InlineMath math={c.tex.replace(/\\frac/g, "\\dfrac")} />
+                          </XMark>
+                        </span>
                       )}
                     </div>
                   ))

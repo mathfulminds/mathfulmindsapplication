@@ -58,11 +58,14 @@ export const standardTex = ({ A, B, C }: Standard) => `${term(A, "x")} ${nextTer
 // crossed: the stage at which it's crossed out in red (it canceled).
 // divided: y's coefficient over itself, written so each one can be crossed out.
 // until: the stage at which it's replaced by another cell in the same spot.
+// numOnly: written as the top of a fraction whose bar and bottom don't show
+// yet, so it sits exactly where it stays once it's divided.
 export type WorkCell = {
   col: 1 | 2 | 3 | 4;
   tex: string;
   stage: number;
   until?: number;
+  numOnly?: boolean;
   crossed?: number;
   divided?: { coef: string; v: string; den: string };
 };
@@ -116,7 +119,7 @@ export function solveWork(prob: Solving): WorkRow[] {
   rows.push({
     kind: "line",
     cells: [
-      { col: 2, tex: w.yTerm, stage: 2, until: 4 },
+      { col: 2, tex: w.yTerm, stage: 2, until: 4, numOnly: true, divided: { coef: w.B === -1 ? "-" : `${w.B}`, v: "y", den: `${w.B}` } },
       {
         col: 2,
         tex: `\\frac{${w.yTerm}}{${w.B}}`,
@@ -124,8 +127,9 @@ export function solveWork(prob: Solving): WorkRow[] {
         crossed: 5,
         divided: { coef: w.B === -1 ? "-" : `${w.B}`, v: "y", den: `${w.B}` },
       },
-      { col: 3, tex: "=", stage: 2 },
-      { col: 4, tex: w.moved, stage: 3, until: 4 },
+      { col: 3, tex: "\\frac{=}{\\phantom{=}}", stage: 2, until: 4, numOnly: true },
+      { col: 3, tex: "=", stage: 4 },
+      { col: 4, tex: `\\frac{${w.moved}}{\\phantom{${w.B}}}`, stage: 3, until: 4, numOnly: true },
       { col: 4, tex: `\\frac{${w.moved}}{${w.B}}`, stage: 4 },
     ],
   });
