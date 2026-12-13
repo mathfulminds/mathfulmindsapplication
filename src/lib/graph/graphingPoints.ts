@@ -83,7 +83,7 @@ function andList(items: string[]) {
 function coordinatePoints(differentInputs = false): Pt[] {
   const r = Math.random();
   const unit = r < 0.7 ? 1 : r < 0.88 ? 0.5 : 0.25;
-  const reach = unit === 1 ? 9 : unit === 0.5 ? 9 : 9; // in steps of unit: 9, 4.5, 2.25
+  const reach = unit === 0.25 ? 19 : 9; // in steps of unit: 9, 4.5, 4.75
   const n = 3 + rnd(3);
   for (;;) {
     const pts: Pt[] = [];
@@ -105,13 +105,13 @@ function coordinatePoints(differentInputs = false): Pt[] {
   }
 }
 
-// A plain coordinate plane is always the same size, ten steps each way:
-// -10 to 10 by 1s, -5 to 5 by halves, -2.5 to 2.5 by quarters. The boxes
-// are square and every whole number has a line.
+// A plain coordinate plane: -10 to 10 by 1s, -5 to 5 by halves, -5 to 5 by
+// quarters. The boxes are square and every whole number has a line.
 function plainAxes(pts: Pt[]): { xAxis: Axis; yAxis: Axis } {
   const all = [...pts.map((p) => p.x), ...pts.map((p) => p.y)];
   const step = all.every(Number.isInteger) ? 1 : all.every((v) => Number.isInteger(v * 2)) ? 0.5 : 0.25;
-  const a: Axis = { min: -10 * step, max: 10 * step, step, labelStep: step === 1 ? 2 : 1 };
+  const reach = step === 1 ? 10 : 5;
+  const a: Axis = { min: -reach, max: reach, step, labelStep: 1 };
   return { xAxis: a, yAxis: { ...a } };
 }
 

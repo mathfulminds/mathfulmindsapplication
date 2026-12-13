@@ -10,7 +10,7 @@
 //   up, so it can be placed somewhere else.
 // Points only ever sit on grid corners. Every line is faint except the axes.
 
-import { useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useId, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import "katex/dist/katex.min.css";
 import { type Axis, gridValues, labelStepFor, numText } from "@/lib/graph/scale";
 
@@ -20,12 +20,13 @@ const NUM_FONT = "KaTeX_Main, Times New Roman, serif";
 
 // How wide a bit of bold label text is, measured in the real font.
 let measurer: CanvasRenderingContext2D | null = null;
-function textWidth(t: string, size: number): number {
+function textWidthAt(t: string, size: number, weight: number): number {
   if (typeof document !== "undefined" && !measurer) measurer = document.createElement("canvas").getContext("2d");
   if (!measurer) return t.length * size * 0.56;
-  measurer.font = `700 ${size}px ${NUM_FONT}`;
+  measurer.font = `${weight} ${size}px ${NUM_FONT}`;
   return measurer.measureText(t).width;
 }
+const textWidth = (t: string, size: number) => textWidthAt(t, size, 700);
 const VAR_FONT = "KaTeX_Math, Times New Roman, serif";
 
 export type PointStatus = "placed" | "right" | "wrong";
@@ -50,7 +51,16 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
   const wrapRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [hover, setHover] = useState<{ x: number; y: number } | null>(null);
-  const [drag, setDrag] = useState<{ pointerId: number; from: number | null; at: { x: number; y: number }; moved: boolean } | null>(null);
+  const [drag, setDrag] = useState<{
+    pointerId: number;
+    from: number | null;
+    at: { x: number; y: number };
+    moved: boolean;
+    touch: boolean; // a finger, not a mouse
+    fx: number; // where the finger is, in SVG units
+    fy: number;
+  } | null>(null);
+  const plotId = "gp" + useId().replace(/[^a-zA-Z0-9]/g, "");
 
   useLayoutEffect(() => {
     const el = wrapRef.current;
@@ -66,7 +76,6 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
   const ML = (narrow ? 34 : 44) + (yAxis.title ? 26 : 0);
   const MR = 34;
   const MT = 26;
-  const MB = (narrow ? 28 : 34) + (xAxis.title ? 28 : 0);
   // The graph fits in the window. A plain coordinate plane (the same step
   // both ways) keeps its squares square; a story graph fills the width.
   const [viewH, setViewH] = useState(800);
@@ -93,6 +102,27 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
   const cellSq = Math.min(maxPw / Math.max(1, nx), maxPh / Math.max(1, ny));
   const pw = square ? cellSq * nx : maxPw;
   const ph = Math.round(square ? cellSq * ny : Math.min(Math.max(maxPw * 0.85, 220), maxPh));
+  // A plain coordinate plane numbers every whole number. When they can't all
+  // fit side by side (on a phone), they get smaller, and then only every
+  // other one is numbered.
+  const plainX = !xAxis.title;
+  const plainY = !yAxis.title;
+  const font = narrow ? 13 : 15;
+  const xEvery1 = plainX ? Math.max(1, xAxis.step) : 0;
+  const yGap1 = plainY ? (Math.max(1, yAxis.step) / (ex.y1 - ex.y0)) * ph : 0;
+  const tooTight = (every: number) => {
+    const gap = (every / (ex.x1 - ex.x0)) * pw;
+    const w = Math.max(textWidthAt(formatNumber(xAxis.min), 11, 400), textWidthAt(formatNumber(xAxis.max), 11, 400));
+    return w + 3 > gap;
+  };
+  const xEvery = xEvery1 && (tooTight(xEvery1) || (yGap1 && yGap1 < 13)) ? 2 * xEvery1 : xEvery1;
+  const xGap = xEvery ? (xEvery / (ex.x1 - ex.x0)) * pw : 0; // room for each number
+  const widest = xEvery ? Math.max(textWidthAt(formatNumber(xAxis.min), font + 1, 400), textWidthAt(formatNumber(xAxis.max), font + 1, 400)) : 0;
+  // One size for the numbers on both axes, as big as fits.
+  const f0 = font + 1;
+  const yRoom = plainY ? ((xEvery || Math.max(1, yAxis.step)) / (ex.y1 - ex.y0)) * ph - 2 : f0;
+  const xFont = Math.max(11, Math.min(f0, xEvery ? Math.floor((f0 * (xGap - 3)) / widest) : f0, Math.floor(yRoom)));
+  const MB = (narrow ? 28 : 34) + (xAxis.title ? 28 : 0);
   const H = MT + ph + MB;
   const W = ML + pw + MR;
   const sx = (x: number) => ML + ((x - ex.x0) / (ex.x1 - ex.x0)) * pw;
@@ -102,12 +132,16 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
   const gridXs = gridValues({ ...xAxis, min: ex.x0, max: ex.x1 }); // every line drawn
   const gridYs = gridValues({ ...yAxis, min: ex.y0, max: ex.y1 });
   // labels only as close together as they can be read
-  let xLabelStep = labelStepFor(xAxis.min, xAxis.max, xAxis.step, Math.max(2, Math.floor(pw / (narrow ? 30 : 38)) + 1));
-  let yLabelStep = labelStepFor(yAxis.min, yAxis.max, yAxis.step, Math.max(2, Math.floor(ph / 24) + 1));
-  if (square) xLabelStep = yLabelStep = Math.max(xLabelStep, yLabelStep); // both axes count the same way
+  let xLabelStep = xEvery || labelStepFor(xAxis.min, xAxis.max, xAxis.step, Math.max(2, Math.floor(pw / (narrow ? 30 : 38)) + 1));
+  let yLabelStep = plainY ? xEvery || Math.max(1, yAxis.step) : labelStepFor(yAxis.min, yAxis.max, yAxis.step, Math.max(2, Math.floor(ph / 24) + 1));
+  if (square && !(plainX && plainY)) xLabelStep = yLabelStep = Math.max(xLabelStep, yLabelStep); // both axes count the same way
   const labeled = (v: number, s: number) => Math.abs(v / s - Math.round(v / s)) < 1e-9;
   const ox = sx(Math.min(Math.max(0, xAxis.min), xAxis.max)); // where the y-axis is drawn
   const oy = sy(Math.min(Math.max(0, yAxis.min), yAxis.max)); // where the x-axis is drawn
+  // The 0 at the corner, only with clear room between it and the -1s
+  const zeroW = textWidthAt("0", xFont, 400);
+  const zeroFits =
+    xAxis.min >= 0 || sx(-xLabelStep) + textWidthAt(formatNumber(-xLabelStep), xFont, 400) / 2 + xFont * 0.6 < ox - 6 - zeroW;
 
   // --- pointer -> nearest grid corner
   function corner(e: ReactPointerEvent<SVGSVGElement>, clampToGrid: boolean) {
@@ -139,13 +173,14 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* keep going without capture */ }
     e.preventDefault();
     setHover(null);
-    setDrag({ pointerId: e.pointerId, from: near < 0 ? null : near, at: near < 0 ? { x: c.x, y: c.y } : points[near], moved: false });
+    setDrag({ pointerId: e.pointerId, from: near < 0 ? null : near, at: near < 0 ? { x: c.x, y: c.y } : points[near], moved: false, touch: e.pointerType !== "mouse", fx: c.px, fy: c.py });
   }
   function onPointerMove(e: ReactPointerEvent<SVGSVGElement>) {
     if (disabled) return;
     if (drag && drag.pointerId === e.pointerId) {
       const c = corner(e, true)!;
-      if (!same(c, drag.at)) setDrag({ ...drag, at: { x: c.x, y: c.y }, moved: true });
+      if (!same(c, drag.at)) setDrag({ ...drag, at: { x: c.x, y: c.y }, moved: true, fx: c.px, fy: c.py });
+      else if (drag.touch) setDrag({ ...drag, fx: c.px, fy: c.py });
       return;
     }
     if (e.pointerType !== "mouse") return;
@@ -168,6 +203,23 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
   }
 
   const full = points.length >= maxPoints;
+  // the magnifier: a circle above the finger (below it near the top),
+  // showing the boxes around the corner three or more times bigger
+  const LOUPE_R = 46;
+  const boxPx = Math.min(pw / Math.max(1, nx), ph / Math.max(1, ny));
+  const loupe =
+    drag && drag.touch && boxPx < 22
+      ? (() => {
+          const zoom = Math.max(2, 26 / boxPx); // boxes about 26 across in the magnifier
+          const above = drag.fy - 60 - 2 * LOUPE_R > 0;
+          const cx = Math.min(Math.max(drag.fx, LOUPE_R + 2), W - LOUPE_R - 2);
+          const cy = above ? drag.fy - 60 - LOUPE_R : drag.fy + 60 + LOUPE_R;
+          return { cx, cy, zoom, px: sx(drag.at.x), py: sy(drag.at.y) };
+        })()
+      : null;
+  // a spot on the graph, in the magnifier
+  const LX = (x: number) => (loupe ? loupe.cx + loupe.zoom * (x - loupe.px) : 0);
+  const LY = (y: number) => (loupe ? loupe.cy + loupe.zoom * (y - loupe.py) : 0);
   const hoverOnPoint = hover && points.some((p) => same(p, hover));
   const preview = drag ? drag.at : hover && !full && !hoverOnPoint ? hover : null;
   const arrow = (x: number, y: number, dir: "r" | "l" | "u" | "d") => {
@@ -175,7 +227,6 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
     const pts = { r: [[x, y], [x - s * 1.6, y - s], [x - s * 1.6, y + s]], l: [[x, y], [x + s * 1.6, y - s], [x + s * 1.6, y + s]], u: [[x, y], [x - s, y + s * 1.6], [x + s, y + s * 1.6]], d: [[x, y], [x - s, y - s * 1.6], [x + s, y - s * 1.6]] }[dir];
     return <polygon points={pts.map((p) => p.join(",")).join(" ")} fill="var(--ink)" />;
   };
-  const font = narrow ? 13 : 15;
   // Dots are 7 across the middle, smaller when the boxes are small (on a
   // phone) so two points side by side never touch.
   const box = Math.min(pw / Math.max(1, nx), ph / Math.max(1, ny));
@@ -192,17 +243,16 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
   const dots: (Box & { of: PlacedPoint | null })[] = visible.map((p) => ({ of: p, l: sx(p.x) - D, t: sy(p.y) - D, r: sx(p.x) + D, b: sy(p.y) + D }));
   if (drag) dots.push({ of: null, l: sx(drag.at.x) - D - 1, t: sy(drag.at.y) - D - 1, r: sx(drag.at.x) + D + 1, b: sy(drag.at.y) + D + 1 });
   // the axis numbers and the axes themselves are in the way too
-  const numW = (t: string) => t.length * (font + 1) * 0.55 + 4;
   const numbers: Box[] = [
     ...xs.filter((x) => labeled(x, xLabelStep) && x !== 0).map((x) => {
-      const w = numW(formatNumber(x));
-      return { l: sx(x) - w / 2, t: oy + 4, r: sx(x) + w / 2, b: oy + font + 10 };
+      const w = textWidthAt(formatNumber(x), xFont, 400) + 4;
+      return { l: sx(x) - w / 2, t: oy + 4, r: sx(x) + w / 2, b: oy + xFont + 8 };
     }),
     ...ys.filter((y) => labeled(y, yLabelStep) && y !== 0).map((y) => {
-      const w = numW(formatNumber(y));
-      return { l: ox - 8 - w, t: sy(y) - font * 0.65, r: ox - 6, b: sy(y) + font * 0.65 };
+      const w = textWidthAt(formatNumber(y), xFont, 400) + 4;
+      return { l: ox - 6 - w, t: sy(y) - xFont * 0.6, r: ox - 4, b: sy(y) + xFont * 0.6 };
     }),
-    { l: ox - 8 - numW("0"), t: oy + 4, r: ox - 6, b: oy + font + 10 },
+    { l: ox - 6 - textWidthAt("0", xFont, 400) - 4, t: oy + 4, r: ox - 4, b: oy + xFont + 8 },
   ];
   const axes: Box[] = [
     { l: ML - 10, t: oy - 1.5, r: ML + pw + 12, b: oy + 1.5 },
@@ -356,12 +406,12 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
           {/* numbers */}
           <g fontFamily={NUM_FONT} fontSize={font + 1} fill="var(--ink)" stroke="#fff" strokeWidth={4} paintOrder="stroke">
             {xs.filter((x) => labeled(x, xLabelStep) && x !== 0).map((x) => (
-              <text key={`lx${x}`} x={sx(x)} y={oy + font + 6} textAnchor="middle">{formatNumber(x)}</text>
+              <text key={`lx${x}`} x={sx(x)} y={oy + xFont + 2} fontSize={xFont} textAnchor="middle">{formatNumber(x)}</text>
             ))}
             {ys.filter((y) => labeled(y, yLabelStep) && y !== 0).map((y) => (
-              <text key={`ly${y}`} x={ox - 8} y={sy(y) + font * 0.35} textAnchor="end">{formatNumber(y)}</text>
+              <text key={`ly${y}`} x={ox - 6} y={sy(y) + xFont * 0.35} fontSize={xFont} textAnchor="end">{formatNumber(y)}</text>
             ))}
-            <text x={ox - 8} y={oy + font + 6} textAnchor="end">0</text>
+            {zeroFits && <text x={ox - 6} y={oy + xFont + 2} fontSize={xFont} textAnchor="end">0</text>}
           </g>
 
           {/* axis titles */}
@@ -413,8 +463,46 @@ export default function PointGraph({ xAxis, yAxis, points, onChange, maxPoints, 
             )
           )}
 
+
           {/* the grey preview */}
           {preview && <circle cx={sx(preview.x)} cy={sy(preview.y)} r={drag ? DOT + 2 : DOT} fill={PREVIEW} pointerEvents="none" />}
+
+          {/* A finger covers small boxes, so while it's down a magnifier
+              above it shows the corner the point will go on. */}
+          {loupe && (
+            <g pointerEvents="none">
+              <defs>
+                <clipPath id={`${plotId}-clip`}>
+                  <circle cx={loupe.cx} cy={loupe.cy} r={LOUPE_R} />
+                </clipPath>
+              </defs>
+              <circle cx={loupe.cx} cy={loupe.cy} r={LOUPE_R + 2} fill="#fff" stroke="var(--ink)" strokeWidth={2} />
+              <g clipPath={`url(#${plotId}-clip)`}>
+                {gridXs.map((x) => (
+                  <line key={`mx${x}`} x1={LX(sx(x))} x2={LX(sx(x))} y1={LY(MT)} y2={LY(MT + ph)} stroke="#c3c9d2" strokeWidth={1} />
+                ))}
+                {gridYs.map((y) => (
+                  <line key={`my${y}`} y1={LY(sy(y))} y2={LY(sy(y))} x1={LX(ML)} x2={LX(ML + pw)} stroke="#c3c9d2" strokeWidth={1} />
+                ))}
+                <line x1={LX(ML)} x2={LX(ML + pw)} y1={LY(oy)} y2={LY(oy)} stroke="var(--ink)" strokeWidth={2.5} />
+                <line x1={LX(ox)} x2={LX(ox)} y1={LY(MT)} y2={LY(MT + ph)} stroke="var(--ink)" strokeWidth={2.5} />
+                {points.map((q, i) =>
+                  drag?.from === i ? null : (
+                    <circle
+                      key={i}
+                      cx={LX(sx(q.x))}
+                      cy={LY(sy(q.y))}
+                      r={DOT}
+                      fill={COLOR[q.status]}
+                      stroke="#fff"
+                      strokeWidth={2}
+                    />
+                  )
+                )}
+              </g>
+              <circle cx={loupe.cx} cy={loupe.cy} r={DOT + 1} fill="rgba(82, 96, 122, 0.6)" stroke="#fff" strokeWidth={1.5} />
+            </g>
+          )}
         </svg>
       )}
     </div>

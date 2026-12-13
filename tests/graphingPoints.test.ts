@@ -19,10 +19,17 @@ describe("graphing points", () => {
     expect(new Set(problems.map((p) => p.kind)).size).toBe(4);
   });
 
+  it("puts quarters on a -5 to 5 grid", () => {
+    const quarters = problems.filter((p) => !p.story && p.xAxis.step === 0.25);
+    expect(quarters.length).toBeGreaterThan(0);
+    for (const p of quarters) expect([p.xAxis.min, p.xAxis.max, p.yAxis.min, p.yAxis.max]).toEqual([-5, 5, -5, 5]);
+  });
+
   it("puts every point on a grid corner, with room to spare", () => {
     for (const p of problems) {
       for (const a of [p.xAxis, p.yAxis]) {
-        expect(Math.round((a.max - a.min) / a.step) + 1).toBeLessThanOrEqual(MAX_VALUES);
+        // quarters go on a -5 to 5 grid (41 lines); everything else fits in MAX_VALUES
+        expect(Math.round((a.max - a.min) / a.step) + 1).toBeLessThanOrEqual(a.step === 0.25 ? 41 : MAX_VALUES);
         expect(a.min).toBeLessThanOrEqual(0);
         expect(a.max).toBeGreaterThanOrEqual(0);
       }

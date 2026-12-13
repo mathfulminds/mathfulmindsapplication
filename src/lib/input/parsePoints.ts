@@ -132,10 +132,9 @@ export function pointsProblem(points: Pt[], kind: "list" | "table" | "io", raws:
 // negative, with up to 40 boxes.
 const TYPED_MAX_VALUES = 41;
 const GRIDS: { step: number; reach: number; labelStep: number }[] = [
-  { step: 1, reach: 10, labelStep: 2 },
+  { step: 1, reach: 10, labelStep: 1 },
   { step: 0.5, reach: 5, labelStep: 1 },
-  { step: 0.25, reach: 2.5, labelStep: 1 },
-  { step: 0.5, reach: 10, labelStep: 2 },
+  { step: 0.5, reach: 10, labelStep: 1 },
   { step: 0.25, reach: 5, labelStep: 1 },
 ];
 function axesFor(points: Pt[]): { xAxis: Axis; yAxis: Axis } | null {
