@@ -68,7 +68,6 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
   const isLast = stepIndex === steps.length - 1;
   const done = isLast && revealed;
   const earnedAt = (k: number) => k >= 0 && (k < stepIndex || (k === stepIndex && revealed));
-  const earned = (pred: (st: Step) => boolean) => earnedAt(steps.findIndex(pred));
   const tapAt = (target: string) => {
     const k = steps.findIndex((st) => st.kind === "tap" && st.target === target);
     return earnedAt(k) ? taps[k] : undefined;
@@ -125,8 +124,9 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
   }
 
   // ---------- the work that gets y alone ----------
-  const work = prob.kind === "slope" && prob.start ? solveWork(prob.start) : null;
-  const stage = earned((st) => st.kind === "choice" && st.role === "divide") ? 2 : earned((st) => st.kind === "choice" && st.role === "move") ? 1 : 0;
+  const work = prob.kind === "slope" && prob.start ? solveWork({ ...prob, start: prob.start }) : null;
+  // how far the work has come: the last solving question answered
+  const stage = Math.max(0, ...steps.map((st, k) => (st.kind === "choice" && st.workStage && earnedAt(k) ? st.workStage : 0)));
 
   // ---------- the graph ----------
   const extra = ({ sx, sy, font }: { sx: (x: number) => number; sy: (y: number) => number; font: number }) => {
@@ -258,22 +258,25 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
               <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--ink-soft)", marginBottom: 12 }}>
                 Get y alone
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "auto auto auto", justifyContent: "start", columnGap: 8, rowGap: 8, alignItems: "center", fontSize: 18, whiteSpace: "nowrap" }}>
-                {work.map((r, i) => {
-                  const shown = r.stage <= stage;
-                  const cell = (tex: string, align: "right" | "left") => (
-                    <div style={{ textAlign: align, color: r.kind === "op" ? "var(--ink-soft)" : r.kind === "answer" ? "var(--green)" : "var(--ink)", fontSize: r.kind === "op" && !tex.startsWith("\\frac") ? 15 : 18 }}>
-                      <InlineMath math={tex.replace(/\\frac/g, "\\dfrac")} />
+              {/* x term | y term | = | right side: each piece under the one it goes with */}
+              <div style={{ display: "grid", gridTemplateColumns: "auto auto auto auto", justifyContent: "start", columnGap: 0, rowGap: 10, alignItems: "center", fontSize: 18, whiteSpace: "nowrap" }}>
+                {work.flatMap((r, i) =>
+                  r.cells.map((c) => (
+                    <div
+                      key={`${i}-${c.col}`}
+                      style={{
+                        gridRow: i + 1,
+                        gridColumn: c.col,
+                        visibility: c.stage <= stage ? "visible" : "hidden",
+                        textAlign: c.col === 4 ? "left" : c.col === 3 ? "center" : "right",
+                        padding: c.col === 3 ? "0 8px" : c.col === 2 ? "0 0 0 4px" : 0,
+                        color: r.kind === "op" ? "var(--ink-soft)" : r.kind === "answer" ? "var(--green)" : "var(--ink)",
+                      }}
+                    >
+                      <InlineMath math={c.tex.replace(/\\frac/g, "\\dfrac")} />
                     </div>
-                  );
-                  return (
-                    <div key={i} style={{ display: "contents" }}>
-                      <div style={{ visibility: shown ? "visible" : "hidden", gridColumn: 1 }}>{cell(r.left, "right")}</div>
-                      <div style={{ visibility: shown ? "visible" : "hidden", gridColumn: 2, textAlign: "center", color: r.kind === "answer" ? "var(--green)" : undefined }}>{r.kind === "op" && !r.left.startsWith("\\frac") ? "" : <InlineMath math="=" />}</div>
-                      <div style={{ visibility: shown ? "visible" : "hidden", gridColumn: 3 }}>{cell(r.right, "left")}</div>
-                    </div>
-                  );
-                })}
+                  ))
+                )}
               </div>
             </div>
           )}
@@ -304,7 +307,7 @@ export default function LineGraphActivity({ problem: prob, onNew }: { problem: L
 
             {step.kind === "choice" && (
               <div>
-                <div style={{ fontSize: 15, fontWeight: 700, marginBottom: 10 }}>{step.prompt}</div>
+                <div style={{ fontSize: 15, fontWeight: 700, marginBottom: 10 }}><Mixed text={step.prompt} /></div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 10 }}>
                   {step.choices!.map((c) => {
                     const wrong = !revealed && wrongPicks.includes(c);

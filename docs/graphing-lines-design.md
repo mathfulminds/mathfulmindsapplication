@@ -35,7 +35,7 @@ The graph has ← Previous step, ↺ Start over and Next step →, like the slop
 
 The problem starts exactly as written: 2x + y = 5 stays 2x + y = 5 on the first line.
 
-1. Multiple-choice steps get y alone. For example: subtract 2x from both sides, then divide both sides by −2 if needed. The work shows in its own column between the graph and the questions (under the graph on a phone), the way the other skills show it: what's done to both sides, then the new line, ending in y = mx + b in green.
+1. Multiple-choice steps get y alone, one side at a time. For −5x + y = −3: "To get y alone, what do you do first?" (add 5x to both sides), then "What is −5x + 5x?" (0, so y is left), then "What is −3 + 5x?" (5x − 3, x term first). When y has a number in front, dividing is broken up the same way: divide both sides, then each side. The work shows in its own column between the graph and the questions (under the graph on a phone): what's added to both sides sits right under the term it cancels and under the right side, at full size, and the finished y = mx + b is green.
 2. Then the student names m and b and graphs, the same as the first kind, with the same buttons.
 
 ## Colors

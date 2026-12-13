@@ -48,33 +48,160 @@ const term = (c: number, v: string) => `${c === 1 ? "" : c === -1 ? "-" : c}${v}
 // a term after another one: "+ 3y", "- y"
 const nextTerm = (c: number, v: string) => `${c < 0 ? "-" : "+"} ${term(Math.abs(c), v)}`;
 export const standardTex = ({ A, B, C }: Standard) => `${term(A, "x")} ${nextTerm(B, "y")} = ${C}`;
-// after the x term moves: "-2y = -3x + 6"
-const movedTex = ({ A, B, C }: Standard) => `${term(B, "y")} = ${term(-A, "x")}${C === 0 ? "" : ` ${C < 0 ? "-" : "+"} ${Math.abs(C)}`}`;
 
-// The work that gets y alone, written the way the other skills write it:
-// what's done to both sides under each side, then the new line. Each row
-// shows once its step is answered (stage 1: the x term moved, stage 2:
-// both sides divided).
-export type WorkRow = { left: string; right: string; kind: "line" | "op" | "answer"; stage: number };
-export function solveWork(s: Standard): WorkRow[] {
-  const { A, B, C } = s;
-  const yTerm = term(B, "y");
-  const moved = `${term(-A, "x")}${C === 0 ? "" : ` ${C < 0 ? "-" : "+"} ${Math.abs(C)}`}`;
-  const op = A > 0 ? `-${term(A, "x")}` : `+${term(-A, "x")}`;
+// The work that gets y alone, written the way the other skills write it.
+// Four columns, so each piece sits under the term it goes with: the x
+// term, the y term, "=", and the right side. What's added to both sides
+// sits right under the x term and under the right side. Each piece shows
+// once its question is answered (its stage: the how-many-th of the
+// solving questions).
+export type WorkCell = { col: 1 | 2 | 3 | 4; tex: string; stage: number };
+export type WorkRow = { kind: "line" | "op" | "answer"; cells: WorkCell[] };
+type Solving = LineProblem & { kind: "slope"; start: Standard };
+
+type SolveParts = {
+  A: number;
+  B: number;
+  C: number;
+  yTerm: string; // "4y", "y", "-y"
+  op: string; // "+5x", "-7x": added to both sides
+  xTerm: string; // "-5x"
+  moved: string; // "5x - 3": the right side once the x term moves
+  rest: string; // "-\frac{7}{4}x + 3": the right side of y = mx + b
+};
+function solveParts(prob: Solving): SolveParts {
+  const { A, B, C } = prob.start;
+  return {
+    A,
+    B,
+    C,
+    yTerm: term(B, "y"),
+    op: A > 0 ? `-${term(A, "x")}` : `+${term(-A, "x")}`,
+    xTerm: term(A, "x"),
+    moved: `${term(-A, "x")}${C === 0 ? "" : ` ${C < 0 ? "-" : "+"} ${Math.abs(C)}`}`,
+    rest: slopeInterceptTex(prob.p, prob.q, prob.b).replace(/^y = /, ""),
+  };
+}
+
+export function solveWork(prob: Solving): WorkRow[] {
+  const w = solveParts(prob);
   const rows: WorkRow[] = [
-    { left: `${term(A, "x")} ${nextTerm(B, "y")}`, right: `${C}`, kind: "line", stage: 0 },
-    { left: op, right: op, kind: "op", stage: 1 },
-    { left: yTerm, right: moved, kind: B === 1 ? "answer" : "line", stage: 1 },
+    {
+      kind: "line",
+      cells: [
+        { col: 1, tex: w.xTerm, stage: 0 },
+        { col: 2, tex: `{}${nextTerm(w.B, "y")}`, stage: 0 },
+        { col: 3, tex: "=", stage: 0 },
+        { col: 4, tex: `${w.C}`, stage: 0 },
+      ],
+    },
+    { kind: "op", cells: [{ col: 1, tex: w.op, stage: 1 }, { col: 4, tex: w.op, stage: 1 }] },
+    {
+      kind: w.B === 1 ? "answer" : "line",
+      cells: [{ col: 2, tex: w.yTerm, stage: 2 }, { col: 3, tex: "=", stage: 2 }, { col: 4, tex: w.moved, stage: 3 }],
+    },
   ];
-  if (B !== 1) {
-    const p = -A / B;
-    const b = C / B;
-    rows.push({ left: `\\frac{${yTerm}}{${B}}`, right: `\\frac{${moved}}{${B}}`, kind: "op", stage: 2 });
-    // (p/B may not be in lowest terms as A/B: write it from the line itself)
-    const g = gcd(Math.round(p * Math.abs(B)), Math.abs(B));
-    rows.push({ left: "y", right: slopeInterceptTex(Math.round(p * Math.abs(B)) / g, Math.abs(B) / g, b).replace(/^y = /, ""), kind: "answer", stage: 2 });
+  if (w.B !== 1) {
+    rows.push({
+      kind: "line",
+      cells: [
+        { col: 2, tex: `\\frac{${w.yTerm}}{${w.B}}`, stage: 4 },
+        { col: 3, tex: "=", stage: 4 },
+        { col: 4, tex: `\\frac{${w.moved}}{${w.B}}`, stage: 4 },
+      ],
+    });
+    rows.push({ kind: "answer", cells: [{ col: 2, tex: "y", stage: 5 }, { col: 3, tex: "=", stage: 5 }, { col: 4, tex: w.rest, stage: 6 }] });
   }
   return rows;
+}
+
+// "+5x" written after something: "+ 5x"
+const spaced = (op: string) => op.replace(/^([+-])/, "$1 ");
+
+// The questions that get y alone, each with its stage in the work.
+function solveSteps(prob: Solving, final: string): Step[] {
+  const w = solveParts(prob);
+  const { A, B, C } = w;
+  const absA = term(Math.abs(A), "x");
+  const out: Step[] = [];
+  const add = (role: Role, c: Choice, line?: string) => out.push({ kind: "choice", role, workStage: out.length + 1, ...c, ...(line ? { line } : {}) });
+
+  // 1. what to do to both sides
+  const move = A > 0 ? `Subtract $${absA}$ from both sides` : `Add $${absA}$ to both sides`;
+  add("move", {
+    prompt: "To get y alone, what do you do first?",
+    right: move,
+    wrong: uniq(move, [
+      A > 0 ? `Add $${absA}$ to both sides` : `Subtract $${absA}$ from both sides`,
+      B !== 1 ? `Divide both sides by $${B}$` : `Subtract $${C}$ from both sides`,
+      `Divide both sides by $${A}$`,
+    ]),
+    why: `The x term, $${w.xTerm}$, is on the same side as y. ${A > 0 ? "Subtracting" : "Adding"} $${absA}$ on both sides cancels it there.`,
+  });
+  // 2. the left side: the x terms cancel
+  add("combineLeft", {
+    prompt: `What is $${w.xTerm} ${spaced(w.op)}$?`,
+    right: "$0$",
+    wrong: uniq("$0$", [`$${term(2 * A, "x")}$`, `$${term(-2 * A, "x")}$`, `$${A}$`]),
+    why: `$${w.xTerm}$ and $${term(-A, "x")}$ are opposites, so together they make $0$. That leaves $${w.yTerm}$ on the left.`,
+  });
+  // 3. the right side: unlike terms stay apart, x first
+  const unlike = -A + C;
+  add(
+    "combineRight",
+    {
+      prompt: `What is $${C} ${spaced(w.op)}$?`,
+      right: `$${w.moved}$`,
+      wrong: uniq(`$${w.moved}$`, [
+        ...(C !== 0 && unlike !== 0 ? [`$${term(unlike, "x")}$`, `$${unlike}$`] : []),
+        `$${term(A, "x")}${C === 0 ? "" : ` ${C < 0 ? "-" : "+"} ${Math.abs(C)}`}$`,
+        `$${term(-A, "x")} ${C < 0 ? "+" : "-"} ${Math.abs(C) || 1}$`,
+        `$${term(A, "x")} ${C < 0 ? "+" : "-"} ${Math.abs(C) || 1}$`,
+      ]),
+      why:
+        C === 0
+          ? `$0 ${spaced(w.op)} = ${term(-A, "x")}$.`
+          : `$${C}$ and $${term(-A, "x")}$ aren't like terms, so they stay apart. With the x term first, it's $${w.moved}$.`,
+    },
+    B === 1 ? final : undefined
+  );
+  if (B !== 1) {
+    // 4. divide both sides
+    const r = `Divide both sides by $${B}$`;
+    add("divide", {
+      prompt: "What do you do next to get y alone?",
+      right: r,
+      wrong: uniq(r, [`Divide both sides by $${-B}$`, `Multiply both sides by $${B}$`, `Subtract $${B}$ from both sides`]),
+      why: `y is multiplied by $${B}$, so divide both sides by $${B}$.`,
+    });
+    // 5. the left side
+    add("divideLeft", {
+      prompt: `What is $\\frac{${w.yTerm}}{${B}}$?`,
+      right: "$y$",
+      wrong: uniq("$y$", [`$${w.yTerm}$`, `$-y$`, `$\\frac{y}{${B}}$`]),
+      why: `$${w.yTerm} \\div ${B} = y$.`,
+    });
+    // 6. the right side: every term divided
+    const xPart = w.rest.replace(/ [+-] \d+$/, "");
+    const forgotC = `${xPart}${C === 0 ? "" : ` ${C < 0 ? "-" : "+"} ${Math.abs(C)}`}`;
+    const forgotX = `${term(-A, "x")}${prob.b === 0 ? "" : ` ${prob.b < 0 ? "-" : "+"} ${Math.abs(prob.b)}`}`;
+    add(
+      "divideRight",
+      {
+        prompt: `What is $\\frac{${w.moved}}{${B}}$?`,
+        right: `$${w.rest}$`,
+        wrong: uniq(`$${w.rest}$`, [
+          `$${forgotX}$`,
+          `$${forgotC}$`,
+          `$${slopeInterceptTex(-prob.p, prob.q, prob.b).replace(/^y = /, "")}$`,
+          `$${slopeInterceptTex(prob.p, prob.q, -prob.b - 1).replace(/^y = /, "")}$`,
+        ]),
+        why: `Divide each term by $${B}$: $${term(-A, "x")}$ becomes $${xPart}$${C === 0 ? "" : ` and $${C}$ becomes $${prob.b}$`}.`,
+      },
+      final
+    );
+  }
+  return out;
 }
 
 export function equationTex(prob: LineProblem): string {
@@ -87,8 +214,10 @@ export function equationTex(prob: LineProblem): string {
 
 export type Choice = { prompt: string; right: string; wrong: string[]; why: string };
 export type TapTarget = "b" | "rise" | "run" | "flatOther" | "cross" | "verticalOther";
+type Role = "move" | "combineLeft" | "combineRight" | "divide" | "divideLeft" | "divideRight" | "m" | "b" | "slope";
 export type Step =
-  | ({ kind: "choice"; role: "move" | "divide" | "m" | "b" | "slope"; line?: string } & Choice) // line: the equation it writes
+  // line: the equation it finishes; workStage: which piece of the work it shows
+  | ({ kind: "choice"; role: Role; line?: string; workStage?: number } & Choice)
   | { kind: "tap"; target: TapTarget; prompt: string };
 
 const uniq = (right: string, xs: string[]) => [...new Set(xs.filter((x) => x !== right))].slice(0, 2);
@@ -141,34 +270,7 @@ export function lineSteps(prob: LineProblem): Step[] {
   const final = slopeInterceptTex(p, q, b);
 
   // ---------- solve for y first ----------
-  if (prob.start) {
-    const s = prob.start;
-    const { A, B } = s;
-    const absA = term(Math.abs(A), "x");
-    const right = A > 0 ? `Subtract $${absA}$ from both sides` : `Add $${absA}$ to both sides`;
-    const opposite = A > 0 ? `Add $${absA}$ to both sides` : `Subtract $${absA}$ from both sides`;
-    steps.push({
-      kind: "choice",
-      role: "move",
-      prompt: "To get y alone, what do you do first?",
-      right,
-      wrong: uniq(right, [opposite, B !== 1 ? `Divide both sides by $${B}$` : `Subtract $${s.C}$ from both sides`, `Divide both sides by $${A}$`]),
-      why: `${A > 0 ? "Subtracting" : "Adding"} $${absA}$ on both sides moves the x term to the right side, with x first.`,
-      line: B === 1 ? final : movedTex(s),
-    });
-    if (B !== 1) {
-      const r = `Divide both sides by $${B}$`;
-      steps.push({
-        kind: "choice",
-        role: "divide",
-        prompt: "What do you do next to get y alone?",
-        right: r,
-        wrong: uniq(r, [`Divide both sides by $${-B}$`, `Multiply both sides by $${B}$`, `Subtract $${B}$ from both sides`]),
-        why: `y is multiplied by $${B}$, so divide every term on both sides by $${B}$.`,
-        line: final,
-      });
-    }
-  }
+  if (prob.start) steps.push(...solveSteps({ ...prob, start: prob.start }, final));
 
   // ---------- name m and b ----------
   steps.push({

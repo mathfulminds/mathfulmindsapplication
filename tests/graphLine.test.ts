@@ -63,11 +63,14 @@ describe("the work that gets y alone", () => {
     for (let i = 0; i < 300; i++) {
       const prob = randomSolveForY();
       if (prob.kind !== "slope" || !prob.start) continue;
-      const rows = solveWork(prob.start);
+      const rows = solveWork({ ...prob, start: prob.start });
       const last = rows[rows.length - 1];
       expect(last.kind).toBe("answer");
-      expect(`${last.left} = ${last.right}`).toBe(slopeInterceptTex(prob.p, prob.q, prob.b));
-      for (const r of rows) expect(`${r.left}${r.right}`).not.toMatch(/NaN|\f/);
+      expect(last.cells.map((c) => c.tex).join(" ")).toBe(slopeInterceptTex(prob.p, prob.q, prob.b));
+      for (const r of rows) for (const c of r.cells) expect(c.tex).not.toMatch(/NaN|\f/);
+      // every piece of the work shows with a question, in order
+      const stages = lineSteps(prob).filter((s) => s.kind === "choice" && s.workStage).length;
+      expect(Math.max(...rows.flatMap((r) => r.cells.map((c) => c.stage)))).toBe(stages);
     }
   });
 });
