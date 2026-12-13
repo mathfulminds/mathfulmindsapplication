@@ -49,10 +49,10 @@ const boxes = (k: number) => `$${k}$ ${k === 1 ? "box" : "boxes"}`;
 // ---------- words ----------
 
 export const PROMPTS = {
-  start: "Tap the point on the left to start.",
-  startVertical: "Tap the lower point to start.",
-  rise: "Now tap the corner straight up or down from it, level with the other point.",
-  run: "Now tap the other point.",
+  start: "Click or tap the point on the left to start.",
+  startVertical: "Click or tap the lower point to start.",
+  rise: "Move up or down until you are at the same level as the other point.",
+  run: "Now click or tap the other point.",
 };
 
 export function riseHint(p: SlopeGraphProblem): string {

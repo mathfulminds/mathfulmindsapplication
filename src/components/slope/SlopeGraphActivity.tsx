@@ -84,8 +84,21 @@ export default function SlopeGraphActivity({ problem: p, onNew }: { problem: Slo
         setPhase("questions");
         setNote(null);
         setHint(false);
-      } else setNote("Not quite. Tap the other point.");
+      } else setNote("Not quite. Click or tap the other point.");
     }
+  }
+
+  // one step back: the last question, or the last tap
+  function back() {
+    setNote(null);
+    setHint(false);
+    setWrongPicks([]);
+    if (phase === "questions" && q > 0) setQ(q - 1);
+    else if (phase === "questions") setPhase(run === 0 ? "rise" : "run");
+    else if (phase === "run" && rise !== 0) setPhase("rise");
+    else setPhase("start");
+    // a flat line skips the rise, so its run still says why
+    if (phase === "questions" && q === 0 && run !== 0 && rise === 0) setNote("The two points are level, so the rise is 0.");
   }
 
   function pick(choice: string) {
@@ -272,6 +285,11 @@ export default function SlopeGraphActivity({ problem: p, onNew }: { problem: Slo
                   </div>
                 )}
               </div>
+            )}
+            {phase !== "start" && !done && (
+              <button onClick={back} style={{ ...btn, padding: "7px 14px", border: "1px solid var(--line)", background: "var(--card)", fontWeight: 700, color: "var(--ink)" }}>
+                ← Previous step
+              </button>
             )}
             {done && onNew && (
               <button onClick={onNew} style={{ ...btn, border: 0, fontWeight: 700, background: "var(--blue)", color: "#fff" }}>

@@ -16,8 +16,8 @@ Zero slope (a flat line) and undefined slope (a vertical line) are mixed in now 
 ## From a graph: drawing the steps
 
 1. The grid shows a line with two points marked on grid corners.
-2. The student taps the first point, then taps the corner straight up or down from it, level with the second point. The app draws that **rise** as an arrow.
-3. Then the student taps the second point. The app draws the **run** as an arrow, which finishes the slope triangle.
+2. The student taps the first point, then clicks or taps the spot straight up or down from it, at the same level as the second point. The app draws that **rise** as an arrow.
+3. Then the student clicks or taps the second point. The app draws the **run** as an arrow, which finishes the slope triangle.
 4. A tap that isn't straight up or down, or isn't level with the second point, says "Not quite," and a Hint shows the next tap.
 5. Then three short questions, with multiple choice like the other skills:
    - The rise is … (choices like 3, −3, 4)
