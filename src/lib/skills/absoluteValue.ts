@@ -132,7 +132,7 @@ export function buildAbsInstance(p: AbsProblem, x: string = "x"): SolverInstance
         { text: `Yes, ${innerText(m, n, x)} = ${k}`, isCorrect: false, misconceptionTag: "thinks_absolute_value_can_be_negative" },
         { text: `Yes, ${innerText(m, n, x)} = ${-k}`, isCorrect: false, misconceptionTag: "drops_the_sign" },
       ]),
-      explanationOnCorrect: `Absolute value is a distance which is always positive, so it can't be ${k}. There's no solution.`,
+      explanationOnCorrect: `Absolute value is a distance which is never negative, so it can't be ${k}. There's no solution.`,
     });
     return { initialRow, steps, eqColumnIndex: e, columnCount: 9, termAlign: "right", alignColumns: true };
   }

@@ -348,7 +348,7 @@ export function buildExpressionInstance(p: ExprProblem): SolverInstance {
       ], 2)),
       explanationOnCorrect:
         `${$(`${expr} = ${val(r.coef)}`)}.` +
-        (k.vars.length ? ` Only the numbers in front combine - the ${$(varsTex(k.vars))} stays the same.` : "") +
+        (k.vars.length ? ` The coefficients combine and pair with ${$(varsTex(k.vars))}.` : "") +
         (r.coef.num === 0 ? " They combine to 0." : "") +
         (last ? ` So the expression simplifies to ${$(finalText)}.` : ""),
     });

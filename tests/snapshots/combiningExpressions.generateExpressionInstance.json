@@ -411,7 +411,7 @@
               "misconceptionTag": null
             }
           ],
-          "explanationOnCorrect": "$-9x^{3} - 2x^{3} - x^{3} = -12x^{3}$. Only the numbers in front combine - the $x^{3}$ stays the same."
+          "explanationOnCorrect": "$-9x^{3} - 2x^{3} - x^{3} = -12x^{3}$. The coefficients combine and pair with $x^{3}$."
         },
         {
           "stepId": "combine_like_terms_2",
@@ -457,7 +457,7 @@
               "misconceptionTag": "ignored_negative_signs"
             }
           ],
-          "explanationOnCorrect": "$-2x^{2} + 6x^{2} = 4x^{2}$. Only the numbers in front combine - the $x^{2}$ stays the same. So the expression simplifies to $-12x^{3} + 4x^{2} - 9x$."
+          "explanationOnCorrect": "$-2x^{2} + 6x^{2} = 4x^{2}$. The coefficients combine and pair with $x^{2}$. So the expression simplifies to $-12x^{3} + 4x^{2} - 9x$."
         }
       ],
       "eqColumnIndex": 4,
@@ -740,7 +740,7 @@
               "misconceptionTag": "ignored_negative_signs"
             }
           ],
-          "explanationOnCorrect": "$7x^{3} - 4x^{3} = 3x^{3}$. Only the numbers in front combine - the $x^{3}$ stays the same. So the expression simplifies to $3x^{3} + 7x^{2}$."
+          "explanationOnCorrect": "$7x^{3} - 4x^{3} = 3x^{3}$. The coefficients combine and pair with $x^{3}$. So the expression simplifies to $3x^{3} + 7x^{2}$."
         }
       ],
       "eqColumnIndex": 4,
@@ -1166,7 +1166,7 @@
               "misconceptionTag": "ignored_negative_signs"
             }
           ],
-          "explanationOnCorrect": "$-8x^{2} - 6x^{2} = -14x^{2}$. Only the numbers in front combine - the $x^{2}$ stays the same."
+          "explanationOnCorrect": "$-8x^{2} - 6x^{2} = -14x^{2}$. The coefficients combine and pair with $x^{2}$."
         },
         {
           "stepId": "combine_like_terms_2",
@@ -1252,7 +1252,7 @@
               "misconceptionTag": "added_the_exponents"
             }
           ],
-          "explanationOnCorrect": "$7x + 9x - x = 15x$. Only the numbers in front combine - the $x$ stays the same. So the expression simplifies to $-14x^{2} + 15x - 18$."
+          "explanationOnCorrect": "$7x + 9x - x = 15x$. The coefficients combine and pair with $x$. So the expression simplifies to $-14x^{2} + 15x - 18$."
         }
       ],
       "eqColumnIndex": 4,
