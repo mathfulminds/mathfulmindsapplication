@@ -210,7 +210,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by 4 clears the 4 outside of the square."
+          "explanationOnCorrect": "Dividing both sides by 4 clears the 4 outside the parentheses."
         },
         {
           "stepId": "sq_confirm_coefficient_one",
@@ -833,7 +833,7 @@
               "misconceptionTag": "confuses_additive_and_multiplicative_inverse"
             }
           ],
-          "explanationOnCorrect": "Dividing both sides by 2 clears the 2 outside of the square."
+          "explanationOnCorrect": "Dividing both sides by 2 clears the 2 outside the parentheses."
         },
         {
           "stepId": "sq_confirm_coefficient_one",

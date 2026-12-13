@@ -125,7 +125,7 @@ export function buildSqInstance(p: SqProblem, x: string = "x"): SolverInstance {
       rowUpdates: [{ slotId: divSlot, row: divLine(false) }],
       prompt: `${b === 0 ? "First, get the square alone. " : ""}What undoes multiplying ${sqText} by ${a}?`,
       choices: divideChoices(a, "both sides", b),
-      explanationOnCorrect: `Dividing both sides by ${a} clears the ${a} outside of the square.`,
+      explanationOnCorrect: `Dividing both sides by ${a} clears the ${a} outside the parentheses.`,
     });
     const co = coefficientOneStep(a, [
       { slotId: divSlot, row: divLine(true) },
